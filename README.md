@@ -49,28 +49,41 @@ Microsoft ondersteunt PostgreSQL via de officiële Npgsql-provider.
     PostgreSQL biedt stabiliteit, relationele kracht en uitstekende tooling, waardoor het een natuurlijke keuze is voor een datarijke applicatie zoals een voetbalmanager.
 
   
-3. **Frontend – Waarom Blazor WebAssembly?**  
-We kozen voor Blazor WebAssembly (WASM) omdat dit goed aansluit bij het .NET-ecosysteem en meerdere voordelen biedt voor dit type project:
+3. **Frontend – Waarom Blazor Server?**
+We kozen uiteindelijk voor Blazor Server in plaats van Blazor WebAssembly (WASM).
+Deze beslissing is genomen omdat Blazor Server beter aansluit bij onze technische vereisten én bij de nood om het project eenvoudig en uniform te kunnen deployen.
 
-   * Full-stack C#
-De frontend draait volledig in C# in de browser, waardoor we geen dubbele codebase nodig hebben voor validaties, types of models.
+   **Waarom geen Blazor WebAssembly (WASM)?**  
+   Blazor WASM heeft voordelen, maar in ons project vormden deze punten problemen:
 
-   * Moderne SPA zonder JavaScript
-Blazor WASM laat ons een dynamische SPA bouwen zoals in React/Vue, maar dan in C#.
-Hierdoor kunnen we werken met technologieën waar het team al comfortabel mee is.
+   * WASM ondersteunt geen PublishContainer / container builds  
+   De officiële .NET container publishing pipeline werkt niet met browser-wasm als runtime.
+   Dit maakte het onmogelijk om de frontend eenvoudig in Docker te bouwen en te deployen.
 
-   * Uitstekende performance dankzij WebAssembly
-WebAssembly draait bijna native in de browser.
-Zeker voor een gameinterface met veel simulatie of live-updates is dit een pluspunt.
+   * Complexere hosting  
+   WASM vereist statische hosting + afzonderlijke API-hosting.
+   Dit betekent meerdere processen, extra configuratie en moeilijkere samenwerking via één command.
 
-   * Gemakkelijke integratie met .NET API’s
-Authn, Authz en API-calls verlopen gestroomlijnd en type-safe.
+   * Slechte ontwikkelervaring in Docker  
+   Wij ervaarden dat Docker Builds soms de oude WASM bestanden cachede, waardoor de UI niet vernieuwde.
+   Dit vertraagde onze workflow aanzienlijk.
 
-   * Goede tooling en template-ondersteuning
-Microsoft biedt templates voor Blazor, waardoor we snel een MVP kunnen opstarten.
+   **Conclusie**
 
-    **Conclusie:**
-    Blazor WASM is een moderne, toekomstgerichte technologie waarmee we een rich web interface kunnen ontwikkelen zonder de nood aan een apart JavaScript-framework.
+   Blazor Server bleek de beste keuze voor dit project omdat het:
+
+   * één command start mogelijk maakt (vereiste)
+
+   * containers & publish wél ondersteunt
+
+   * native SignalR real-time biedt zonder extra configuratie
+
+   * ontwikkeling eenvoudiger en sneller maakt
+
+   * devops & deployment sterk vereenvoudigt
+
+   * Hoewel Blazor WebAssembly technisch indrukwekkend is, paste Blazor Server objectief beter bij de noden van dit project.
+
 
 ### Waarom geen andere?
 ❌ **1. Geen Node.js / Express (JavaScript backend)**  
