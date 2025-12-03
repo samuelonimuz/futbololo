@@ -1,6 +1,0 @@
-@Hattrick.API_HostAddress = http://localhost:5274
-
-GET {{Hattrick.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
