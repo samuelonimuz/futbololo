@@ -1,0 +1,25 @@
+version: '3.8'
+
+networks:
+  hattrick-net:
+    driver: bridge
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hattrick
+      POSTGRES_PASSWORD: hattrickpw
+      POSTGRES_DB: hattrick
+    networks:
+      - hattrick-net
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: always
+
+  # API & Client nog toevoegen
+
+volumes:
+  db-data:

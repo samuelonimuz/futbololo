@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Hattrick.API/Hattrick.API.csproj" />
+  <Project Path="Hattrick.Client/Hattrick.Client.csproj" />
+</Solution>

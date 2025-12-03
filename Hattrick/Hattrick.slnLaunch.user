@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Hattrick.Client\\Hattrick.Client.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Hattrick.API\\Hattrick.API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
