@@ -1,8 +1,13 @@
-﻿using System;
-
-public class Class1
+﻿using Domaincrafters.Domain;
+using System;
+using System.Security.Cryptography.X509Certificates;
+public sealed class UserId(string? id = "") : UuidEntityId(id)
 {
-	public Class1()
+}
+
+public class User
+{
+	public User()
 	{
 	}
 }
