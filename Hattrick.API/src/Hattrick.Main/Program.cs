@@ -7,11 +7,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddScoped<IPasswordHasher<string>, PasswordHasher<string>>();
 
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddUseCases();
+builder.Services.AddInfrastructure();
 builder.Services.AddWebApiModule(builder.Configuration);
 
 builder.Services.AddPersistenceModule(builder.Configuration);
@@ -25,6 +25,8 @@ if (builder.Environment.IsDevelopment())
 
 var app = builder.Build();
 app.UseWebApiModule();
+
+// mag later verwijderd worden, geeft een overzicht van alle routes
 app.MapGet("/debug/routes", (IEnumerable<EndpointDataSource> endpointSources) =>
 {
     var routes = endpointSources
