@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNet.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Domaincrafters.Application;
 using System;
@@ -11,7 +11,7 @@ public record RegisterNewUserRequest(string Username, string Email, string Passw
 
 public class RegisterNewUser(
     IUserRepository userRepository,
-    IPasswordHasher passwordHasher,
+    IPasswordHasher<string> passwordHasher,
     IUnitOfWork unitOfWork,
     ILogger<RegisterNewUser> _logger
 
@@ -19,7 +19,7 @@ public class RegisterNewUser(
 {
     public async Task<string> Execute(RegisterNewUserRequest input)
     {
-        User user = User.Create(input.Username, input.Email, passwordHasher.HashPassword(input.Password));
+        User user = User.Create(input.Username, input.Email, passwordHasher.HashPassword(input.Username, input.Password));
 
         await userRepository.Save(user);
         await unitOfWork.Do();

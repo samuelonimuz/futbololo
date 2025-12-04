@@ -1,0 +1,33 @@
+using Aornis;
+using Hattrick.Domain.Authentication;
+using Microsoft.EntityFrameworkCore;
+using System;
+
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
+
+public class UserRepository(DomainContextBase context) : IUserRepository
+{
+    public Task<Optional<User>> ById(UserId id)
+    {
+        return context.Users.FirstOrDefaultAsync(u => u.Id == id)
+            .ContinueWith(t => Optional.Of(t.Result));
+    }
+
+    public Task Remove(User entity)
+    {
+        context.Remove(entity);
+        return Task.CompletedTask;
+    }
+
+    public async Task Save(User entity)
+    {
+        bool exists = await context.Users.AnyAsync(u => u.Id == entity.Id);
+
+        if (exists)
+        {
+            context.Users.Update(entity);
+            return;
+        }
+        context.Users.Add(entity);
+    }
+}
