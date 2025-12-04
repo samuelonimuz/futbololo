@@ -4,16 +4,16 @@ using Domaincrafters.Application;
 using System;
 using Hattrick.Domain.Authentication;
 
-namespace Hattrick.Application.User;
+namespace Hattrick.Application.Authentication;
 
 public record RegisterNewUserRequest(string Username, string Email, string Password);
 
 
 public class RegisterNewUser(
     IUserRepository userRepository,
-	IPasswordHasher passwordHasher,
-	IUnitOfWork unitOfWork,
-	ILogger<RegisterNewUser> _logger
+    IPasswordHasher passwordHasher,
+    IUnitOfWork unitOfWork,
+    ILogger<RegisterNewUser> _logger
 
     ) : IUseCase<RegisterNewUserRequest, Task<string>>
 {

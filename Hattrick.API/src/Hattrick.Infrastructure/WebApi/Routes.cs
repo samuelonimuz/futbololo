@@ -22,11 +22,7 @@ public static class Routes
 
     public static WebApplication MapRoutes(this WebApplication app)
     {
-        MapHattrickRoutes(app);
         return app;
     }
 
-    private static void MapHattrickRoutes(WebApplication app)
-    {
-    }
 }
