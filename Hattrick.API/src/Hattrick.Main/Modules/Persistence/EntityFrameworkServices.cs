@@ -27,7 +27,7 @@ public static class EntityFrameworkServices
     )
     {
         string provider = configuration.GetValue<string>("Database:Provider")!;
-        var connectionString = configuration.GetConnectionString("Database:ConnectionString");
+        var connectionString = configuration["ConnectionStrings:Database:ConnectionString"];
 
         Console.WriteLine($"🔧 Using database provider: {provider}");
         Console.WriteLine($"🔧 Using connection string: {connectionString}");

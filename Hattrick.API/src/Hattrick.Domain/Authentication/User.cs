@@ -12,6 +12,14 @@ public class User : Entity<UserId>
 	public Manager? Manager { get; set; }
     public ICollection<RefreshToken> AuthTokens { get; set; } = new List<RefreshToken>();
 
+    public User() : base(new UserId())
+    {
+        Username = string.Empty;
+        Email = string.Empty;
+        PasswordHash = string.Empty;
+        AuthTokens = new List<RefreshToken>();
+    }
+
     private User(UserId userId, string username, string email, string password) : base(userId)
     {
 		Username = username;

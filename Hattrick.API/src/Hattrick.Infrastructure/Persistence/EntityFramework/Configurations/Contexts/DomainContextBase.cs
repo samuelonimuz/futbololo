@@ -13,6 +13,7 @@ public class DomainContextBase: DbContext
         modelBuilder.ApplyConfiguration(new UserConfiguration());
         modelBuilder.ApplyConfiguration(new ManagerConfiguration());
         modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
         base.OnModelCreating(modelBuilder);
 
     }

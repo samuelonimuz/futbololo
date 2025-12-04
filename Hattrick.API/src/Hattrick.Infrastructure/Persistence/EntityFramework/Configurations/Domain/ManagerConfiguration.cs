@@ -1,6 +1,8 @@
 ﻿using Hattrick.Domain.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+
 using System;
 using System.Text.Json;
 
@@ -40,10 +42,16 @@ public class ManagerConfiguration : IEntityTypeConfiguration<Manager>
 
         // Databases don't have "List" columns. We serialize it to JSON text.
         builder.Property(m => m.Titles)
-            .HasConversion(
-                v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null), // C# -> DB
-                v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions)null) ?? new List<string>() // DB -> C#
-            );
+     .HasConversion(
+         v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
+         v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions)null) ?? new List<string>())
+     .Metadata.SetValueComparer(
+         new ValueComparer<List<string>>(
+             (c1, c2) => c1.SequenceEqual(c2),
+             c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+             c => c.ToList()
+         )
+     );
 
         // 6. Relationship
         builder.HasOne(m => m.User)

@@ -28,6 +28,14 @@ public class Manager : Entity<ManagerId>
         Status = status;
         currentClubId = currentClub;
     }
+    // Parameterless constructor for EF
+    public Manager() : base(new ManagerId())
+    {
+        Titles = new List<string>();
+        DisplayName = string.Empty;
+        Status = Status.jobless;
+        currentClubId = string.Empty;
+    }
 
     public static Manager Create(UserId userId, string displayName, List<string> titles, Status status, string currentClubId) 
     {

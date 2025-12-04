@@ -24,6 +24,15 @@ public class RefreshToken : Entity<RefreshTokenId>
         CreatedAt = DateTime.UtcNow;
         IsRevoked = false;
     }
+    public RefreshToken() : base(new RefreshTokenId())
+    {
+        UserId = new UserId();
+        Token = string.Empty;
+        ExpiresAt = DateTime.UtcNow;
+        CreatedAt = DateTime.UtcNow;
+        IsRevoked = false;
+    }
+
     public static RefreshToken Create(UserId userId, string token, DateTime expiresAt)
     {
         RefreshToken refreshToken = new RefreshToken(new RefreshTokenId(), userId, token, expiresAt);
