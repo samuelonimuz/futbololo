@@ -1,0 +1,18 @@
+﻿using System;
+using Hattrick.Application.Security;
+using Hattrick.Infrastructure.Security;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Identity;
+
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    {
+        services.AddScoped<IPasswordHashingService, PasswordHashingService>();
+
+        services.AddScoped<IPasswordHasher<object>, PasswordHasher<object>>();
+
+        return services;
+    }
+}

@@ -1,5 +1,6 @@
-﻿using System;
-using System.Net.Mime;
+﻿using System.Net.Mime;
+using Hattrick.Infrastructure.WebApi.Controllers;
+using Hattrick.Infrastructure.WebApi.Shared.Validators;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -25,8 +26,19 @@ public static class Routes
         MapHattrickRoutes(app);
         return app;
     }
-
     private static void MapHattrickRoutes(WebApplication app)
     {
+        var userGroup = app.MapGroup("/api/users")
+                            .WithTags("Users")
+                            .WithDescription("Endpoints related to user management")
+                            .WithOpenApi();
+
+        userGroup.MapPost("/", RegisterNewUserController.Invoke)
+            .WithName("RegisterMovie")
+            .WithDescription("Registers a new movie in the catalogue")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<RegisterNewUserBody>>()
+            .WithOpenApi();
+
     }
 }

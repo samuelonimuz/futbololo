@@ -1,6 +1,10 @@
 ﻿using Microsoft.OpenApi.Models;
 using System;
 
+using Hattrick.Main.Modules;
+
+using Hattrick.Infrastructure.WebApi.Shared.Extensions;
+
 public static class WebApiModule
 {
     public static IServiceCollection AddWebApiModule(
@@ -9,18 +13,6 @@ public static class WebApiModule
     )
     {
         services.AddHealthChecks();
-
-        services.AddEndpointsApiExplorer();
-        services.AddSwaggerGen(options =>
-        {
-            options.SwaggerDoc("v1", BuildOpenApiInfo(configuration));
-            // Optionally, set the server URL if needed:
-            var serverUrl = configuration["WebApi:applicationUrl"];
-            if (!string.IsNullOrEmpty(serverUrl))
-            {
-                options.AddServer(new OpenApiServer { Url = serverUrl });
-            }
-        });
 
         return services
             .AddProblemDetails()
@@ -35,23 +27,25 @@ public static class WebApiModule
                         .AllowAnyOrigin();
                 });
             })
-            .AddUseCases();
+            .AddOpenApiInfo(
+                BuildOpenApiInfo(configuration),
+                [configuration["WebApi:applicationUrl"]])
+                .AddUseCases();
 
     }
 
     public static WebApplication UseWebApiModule(this WebApplication app)
     {
-        app.UseCors();
         if (!app.Environment.IsProduction())
             app.UseSwagger().UseSwaggerUI();
 
         app
-            .UseCors()
-            .UseHttpsRedirection();
+            .UseHttpsRedirection()
+            .UseCors();
 
         app.MapHealthChecks("/health");
-        // later updaten naar return app.MapRoutes()
-        return app;
+
+        return app.MapRoutes();
     }
 
     private static OpenApiInfo BuildOpenApiInfo(

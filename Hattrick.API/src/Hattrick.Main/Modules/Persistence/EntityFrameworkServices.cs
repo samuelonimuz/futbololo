@@ -1,5 +1,7 @@
 ﻿using System;
 using Domaincrafters.Application;
+using Hattrick.Domain.Authentication;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Main.Modules.Persistence;
@@ -24,24 +26,31 @@ public static class EntityFrameworkServices
         IConfiguration configuration
     )
     {
-        var connectionString = configuration.GetConnectionString("DefaultConnection");
+        string provider = configuration.GetValue<string>("Database:Provider")!;
+        var connectionString = configuration["ConnectionStrings:Database:ConnectionString"];
 
-        // Register the Postgres Context
+        Console.WriteLine($"🔧 Using database provider: {provider}");
+        Console.WriteLine($"🔧 Using connection string: {connectionString}");
+
         services.AddDbContext<DomainContextPostgres>(options =>
             options.UseNpgsql(connectionString));
+        services.AddDbContext<QuerycontextPostgres>(options =>
+            options.UseNpgsql(connectionString));
 
-        // Register the Base Context (so Repositories can ask for DomainContextBase)
         services.AddScoped<DomainContextBase>(sp =>
             sp.GetRequiredService<DomainContextPostgres>());
+        services.AddScoped<QueryContextBase>(sp =>
+            sp.GetRequiredService<QuerycontextPostgres>());
 
         return services;
     }
 
     private static IServiceCollection AddRepositories(this IServiceCollection services)
     {
-        // new repositories must be registered here
-        // services.AddScoped<IPlayerRepository, PlayerRepository>();
-        return services;
+        return services
+            .AddScoped<IUserRepository, UserRepository>()
+            .AddScoped<IManagerRepository, ManagerRepository>()
+            .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
     }
 }
 
