@@ -25,7 +25,7 @@ public class UserRepository(DomainContextBase context) : IUserRepository
 
         if (exists)
         {
-            context.Users.Update(entity);
+            throw new InvalidOperationException($"User with ID {entity.Id} already exists.");
             return;
         }
         context.Users.Add(entity);

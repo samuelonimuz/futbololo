@@ -16,7 +16,7 @@ public sealed record RegisterNewUserBody
 
 public class RegisterNewUserController
 {
-    public static async Task<Results<Created, BadRequest>> Invoke(
+    public static async Task<Results<Created, ProblemHttpResult>> Invoke(
         [FromBody] RegisterNewUserBody body,
         [FromServices] IUseCase<RegisterNewUserRequest, Task<string>> registerNewUser
     )
