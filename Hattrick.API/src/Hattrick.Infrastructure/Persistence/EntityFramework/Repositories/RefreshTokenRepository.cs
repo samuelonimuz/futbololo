@@ -19,8 +19,36 @@ public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRep
 
     public async Task DeleteAllForUserAsync(UserId userId, CancellationToken ct)
     {
-        var tokens = context.RefreshTokens.Where(rt => rt.UserId == userId);
-        context.RefreshTokens.RemoveRange(tokens);
-        await Task.CompletedTask;
+        var tokens = await context.RefreshTokens
+        .Where(rt => rt.UserId == userId)
+        .ToListAsync(ct); 
+
+        if (tokens.Any())
+        {
+            context.RefreshTokens.RemoveRange(tokens);
+        }
+    }
+
+    public Task<Optional<RefreshToken>> ById(RefreshTokenId id)
+    {
+        return context.RefreshTokens.FirstOrDefaultAsync(rt => rt.Id == id)
+            .ContinueWith(t => Optional.Of(t.Result));
+    }
+
+    public Task Remove(RefreshToken entity)
+    {
+        context.Remove(entity);
+        return Task.CompletedTask;
+    }
+
+    public async Task Save(RefreshToken entity)
+    {
+        bool exists = await context.RefreshTokens.AnyAsync(rt => rt.Id == entity.Id);
+
+        if (exists)
+        {
+            throw new InvalidOperationException($"RefreshToken with ID {entity.Id} already exists.");
+        }
+        context.RefreshTokens.Add(entity);
     }
 }

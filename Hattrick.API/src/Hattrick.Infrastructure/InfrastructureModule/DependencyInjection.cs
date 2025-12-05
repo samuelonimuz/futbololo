@@ -13,6 +13,8 @@ public static class DependencyInjection
 
         services.AddScoped<IPasswordHasher<object>, PasswordHasher<object>>();
 
+        services.AddScoped<ITokenGenerator, JwtTokenGenerator>();
+
         return services;
     }
 }

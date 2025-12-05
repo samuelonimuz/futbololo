@@ -1,10 +1,9 @@
 ﻿using System;
+using Hattrick.Domain.Authentication;
 
 public interface ITokenGenerator
 {
-	public ITokenGenerator()
-	{
-		string GenerateAccesssToken(User user);
-		string GenerateRefreshToken();
-    }
+	string GenerateAccessToken(User user);
+	string GenerateRefreshToken();
+    
 }

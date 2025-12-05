@@ -8,14 +8,14 @@ public class RefreshToken : Entity<RefreshTokenId>
 {
 	public UserId UserId { get; private set; }
     public User User { get; private set; } = null!;
-    public string Token { get; set; } = string.Empty;
+    public string Token { get; private set; } = string.Empty;
 
     public DateTime ExpiresAt { get; private set; }
     public DateTime CreatedAt { get; private set; }
 
     public bool IsRevoked { get; private set; }
     public bool IsUsed { get; private set; }
-    public bool IsActive => !IsRevoked && DateTime.UtcNow < ExpiresAt;
+    public bool IsActive => !IsRevoked && !IsUsed && DateTime.UtcNow < ExpiresAt;
 
     private RefreshToken(RefreshTokenId refreshTokenId, UserId userId, string token, DateTime expiresAt) : base(refreshTokenId)
     {

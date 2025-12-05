@@ -13,6 +13,12 @@ public class UserRepository(DomainContextBase context) : IUserRepository
             .ContinueWith(t => Optional.Of(t.Result));
     }
 
+    public async Task<User> ByEmail(string email)
+    {
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Email == email);
+        return user ?? throw new InvalidOperationException($"User with email {email} not found");
+    }
+
     public Task Remove(User entity)
     {
         context.Remove(entity);
@@ -26,7 +32,6 @@ public class UserRepository(DomainContextBase context) : IUserRepository
         if (exists)
         {
             throw new InvalidOperationException($"User with ID {entity.Id} already exists.");
-            return;
         }
         context.Users.Add(entity);
     }
