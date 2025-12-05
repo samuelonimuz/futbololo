@@ -6,27 +6,21 @@ using System;
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
 public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRepository
 {
-    public Task<Optional<RefreshToken>> ById(RefreshTokenId id)
+   public async Task<RefreshToken?> GetByTokenAsync(string token, CancellationToken ct)
     {
-        return context.RefreshTokens.FirstOrDefaultAsync(u => u.Id == id)
-            .ContinueWith(t => Optional.Of(t.Result));
+        return await context.RefreshTokens
+            .FirstOrDefaultAsync(rt => rt.Token == token, ct);
     }
 
-    public Task Remove(RefreshToken entity)
+    public async Task AddAsync(RefreshToken refreshToken, CancellationToken ct)
     {
-        context.Remove(entity);
-        return Task.CompletedTask;
+        await context.RefreshTokens.AddAsync(refreshToken, ct);
     }
 
-    public async Task Save(RefreshToken entity)
+    public async Task DeleteAllForUserAsync(UserId userId, CancellationToken ct)
     {
-        bool exists = await context.RefreshTokens.AnyAsync(u => u.Id == entity.Id);
-
-        if (exists)
-        {
-            context.RefreshTokens.Update(entity);
-            return;
-        }
-        context.RefreshTokens.Add(entity);
+        var tokens = context.RefreshTokens.Where(rt => rt.UserId == userId);
+        context.RefreshTokens.RemoveRange(tokens);
+        await Task.CompletedTask;
     }
 }
