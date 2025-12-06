@@ -27,7 +27,7 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
-
+app.UsePersistenceModule();
 app.UseExceptionHandler();
 app.UseWebApiModule();
 

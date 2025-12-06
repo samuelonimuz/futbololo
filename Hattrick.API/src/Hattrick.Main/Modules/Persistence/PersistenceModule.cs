@@ -11,4 +11,9 @@ public static class PersistenceModule
     {
         return services.AddEntityFrameworkServices(configuration);
     }
+
+    public static WebApplication UsePersistenceModule(this WebApplication app)
+    {
+        return app.ApplyMigrations();
+    }
 }
