@@ -26,7 +26,12 @@ public class RefreshTokenConfiguration : IEntityTypeConfiguration<RefreshToken>
 
         // the secret token
         builder.Property(rt => rt.Token).HasMaxLength(100).IsRequired();
-
         builder.HasIndex(rt => rt.Token).IsUnique();
+
+        builder.Property(rt => rt.ExpiresAt).IsRequired();
+        builder.Property(rt => rt.CreatedAt).IsRequired();
+        builder.Property(rt => rt.IsRevoked).IsRequired();
+        builder.Property(rt => rt.IsUsed).IsRequired();
+
     }
 }

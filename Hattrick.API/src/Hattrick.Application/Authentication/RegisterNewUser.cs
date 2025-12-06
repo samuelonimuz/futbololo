@@ -10,22 +10,22 @@ public record RegisterNewUserRequest(string Username, string Email, string Passw
 
 
 public class RegisterNewUser(
-    IUserRepository userRepository,
-    IPasswordHashingService passwordHashingService,
-    IUnitOfWork unitOfWork,
+    IUserRepository _userRepository,
+    IPasswordHashingService _passwordHashingService,
+    IUnitOfWork _unitOfWork,
     ILogger<RegisterNewUser> _logger
 
     ) : IUseCase<RegisterNewUserRequest, Task<string>>
 {
     public async Task<string> Execute(RegisterNewUserRequest input)
     {
-        var passwordHash = passwordHashingService.Hash(input.Password);
+        var passwordHash = _passwordHashingService.Hash(input.Password);
         try
         {
             User user = User.Create(input.Username, input.Email, passwordHash);
 
-            await userRepository.Save(user);
-            await unitOfWork.Do();
+            await _userRepository.Save(user);
+            await _unitOfWork.Do();
 
             _logger.LogInformation("New user registered with ID: {UserId}", user.Id);
             return user.Id.ToString();

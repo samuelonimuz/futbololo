@@ -28,6 +28,11 @@ public static class Routes
     }
     private static void MapHattrickRoutes(WebApplication app)
     {
+        var authGroup = app.MapGroup("/api/auth")
+                            .WithTags("Authentication")
+                            .WithDescription("Endpoints related to authentication and authorization")
+                            .WithOpenApi();
+
         var userGroup = app.MapGroup("/api/users")
                             .WithTags("Users")
                             .WithDescription("Endpoints related to user management")
@@ -40,5 +45,11 @@ public static class Routes
             .AddEndpointFilter<BodyValidatorFilter<RegisterNewUserBody>>()
             .WithOpenApi();
 
+        authGroup.MapPost("/login", LoginUserController.Invoke)
+                        .WithName("LoginUser")
+                        .WithDescription("Logs in a user and returns a JWT token")
+                        .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+                        .AddEndpointFilter<BodyValidatorFilter<LoginUserBody>>()
+                        .WithOpenApi();
     }
 }

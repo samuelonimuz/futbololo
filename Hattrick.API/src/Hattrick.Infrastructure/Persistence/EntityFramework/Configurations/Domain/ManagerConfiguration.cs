@@ -18,7 +18,6 @@ public class ManagerConfiguration : IEntityTypeConfiguration<Manager>
                 id => id.Value,
                 value => new ManagerId(value.ToString()));
 
-        // maps your UserId property to the database column
         builder.Property(m => m.UserId)
             .IsRequired()
             .HasConversion(
@@ -36,24 +35,12 @@ public class ManagerConfiguration : IEntityTypeConfiguration<Manager>
             .IsRequired();
 
         
-        // Saving as string is much safer than numbers (0, 1) for future updates
         builder.Property(m => m.Status)
             .HasConversion<string>();
 
-        // Databases don't have "List" columns. We serialize it to JSON text.
         builder.Property(m => m.Titles)
-     .HasConversion(
-         v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
-         v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions)null) ?? new List<string>())
-     .Metadata.SetValueComparer(
-         new ValueComparer<List<string>>(
-             (c1, c2) => c1.SequenceEqual(c2),
-             c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
-             c => c.ToList()
-         )
-     );
+        .IsRequired();
 
-        // 6. Relationship
         builder.HasOne(m => m.User)
             .WithOne(u => u.Manager)
             .HasForeignKey<Manager>(m => m.UserId)

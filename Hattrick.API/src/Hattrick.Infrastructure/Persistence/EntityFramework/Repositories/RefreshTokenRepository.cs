@@ -6,9 +6,32 @@ using System;
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
 public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRepository
 {
+   public async Task<RefreshToken?> GetByTokenAsync(string token, CancellationToken ct)
+    {
+        return await context.RefreshTokens
+            .FirstOrDefaultAsync(rt => rt.Token == token, ct);
+    }
+
+    public async Task AddAsync(RefreshToken refreshToken, CancellationToken ct)
+    {
+        await context.RefreshTokens.AddAsync(refreshToken, ct);
+    }
+
+    public async Task DeleteAllForUserAsync(UserId userId, CancellationToken ct)
+    {
+        var tokens = await context.RefreshTokens
+        .Where(rt => rt.UserId == userId)
+        .ToListAsync(ct); 
+
+        if (tokens.Any())
+        {
+            context.RefreshTokens.RemoveRange(tokens);
+        }
+    }
+
     public Task<Optional<RefreshToken>> ById(RefreshTokenId id)
     {
-        return context.RefreshTokens.FirstOrDefaultAsync(u => u.Id == id)
+        return context.RefreshTokens.FirstOrDefaultAsync(rt => rt.Id == id)
             .ContinueWith(t => Optional.Of(t.Result));
     }
 
@@ -20,12 +43,11 @@ public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRep
 
     public async Task Save(RefreshToken entity)
     {
-        bool exists = await context.RefreshTokens.AnyAsync(u => u.Id == entity.Id);
+        bool exists = await context.RefreshTokens.AnyAsync(rt => rt.Id == entity.Id);
 
         if (exists)
         {
-            context.RefreshTokens.Update(entity);
-            return;
+            throw new InvalidOperationException($"RefreshToken with ID {entity.Id} already exists.");
         }
         context.RefreshTokens.Add(entity);
     }
