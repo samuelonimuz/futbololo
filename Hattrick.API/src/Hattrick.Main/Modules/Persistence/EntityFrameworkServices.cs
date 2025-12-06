@@ -52,6 +52,28 @@ public static class EntityFrameworkServices
             .AddScoped<IManagerRepository, ManagerRepository>()
             .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
     }
+
+    public static WebApplication ApplyMigrations(this WebApplication app)
+    {
+        using var scope = app.Services.CreateScope();
+        var context =  scope.ServiceProvider.GetRequiredService<DomainContextBase>();
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<DomainContextBase>>();
+        var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+
+        var connectionString = config["ConnectionStrings:Database:ConnectionString"];
+        try
+        {
+            logger.LogInformation("Applying database migrations...");
+            context.Database.Migrate();
+            logger.LogInformation("Database migrations applied successfully.");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "An error occurred while applying database migrations.");
+            throw;
+        }
+        return app;
+    }
 }
 
 
