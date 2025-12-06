@@ -25,14 +25,14 @@ public class LoginUser(
 
 			if (user is null)
 			{
-				_logger.LogWarning("Login failed: User not found with given email {Email}", input.Email);
+				_logger.LogWarning($"Login failed: User not found with given email {input.Email}");
 				throw new AuthenticationException("Invalid Credentials");
 			}
 
 			bool isPasswordValid = _passwordHashingService.Verify(user.PasswordHash, input.Password);
 			if (!isPasswordValid)
 			{
-				_logger.LogWarning("Login failed: Invalid password for email {Email}", input.Email);
+				_logger.LogWarning($"Login failed: Invalid password or email {input.Email}");
 				throw new AuthenticationException("Invalid Credentials");
 			}
 
@@ -50,12 +50,12 @@ public class LoginUser(
 			await _refreshTokenRepository.AddAsync(refreshTokenEntity, ct);
 			await _unitOfWork.Do();
 
-			_logger.LogInformation("User logged in successfully with email {Email}", input.Email);
+			_logger.LogInformation($"User logged in successfully with email {input.Email}");
 
 			return new AuthenticationResponse(accessToken, refreshTokenString);
 		} catch (Exception ex)
 		{
-			_logger.LogError(ex, "An error occurred during login for email {Email}", input.Email);
+			_logger.LogError(ex, $"An error occurred during login for email {input.Email}");
 			throw;
 		}
 	}

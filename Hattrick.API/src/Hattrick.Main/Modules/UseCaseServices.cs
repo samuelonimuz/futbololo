@@ -13,7 +13,15 @@ public static class UseCaseServices
 {
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
-        services.AddScoped<IUseCase<RegisterNewUserRequest, Task<string>>>(provider =>
+        return services
+            .RegisterNewUser()
+            .LoginUser();
+    }
+
+    public static IServiceCollection RegisterNewUser(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCase<RegisterNewUserRequest, Task<string>>>(provider =>
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
@@ -21,7 +29,12 @@ public static class UseCaseServices
             var logger = provider.GetRequiredService<ILogger<RegisterNewUser>>();
             return new RegisterNewUser(userRepo, passwordHasher, unitOfWork, logger);
         });
-        services.AddScoped<IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>>>(provider =>
+    }
+
+    public static IServiceCollection LoginUser(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>>>(provider =>
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
             var refreshTokenRepo = provider.GetRequiredService<IRefreshTokenRepository>();
@@ -32,6 +45,5 @@ public static class UseCaseServices
 
             return new LoginUser(userRepo, refreshTokenRepo, passwordHasher, tokenGenerator, unitOfWork, logger);
         });
-        return services;
     }
 }

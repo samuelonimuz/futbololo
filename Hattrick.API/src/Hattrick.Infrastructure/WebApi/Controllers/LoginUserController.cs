@@ -1,6 +1,7 @@
 ﻿using System;
 using Hattrick.Application.Authentication;
 using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Application.Shared;
 using Domaincrafters.Application;
 using Microsoft.AspNetCore.Http;
@@ -15,7 +16,6 @@ public sealed record LoginUserBody
 	public required string Password { get; init; }
 }
 
-public sealed record LoginResponse(string AccessToken);
 
 public class LoginUserController
 {
