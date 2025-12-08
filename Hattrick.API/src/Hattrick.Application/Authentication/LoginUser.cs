@@ -1,7 +1,7 @@
 ﻿using System;
 using Hattrick.Domain.Authentication;
-using Hattrick.Application.Authentication.Contracts;
-using Hattrick.Application.Security;
+using Hattrick.Application.Authentication.ResultDTOs;
+using Hattrick.Application.Contracts;
 using Hattrick.Application.Shared;
 using System.Security.Authentication;
 using Microsoft.Extensions.Logging;

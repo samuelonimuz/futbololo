@@ -1,8 +1,8 @@
 ﻿using System;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Domain.Authentication;
 
-namespace Hattrick.Application.Security;
+namespace Hattrick.Application.Contracts;
 
 public interface IAuthService
 {

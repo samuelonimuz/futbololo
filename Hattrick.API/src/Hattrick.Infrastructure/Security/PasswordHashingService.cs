@@ -1,6 +1,6 @@
 ﻿using System;
 using Microsoft.AspNetCore.Identity;
-using Hattrick.Application.Security;
+using Hattrick.Application.Contracts;
 
 namespace Hattrick.Infrastructure.Security;
 

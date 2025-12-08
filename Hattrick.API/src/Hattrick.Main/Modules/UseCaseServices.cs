@@ -1,11 +1,9 @@
 ﻿using Domaincrafters.Application;
 using Hattrick.Application.Authentication;
 using Hattrick.Domain.Authentication;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Shared;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Logging;
-using Hattrick.Application.Security;
+using Hattrick.Application.Contracts;
 
 namespace Hattrick.Main.Modules;
 
@@ -15,7 +13,8 @@ public static class UseCaseServices
     {
         return services
             .RegisterNewUser()
-            .LoginUser();
+            .LoginUser()
+            .AskNewRefreshToken();
     }
 
     public static IServiceCollection RegisterNewUser(this IServiceCollection services)
@@ -45,5 +44,18 @@ public static class UseCaseServices
 
             return new LoginUser(userRepo, passwordHasher, authService, unitOfWork, logger);
         });
+    }
+
+    public static IServiceCollection AskNewRefreshToken(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>>(provider =>
+            {
+                var refreshTokenRepository = provider.GetRequiredService<IRefreshTokenRepository>();
+                var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
+                var authService = provider.GetRequiredService<IAuthService>();
+                var logger = provider.GetRequiredService<ILogger<AskNewRefreshToken>>();
+                return new AskNewRefreshToken(refreshTokenRepository, authService, unitOfWork, logger);
+            });
     }
 }

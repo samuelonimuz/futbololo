@@ -1,6 +1,6 @@
 ﻿using System;
 using Hattrick.Application.Authentication;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Application.Shared;
 using Domaincrafters.Application;
