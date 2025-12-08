@@ -25,9 +25,11 @@ public static class UseCaseServices
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
+            var tokenGenerator = provider.GetRequiredService<ITokenGenerator>();
+            var refreshTokenRepo = provider.GetRequiredService<IRefreshTokenRepository>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<RegisterNewUser>>();
-            return new RegisterNewUser(userRepo, passwordHasher, unitOfWork, logger);
+            return new RegisterNewUser(userRepo, passwordHasher, tokenGenerator, refreshTokenRepo, unitOfWork, logger);
         });
     }
 

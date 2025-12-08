@@ -3,6 +3,7 @@ using Domaincrafters.Application;
 using System;
 using Hattrick.Domain.Authentication;
 using Hattrick.Application.Security;
+using Hattrick.Application.Shared;
 
 namespace Hattrick.Application.Authentication;
 
@@ -12,10 +13,11 @@ public record RegisterNewUserRequest(string Username, string Email, string Passw
 public class RegisterNewUser(
     IUserRepository _userRepository,
     IPasswordHashingService _passwordHashingService,
+    IAuthService _authService,
     IUnitOfWork _unitOfWork,
     ILogger<RegisterNewUser> _logger
 
-    ) : IUseCase<RegisterNewUserRequest, Task<string>>
+    ) : IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResponse>>
 {
     public async Task<string> Execute(RegisterNewUserRequest input)
     {
@@ -26,6 +28,8 @@ public class RegisterNewUser(
 
             await _userRepository.Save(user);
             await _unitOfWork.Do();
+
+            var authResult = await _authService.GenerateAndSaveTokensAsync(user, ct)
 
             _logger.LogInformation("New user registered with ID: {UserId}", user.Id);
             return user.Id.ToString();
