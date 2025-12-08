@@ -22,7 +22,7 @@ public class LoginUserController
 {
     public static async Task<Ok<LoginResponse>> Invoke(
         [FromBody] LoginUserBody body,
-        [FromServices] IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>> loginUseCase,
+        [FromServices] IUseCaseCustom<LoginUserRequest, Task<AuthenticationResult>> loginUseCase,
         HttpContext context,
         CancellationToken ct
         )

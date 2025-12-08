@@ -16,9 +16,9 @@ public class RegisterNewUser(
     IAuthService authService,
     IUnitOfWork unitOfWork,
     ILogger<RegisterNewUser> logger
-    ) : IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResponse>>
+    ) : IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResult>>
 {
-    public async Task<AuthenticationResponse> Execute(RegisterNewUserRequest input, CancellationToken ct = default)
+    public async Task<AuthenticationResult> Execute(RegisterNewUserRequest input, CancellationToken ct = default)
     {
         var passwordHash = passwordHashingService.Hash(input.Password);
         try
@@ -32,7 +32,7 @@ public class RegisterNewUser(
             
             await unitOfWork.Do();
             logger.LogInformation("New user registered with ID: {UserId}", user.Id);
-            return new AuthenticationResponse(user.Id, authResult.AccessToken, authResult.RefreshToken);
+            return new AuthenticationResult(user.Id, authResult.AccessToken, authResult.RefreshToken);
         }
         catch (Exception ex)
         {

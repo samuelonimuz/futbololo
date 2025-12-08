@@ -18,9 +18,9 @@ public class LoginUser(
 		IAuthService authService,
 		IUnitOfWork unitOfWork,
 		ILogger<LoginUser> logger 
-        ) : IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>>
+        ) : IUseCaseCustom<LoginUserRequest, Task<AuthenticationResult>>
 {
-	public async Task<AuthenticationResponse> Execute(LoginUserRequest input, CancellationToken ct)
+	public async Task<AuthenticationResult> Execute(LoginUserRequest input, CancellationToken ct)
 	{
 		try {
 			var user = await userRepository.ByEmail(input.Email);
@@ -43,7 +43,7 @@ public class LoginUser(
 
 			logger.LogInformation($"User logged in successfully with email {input.Email}");
 
-			return new AuthenticationResponse(user.Id, authResult.AccessToken, authResult.RefreshToken);
+			return new AuthenticationResult(user.Id, authResult.AccessToken, authResult.RefreshToken);
 		} catch (Exception ex)
 		{
 			logger.LogError(ex, $"An error occurred during login for email {input.Email}");

@@ -6,5 +6,5 @@ namespace Hattrick.Application.Security;
 
 public interface IAuthService
 {
-    Task<AuthorizationServiceResponse> GenerateAndSaveTokensAsync(User user, CancellationToken ct);
+    Task<AuthorizationServiceResult> GenerateAndSaveTokensAsync(User user, CancellationToken ct);
 }

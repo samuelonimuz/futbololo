@@ -2,4 +2,4 @@
 
 namespace Hattrick.Application.Authentication.Contracts;
 
-public record AuthenticationResponse(UserId UserId, string AccessToken, string RefreshToken);
+public record AuthenticationResult(UserId UserId, string AccessToken, string RefreshToken);

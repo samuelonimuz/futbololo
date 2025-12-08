@@ -10,13 +10,13 @@ public class AuthService(
     IRefreshTokenRepository refreshTokenRepository
     ) : IAuthService
 {
-    public string? AccessToken { get; private set; }
-    public string? RefreshTokenString { get; private set; }
-    public async Task<AuthorizationServiceResponse> GenerateAndSaveTokensAsync(User user, CancellationToken ct)
+    private string? AccessToken { get; set; }
+    private string? RefreshTokenString { get; set; }
+    public async Task<AuthorizationServiceResult> GenerateAndSaveTokensAsync(User user, CancellationToken ct)
     {
-        var AccessToken = tokenGenerator.GenerateAccessToken(user);
+        AccessToken = tokenGenerator.GenerateAccessToken(user);
 
-        var RefreshTokenString = tokenGenerator.GenerateRefreshToken();
+        RefreshTokenString = tokenGenerator.GenerateRefreshToken();
         var refreshTokenExpiry = DateTime.UtcNow.AddDays(7);
 
         var refreshTokenEntity = RefreshToken.Create(
@@ -27,6 +27,6 @@ public class AuthService(
 
         await refreshTokenRepository.AddAsync(refreshTokenEntity, ct);
 
-        return new AuthorizationServiceResponse(user.Id.ToString(), AccessToken, RefreshTokenString);
+        return new AuthorizationServiceResult(user.Id.ToString(), AccessToken, RefreshTokenString);
     }
 }

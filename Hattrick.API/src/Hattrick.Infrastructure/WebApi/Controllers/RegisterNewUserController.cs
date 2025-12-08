@@ -21,7 +21,7 @@ public class RegisterNewUserController
 {
     public static async Task<Created<RegisterResponse>> Invoke(
         [FromBody] RegisterNewUserBody body,
-        [FromServices] IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResponse>> registerNewUser,
+        [FromServices] IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResult>> registerNewUser,
         HttpContext context,
         CancellationToken ct
     )
