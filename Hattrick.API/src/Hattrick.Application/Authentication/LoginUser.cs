@@ -6,56 +6,47 @@ using Hattrick.Application.Shared;
 using System.Security.Authentication;
 using Microsoft.Extensions.Logging;
 using Domaincrafters.Application;
+using Microsoft.Win32.SafeHandles;
+
+namespace Hattrick.Application.Authentication;
 
 public record LoginUserRequest(string Email, string Password);
 
 public class LoginUser(
-        IUserRepository _userRepository,
-		IRefreshTokenRepository _refreshTokenRepository,
-		IPasswordHashingService _passwordHashingService,
-		ITokenGenerator _tokenGenerator,
-		IUnitOfWork _unitOfWork,
-		ILogger<LoginUser> _logger 
-        ) : IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>>
+        IUserRepository userRepository,
+		IPasswordHashingService passwordHashingService,
+		IAuthService authService,
+		IUnitOfWork unitOfWork,
+		ILogger<LoginUser> logger 
+        ) : IUseCaseCustom<LoginUserRequest, Task<AuthenticationResult>>
 {
-	public async Task<AuthenticationResponse> Execute(LoginUserRequest input, CancellationToken ct)
+	public async Task<AuthenticationResult> Execute(LoginUserRequest input, CancellationToken ct)
 	{
 		try {
-			var user = await _userRepository.ByEmail(input.Email);
+			var user = await userRepository.ByEmail(input.Email);
 
 			if (user is null)
 			{
-				_logger.LogWarning($"Login failed: User not found with given email {input.Email}");
+				logger.LogWarning($"Login failed: User not found with given email {input.Email}");
 				throw new AuthenticationException("Invalid Credentials");
 			}
 
-			bool isPasswordValid = _passwordHashingService.Verify(user.PasswordHash, input.Password);
+			bool isPasswordValid = passwordHashingService.Verify(user.PasswordHash, input.Password);
 			if (!isPasswordValid)
 			{
-				_logger.LogWarning($"Login failed: Invalid password or email {input.Email}");
+				logger.LogWarning($"Login failed: Invalid password or email {input.Email}");
 				throw new AuthenticationException("Invalid Credentials");
 			}
 
-			var accessToken = _tokenGenerator.GenerateAccessToken(user);
+			var authResult = await authService.GenerateAndSaveTokensAsync(user, ct);
+			await unitOfWork.Do();
 
-			var refreshTokenString = _tokenGenerator.GenerateRefreshToken();
-            var refreshTokenExpiry = DateTime.UtcNow.AddDays(7);
+			logger.LogInformation($"User logged in successfully with email {input.Email}");
 
-            var refreshTokenEntity = RefreshToken.Create(
-				user.Id,
-                refreshTokenString,
-                refreshTokenExpiry
-                );
-
-			await _refreshTokenRepository.AddAsync(refreshTokenEntity, ct);
-			await _unitOfWork.Do();
-
-			_logger.LogInformation($"User logged in successfully with email {input.Email}");
-
-			return new AuthenticationResponse(accessToken, refreshTokenString);
+			return new AuthenticationResult(user.Id, authResult.AccessToken, authResult.RefreshToken);
 		} catch (Exception ex)
 		{
-			_logger.LogError(ex, $"An error occurred during login for email {input.Email}");
+			logger.LogError(ex, $"An error occurred during login for email {input.Email}");
 			throw;
 		}
 	}

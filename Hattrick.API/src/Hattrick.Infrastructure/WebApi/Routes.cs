@@ -38,9 +38,9 @@ public static class Routes
                             .WithDescription("Endpoints related to user management")
                             .WithOpenApi();
 
-        userGroup.MapPost("/", RegisterNewUserController.Invoke)
-            .WithName("RegisterMovie")
-            .WithDescription("Registers a new movie in the catalogue")
+        authGroup.MapPost("/register", RegisterNewUserController.Invoke)
+            .WithName("RegisterNewUser")
+            .WithDescription("Register a new user")
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .AddEndpointFilter<BodyValidatorFilter<RegisterNewUserBody>>()
             .WithOpenApi();
