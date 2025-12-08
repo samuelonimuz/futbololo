@@ -11,8 +11,9 @@ public class MatchEngine
         _config = config;
     }
     
-    public List<MatchEvent> SimulateMatch(Lineup teamA, Lineup teamB)
+    public Task<List<MatchEvent>> SimulateMatch(Lineup teamA, Lineup teamB)
     {
+        Console.WriteLine("[DEBUG] Simulating match between two teams");
         var events = new List<MatchEvent>();
 
         double strengthA = CalculateTeamStrength(teamA);
@@ -71,7 +72,7 @@ public class MatchEngine
             });
         }
 
-        return events;
+        return Task.FromResult(events);
     }
     
     private static double CalculateTeamStrength(Lineup team)

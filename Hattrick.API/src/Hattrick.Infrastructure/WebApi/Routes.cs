@@ -37,6 +37,11 @@ public static class Routes
                             .WithTags("Users")
                             .WithDescription("Endpoints related to user management")
                             .WithOpenApi();
+        
+        var matchGroup = app.MapGroup("/api/matches")
+                            .WithTags("Matches")
+                            .WithDescription("Endpoints related to match simulation")
+                            .WithOpenApi();
 
         userGroup.MapPost("/", RegisterNewUserController.Invoke)
             .WithName("RegisterMovie")
@@ -50,6 +55,13 @@ public static class Routes
                         .WithDescription("Logs in a user and returns a JWT token")
                         .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .AddEndpointFilter<BodyValidatorFilter<LoginUserBody>>()
+                        .WithOpenApi();
+        
+        matchGroup.MapPost("/start", StartMatchController.Invoke)
+                        .WithName("StartMatch")
+                        .WithDescription("Starts a new match simulation between two lineups")
+                        .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+                        .AddEndpointFilter<BodyValidatorFilter<StartMatchBody>>()
                         .WithOpenApi();
     }
 }

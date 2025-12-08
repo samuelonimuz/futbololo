@@ -2,9 +2,9 @@
 using Hattrick.Application.Authentication;
 using Hattrick.Domain.Authentication;
 using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.MatchEngine;
+using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Application.Shared;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Logging;
 using Hattrick.Application.Security;
 
 namespace Hattrick.Main.Modules;
@@ -15,7 +15,18 @@ public static class UseCaseServices
     {
         return services
             .RegisterNewUser()
-            .LoginUser();
+            .LoginUser()
+            .StartMatch();
+    }
+    
+    public static IServiceCollection StartMatch(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCase<StartMatchRequest, Task<MatchResultResponse>>>(provider =>
+        {
+            var logger = provider.GetRequiredService<ILogger<StartMatch>>();
+            return new StartMatch(logger);
+        });
     }
 
     public static IServiceCollection RegisterNewUser(this IServiceCollection services)
