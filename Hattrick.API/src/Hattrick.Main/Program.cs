@@ -1,3 +1,5 @@
+using Hattrick.Infrastructure.InfrastructureModule;
+using Hattrick.Infrastructure.Security;
 using Hattrick.Main.Modules;
 using Hattrick.Main.Modules.Persistence;
 using Hattrick.Main.CustomExceptionHandler;
@@ -16,6 +18,7 @@ builder.Services.AddInfrastructure();
 builder.Services.AddWebApiModule(builder.Configuration);
 
 builder.Services.AddPersistenceModule(builder.Configuration);
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
 
 if (builder.Environment.IsDevelopment())

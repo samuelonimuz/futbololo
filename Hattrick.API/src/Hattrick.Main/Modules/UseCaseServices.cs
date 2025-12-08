@@ -21,15 +21,14 @@ public static class UseCaseServices
     public static IServiceCollection RegisterNewUser(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCase<RegisterNewUserRequest, Task<string>>>(provider =>
+            .AddScoped<IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResponse>>>(provider =>
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
-            var tokenGenerator = provider.GetRequiredService<ITokenGenerator>();
-            var refreshTokenRepo = provider.GetRequiredService<IRefreshTokenRepository>();
+            var authService = provider.GetRequiredService<IAuthService>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<RegisterNewUser>>();
-            return new RegisterNewUser(userRepo, passwordHasher, tokenGenerator, refreshTokenRepo, unitOfWork, logger);
+            return new RegisterNewUser(userRepo, passwordHasher, authService, unitOfWork, logger);
         });
     }
 
@@ -39,13 +38,12 @@ public static class UseCaseServices
             .AddScoped<IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>>>(provider =>
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
-            var refreshTokenRepo = provider.GetRequiredService<IRefreshTokenRepository>();
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
-            var tokenGenerator = provider.GetRequiredService<ITokenGenerator>();
+            var authService = provider.GetRequiredService<IAuthService>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<LoginUser>>();
 
-            return new LoginUser(userRepo, refreshTokenRepo, passwordHasher, tokenGenerator, unitOfWork, logger);
+            return new LoginUser(userRepo, passwordHasher, authService, unitOfWork, logger);
         });
     }
 }

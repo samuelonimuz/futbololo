@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Shared;
+using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
@@ -16,15 +19,27 @@ public sealed record RegisterNewUserBody
 
 public class RegisterNewUserController
 {
-    public static async Task<Results<Created, ProblemHttpResult>> Invoke(
+    public static async Task<Created<RegisterResponse>> Invoke(
         [FromBody] RegisterNewUserBody body,
-        [FromServices] IUseCase<RegisterNewUserRequest, Task<string>> registerNewUser
+        [FromServices] IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResponse>> registerNewUser,
+        HttpContext context,
+        CancellationToken ct
     )
     {
         var input = new RegisterNewUserRequest(body.Username, body.Email, body.Password);
+        
+        var authResult = await registerNewUser.Execute(input);
 
-        string userId = await registerNewUser.Execute(input);
+        context.Response.Cookies.Append("refreshToken", authResult.RefreshToken, new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = false, //set to true later in production
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTime.UtcNow.AddDays(7)
+        });
+        
+        var responseBody = new RegisterResponse(authResult.AccessToken);
 
-        return TypedResults.Created($"/users/{userId}");
+        return TypedResults.Created($"/users/{authResult.UserId}", responseBody);
     }
 }

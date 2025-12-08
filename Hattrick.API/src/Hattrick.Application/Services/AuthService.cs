@@ -1,29 +1,32 @@
 ﻿using System;
 using Hattrick.Domain.Authentication;
 using Hattrick.Application.Security;
+using Hattrick.Application.Authentication.Contracts;
 
 namespace Hattrick.Application.Services;
 
 public class AuthService(
-    ITokenGenerator _tokenGenerator,
-    IRefreshTokenRepository _refreshTokenRepository
-    )
+    ITokenGenerator tokenGenerator,
+    IRefreshTokenRepository refreshTokenRepository
+    ) : IAuthService
 {
-    public async Task<AuthenticationResponse> GenerateAndSaveTokensAsync(User user, CancellationToken ct)
+    public string? AccessToken { get; private set; }
+    public string? RefreshTokenString { get; private set; }
+    public async Task<AuthorizationServiceResponse> GenerateAndSaveTokensAsync(User user, CancellationToken ct)
     {
-        var accessToken = _tokenGenerator.GenerateAccessToken(user);
+        var AccessToken = tokenGenerator.GenerateAccessToken(user);
 
-        var refreshTokenString = _tokenGenerator.GenerateRefreshToken();
+        var RefreshTokenString = tokenGenerator.GenerateRefreshToken();
         var refreshTokenExpiry = DateTime.UtcNow.AddDays(7);
 
         var refreshTokenEntity = RefreshToken.Create(
             user.Id,
-            refreshTokenString,
+            RefreshTokenString,
             refreshTokenExpiry
         );
 
-        await _refreshTokenRepository.AddAsync(refreshTokenEntity, ct);
+        await refreshTokenRepository.AddAsync(refreshTokenEntity, ct);
 
-        return new AuthenticationResponse(accessToken, refreshTokenString);
+        return new AuthorizationServiceResponse(user.Id.ToString(), AccessToken, RefreshTokenString);
     }
 }

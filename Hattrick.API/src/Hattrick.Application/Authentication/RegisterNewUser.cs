@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Domaincrafters.Application;
-using System;
+using Hattrick.Application.Authentication.Contracts;
 using Hattrick.Domain.Authentication;
 using Hattrick.Application.Security;
 using Hattrick.Application.Shared;
@@ -11,34 +11,33 @@ public record RegisterNewUserRequest(string Username, string Email, string Passw
 
 
 public class RegisterNewUser(
-    IUserRepository _userRepository,
-    IPasswordHashingService _passwordHashingService,
-    IAuthService _authService,
-    IUnitOfWork _unitOfWork,
-    ILogger<RegisterNewUser> _logger
-
+    IUserRepository userRepository,
+    IPasswordHashingService passwordHashingService,
+    IAuthService authService,
+    IUnitOfWork unitOfWork,
+    ILogger<RegisterNewUser> logger
     ) : IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResponse>>
 {
-    public async Task<string> Execute(RegisterNewUserRequest input)
+    public async Task<AuthenticationResponse> Execute(RegisterNewUserRequest input, CancellationToken ct = default)
     {
-        var passwordHash = _passwordHashingService.Hash(input.Password);
+        var passwordHash = passwordHashingService.Hash(input.Password);
         try
         {
             User user = User.Create(input.Username, input.Email, passwordHash);
 
-            await _userRepository.Save(user);
-            await _unitOfWork.Do();
+            await userRepository.Save(user);
+            await unitOfWork.Do();
 
-            var authResult = await _authService.GenerateAndSaveTokensAsync(user, ct)
-
-            _logger.LogInformation("New user registered with ID: {UserId}", user.Id);
-            return user.Id.ToString();
+            var authResult = await authService.GenerateAndSaveTokensAsync(user, ct);
+            
+            await unitOfWork.Do();
+            logger.LogInformation("New user registered with ID: {UserId}", user.Id);
+            return new AuthenticationResponse(user.Id, authResult.AccessToken, authResult.RefreshToken);
         }
         catch (Exception ex)
         {
-            _logger.LogInformation(ex.Message);
+            logger.LogInformation(ex.Message);
             throw;
-
         }
     }
 }

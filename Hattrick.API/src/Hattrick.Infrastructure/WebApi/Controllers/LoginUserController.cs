@@ -5,6 +5,7 @@ using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Application.Shared;
 using Domaincrafters.Application;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using static Microsoft.AspNetCore.Http.Results;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,7 +20,7 @@ public sealed record LoginUserBody
 
 public class LoginUserController
 {
-    public static async Task<IResult> Invoke(
+    public static async Task<Ok<LoginResponse>> Invoke(
         [FromBody] LoginUserBody body,
         [FromServices] IUseCaseCustom<LoginUserRequest, Task<AuthenticationResponse>> loginUseCase,
         HttpContext context,
@@ -38,6 +39,8 @@ public class LoginUserController
             Expires = DateTime.UtcNow.AddDays(7)
         });
 
-        return TypedResults.Ok(new LoginResponse(authResult.AccessToken));
+        var responseBody = new LoginResponse(authResult.UserId.ToString(), authResult.AccessToken);
+        
+        return TypedResults.Ok(responseBody);
     }		
 }
