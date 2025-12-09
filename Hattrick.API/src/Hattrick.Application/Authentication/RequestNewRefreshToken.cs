@@ -10,11 +10,11 @@ namespace Hattrick.Application.Authentication;
 
 public record RefreshTokenRequest(string RefreshToken);
 
-public class AskNewRefreshToken(
+public class RequestRefreshToken(
     IRefreshTokenRepository refreshTokenRepository,
     IAuthService authService,
     IUnitOfWork unitOfWork,
-    ILogger<AskNewRefreshToken> logger
+    ILogger<RequestRefreshToken> logger
 ): IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>
 {
 
