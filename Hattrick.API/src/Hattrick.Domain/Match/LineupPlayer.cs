@@ -1,4 +1,10 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.World;
+using Hattrick.Domain.Players;
+using Hattrick.Domain.Club;
+
+
+namespace Hattrick.Domain.Match;
 
 public sealed class LineupPlayerId(string? id = "") : UuidEntityId(id)
 {
@@ -50,10 +56,10 @@ public class LineupPlayer : Entity<LineupPlayerId>
     public override void ValidateState()
     {
         if (PlayerId is null)
-            throw new InvalidEntityStateException(this, nameof(PlayerId), "PlayerId is required.");
+            throw new ArgumentNullException(nameof(PlayerId), "PlayerId is required.");
         if (string.IsNullOrWhiteSpace(PositionOnPitch))
-            throw new InvalidEntityStateException(this, nameof(PositionOnPitch), "PositionOnPitch required.");
+            throw new ArgumentException("PositionOnPitch required.", nameof(PositionOnPitch));
         if (ShirtNumber is < 1 or > 99)
-            throw new InvalidEntityStateException(this, nameof(ShirtNumber), "ShirtNumber must be between 1 and 99.");
+            throw new ArgumentOutOfRangeException(nameof(ShirtNumber), "ShirtNumber must be between 1 and 99.");
     }
 }

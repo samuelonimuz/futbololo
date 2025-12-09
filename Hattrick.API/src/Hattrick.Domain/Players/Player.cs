@@ -1,4 +1,6 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.Club;
+using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Players;
 
@@ -51,10 +53,12 @@ public class Player : Entity<PlayerId>
     public PlayerPosition? SecondaryPosition { get; private set; }
     public ClubId CurrentClubId { get; private set; }
     public int OverallRating { get; private set; }
-    public int contractDurationSeasons { get; private set; } // 1 season or 2 seasons 
+    public int ContractDurationSeasons { get; private set; } // 1 season or 2 seasons 
     public bool IsOnTransferList { get; private set; }
     public decimal MarketValue { get; private set; }
     public int ShirtNumber { get; private set; }
+    public DateOnly ContractStart { get; private set; }
+    public DateOnly ContractEnd { get; private set; }
     // Navigation objects (1–1)
     public int Titles { get; private set; }
     public PlayerStats Stats { get; private set; } = default!;
@@ -78,6 +82,8 @@ public class Player : Entity<PlayerId>
                   ClubId currentClubId,
                   int overallRating,
                   int contractDurationSeasons,
+                  DateOnly contractStart,
+                  DateOnly contractEnd,
                   bool isOnTransferList,
                   decimal marketValue,
                   int shirtNumber,
@@ -97,7 +103,9 @@ public class Player : Entity<PlayerId>
         SecondaryPosition = secondaryPosition;
         CurrentClubId = currentClubId;
         OverallRating = overallRating;
-        contractDurationSeasons = contractDurationSeasons;
+        ContractDurationSeasons = contractDurationSeasons;
+        ContractStart = contractStart;
+        ContractEnd = contractEnd;
         IsOnTransferList = isOnTransferList;
         MarketValue = marketValue;
         ShirtNumber = shirtNumber;
@@ -109,7 +117,6 @@ public class Player : Entity<PlayerId>
     public static Player Create (string fullName,
                                  string faceUrl,
                                  DateOnly dateOfBirth,
-                                 int trainingLevel = 1,
                                  Country nationality,
                                  int? heightCm,
                                  int? weightKg,
@@ -119,16 +126,18 @@ public class Player : Entity<PlayerId>
                                  ClubId currentClubId,
                                  int overallRating,
                                  int contractDurationSeasons,
-                                 bool isOnTransferList = false,
+                                 DateOnly contractStart,
+                                 DateOnly contractEnd,
                                  decimal marketValue,
                                  int shirtNumber,
-                                 int titles = 0,
                                  PlayerStats stats,
-                                 PlayerStatus status
+                                 PlayerStatus status,
+                                 int trainingLevel = 1,
+                                 bool isOnTransferList = false,
+                                 int titles = 0
                                  )
     {
-        playerId ??= new PlayerId();
-        Player newPlayer = new Player(playerId,
+        Player newPlayer = new Player(PlayerId.create(),
                                       fullName,
                                       faceUrl,
                                       dateOfBirth,
@@ -142,6 +151,8 @@ public class Player : Entity<PlayerId>
                                       currentClubId,
                                       overallRating,
                                       contractDurationSeasons,
+                                      contractStart,
+                                      contractEnd,
                                       isOnTransferList,
                                       marketValue,
                                       shirtNumber,
@@ -157,7 +168,7 @@ public class Player : Entity<PlayerId>
     public void IncreaseTrainingLevel()
     {
         if (!CanIncreaseTrainingLevel())
-            throw new InvalidEntityStateException(this, nameof(TrainingLevel), "Player has reached max training level.");
+            throw new InvalidOperationException("Player has reached max training level.");
 
         TrainingLevel++;
     }
@@ -165,7 +176,7 @@ public class Player : Entity<PlayerId>
     public void UpdateMarketValue(decimal newValue)
     {
         if (newValue < 0)
-            throw new InvalidEntityStateException(this, nameof(MarketValue), "Market value cannot be negative.");
+            throw new ArgumentOutOfRangeException(nameof(newValue), "Market value cannot be negative.");
 
         MarketValue = newValue;
     }
@@ -189,28 +200,28 @@ public class Player : Entity<PlayerId>
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(FullName))
-            throw new InvalidEntityStateException(this, nameof(FullName), "Full name cannot be empty.");
+            throw new ArgumentException("Full name cannot be empty.", nameof(FullName));
 
         if (CurrentClubId is null)
-            throw new InvalidEntityStateException(this, nameof(CurrentClubId), "Current club is required.");
+            throw new ArgumentNullException(nameof(CurrentClubId), "Current club is required.");
 
         if (TrainingLevel is < 1 or > MaxTrainingLevel)
-            throw new InvalidEntityStateException(this, nameof(TrainingLevel), $"Training level must be 1–{MaxTrainingLevel}.");
+            throw new ArgumentOutOfRangeException(nameof(TrainingLevel), $"Training level must be 1–{MaxTrainingLevel}.");
 
         if (OverallRating is < 0 or > 99)
-            throw new InvalidEntityStateException(this, nameof(OverallRating), "Overall rating must be between 0 and 99.");
+            throw new ArgumentOutOfRangeException(nameof(OverallRating), "Overall rating must be between 0 and 99.");
 
         if (ContractEnd < ContractStart)
-            throw new InvalidEntityStateException(this, nameof(ContractEnd), "Contract end must be after contract start.");
+            throw new ArgumentException("Contract end must be after contract start.", nameof(ContractEnd));
 
         if (ShirtNumber is < 1 or > 99)
-            throw new InvalidEntityStateException(this, nameof(ShirtNumber), "ShirtNumber must be 1–99.");
+            throw new ArgumentOutOfRangeException(nameof(ShirtNumber), "ShirtNumber must be 1–99.");
 
         if (Stats is null)
-            throw new InvalidEntityStateException(this, nameof(Stats), "PlayerStats cannot be null.");
+            throw new ArgumentNullException(nameof(Stats), "PlayerStats cannot be null.");
 
         if (Status is null)
-            throw new InvalidEntityStateException(this, nameof(Status), "PlayerStatus cannot be null.");
+            throw new ArgumentNullException(nameof(Status), "PlayerStatus cannot be null.");
     }
 
 

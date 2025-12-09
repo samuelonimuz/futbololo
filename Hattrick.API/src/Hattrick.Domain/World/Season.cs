@@ -1,4 +1,4 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.World;
 

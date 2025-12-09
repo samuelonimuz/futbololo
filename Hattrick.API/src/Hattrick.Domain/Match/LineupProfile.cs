@@ -1,3 +1,10 @@
+using System;
+using Domaincrafters.Domain;
+using Hattrick.Domain.World;
+using Hattrick.Domain.Club;
+using Hattrick.Domain.Players;
+namespace Hattrick.Domain.Match;
+
 public sealed class LineupProfileId(string? id = "") : UuidEntityId(id)
 {
     public static LineupProfileId Create() => new LineupProfileId(Guid.NewGuid().ToString());
@@ -75,10 +82,10 @@ public class LineupProfile : Entity<LineupProfileId>
     public override void ValidateState()
     {
         if (ClubId is null)
-            throw new InvalidEntityStateException(this, nameof(ClubId), "ClubId is required.");
+            throw new ArgumentNullException(nameof(ClubId), "ClubId is required.");
 
         if (MasteryLevel is < 1 or > 10)
-            throw new InvalidEntityStateException(this, nameof(MasteryLevel), "MasteryLevel must be between 1 and 10.");
+            throw new ArgumentOutOfRangeException(nameof(MasteryLevel), "MasteryLevel must be between 1 and 10.");
     }
 
     public void IncreaseMasteryLevel()
