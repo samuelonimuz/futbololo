@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Hattrick", "Hattrick", "{12ADA643-F7F6-747B-B93B-CB1F410DF523}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hattrick.Client", "Hattrick\Hattrick.Client\Hattrick.Client.csproj", "{3DE210F6-0581-DC52-B128-F15F6AB350AD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Hattrick.API", "Hattrick.API", "{9B2686FF-3D08-393E-8BE9-8E2C0250AA16}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A3FFB30B-4926-FA9D-9786-E74FD9A3E070}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hattrick.API", "Hattrick\Hattrick.API\src\Hattrick.Main\Hattrick.API.csproj", "{EBABBFCC-D24D-83CA-20F4-B33A06045B4D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3DE210F6-0581-DC52-B128-F15F6AB350AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DE210F6-0581-DC52-B128-F15F6AB350AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DE210F6-0581-DC52-B128-F15F6AB350AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DE210F6-0581-DC52-B128-F15F6AB350AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBABBFCC-D24D-83CA-20F4-B33A06045B4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBABBFCC-D24D-83CA-20F4-B33A06045B4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBABBFCC-D24D-83CA-20F4-B33A06045B4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBABBFCC-D24D-83CA-20F4-B33A06045B4D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3DE210F6-0581-DC52-B128-F15F6AB350AD} = {12ADA643-F7F6-747B-B93B-CB1F410DF523}
+		{9B2686FF-3D08-393E-8BE9-8E2C0250AA16} = {12ADA643-F7F6-747B-B93B-CB1F410DF523}
+		{A3FFB30B-4926-FA9D-9786-E74FD9A3E070} = {9B2686FF-3D08-393E-8BE9-8E2C0250AA16}
+		{EBABBFCC-D24D-83CA-20F4-B33A06045B4D} = {A3FFB30B-4926-FA9D-9786-E74FD9A3E070}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7727AFFD-1E09-421F-A208-A1713F849900}
+	EndGlobalSection
+EndGlobal
