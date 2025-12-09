@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
 
+namespace Hattrick.Infrastructure.WebApi;
 public static class Routes
 {
 
