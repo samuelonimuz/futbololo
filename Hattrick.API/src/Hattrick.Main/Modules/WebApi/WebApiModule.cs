@@ -1,9 +1,7 @@
 ﻿using Microsoft.OpenApi.Models;
-using System;
 using Hattrick.Infrastructure.WebApi;
-using Hattrick.Main.Modules;
-
 using Hattrick.Infrastructure.WebApi.Shared.Extensions;
+namespace Hattrick.Main.Modules.WebApi;
 
 public static class WebApiModule
 {
