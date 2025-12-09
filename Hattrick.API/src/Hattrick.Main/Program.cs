@@ -3,7 +3,6 @@ using Hattrick.Infrastructure.Security;
 using Hattrick.Main.Modules;
 using Hattrick.Main.Modules.Persistence;
 using Hattrick.Main.CustomExceptionHandler;
-using Hattrick.Infrastructure.WebApi.Controllers;
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);

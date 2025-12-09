@@ -8,10 +8,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
-public class AskNewRefreshTokenController
+public class RequestNewRefreshTokenController
 {
     public static async Task<Results<Ok<RefreshTokenResponse>, UnauthorizedHttpResult>> Invoke(
-        [FromServices] IUseCaseCustom<string, Task<AuthenticationResult>> requestNewRefreshToken,
+        [FromServices] IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>> requestNewRefreshToken,
         HttpContext context,
         CancellationToken ct
     )
@@ -25,7 +25,7 @@ public class AskNewRefreshTokenController
 
         try
         {
-            var authResult = await requestNewRefreshToken.Execute(incomingRefreshToken, ct);
+            var authResult = await requestNewRefreshToken.Execute(new RefreshTokenRequest(incomingRefreshToken), ct);
 
             context.Response.Cookies.Append("refreshToken", authResult.RefreshToken, new CookieOptions
             {

@@ -2,6 +2,7 @@
 using Domaincrafters.Application;
 using Hattrick.Domain.Authentication;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Main.Modules.Persistence;

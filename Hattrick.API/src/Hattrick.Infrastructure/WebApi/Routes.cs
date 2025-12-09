@@ -1,4 +1,5 @@
 ﻿using System.Net.Mime;
+using Hattrick.Application.Authentication;
 using Hattrick.Infrastructure.WebApi.Controllers;
 using Hattrick.Infrastructure.WebApi.Shared.Validators;
 using Microsoft.AspNetCore.Builder;
@@ -50,6 +51,12 @@ public static class Routes
                         .WithDescription("Logs in a user and returns a JWT token")
                         .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .AddEndpointFilter<BodyValidatorFilter<LoginUserBody>>()
+                        .WithOpenApi();
+        
+        authGroup.MapPost("/refresh-token", RequestNewRefreshTokenController.Invoke)
+                        .WithName("RefreshToken")
+                        .WithDescription("Uses refreshToken to get a new JWT token")
+                        .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .WithOpenApi();
     }
 }

@@ -52,10 +52,11 @@ public static class UseCaseServices
             .AddScoped<IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>>(provider =>
             {
                 var refreshTokenRepository = provider.GetRequiredService<IRefreshTokenRepository>();
+                var userRepo = provider.GetRequiredService<IUserRepository>();
                 var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
                 var authService = provider.GetRequiredService<IAuthService>();
-                var logger = provider.GetRequiredService<ILogger<AskNewRefreshToken>>();
-                return new AskNewRefreshToken(refreshTokenRepository, authService, unitOfWork, logger);
+                var logger = provider.GetRequiredService<ILogger<RequestNewRefreshToken>>();
+                return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
     }
 }
