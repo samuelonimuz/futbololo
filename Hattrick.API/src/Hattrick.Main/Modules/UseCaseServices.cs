@@ -22,10 +22,11 @@ public static class UseCaseServices
     public static IServiceCollection StartMatch(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCase<StartMatchRequest, Task<MatchResultResponse>>>(provider =>
+            .AddScoped<IUseCase<StartMatchInput, Task<MatchResultResponse>>>(provider =>
         {
             var logger = provider.GetRequiredService<ILogger<StartMatch>>();
-            return new StartMatch(logger);
+            var matchSimulationService = provider.GetRequiredService<IMatchSimulationService>();
+            return new StartMatch( matchSimulationService, logger);
         });
     }
 

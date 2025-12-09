@@ -1,8 +1,10 @@
+using Hattrick.Application.MatchEngine;
+using Hattrick.Application.MatchEngine.Contracts;
+using Hattrick.Domain.MatchEngine;
 using Hattrick.Main.Modules;
 using Hattrick.Main.Modules.Persistence;
 using Hattrick.Main.CustomExceptionHandler;
-using Hattrick.Infrastructure.WebApi.Controllers;
-using Microsoft.AspNetCore.Identity;
+using Hattrick.Infrastructure.WebApi.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +27,21 @@ if (builder.Environment.IsDevelopment())
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
+builder.Services.AddSignalR();
+
+// Dependencies for SignalR
+builder.Services.AddScoped<IMatchSimulationService, MatchSimulationService>();
+builder.Services.AddScoped<IMatchEventPublisher, SignalRMatchEventPublisher>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyHeader().AllowAnyMethod().AllowCredentials().SetIsOriginAllowed(_ => true);
+    });
+});
+
 
 var app = builder.Build();
 app.UsePersistenceModule();
@@ -57,5 +74,9 @@ if (app.Environment.IsDevelopment())
 //app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+
+app.UseCors();
+
+app.MapHub<MatchHub>("/matchhub");
 
 app.Run();

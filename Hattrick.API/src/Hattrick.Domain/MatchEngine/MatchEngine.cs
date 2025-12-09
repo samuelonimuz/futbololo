@@ -11,7 +11,9 @@ public class MatchEngine
         _config = config;
     }
     
-    public Task<List<MatchEvent>> SimulateMatch(Lineup teamA, Lineup teamB)
+    public MatchSimulationConfig GetConfig() => _config;
+    
+    public List<MatchEvent> SimulateMatch(Lineup teamA, Lineup teamB)
     {
         Console.WriteLine("[DEBUG] Simulating match between two teams");
         var events = new List<MatchEvent>();
@@ -55,24 +57,17 @@ public class MatchEngine
             if (teamAHasBall) goalsA++;
             else goalsB++;
 
-            events.Add(new MatchEvent
+            events.Add(new GoalEvent()
             {
                 MatchId = "demo match",
                 Minute = minute,
-                Player = new Player
-                {
-                    Id = scorer.PlayerId,
-                    Name = "Player " + scorer.PlayerId,
-                    Attack = 0,
-                    Defense = 0
-                },
-                Type = "Goal",
-                TeamId = teamAHasBall ? "TeamA" : "TeamB",
-                Description = $"Minute {minute}: Goal by Player {scorer.PlayerId} for {(teamAHasBall ? "Team A" : "Team B")}"
+                Scorer = scorer.PlayerId,
+                HomeScore = goalsA,
+                AwayScore = goalsB
             });
         }
 
-        return Task.FromResult(events);
+        return events;
     }
     
     private static double CalculateTeamStrength(Lineup team)
@@ -116,14 +111,14 @@ public record Player
     public double Defense { get; set; }
 }
 
-public record MatchEvent
-{
-    public string MatchId { get; set; } = string.Empty;
-    public int Minute { get; set; }
-    public Player Player { get; set; } = new();
-    public string Type { get; set; } = string.Empty;
-    public string TeamId { get; set; } = string.Empty;
-    public string Description { get; set; } = string.Empty;
-}
+// public record MatchEvent
+// {
+//     public string MatchId { get; set; } = string.Empty;
+//     public int Minute { get; set; }
+//     public Player Player { get; set; } = new();
+//     public string Type { get; set; } = string.Empty;
+//     public string TeamId { get; set; } = string.Empty;
+//     public string Description { get; set; } = string.Empty;
+// }
 
 #endregion

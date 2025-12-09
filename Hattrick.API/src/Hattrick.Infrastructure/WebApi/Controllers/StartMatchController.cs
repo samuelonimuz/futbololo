@@ -20,11 +20,11 @@ public class StartMatchController
 {
     public static async Task<IResult> Invoke(
         [FromBody] StartMatchBody body,
-        [FromServices] IUseCase<StartMatchRequest, Task<MatchResultResponse>> startMatch
+        [FromServices] IUseCase<StartMatchInput, Task<MatchResultResponse>> startMatch
     )
     {
         Console.WriteLine("[DEBUG] StartMatchController invoked");
-        var input = new StartMatchRequest(body.LineupA, body.LineupB);
+        StartMatchInput input = new StartMatchInput(body.LineupA, body.LineupB);
 
         MatchResultResponse matchReport = await startMatch.Execute(input);
 
