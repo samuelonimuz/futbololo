@@ -1,5 +1,3 @@
-﻿using System;
+﻿namespace Hattrick.Infrastructure.WebApi.Controllers.Responses;
 
-namespace Hattrick.Infrastructure.WebApi.Controllers.Responses;
-
-public sealed record LoginResponse(string AccessToken);
+public record LoginResponse(string UserId, string AccessToken);
