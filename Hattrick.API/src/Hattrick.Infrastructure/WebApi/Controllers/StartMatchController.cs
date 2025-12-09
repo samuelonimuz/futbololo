@@ -5,7 +5,6 @@ using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.MatchEngine;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
@@ -20,11 +19,11 @@ public class StartMatchController
 {
     public static async Task<IResult> Invoke(
         [FromBody] StartMatchBody body,
-        [FromServices] IUseCase<StartMatchInput, Task<MatchResultResponse>> startMatch
-    )
+        [FromServices] IUseCase<StartMatchInput, Task<MatchResultResponse>> startMatch,
+        [FromQuery] bool live = true)
     {
-        Console.WriteLine("[DEBUG] StartMatchController invoked");
-        StartMatchInput input = new StartMatchInput(body.LineupA, body.LineupB);
+        Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
+        StartMatchInput input = new StartMatchInput(body.LineupA, body.LineupB, live);
 
         MatchResultResponse matchReport = await startMatch.Execute(input);
 

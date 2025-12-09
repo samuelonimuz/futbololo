@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
 
-public record StartMatchInput(Lineup TeamA, Lineup TeamB);
+public record StartMatchInput(Lineup TeamA, Lineup TeamB, bool RealTime = true);
 
 public class StartMatch(
     IMatchSimulationService _matchEngine,
@@ -17,9 +17,9 @@ public class StartMatch(
         Console.WriteLine("[DEBUG] StartMatch use case executed");
         try
         {
-            var resultEvents = await _matchEngine.SimulateMatchAsync("demo match", input.TeamA, input.TeamB);
+            MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync("demo match", input.TeamA, input.TeamB, input.RealTime);
             _logger.LogInformation("Match simulated successfully between Team A and Team B");
-            return new MatchResultResponse(Task.FromResult(resultEvents).Result.Events);
+            return resultEvents;
         }
         catch (Exception e)
         {

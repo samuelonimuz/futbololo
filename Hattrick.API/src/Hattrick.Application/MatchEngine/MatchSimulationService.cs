@@ -42,6 +42,6 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
             result.Events = events.ToList();
         }
         
-        return result;
+        return result;  
     }
 }
