@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Hattrick.Application.Security;
+namespace Hattrick.Application.Contracts;
 
 public interface IPasswordHashingService
 {

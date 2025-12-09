@@ -1,5 +1,5 @@
 ﻿using System;
-using Hattrick.Application.Security;
+using Hattrick.Application.Contracts;
 using Hattrick.Application.Services;
 using Hattrick.Infrastructure.Security;
 using Microsoft.Extensions.DependencyInjection;

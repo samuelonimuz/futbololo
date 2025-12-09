@@ -10,4 +10,5 @@ public interface IRefreshTokenRepository : IRepository<RefreshToken, RefreshToke
     Task AddAsync(RefreshToken refreshToken, CancellationToken ct);
 
     Task DeleteAllForUserAsync(UserId userId, CancellationToken ct);
+    Task Update(RefreshToken refreshToken);
 }

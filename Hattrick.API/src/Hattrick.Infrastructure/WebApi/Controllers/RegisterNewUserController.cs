@@ -1,10 +1,9 @@
-﻿using Domaincrafters.Application;
-using Hattrick.Application.Authentication;
+﻿using Hattrick.Application.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Shared;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 

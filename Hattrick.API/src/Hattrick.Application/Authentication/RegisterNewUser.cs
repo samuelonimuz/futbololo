@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Domaincrafters.Application;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Domain.Authentication;
-using Hattrick.Application.Security;
+using Hattrick.Application.Contracts;
 using Hattrick.Application.Shared;
 
 namespace Hattrick.Application.Authentication;
