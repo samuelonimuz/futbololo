@@ -9,7 +9,6 @@ public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
 
 public class PlayerStats : Entity<PlayerStatsId>
 {
-    int MAX_STAT_VALUE = 99;
     public PlayerId PlayerId { get; private set; }
 
     public int Attacking { get; private set; }
@@ -72,7 +71,7 @@ public class PlayerStats : Entity<PlayerStatsId>
             throw new ArgumentNullException(nameof(PlayerId), "PlayerId is required.");
 
         int[] all = { Attacking, Defending, Passing, Dribbling, Pace, Stamina, Goalkeeping, Mental };
-        if (all.Any(v => v is < 0 or > MAX_STAT_VALUE))
+        if (all.Any(v => v < 0 || v > 99))
             throw new ArgumentOutOfRangeException("Stats", "All stats must be between 0 and 99.");
     }
 
@@ -82,28 +81,28 @@ public class PlayerStats : Entity<PlayerStatsId>
         switch (focus)
         {
             case TrainingFocus.Attacking:
-                if (Attacking < MAX_STAT_VALUE) Attacking++;
+                if (Attacking < 99) Attacking++;
                 break;
             case TrainingFocus.Defending:
-                if (Defending < MAX_STAT_VALUE) Defending++;
+                if (Defending < 99) Defending++;
                 break;
             case TrainingFocus.Passing:
-                if (Passing < MAX_STAT_VALUE) Passing++;
+                if (Passing < 99) Passing++;
                 break;
             case TrainingFocus.Dribbling:
-                if (Dribbling < MAX_STAT_VALUE) Dribbling++;
+                if (Dribbling < 99) Dribbling++;
                 break;
             case TrainingFocus.Pace:
-                if (Pace < MAX_STAT_VALUE) Pace++;
+                if (Pace < 99) Pace++;
                 break;
             case TrainingFocus.Stamina:
-                if (Stamina < MAX_STAT_VALUE) Stamina++;
+                if (Stamina < 99) Stamina++;
                 break;
             case TrainingFocus.Goalkeeping:
-                if (Goalkeeping < MAX_STAT_VALUE) Goalkeeping++;
+                if (Goalkeeping < 99) Goalkeeping++;
                 break;
             case TrainingFocus.Mental:
-                if (Mental < MAX_STAT_VALUE) Mental++;
+                if (Mental < 99) Mental++;
                 break;
         }
     }
