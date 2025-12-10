@@ -1,19 +1,32 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;
 
 public class DomainContextPostgres : DomainContextBase
 {
     private readonly IConfiguration _configuration;
-    public DomainContextPostgres(DbContextOptions<DomainContextPostgres> options, IConfiguration configuration)
+
+    public DomainContextPostgres(
+        DbContextOptions<DomainContextPostgres> options,
+        IConfiguration configuration)
         : base(options)
     {
         _configuration = configuration;
     }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        base.OnConfiguring(optionsBuilder);
+
+        //PendingModelChangesWarning as an exception for debuging
+        optionsBuilder.ConfigureWarnings(w =>
+            w.Ignore(RelationalEventId.PendingModelChangesWarning));
+
+    }
+
     private string BuildConnectionString()
     {
-        string connectionString = _configuration.GetConnectionString("Database:ConnectionStrings:DefaultConnection")!;
-
-        return connectionString;
+        return _configuration.GetConnectionString("Database:ConnectionStrings:DefaultConnection")!;
     }
 }
