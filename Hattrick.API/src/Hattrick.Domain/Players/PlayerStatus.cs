@@ -1,4 +1,5 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.Players;
 
 namespace Hattrick.Domain.Players;
 
@@ -57,7 +58,7 @@ public class PlayerStatus : Entity<PlayerStatusId>
     public static PlayerStatus CreateFresh(PlayerId playerId)
     {
         var status = new PlayerStatus(
-            PlayerStatusId.Create(),
+            PlayerStatusId.create(),
             playerId,
             isAvailable: true,
             isInjured: false,
@@ -74,20 +75,17 @@ public class PlayerStatus : Entity<PlayerStatusId>
 
     public override void ValidateState()
     {
-        if (PlayerId is null)
-            throw new InvalidEntityStateException(this, nameof(PlayerId), "PlayerId is required.");
-
         if (FatigueLevel is < 0 or > 100)
-            throw new InvalidEntityStateException(this, nameof(FatigueLevel), "FatigueLevel must be 0–100.");
+            throw new ArgumentOutOfRangeException(nameof(FatigueLevel), "FatigueLevel must be 0–100.");
 
         if (MoraleLevel is < 0 or > 100)
-            throw new InvalidEntityStateException(this, nameof(MoraleLevel), "MoraleLevel must be 0–100.");
+            throw new ArgumentOutOfRangeException(nameof(MoraleLevel), "MoraleLevel must be 0–100.");
 
         if (TrainingProgress is < 0 or > 100)
-            throw new InvalidEntityStateException(this, nameof(TrainingProgress), "TrainingProgress must be 0–100.");
+            throw new ArgumentOutOfRangeException(nameof(TrainingProgress), "TrainingProgress must be 0–100.");
 
         if (SuspensionMatchesLeft < 0)
-            throw new InvalidEntityStateException(this, nameof(SuspensionMatchesLeft), "SuspensionMatchesLeft cannot be negative.");
+            throw new ArgumentOutOfRangeException(nameof(SuspensionMatchesLeft), "SuspensionMatchesLeft cannot be negative.");
     }
 
     // ---- Match engine for fatiguu

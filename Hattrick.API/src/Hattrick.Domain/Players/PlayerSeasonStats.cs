@@ -1,4 +1,5 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Players;
 
@@ -54,7 +55,7 @@ public class PlayerSeasonStats : Entity<PlayerSeasonStatsId>
     public static PlayerSeasonStats Create(PlayerId playerId, SeasonId seasonId, LeagueId leagueId)
     {
         var stats = new PlayerSeasonStats(
-            PlayerSeasonStatsId.Create(),
+            PlayerSeasonStatsId.create(),
             playerId,
             seasonId,
             leagueId,
@@ -67,13 +68,13 @@ public class PlayerSeasonStats : Entity<PlayerSeasonStatsId>
     public override void ValidateState()
     {
         if (PlayerId is null)
-            throw new InvalidEntityStateException(this, nameof(PlayerId), "PlayerId is required.");
+            throw new ArgumentNullException(nameof(PlayerId), "PlayerId is required.");
         if (SeasonId is null)
-            throw new InvalidEntityStateException(this, nameof(SeasonId), "SeasonId is required.");
+            throw new ArgumentNullException(nameof(SeasonId), "SeasonId is required.");
         if (LeagueId is null)
-            throw new InvalidEntityStateException(this, nameof(LeagueId), "LeagueId is required.");
+            throw new ArgumentNullException(nameof(LeagueId), "LeagueId is required.");
         if (MatchesPlayed < 0 || MinutesPlayed < 0)
-            throw new InvalidEntityStateException(this, "Counts", "Matches and minutes cannot be negative.");
+            throw new ArgumentOutOfRangeException("Counts", "Matches and minutes cannot be negative.");
     }
 
 }

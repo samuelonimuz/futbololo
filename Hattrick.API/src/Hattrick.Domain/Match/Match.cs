@@ -1,4 +1,7 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.Club;
+using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Match;
 

@@ -1,4 +1,4 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.Players;
 
@@ -57,7 +57,7 @@ public class PlayerStats : Entity<PlayerStatsId>
         int mental)
     {
         var stats = new PlayerStats(
-            PlayerStatsId.Create(),
+            PlayerStatsId.create(),
             playerId,
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
@@ -68,11 +68,11 @@ public class PlayerStats : Entity<PlayerStatsId>
     public override void ValidateState()
     {
         if (PlayerId is null)
-            throw new InvalidEntityStateException(this, nameof(PlayerId), "PlayerId is required.");
+            throw new ArgumentNullException(nameof(PlayerId), "PlayerId is required.");
 
         int[] all = { Attacking, Defending, Passing, Dribbling, Pace, Stamina, Goalkeeping, Mental };
-        if (all.Any(v => v is < 0 or > 99))
-            throw new InvalidEntityStateException(this, "Stats", "All stats must be between 0 and 99.");
+        if (all.Any(v => v < 0 || v > 99))
+            throw new ArgumentOutOfRangeException("Stats", "All stats must be between 0 and 99.");
     }
 
     // Hook for stat-based training (small +1 bumps later)

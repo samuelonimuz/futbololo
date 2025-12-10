@@ -1,6 +1,9 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.World;
+using Hattrick.Domain.Players;
+using Hattrick.Domain.Club;
 
-namespace Hattrick.Domain.Club;
+namespace Hattrick.Domain.Match;
 
 public sealed class LineupId(string? id = "") : UuidEntityId(id)
 {
@@ -60,7 +63,7 @@ public class Lineup : Entity<LineupId>
         MatchId matchId,
         ClubId clubId,
         string name,
-        string visualKey,
+        string fotoUrl,
         LineupProfileId lineupProfileId,
         IEnumerable<LineupPlayer> startingLineup,
         IEnumerable<LineupPlayer> substitutes) : base(id)
@@ -68,7 +71,7 @@ public class Lineup : Entity<LineupId>
         MatchId = matchId;
         ClubId = clubId;
         Name = name;
-        VisualKey = visualKey;
+        FotoUrl = fotoUrl;
         LineupProfileId = lineupProfileId;
         _startingLineup = startingLineup.ToList();
         _substitutes = substitutes.ToList();
@@ -78,18 +81,17 @@ public class Lineup : Entity<LineupId>
         MatchId matchId,
         ClubId clubId,
         string name,
-        string visualKey,
+        string fotoUrl,
         LineupProfileId lineupProfileId,
         IEnumerable<LineupPlayer> startingLineup,
         IEnumerable<LineupPlayer> substitutes)
     {
-        lineupId ??= new LineupId();
-        Lineup newLineup = new Lineup(
-            lineupId,
+        var newLineup = new Lineup(
+            LineupId.create(),
             matchId,
             clubId,
             name,
-            visualKey,
+            fotoUrl,
             lineupProfileId,
             startingLineup,
             substitutes);
@@ -101,25 +103,25 @@ public class Lineup : Entity<LineupId>
     public override void ValidateState()
     {
         if (MatchId is null)
-            throw new InvalidEntityStateException(this, nameof(MatchId), "MatchId is required.");
+            throw new ArgumentNullException(nameof(MatchId), "MatchId is required.");
         if (ClubId is null)
-            throw new InvalidEntityStateException(this, nameof(ClubId), "ClubId is required.");
+            throw new ArgumentNullException(nameof(ClubId), "ClubId is required.");
         if (LineupProfileId is null)
-            throw new InvalidEntityStateException(this, nameof(LineupProfileId), "LineupProfileId is required.");
+            throw new ArgumentNullException(nameof(LineupProfileId), "LineupProfileId is required.");
         if (string.IsNullOrWhiteSpace(Name))
-            throw new InvalidEntityStateException(this, nameof(Name), "Name is required.");
+            throw new ArgumentException("Name is required.", nameof(Name));
 
         if (_startingLineup.Count != 11)
-            throw new InvalidEntityStateException(this, nameof(StartingLineup), "Exactly 11 starters are required.");
+            throw new ArgumentException("Exactly 11 starters are required.", nameof(StartingLineup));
 
         if (_startingLineup.Any(p => !p.IsStarter))
-            throw new InvalidEntityStateException(this, nameof(StartingLineup), "All players in StartingLineup must have IsStarter=true.");
+            throw new ArgumentException("All players in StartingLineup must have IsStarter=true.", nameof(StartingLineup));
 
         var allPlayers = _startingLineup.Concat(_substitutes).ToList();
         if (allPlayers.GroupBy(p => p.PlayerId).Any(g => g.Count() > 1))
-            throw new InvalidEntityStateException(this, nameof(StartingLineup), "A player cannot appear twice in a lineup.");
+            throw new ArgumentException("A player cannot appear twice in a lineup.", nameof(StartingLineup));
 
         if (!allPlayers.Any(p => p.PositionOnPitch.StartsWith("GK", StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidEntityStateException(this, nameof(StartingLineup), "Lineup must contain at least one goalkeeper.");
+            throw new ArgumentException("Lineup must contain at least one goalkeeper.", nameof(StartingLineup));
     }
 }

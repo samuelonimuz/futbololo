@@ -1,4 +1,7 @@
-using Domaincrafter.Domaincrafter;
+using Domaincrafters.Domain;
+using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
+using Hattrick.Domain.Authentication;
 
 namespace Hattrick.Domain.Club;
 
@@ -9,12 +12,12 @@ public sealed class ClubId(string? id = "") : UuidEntityId(id)
 
 public enum Tier
 {
-    SS = "Tier SS",
-    S = "Tier S",
-    A = "Tier A",
-    B = "Tier B",
-    C = "Tier C",
-    D = "Tier D",
+    SS,
+    S,
+    A,
+    B,
+    C,
+    D,
 }
 
 public class Club : Entity<ClubId>
@@ -74,8 +77,7 @@ public class Club : Entity<ClubId>
                               bool isBackgroundClub,
                               int trainingSessionsLeft)
     {
-        clubId ??= new ClubId();
-        Club newClub = new Club(clubId,
+        Club newClub = new Club(ClubId.create(),
                                     name,
                                     shieldUrl,
                                     managerId,
@@ -96,31 +98,31 @@ public class Club : Entity<ClubId>
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new InvalidEntityStateException(this, nameof(Name), "Club name cannot be empty.");
+            throw new ArgumentException("Club name cannot be empty.", nameof(Name));
         if (string.IsNullOrWhiteSpace(ShieldUrl))
-            throw new InvalidEntityStateException(this, nameof(ShieldUrl), "Shield URL cannot be empty.");
+            throw new ArgumentException("Shield URL cannot be empty.", nameof(ShieldUrl));
         if (Players == null || Players.Count == 0)
-            throw new InvalidEntityStateException(this, nameof(Players), "Club must have at least one player.");
+            throw new ArgumentException("Club must have at least one player.", nameof(Players));
         if (string.IsNullOrWhiteSpace(StadiumName))
-            throw new InvalidEntityStateException(this, nameof(StadiumName), "Stadium name cannot be empty.");
+            throw new ArgumentException("Stadium name cannot be empty.", nameof(StadiumName));
         if (TrainingSessionsLeft < 0)
-            throw new InvalidEntityStateException(this, nameof(TrainingSessionsLeft), "Training sessions left cannot be negative.");
+            throw new ArgumentOutOfRangeException(nameof(TrainingSessionsLeft), "Training sessions left cannot be negative.");
         if (string.IsNullOrWhiteSpace(tShirtColor))
-            throw new InvalidEntityStateException(this, nameof(tShirtColor), "T-Shirt color cannot be empty.");
+            throw new ArgumentException("T-Shirt color cannot be empty.", nameof(tShirtColor));
         if (string.IsNullOrWhiteSpace(Catergory))
-            throw new InvalidEntityStateException(this, nameof(Catergory), "Category cannot be empty.");
-        if (managerId == null)
-            throw new InvalidEntityStateException(this, nameof(ManagerId), "ManagerId cannot be null.");
-        if (countryId == null)
-            throw new InvalidEntityStateException(this, nameof(CountryId), "CountryId cannot be null.");
-        if (leagueId == null)
-            throw new InvalidEntityStateException(this, nameof(LeagueId), "LeagueId cannot be null.");
+            throw new ArgumentException("Category cannot be empty.", nameof(Catergory));
+        if (ManagerId == null)
+            throw new ArgumentNullException(nameof(ManagerId), "ManagerId cannot be null.");
+        if (CountryId == null)
+            throw new ArgumentNullException(nameof(CountryId), "CountryId cannot be null.");
+        if (LeagueId == null)
+            throw new ArgumentNullException(nameof(LeagueId), "LeagueId cannot be null.");
         if (!Enum.IsDefined(typeof(Tier), Tier))
-            throw new InvalidEntityStateException(this, nameof(Tier), "Invalid tier value.");
+            throw new ArgumentOutOfRangeException(nameof(Tier), "Invalid tier value.");
         if (Players.Any(player => player == null))
-            throw new InvalidEntityStateException(this, nameof(Players), "Players list cannot contain null values.");
+            throw new ArgumentException("Players list cannot contain null values.", nameof(Players));
         if (Players.GroupBy(p => p.Id).Any(g => g.Count() > 1))
-            throw new InvalidEntityStateException(this, nameof(Players), "Players list contains duplicate player IDs.");
+            throw new ArgumentException("Players list contains duplicate player IDs.", nameof(Players));
         
     }
 }
