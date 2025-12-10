@@ -19,5 +19,6 @@ public interface IMatchHubClient
     Task YellowCardEvent(string team, string playerName, int minute);
     Task GoalEvent(string scoringTeam, string playerName, int minute);
     Task MatchEnd(string message, int homeScore, int awayScore);
+    Task MinuteEvent(int minute);
 
 }

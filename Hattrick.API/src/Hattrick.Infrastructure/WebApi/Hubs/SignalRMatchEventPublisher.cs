@@ -5,21 +5,6 @@ namespace Hattrick.Infrastructure.WebApi.Hubs;
 
 public class SignalRMatchEventPublisher(IHubContext<MatchHub, IMatchHubClient> hubContext) : IMatchEventPublisher
 {
-    private async Task PublishMatchGoalEventAsync(MatchEvent matchEvent)
-    {
-        if (matchEvent is GoalEvent goalEvent)
-        {
-            await hubContext.Clients.All.GoalEvent(
-                goalEvent.ScoringTeam, 
-                goalEvent.Scorer, 
-                goalEvent.Minute);
-        }
-        else
-        {
-            // Log error of throw exception
-            throw new ArgumentException("Expected GoalEvent", nameof(matchEvent));
-        }
-    }
         
     // public async Task PublishMatchEventsAsync(IEnumerable<MatchEvent> matchEvents)
     // {
@@ -31,11 +16,22 @@ public class SignalRMatchEventPublisher(IHubContext<MatchHub, IMatchHubClient> h
 
     public async Task PublishEventAsync(MatchEvent matchEvent)
     {
-        switch (matchEvent.EventType)
+        switch (matchEvent)
         {
-            case "Goal": await PublishMatchGoalEventAsync(matchEvent);
+            case GoalEvent goalEv:
+                await hubContext.Clients.All.GoalEvent(
+                    goalEv.ScoringTeam, 
+                    goalEv.Scorer, 
+                    goalEv.Minute);
                 break;
-        };
+            case MinuteEvent minuteEv:
+                await hubContext.Clients.All.MinuteEvent(
+                    minuteEv.Minute);
+                break;
+            default:
+                // Log error of throw exception
+                throw new ArgumentException("Event type not yet implemented", nameof(matchEvent));
+        }
         
     }
 }

@@ -26,8 +26,13 @@ public class MatchEngine
         int goalsA = 0;
         int goalsB = 0;
 
-        for (int minute = 1; minute <= _config.DurationMinutes; minute++)
+        for (int minute = 0; minute <= _config.DurationMinutes; minute++)
         {
+            events.Add(new MinuteEvent()
+            {
+                MatchId = "demo match",
+                Minute = minute,
+            });
             // kans op attack
             if (Random.Shared.NextDouble() > _config.AttackChancePerMinute)
                 continue;
@@ -40,6 +45,8 @@ public class MatchEngine
             double goalChance = CalculateGoalChance(attackingStrength, _config);
 
             bool isGoal = Random.Shared.NextDouble() < goalChance;
+
+            // Everything below this line is cecking for goals
 
             // voorkomt 25-19 uitslagen
             if (!isGoal)
@@ -62,8 +69,7 @@ public class MatchEngine
                 MatchId = "demo match",
                 Minute = minute,
                 Scorer = scorer.PlayerId,
-                HomeScore = goalsA,
-                AwayScore = goalsB
+                ScoringTeam = teamAHasBall ? "TeamLeft" : "TeamRight",
             });
         }
 

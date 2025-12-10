@@ -2,7 +2,7 @@
 
 public class MatchSimulationConfig
 {
-    public int DurationMinutes { get; init; } = 90;
+    public int DurationMinutes { get; init; } = 91;
     public double AttackChancePerMinute { get; init; } = 0.08; 
 
     public double MinGoalChance { get; init; } = 0.03; 
