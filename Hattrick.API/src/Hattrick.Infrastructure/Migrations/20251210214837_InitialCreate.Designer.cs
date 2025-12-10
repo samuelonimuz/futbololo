@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251210172158_InitialPostgres")]
-    partial class InitialPostgres
+    [Migration("20251210214837_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -121,1757 +121,1757 @@ namespace Hattrick.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "8d6f0604-0ecf-4a5d-98a4-4a67bbfe9488",
+                            Id = "44d9f60f-eed2-4bf9-95e9-1cef588529c9",
                             FlagUrl = "flags/be.svg",
                             IsoCode = "BE",
                             Name = "Belgium"
                         },
                         new
                         {
-                            Id = "313ce961-da80-4e05-846a-23464d8523e6",
+                            Id = "eedc29f7-2316-4d11-a0d0-611a9e810be5",
                             FlagUrl = "flags/gb.svg",
                             IsoCode = "GB",
                             Name = "England"
                         },
                         new
                         {
-                            Id = "682659a1-12a1-4749-bd62-d65a25f37904",
+                            Id = "6415b271-62ea-410d-9052-b173da3d6c02",
                             FlagUrl = "flags/gb.svg",
                             IsoCode = "GB",
                             Name = "Scotland"
                         },
                         new
                         {
-                            Id = "20468e3a-d061-4edd-a459-1f93f0a963c0",
+                            Id = "79445597-c0cd-4ace-8612-4b50b2ecd589",
                             FlagUrl = "flags/gb.svg",
                             IsoCode = "GB",
                             Name = "Wales"
                         },
                         new
                         {
-                            Id = "c05e3298-01f6-4164-a890-a42d5a79fab5",
+                            Id = "96601f70-b8a5-4fbe-8d11-7759df87a1fa",
                             FlagUrl = "flags/gb.svg",
                             IsoCode = "GB",
                             Name = "Northern Ireland"
                         },
                         new
                         {
-                            Id = "0ddfa03d-5356-44c8-bcc5-cff5b9cb628c",
+                            Id = "f69e7201-1855-4ace-ae21-8a9be91bf0a3",
                             FlagUrl = "flags/es.svg",
                             IsoCode = "ES",
                             Name = "Spain"
                         },
                         new
                         {
-                            Id = "414651fc-246c-4895-8867-c6f1207ad5ca",
+                            Id = "19dbce5e-752d-443e-a6a4-445ef67471e7",
                             FlagUrl = "flags/it.svg",
                             IsoCode = "IT",
                             Name = "Italy"
                         },
                         new
                         {
-                            Id = "3cb17f06-6265-42de-afd2-83a70d49b02a",
+                            Id = "801221b4-e523-4afb-b8ff-137dc8b8d215",
                             FlagUrl = "flags/de.svg",
                             IsoCode = "DE",
                             Name = "Germany"
                         },
                         new
                         {
-                            Id = "c4a515ea-2500-4548-a6a1-1eba428da3bb",
+                            Id = "51ee3d80-4514-4542-9b11-3ae613332d91",
                             FlagUrl = "flags/fr.svg",
                             IsoCode = "FR",
                             Name = "France"
                         },
                         new
                         {
-                            Id = "8973de83-fb4f-4691-84ab-7ce5a91b3935",
+                            Id = "ae39ec24-adb7-4040-9fe2-792cff9a8cf9",
                             FlagUrl = "flags/nl.svg",
                             IsoCode = "NL",
                             Name = "Netherlands"
                         },
                         new
                         {
-                            Id = "fef58a01-4a18-4c32-a46d-f9a9b8c33a35",
+                            Id = "6ddf224e-a12e-469f-b1b6-8ee5dc2e4ccb",
                             FlagUrl = "flags/pt.svg",
                             IsoCode = "PT",
                             Name = "Portugal"
                         },
                         new
                         {
-                            Id = "050ee699-e55d-48c2-a1be-40bb60a924f8",
+                            Id = "edf660d9-019a-4b7d-82ed-f1f3b3f9b702",
                             FlagUrl = "flags/se.svg",
                             IsoCode = "SE",
                             Name = "Sweden"
                         },
                         new
                         {
-                            Id = "09589a81-be01-428d-9808-295c36cdd323",
+                            Id = "3666f9da-6e1d-4e8a-81a3-14983729701a",
                             FlagUrl = "flags/dk.svg",
                             IsoCode = "DK",
                             Name = "Denmark"
                         },
                         new
                         {
-                            Id = "9d8b5e92-720b-498e-a3f1-6ab015177dc8",
+                            Id = "c737a634-9870-41f0-b3eb-57197d73fb3f",
                             FlagUrl = "flags/no.svg",
                             IsoCode = "NO",
                             Name = "Norway"
                         },
                         new
                         {
-                            Id = "a4629905-d2c7-4562-8266-543cda1e439d",
+                            Id = "e80a0960-2d8f-42ee-8825-4ea4011a3b5c",
                             FlagUrl = "flags/ch.svg",
                             IsoCode = "CH",
                             Name = "Switzerland"
                         },
                         new
                         {
-                            Id = "d1e096d4-16a9-45e8-b966-0f40ca4f942a",
+                            Id = "6e900abf-ff6e-499e-a43a-64eb90ebe73c",
                             FlagUrl = "flags/at.svg",
                             IsoCode = "AT",
                             Name = "Austria"
                         },
                         new
                         {
-                            Id = "5436dad6-f3f0-4572-bca9-71771a807430",
+                            Id = "18eb2894-2fbf-4577-b4fe-584416cc226d",
                             FlagUrl = "flags/ie.svg",
                             IsoCode = "IE",
                             Name = "Ireland"
                         },
                         new
                         {
-                            Id = "4f155e21-d3b9-435e-aca5-3696c5991530",
+                            Id = "c8c8fa2c-e55e-4fe1-8052-6304b13af6ae",
                             FlagUrl = "flags/hr.svg",
                             IsoCode = "HR",
                             Name = "Croatia"
                         },
                         new
                         {
-                            Id = "6ae56c9e-c229-4808-8506-fb7b47474870",
+                            Id = "a238c791-6bd0-4a65-a31e-e92a948225cc",
                             FlagUrl = "flags/cz.svg",
                             IsoCode = "CZ",
                             Name = "Czech Republic"
                         },
                         new
                         {
-                            Id = "b56fe443-85d1-4785-b6b3-63517efe22c9",
+                            Id = "1919de9c-a3dd-4f8b-a0bb-699e54c79655",
                             FlagUrl = "flags/pl.svg",
                             IsoCode = "PL",
                             Name = "Poland"
                         },
                         new
                         {
-                            Id = "6d944d01-6f13-489b-9ddd-053a738b4ec2",
+                            Id = "54bcf0de-b8f5-437d-91bf-4f91a26ec77d",
                             FlagUrl = "flags/hu.svg",
                             IsoCode = "HU",
                             Name = "Hungary"
                         },
                         new
                         {
-                            Id = "f01e8d29-cb61-40d9-bb2a-388e47e8086c",
+                            Id = "2de4bd78-3d33-4976-bdb3-e616683f70f2",
                             FlagUrl = "flags/gr.svg",
                             IsoCode = "GR",
                             Name = "Greece"
                         },
                         new
                         {
-                            Id = "330dd25b-68e9-41b6-a304-a56ff8a862d7",
+                            Id = "c39c2902-4762-48ac-84a3-2634fd546bf1",
                             FlagUrl = "flags/tr.svg",
                             IsoCode = "TR",
                             Name = "Turkey"
                         },
                         new
                         {
-                            Id = "6508c0ed-91d0-4744-af15-4b85154f48b4",
+                            Id = "3ab6ead2-fdd7-405a-9c88-488e1d5e5791",
                             FlagUrl = "flags/ru.svg",
                             IsoCode = "RU",
                             Name = "Russia"
                         },
                         new
                         {
-                            Id = "7756906c-8726-46ab-999a-e1fbd562c515",
+                            Id = "fecd9d33-92e1-424c-9286-90dd7996b216",
                             FlagUrl = "flags/ua.svg",
                             IsoCode = "UA",
                             Name = "Ukraine"
                         },
                         new
                         {
-                            Id = "908feb0c-d83a-4a7d-bafa-ea696aa583ae",
+                            Id = "1b9933db-7691-4757-95c8-b34df6276141",
                             FlagUrl = "flags/br.svg",
                             IsoCode = "BR",
                             Name = "Brazil"
                         },
                         new
                         {
-                            Id = "85d257f9-4a6e-46fd-bc84-38e15d0a227c",
+                            Id = "595e8537-8fce-483d-8230-3661d42c6ac5",
                             FlagUrl = "flags/ar.svg",
                             IsoCode = "AR",
                             Name = "Argentina"
                         },
                         new
                         {
-                            Id = "c3a69f81-2690-4e53-ba32-b3ccc831a441",
+                            Id = "930e0666-3e69-44c8-af20-18559b073ea2",
                             FlagUrl = "flags/mx.svg",
                             IsoCode = "MX",
                             Name = "Mexico"
                         },
                         new
                         {
-                            Id = "f6a7218f-3801-4112-bb42-cea2499257ca",
+                            Id = "ed212ab1-e66a-4bab-9bc3-978b6d4421a8",
                             FlagUrl = "flags/us.svg",
                             IsoCode = "US",
                             Name = "United States"
                         },
                         new
                         {
-                            Id = "421d3ebe-ef90-4aa7-8d76-0e7d086e8058",
+                            Id = "cfb46e81-c824-4a10-a65a-7b60374888df",
                             FlagUrl = "flags/ca.svg",
                             IsoCode = "CA",
                             Name = "Canada"
                         },
                         new
                         {
-                            Id = "b9718a76-c3b6-412f-865f-daa18215d189",
+                            Id = "182e3a82-ed69-4e0a-a991-27c115749a8e",
                             FlagUrl = "flags/af.svg",
                             IsoCode = "AF",
                             Name = "Afghanistan"
                         },
                         new
                         {
-                            Id = "378f5994-9a4c-415a-928b-7d247b3b9f2d",
+                            Id = "ba4e9157-79ee-49df-842f-004c7babb503",
                             FlagUrl = "flags/ax.svg",
                             IsoCode = "AX",
                             Name = "Åland Islands"
                         },
                         new
                         {
-                            Id = "6b0bd177-9edd-4e36-8175-d8a3e8435174",
+                            Id = "43bab2e9-5bb7-49d5-803d-9a23df1b2c2d",
                             FlagUrl = "flags/al.svg",
                             IsoCode = "AL",
                             Name = "Albania"
                         },
                         new
                         {
-                            Id = "2407be69-5799-4c8e-a246-6d25599e2c24",
+                            Id = "adf741ca-c687-42ed-af12-e74c7f6c459c",
                             FlagUrl = "flags/dz.svg",
                             IsoCode = "DZ",
                             Name = "Algeria"
                         },
                         new
                         {
-                            Id = "861d5ffb-12b2-4165-9ca7-e23ccf2b5fc2",
+                            Id = "adad664f-d974-495a-89ed-629434a85f87",
                             FlagUrl = "flags/as.svg",
                             IsoCode = "AS",
                             Name = "American Samoa"
                         },
                         new
                         {
-                            Id = "0afa96f8-c761-446b-bb08-76c6d295bfe6",
+                            Id = "56cb220a-530e-47bc-8251-d9e36fce784c",
                             FlagUrl = "flags/ad.svg",
                             IsoCode = "AD",
                             Name = "Andorra"
                         },
                         new
                         {
-                            Id = "bdb065f7-3202-4a59-a9ca-f046d2a3e964",
+                            Id = "c512653d-82c4-46fe-ab87-56db962403b5",
                             FlagUrl = "flags/ao.svg",
                             IsoCode = "AO",
                             Name = "Angola"
                         },
                         new
                         {
-                            Id = "7e15e8ed-a39b-4e04-b16a-b990dabe8a03",
+                            Id = "f157fb56-788f-40d1-9735-7d3414607c5a",
                             FlagUrl = "flags/ai.svg",
                             IsoCode = "AI",
                             Name = "Anguilla"
                         },
                         new
                         {
-                            Id = "346c23cd-aadc-49b1-86fd-005b336ee8d9",
+                            Id = "13a90c6f-c655-4a5c-8c56-ac732a994b81",
                             FlagUrl = "flags/aq.svg",
                             IsoCode = "AQ",
                             Name = "Antarctica"
                         },
                         new
                         {
-                            Id = "e6ca77e5-3283-467f-9f88-0b2cefc30ab2",
+                            Id = "371efddd-9341-496b-83b0-72254ff45af5",
                             FlagUrl = "flags/ag.svg",
                             IsoCode = "AG",
                             Name = "Antigua and Barbuda"
                         },
                         new
                         {
-                            Id = "8a952d69-c01e-4bf6-b8c2-62e97407615b",
+                            Id = "1563adb4-420b-49a8-b117-3433953fd5ff",
                             FlagUrl = "flags/am.svg",
                             IsoCode = "AM",
                             Name = "Armenia"
                         },
                         new
                         {
-                            Id = "df0076da-dbe8-4d37-b84d-0c8b326015fd",
+                            Id = "bebc42b9-49e5-4cfb-a2eb-ce78bb38eea1",
                             FlagUrl = "flags/aw.svg",
                             IsoCode = "AW",
                             Name = "Aruba"
                         },
                         new
                         {
-                            Id = "20f914a9-7a7c-4779-893b-8045c5f03f7e",
+                            Id = "ce2403c8-bf39-4a32-a687-a3cfd1bb7612",
                             FlagUrl = "flags/au.svg",
                             IsoCode = "AU",
                             Name = "Australia"
                         },
                         new
                         {
-                            Id = "3487a8ae-3095-4ceb-ac0a-482be1906b1b",
+                            Id = "64db1cba-55aa-42fa-83cc-34275aa7147d",
                             FlagUrl = "flags/az.svg",
                             IsoCode = "AZ",
                             Name = "Azerbaijan"
                         },
                         new
                         {
-                            Id = "bb39ea92-9c16-4070-b55e-1c679a3db9c4",
+                            Id = "8a7b5081-8c16-4f55-8650-d172c83841d2",
                             FlagUrl = "flags/bs.svg",
                             IsoCode = "BS",
                             Name = "Bahamas"
                         },
                         new
                         {
-                            Id = "b145d194-832f-4c51-9f43-141086bbd70a",
+                            Id = "0a113c54-73b4-4b15-81e3-f26b9596b5e6",
                             FlagUrl = "flags/bh.svg",
                             IsoCode = "BH",
                             Name = "Bahrain"
                         },
                         new
                         {
-                            Id = "288af10c-651d-40d1-8cbd-2b96203e3cbe",
+                            Id = "5d97abf5-60a1-4d4d-aae0-7e72eb49b89a",
                             FlagUrl = "flags/bd.svg",
                             IsoCode = "BD",
                             Name = "Bangladesh"
                         },
                         new
                         {
-                            Id = "2323527f-d4ff-49b4-b422-9340b0b7440d",
+                            Id = "c777f964-528f-474f-9b5b-4fefc344014d",
                             FlagUrl = "flags/bb.svg",
                             IsoCode = "BB",
                             Name = "Barbados"
                         },
                         new
                         {
-                            Id = "3353b936-47aa-467e-b488-743219a962e6",
+                            Id = "0b8fc1e8-08a8-48ad-a820-ab651df2f683",
                             FlagUrl = "flags/by.svg",
                             IsoCode = "BY",
                             Name = "Belarus"
                         },
                         new
                         {
-                            Id = "1dfe518b-d27a-4959-bf75-73c617695bcb",
+                            Id = "941d8ded-8913-4c49-b52d-ee3fa030ac8d",
                             FlagUrl = "flags/bz.svg",
                             IsoCode = "BZ",
                             Name = "Belize"
                         },
                         new
                         {
-                            Id = "1be158ba-630e-445b-8410-1437bcac863d",
+                            Id = "7ac189d0-d8a7-4a66-8c05-af15be2428df",
                             FlagUrl = "flags/bj.svg",
                             IsoCode = "BJ",
                             Name = "Benin"
                         },
                         new
                         {
-                            Id = "3cffc618-fe90-41df-add6-197fb58c2435",
+                            Id = "ac7726f8-21a6-4dcb-b5d4-af809692a7a2",
                             FlagUrl = "flags/bm.svg",
                             IsoCode = "BM",
                             Name = "Bermuda"
                         },
                         new
                         {
-                            Id = "23176c0f-c3f9-442c-9c95-094d4f41a018",
+                            Id = "9776b172-f805-4cd2-8ab9-0f45d636b3d3",
                             FlagUrl = "flags/bt.svg",
                             IsoCode = "BT",
                             Name = "Bhutan"
                         },
                         new
                         {
-                            Id = "3962b735-318f-4085-b0e4-704522723985",
+                            Id = "70faa8ee-fb9b-4f43-afab-b7f299917eee",
                             FlagUrl = "flags/bo.svg",
                             IsoCode = "BO",
                             Name = "Bolivia"
                         },
                         new
                         {
-                            Id = "f14ec4a8-16db-4bc3-8b3d-7ac10bcaa74b",
+                            Id = "41e45d26-0c05-426d-bf4b-0f342775399f",
                             FlagUrl = "flags/bq.svg",
                             IsoCode = "BQ",
                             Name = "Bonaire, Sint Eustatius and Saba"
                         },
                         new
                         {
-                            Id = "1748d047-f570-4ebd-a695-626277206a58",
+                            Id = "b31e606d-9f40-4779-8d59-6456114c904a",
                             FlagUrl = "flags/ba.svg",
                             IsoCode = "BA",
                             Name = "Bosnia and Herzegovina"
                         },
                         new
                         {
-                            Id = "9a00114a-3f16-41ec-ab10-3b7732ba2e55",
+                            Id = "775e1596-5dbd-43b0-9751-bab50b25d0be",
                             FlagUrl = "flags/bw.svg",
                             IsoCode = "BW",
                             Name = "Botswana"
                         },
                         new
                         {
-                            Id = "e5022058-d759-408e-8d31-0597893acaa1",
+                            Id = "44099a5c-80fb-45d1-8f7a-cfce958812e5",
                             FlagUrl = "flags/bv.svg",
                             IsoCode = "BV",
                             Name = "Bouvet Island"
                         },
                         new
                         {
-                            Id = "2b6e1d4d-8403-4694-8ba1-3dbd4598f2c5",
+                            Id = "fd5693ed-236f-4d66-ab85-650f694ba613",
                             FlagUrl = "flags/io.svg",
                             IsoCode = "IO",
                             Name = "British Indian Ocean Territory"
                         },
                         new
                         {
-                            Id = "fe3c37d6-24b0-4679-b4b7-fb084e58172f",
+                            Id = "eae7c172-aa09-4ea8-b666-70a8a0982049",
                             FlagUrl = "flags/bn.svg",
                             IsoCode = "BN",
                             Name = "Brunei Darussalam"
                         },
                         new
                         {
-                            Id = "123aad34-eea2-4247-a2b5-98289616a35a",
+                            Id = "e4645b0a-60f5-4bca-944e-c63af070fdb5",
                             FlagUrl = "flags/bg.svg",
                             IsoCode = "BG",
                             Name = "Bulgaria"
                         },
                         new
                         {
-                            Id = "b6edda32-6a57-42ab-9b0e-975df1d0ba40",
+                            Id = "18912831-7947-4fc9-9984-88bc7f9129f5",
                             FlagUrl = "flags/bf.svg",
                             IsoCode = "BF",
                             Name = "Burkina Faso"
                         },
                         new
                         {
-                            Id = "a588d372-1126-45df-81d6-cce95e40090c",
+                            Id = "5f00c440-eaa8-45e2-bec7-30b313a30b94",
                             FlagUrl = "flags/bi.svg",
                             IsoCode = "BI",
                             Name = "Burundi"
                         },
                         new
                         {
-                            Id = "f7c88403-cab1-4a4c-9a59-67615daf8d13",
+                            Id = "8e636b5b-4325-4542-a24a-7b97bc41604a",
                             FlagUrl = "flags/kh.svg",
                             IsoCode = "KH",
                             Name = "Cambodia"
                         },
                         new
                         {
-                            Id = "c90af9c3-8885-4785-bc8d-bc31d48911bd",
+                            Id = "fc8d8d96-6d8a-4958-8bdc-e92e57cfa87b",
                             FlagUrl = "flags/cm.svg",
                             IsoCode = "CM",
                             Name = "Cameroon"
                         },
                         new
                         {
-                            Id = "cce615b7-004f-4185-9780-e1e86aa49916",
+                            Id = "65a2fe81-720b-4738-baa0-6af686255768",
                             FlagUrl = "flags/cv.svg",
                             IsoCode = "CV",
                             Name = "Cape Verde"
                         },
                         new
                         {
-                            Id = "03f1b6cd-a211-4869-a436-861acdc5edaf",
+                            Id = "e94e7176-aae3-49d6-92ba-88488979341b",
                             FlagUrl = "flags/ky.svg",
                             IsoCode = "KY",
                             Name = "Cayman Islands"
                         },
                         new
                         {
-                            Id = "c4031cbb-3b1f-4263-8e0d-fb803510827f",
+                            Id = "6764d5ec-3e46-422f-abb6-6b9022c4e1d3",
                             FlagUrl = "flags/cf.svg",
                             IsoCode = "CF",
                             Name = "Central African Republic"
                         },
                         new
                         {
-                            Id = "df2aafdd-d812-4aee-bd1c-d06001c32acb",
+                            Id = "ee3f8410-39da-4cb6-9fef-6a59a668e5c2",
                             FlagUrl = "flags/td.svg",
                             IsoCode = "TD",
                             Name = "Chad"
                         },
                         new
                         {
-                            Id = "6e70a31f-cf9b-4aa4-9ddf-443a50f6a061",
+                            Id = "20c3025c-e59d-49a1-80ef-16eb0c5db42e",
                             FlagUrl = "flags/cl.svg",
                             IsoCode = "CL",
                             Name = "Chile"
                         },
                         new
                         {
-                            Id = "dd31c3d0-772d-4d4f-b5e0-0a5df37941e2",
+                            Id = "437ce9ca-2f8d-4012-a079-ee7bb3e7969b",
                             FlagUrl = "flags/cn.svg",
                             IsoCode = "CN",
                             Name = "China"
                         },
                         new
                         {
-                            Id = "352cb0bd-d8f8-4efd-8389-6d0f2624de7c",
+                            Id = "564961e9-8895-40b3-86c1-6f4e73e8cf3b",
                             FlagUrl = "flags/cx.svg",
                             IsoCode = "CX",
                             Name = "Christmas Island"
                         },
                         new
                         {
-                            Id = "f797e37f-2834-482a-8833-d137c51f3ea6",
+                            Id = "08402034-dade-4f15-b30c-ff0c1a167b6b",
                             FlagUrl = "flags/cc.svg",
                             IsoCode = "CC",
                             Name = "Cocos (Keeling) Islands"
                         },
                         new
                         {
-                            Id = "220da3ce-52d4-414b-b95c-aa91bca7b044",
+                            Id = "f71d74d0-7f83-4783-b81c-7f348103888c",
                             FlagUrl = "flags/co.svg",
                             IsoCode = "CO",
                             Name = "Colombia"
                         },
                         new
                         {
-                            Id = "d69ea13e-eeea-4272-8e92-da527f0d5ea0",
+                            Id = "f06c5a4b-d983-4aac-9c62-946817454a0a",
                             FlagUrl = "flags/km.svg",
                             IsoCode = "KM",
                             Name = "Comoros"
                         },
                         new
                         {
-                            Id = "666ed99b-0623-4856-ae66-a0cba3f5aaec",
+                            Id = "f2b4c73c-4a51-4fc5-9124-a0c9b1cf4390",
                             FlagUrl = "flags/cg.svg",
                             IsoCode = "CG",
                             Name = "Congo"
                         },
                         new
                         {
-                            Id = "3e350584-679b-490e-b967-0456977638f2",
+                            Id = "3b09d214-ada3-4a41-a5fc-9e51c6a5e991",
                             FlagUrl = "flags/cd.svg",
                             IsoCode = "CD",
                             Name = "Congo (Democratic Republic)"
                         },
                         new
                         {
-                            Id = "5df318af-bb49-4595-ba8f-5f05dd636643",
+                            Id = "8e070b8f-946f-4fff-9219-4900416e2e16",
                             FlagUrl = "flags/ck.svg",
                             IsoCode = "CK",
                             Name = "Cook Islands"
                         },
                         new
                         {
-                            Id = "9d56be8e-20be-4513-9cb4-af66e4ca2b00",
+                            Id = "f6044a42-b2e6-4079-affa-a56138a70e1d",
                             FlagUrl = "flags/cr.svg",
                             IsoCode = "CR",
                             Name = "Costa Rica"
                         },
                         new
                         {
-                            Id = "c0c93faa-b659-4c6a-b064-0c8a87f9fbbc",
+                            Id = "a7b3f027-d3f1-4db7-8038-7d176a41eba3",
                             FlagUrl = "flags/ci.svg",
                             IsoCode = "CI",
                             Name = "Côte d'Ivoire"
                         },
                         new
                         {
-                            Id = "6c9457d0-e2c3-4e82-9994-9409e55c5c65",
+                            Id = "acc29054-09d5-4e45-a97f-9815b8711793",
                             FlagUrl = "flags/cu.svg",
                             IsoCode = "CU",
                             Name = "Cuba"
                         },
                         new
                         {
-                            Id = "ca4841d7-ee9a-40f5-8975-f74a7f908804",
+                            Id = "776f610c-c350-44e0-8809-878682b615b9",
                             FlagUrl = "flags/cw.svg",
                             IsoCode = "CW",
                             Name = "Curaçao"
                         },
                         new
                         {
-                            Id = "fef60e75-6d2b-4974-9653-4c8e3cc6c778",
+                            Id = "dbcf5c6c-4daa-4074-b0ec-70adb48f23d9",
                             FlagUrl = "flags/cy.svg",
                             IsoCode = "CY",
                             Name = "Cyprus"
                         },
                         new
                         {
-                            Id = "12905365-cb3d-48fe-8ab6-8f9df61762a8",
+                            Id = "0ea7744a-20dd-4c2b-b710-99e9ec535004",
                             FlagUrl = "flags/dj.svg",
                             IsoCode = "DJ",
                             Name = "Djibouti"
                         },
                         new
                         {
-                            Id = "e03051f9-f812-4ec6-be14-32bea034d357",
+                            Id = "f664deee-5536-4bd7-ae6c-2b0c85a57916",
                             FlagUrl = "flags/dm.svg",
                             IsoCode = "DM",
                             Name = "Dominica"
                         },
                         new
                         {
-                            Id = "0863f59c-76fa-442d-914a-d86c943fe406",
+                            Id = "eb5bc1db-cd36-4190-8b60-e54b5a96cf25",
                             FlagUrl = "flags/do.svg",
                             IsoCode = "DO",
                             Name = "Dominican Republic"
                         },
                         new
                         {
-                            Id = "b742e06a-ac97-400f-b8f3-576e54a4e5ee",
+                            Id = "c00bb6a2-cfca-4186-b842-e34daa6dd488",
                             FlagUrl = "flags/ec.svg",
                             IsoCode = "EC",
                             Name = "Ecuador"
                         },
                         new
                         {
-                            Id = "5362c364-91a0-424d-a97f-0999c400e27e",
+                            Id = "a85af032-0f2f-4ed0-817c-4a8e498aabf9",
                             FlagUrl = "flags/eg.svg",
                             IsoCode = "EG",
                             Name = "Egypt"
                         },
                         new
                         {
-                            Id = "9541e331-650c-4d60-92f0-98bf443c2fd8",
+                            Id = "0c9dcda9-0d2f-4a9e-9a71-d1d2d8fa41ca",
                             FlagUrl = "flags/sv.svg",
                             IsoCode = "SV",
                             Name = "El Salvador"
                         },
                         new
                         {
-                            Id = "9b748f92-8801-4a67-9806-c2fb42cde494",
+                            Id = "2aa8b150-fa18-4675-9a2d-e2dea09d02e9",
                             FlagUrl = "flags/gq.svg",
                             IsoCode = "GQ",
                             Name = "Equatorial Guinea"
                         },
                         new
                         {
-                            Id = "af7f1a13-6cbd-49c6-97d3-e227f35623b3",
+                            Id = "6636673a-67cc-4753-bac2-f552ca9c3768",
                             FlagUrl = "flags/er.svg",
                             IsoCode = "ER",
                             Name = "Eritrea"
                         },
                         new
                         {
-                            Id = "e433aa6f-43f5-470c-9d0d-f72823adb91b",
+                            Id = "789de960-ef8f-4716-bf73-8517ac3a3103",
                             FlagUrl = "flags/ee.svg",
                             IsoCode = "EE",
                             Name = "Estonia"
                         },
                         new
                         {
-                            Id = "8c3c0e73-ac80-4625-96e0-844d872ec90b",
+                            Id = "b9b0b1b3-270a-4c77-b184-6a30006cdb8e",
                             FlagUrl = "flags/sz.svg",
                             IsoCode = "SZ",
                             Name = "Eswatini"
                         },
                         new
                         {
-                            Id = "37925ca9-df20-4931-ac28-ddeb0ca51cf7",
+                            Id = "62b58c3c-4baf-4592-b71c-daeda390958b",
                             FlagUrl = "flags/et.svg",
                             IsoCode = "ET",
                             Name = "Ethiopia"
                         },
                         new
                         {
-                            Id = "8ce571b3-8052-424f-b228-1436eaa65dbb",
+                            Id = "4114f864-f178-428e-9781-48797f865eb2",
                             FlagUrl = "flags/fk.svg",
                             IsoCode = "FK",
                             Name = "Falkland Islands"
                         },
                         new
                         {
-                            Id = "be30f257-de45-4682-9afd-e61f0d3f87bd",
+                            Id = "c4814ed2-dce7-40af-a44e-6ef4737da208",
                             FlagUrl = "flags/fo.svg",
                             IsoCode = "FO",
                             Name = "Faroe Islands"
                         },
                         new
                         {
-                            Id = "efc6e956-6c82-4431-98da-241b91beab09",
+                            Id = "b4c2ffb6-8ec6-4d20-858d-dc66fbe858c7",
                             FlagUrl = "flags/fj.svg",
                             IsoCode = "FJ",
                             Name = "Fiji"
                         },
                         new
                         {
-                            Id = "cd876967-9a0b-4541-93fe-2d666a6bf59e",
+                            Id = "4cfd9e53-eb58-4358-9de8-99449d2a6e50",
                             FlagUrl = "flags/fi.svg",
                             IsoCode = "FI",
                             Name = "Finland"
                         },
                         new
                         {
-                            Id = "e2349c16-3439-443a-9a4f-8ac82b88da45",
+                            Id = "8e3f216f-d864-4f1c-87d0-1e2fe753370e",
                             FlagUrl = "flags/gf.svg",
                             IsoCode = "GF",
                             Name = "French Guiana"
                         },
                         new
                         {
-                            Id = "03d6ae7f-8c1a-4d43-a8e8-f56856353d34",
+                            Id = "07002037-6c1f-4755-90a1-83d042dccfbb",
                             FlagUrl = "flags/pf.svg",
                             IsoCode = "PF",
                             Name = "French Polynesia"
                         },
                         new
                         {
-                            Id = "f170047f-1032-4954-9db3-d2118d0f111a",
+                            Id = "0b36b965-49e0-4bc9-a7a8-ccb04aa81b4e",
                             FlagUrl = "flags/tf.svg",
                             IsoCode = "TF",
                             Name = "French Southern Territories"
                         },
                         new
                         {
-                            Id = "9997f292-798a-4400-b1de-c4e7b777d6d3",
+                            Id = "a7afd10c-775a-4a0b-91af-0288dee5de09",
                             FlagUrl = "flags/ga.svg",
                             IsoCode = "GA",
                             Name = "Gabon"
                         },
                         new
                         {
-                            Id = "a4e102a0-2297-4074-978e-f57a03c6aded",
+                            Id = "6ce5c873-94ae-470d-ade7-bedb77eb55fb",
                             FlagUrl = "flags/gm.svg",
                             IsoCode = "GM",
                             Name = "Gambia"
                         },
                         new
                         {
-                            Id = "6e300be0-0543-4502-96e7-038d6e764bb7",
+                            Id = "2303c7de-3bbe-4a0f-a058-8a7440de1972",
                             FlagUrl = "flags/ge.svg",
                             IsoCode = "GE",
                             Name = "Georgia"
                         },
                         new
                         {
-                            Id = "d10789cf-73be-4540-8116-8e66b36e2a72",
+                            Id = "815b8c04-71ff-43d6-b767-9834c8b4c6ba",
                             FlagUrl = "flags/gh.svg",
                             IsoCode = "GH",
                             Name = "Ghana"
                         },
                         new
                         {
-                            Id = "5cc6ed6c-0880-421d-a226-4522b2b2acea",
+                            Id = "64919e9e-9281-4d5d-867f-6e2cd6585d03",
                             FlagUrl = "flags/gi.svg",
                             IsoCode = "GI",
                             Name = "Gibraltar"
                         },
                         new
                         {
-                            Id = "c9e9b01a-6e85-42ae-aa1e-7c8904dbd3d4",
+                            Id = "c675ccf4-c87d-489b-b4a5-d9051459b7f2",
                             FlagUrl = "flags/gl.svg",
                             IsoCode = "GL",
                             Name = "Greenland"
                         },
                         new
                         {
-                            Id = "ff7abd10-2369-4f1f-987a-5f4c22ffdd1a",
+                            Id = "7b8850c7-a57e-4bb8-9aa6-1e392f1466c2",
                             FlagUrl = "flags/gd.svg",
                             IsoCode = "GD",
                             Name = "Grenada"
                         },
                         new
                         {
-                            Id = "b8583c6e-ad93-4ba5-b2a8-78327bf6e85e",
+                            Id = "12dae9d4-a93f-4ac6-8d84-2af593ef2475",
                             FlagUrl = "flags/gp.svg",
                             IsoCode = "GP",
                             Name = "Guadeloupe"
                         },
                         new
                         {
-                            Id = "090dcaa8-adb2-46ba-a28c-5aa37ffe3c6c",
+                            Id = "adb2ade4-227f-44f6-99d0-202d6cc55638",
                             FlagUrl = "flags/gu.svg",
                             IsoCode = "GU",
                             Name = "Guam"
                         },
                         new
                         {
-                            Id = "c8198c7b-71e0-416f-9907-dc4693b69de0",
+                            Id = "024e5b6b-08fd-4ac5-b9eb-d7f4a9456f9e",
                             FlagUrl = "flags/gt.svg",
                             IsoCode = "GT",
                             Name = "Guatemala"
                         },
                         new
                         {
-                            Id = "b63f05b3-35a0-46e6-838d-a6d308238e97",
+                            Id = "019e3f84-dddb-422a-b4bb-bc4a3dbdb7ef",
                             FlagUrl = "flags/gg.svg",
                             IsoCode = "GG",
                             Name = "Guernsey"
                         },
                         new
                         {
-                            Id = "ec7a7258-60d0-417e-8a43-478ae1ebb9cb",
+                            Id = "8642b382-3c70-4217-b72a-e16f71c06e00",
                             FlagUrl = "flags/gn.svg",
                             IsoCode = "GN",
                             Name = "Guinea"
                         },
                         new
                         {
-                            Id = "6ffb5004-70e7-4fd6-aafa-0738387f81c7",
+                            Id = "115d8d15-3887-47f6-9798-2b32816ac856",
                             FlagUrl = "flags/gw.svg",
                             IsoCode = "GW",
                             Name = "Guinea-Bissau"
                         },
                         new
                         {
-                            Id = "cf9efc86-661a-4430-b6b0-9e7381fafa4a",
+                            Id = "58dbd644-600b-4110-b2f7-2dd6c2889c67",
                             FlagUrl = "flags/gy.svg",
                             IsoCode = "GY",
                             Name = "Guyana"
                         },
                         new
                         {
-                            Id = "c1354745-59ef-4f2a-8f87-4612a5ec1487",
+                            Id = "c81b2359-363c-4379-9801-5d83d5fec9bf",
                             FlagUrl = "flags/ht.svg",
                             IsoCode = "HT",
                             Name = "Haiti"
                         },
                         new
                         {
-                            Id = "c3aa36e1-cbe0-4730-852a-48bfbd6b371c",
+                            Id = "a464ffba-1df8-40f1-9ecf-826318c2d2ae",
                             FlagUrl = "flags/hm.svg",
                             IsoCode = "HM",
                             Name = "Heard Island and McDonald Islands"
                         },
                         new
                         {
-                            Id = "9c5fafa8-a542-4c4b-9748-6f45420a29a0",
+                            Id = "dfca96a0-d778-4532-9bd7-92a9c14372e3",
                             FlagUrl = "flags/hn.svg",
                             IsoCode = "HN",
                             Name = "Honduras"
                         },
                         new
                         {
-                            Id = "b451027d-68c8-4db3-9634-76bbde446b11",
+                            Id = "5e4a99a3-3f04-42c0-805e-5626833c557c",
                             FlagUrl = "flags/hk.svg",
                             IsoCode = "HK",
                             Name = "Hong Kong"
                         },
                         new
                         {
-                            Id = "3a733f10-66af-47b0-a019-f9874e1427a5",
+                            Id = "0ac14cd1-a965-43a4-91ed-d69089fc1807",
                             FlagUrl = "flags/is.svg",
                             IsoCode = "IS",
                             Name = "Iceland"
                         },
                         new
                         {
-                            Id = "3718d6ae-012d-4499-8360-f8c74a22d182",
+                            Id = "9d63569b-112d-4b64-959b-83f5535673cb",
                             FlagUrl = "flags/in.svg",
                             IsoCode = "IN",
                             Name = "India"
                         },
                         new
                         {
-                            Id = "2f75b109-9212-4cad-a014-9ab29fb1f3a1",
+                            Id = "faca865f-1bde-4213-a9be-eb7625e61a97",
                             FlagUrl = "flags/id.svg",
                             IsoCode = "ID",
                             Name = "Indonesia"
                         },
                         new
                         {
-                            Id = "6c4735cb-270d-44ee-9f37-0ec8fbfe5725",
+                            Id = "46b594ef-e304-43a1-9968-d6a8f05d98e6",
                             FlagUrl = "flags/ir.svg",
                             IsoCode = "IR",
                             Name = "Iran"
                         },
                         new
                         {
-                            Id = "fe993dc5-a437-4aef-bbe5-1beb44de53f9",
+                            Id = "bb321f59-4540-4512-884f-9c3cabe5e339",
                             FlagUrl = "flags/iq.svg",
                             IsoCode = "IQ",
                             Name = "Iraq"
                         },
                         new
                         {
-                            Id = "1fc372f8-94a6-4af5-9360-bf1f2aa994be",
+                            Id = "13018e5d-345b-4c7f-b9d7-134dfab6b5d9",
                             FlagUrl = "flags/im.svg",
                             IsoCode = "IM",
                             Name = "Isle of Man"
                         },
                         new
                         {
-                            Id = "9df63a13-286f-4e51-9ff2-708b20c8250e",
+                            Id = "072c13ff-3189-4fc1-8a93-d85d32009817",
                             FlagUrl = "flags/il.svg",
                             IsoCode = "IL",
                             Name = "Israel"
                         },
                         new
                         {
-                            Id = "341b6616-b69f-47e5-a118-dc3676605852",
+                            Id = "f96639e0-0b84-4e3f-bc9a-68a758236015",
                             FlagUrl = "flags/jm.svg",
                             IsoCode = "JM",
                             Name = "Jamaica"
                         },
                         new
                         {
-                            Id = "8d58d94a-934c-4b12-bd5a-e7d9b7e013d2",
+                            Id = "6404dece-9f3d-448a-b8db-65c6abfffc11",
                             FlagUrl = "flags/jp.svg",
                             IsoCode = "JP",
                             Name = "Japan"
                         },
                         new
                         {
-                            Id = "2ba5caf2-0174-4a43-8569-bfecde99b75f",
+                            Id = "829c2505-4c41-41af-aed6-85bdb0fbcfc6",
                             FlagUrl = "flags/je.svg",
                             IsoCode = "JE",
                             Name = "Jersey"
                         },
                         new
                         {
-                            Id = "8b7dad58-03f8-4a88-96cf-5831254d7f72",
+                            Id = "8cdd9068-14a4-45dc-a380-63a36d9ce72f",
                             FlagUrl = "flags/jo.svg",
                             IsoCode = "JO",
                             Name = "Jordan"
                         },
                         new
                         {
-                            Id = "94dee95f-4aa8-41eb-a88c-dd53a8b597ab",
+                            Id = "ec6d41f6-6200-4d89-b111-a72f4b7b5834",
                             FlagUrl = "flags/kz.svg",
                             IsoCode = "KZ",
                             Name = "Kazakhstan"
                         },
                         new
                         {
-                            Id = "3bb56cf2-1048-4c7b-9f4b-73f52b0a0d1a",
+                            Id = "928b1925-abba-4353-b296-c4037fab6339",
                             FlagUrl = "flags/ke.svg",
                             IsoCode = "KE",
                             Name = "Kenya"
                         },
                         new
                         {
-                            Id = "62edd6f3-6cf2-4141-8fbc-ade88896b066",
+                            Id = "086ca109-2ba6-4d6b-b7c3-9a8a5aa4ad77",
                             FlagUrl = "flags/ki.svg",
                             IsoCode = "KI",
                             Name = "Kiribati"
                         },
                         new
                         {
-                            Id = "5a826413-2f8e-4eee-8bfa-8a8de1b85edc",
+                            Id = "a1f449fc-0a88-47c0-8009-e8dceadaf6f3",
                             FlagUrl = "flags/kw.svg",
                             IsoCode = "KW",
                             Name = "Kuwait"
                         },
                         new
                         {
-                            Id = "e4aa99c8-99e3-49e8-ade6-f0816fd758b2",
+                            Id = "21689842-c292-4e42-b23c-9258dcd7f81a",
                             FlagUrl = "flags/kg.svg",
                             IsoCode = "KG",
                             Name = "Kyrgyzstan"
                         },
                         new
                         {
-                            Id = "84560b0c-7be5-4c35-ba4a-9b463c976268",
+                            Id = "40b3461b-a96c-432d-833e-5cb269922890",
                             FlagUrl = "flags/la.svg",
                             IsoCode = "LA",
                             Name = "Lao People's Democratic Republic"
                         },
                         new
                         {
-                            Id = "dc247a91-e8d1-4aaf-8385-fdf51690af62",
+                            Id = "fe6556e2-a229-4888-8033-4b1e2d1402fb",
                             FlagUrl = "flags/lv.svg",
                             IsoCode = "LV",
                             Name = "Latvia"
                         },
                         new
                         {
-                            Id = "815ef8b4-4dae-4cbe-857d-1b18f737e9c6",
+                            Id = "de398476-82e9-4a1e-b92b-d388cd669b88",
                             FlagUrl = "flags/lb.svg",
                             IsoCode = "LB",
                             Name = "Lebanon"
                         },
                         new
                         {
-                            Id = "7ee6c9d5-7b34-40c7-836c-18ff00abc422",
+                            Id = "5cfb6161-3519-4920-a055-046f6b26f99b",
                             FlagUrl = "flags/ls.svg",
                             IsoCode = "LS",
                             Name = "Lesotho"
                         },
                         new
                         {
-                            Id = "d6b82d5e-20b6-4835-8142-835b4c419314",
+                            Id = "4b157b23-ae56-47da-914e-70e828bb0d4b",
                             FlagUrl = "flags/lr.svg",
                             IsoCode = "LR",
                             Name = "Liberia"
                         },
                         new
                         {
-                            Id = "071a07ea-27c3-41fb-97e9-1c518a62981e",
+                            Id = "a8aedf52-a11d-456e-a43a-daeb0b2016ca",
                             FlagUrl = "flags/ly.svg",
                             IsoCode = "LY",
                             Name = "Libya"
                         },
                         new
                         {
-                            Id = "267fc379-f176-488e-b27c-fc3470c97082",
+                            Id = "94833413-a327-4900-a4e9-f418e5fc8375",
                             FlagUrl = "flags/li.svg",
                             IsoCode = "LI",
                             Name = "Liechtenstein"
                         },
                         new
                         {
-                            Id = "5be72c1a-d2a1-400c-af5b-3a4c25365608",
+                            Id = "39f98ccb-2f65-4450-9867-12e4d3077246",
                             FlagUrl = "flags/lt.svg",
                             IsoCode = "LT",
                             Name = "Lithuania"
                         },
                         new
                         {
-                            Id = "21956cb5-a25c-441d-ac6d-3ffd7e1efce0",
+                            Id = "cff5a5c1-3ac4-451b-867f-54f5542dae1d",
                             FlagUrl = "flags/lu.svg",
                             IsoCode = "LU",
                             Name = "Luxembourg"
                         },
                         new
                         {
-                            Id = "6ad46c10-2623-4bae-b224-cf00b55663e7",
+                            Id = "294321f6-58e8-4fb1-9b07-d30dbc5d67bb",
                             FlagUrl = "flags/mo.svg",
                             IsoCode = "MO",
                             Name = "Macao"
                         },
                         new
                         {
-                            Id = "ddbe4264-8a9a-4e08-b75a-6499fd4d81d1",
+                            Id = "10bfb321-a38a-4aef-960b-5d09a98316d5",
                             FlagUrl = "flags/mg.svg",
                             IsoCode = "MG",
                             Name = "Madagascar"
                         },
                         new
                         {
-                            Id = "0f6ef7d7-94a7-4115-aba6-4fdb0ef5dc62",
+                            Id = "4b51df46-45bb-43e4-bf67-7c3feccb4971",
                             FlagUrl = "flags/mw.svg",
                             IsoCode = "MW",
                             Name = "Malawi"
                         },
                         new
                         {
-                            Id = "b4b9dadf-03d1-48cb-82ce-b337ab067f30",
+                            Id = "5ba5bc77-07dc-4dca-9292-928c6906257d",
                             FlagUrl = "flags/my.svg",
                             IsoCode = "MY",
                             Name = "Malaysia"
                         },
                         new
                         {
-                            Id = "766fd862-1a54-48da-a2f6-5256465af58a",
+                            Id = "602cc23b-f5d8-40de-b2b9-a3e948d6aad6",
                             FlagUrl = "flags/mv.svg",
                             IsoCode = "MV",
                             Name = "Maldives"
                         },
                         new
                         {
-                            Id = "d8ebd75c-0c02-49d9-b608-45d415a56885",
+                            Id = "5e222691-e493-4892-8eed-f47c5bb6cc04",
                             FlagUrl = "flags/ml.svg",
                             IsoCode = "ML",
                             Name = "Mali"
                         },
                         new
                         {
-                            Id = "01f6030f-f59c-4a06-9b07-266cb887fd7f",
+                            Id = "a2abfd7e-c376-420c-91c6-a1eab7867f86",
                             FlagUrl = "flags/mt.svg",
                             IsoCode = "MT",
                             Name = "Malta"
                         },
                         new
                         {
-                            Id = "a3d2d207-d4fc-4995-ae14-24076fdb7f9b",
+                            Id = "82809f68-62e3-4df7-b755-0be5197a8c61",
                             FlagUrl = "flags/mh.svg",
                             IsoCode = "MH",
                             Name = "Marshall Islands"
                         },
                         new
                         {
-                            Id = "2b9869b9-dbe3-4840-bed7-bd8c301bbf29",
+                            Id = "057baf85-4504-4b11-b49a-42037ee4f754",
                             FlagUrl = "flags/mq.svg",
                             IsoCode = "MQ",
                             Name = "Martinique"
                         },
                         new
                         {
-                            Id = "1e8b58b3-b7f9-4a2c-ad86-2143c2707dd5",
+                            Id = "e27ccb65-10f0-408f-8afe-2943e9dbbb7c",
                             FlagUrl = "flags/mr.svg",
                             IsoCode = "MR",
                             Name = "Mauritania"
                         },
                         new
                         {
-                            Id = "03f1e20d-476d-4d7d-82fd-b12503c2a918",
+                            Id = "3acf53bc-7e06-4371-88b6-7fbaaae3120e",
                             FlagUrl = "flags/mu.svg",
                             IsoCode = "MU",
                             Name = "Mauritius"
                         },
                         new
                         {
-                            Id = "e33c1120-815e-4c6b-b590-9d0109ae2aaa",
+                            Id = "def092b5-0582-4838-aef2-f3c648163bc0",
                             FlagUrl = "flags/yt.svg",
                             IsoCode = "YT",
                             Name = "Mayotte"
                         },
                         new
                         {
-                            Id = "65ff0902-2bff-4911-9ec1-8420871dcaa3",
+                            Id = "c03e1663-0eec-4245-a3fc-9f05b41e84dc",
                             FlagUrl = "flags/fm.svg",
                             IsoCode = "FM",
                             Name = "Micronesia"
                         },
                         new
                         {
-                            Id = "f4686416-833b-4d19-afba-60afd0dcc816",
+                            Id = "83dcde8e-1365-4879-bfc9-55a5353423e6",
                             FlagUrl = "flags/md.svg",
                             IsoCode = "MD",
                             Name = "Moldova"
                         },
                         new
                         {
-                            Id = "8fd5f745-ff96-4183-8239-539bf3ab10d8",
+                            Id = "d6710ded-eca0-4151-9de7-790dc172f393",
                             FlagUrl = "flags/mc.svg",
                             IsoCode = "MC",
                             Name = "Monaco"
                         },
                         new
                         {
-                            Id = "fb462818-71ac-4ac3-924d-47fc4fb4bac3",
+                            Id = "110deda4-7d31-469c-bcc9-b526ab03d8a1",
                             FlagUrl = "flags/mn.svg",
                             IsoCode = "MN",
                             Name = "Mongolia"
                         },
                         new
                         {
-                            Id = "5bcb7052-df75-42e6-a6b1-ea5aaba23a53",
+                            Id = "5acbc159-c0ff-4f0b-a9b0-d0345f57f60a",
                             FlagUrl = "flags/me.svg",
                             IsoCode = "ME",
                             Name = "Montenegro"
                         },
                         new
                         {
-                            Id = "5ea15896-4646-4e27-b398-0198cc3eac8f",
+                            Id = "52c0f800-dfff-4796-ab8d-549a226797a5",
                             FlagUrl = "flags/ms.svg",
                             IsoCode = "MS",
                             Name = "Montserrat"
                         },
                         new
                         {
-                            Id = "7d42b337-ce6f-4d8d-bb7f-3fb22f227bba",
+                            Id = "413be35c-9fde-43ec-8cbe-1993a4195298",
                             FlagUrl = "flags/ma.svg",
                             IsoCode = "MA",
                             Name = "Morocco"
                         },
                         new
                         {
-                            Id = "629b1cac-757a-4755-b550-bdbaf6f39054",
+                            Id = "f2656613-63b2-4c6d-a014-e60ec639e292",
                             FlagUrl = "flags/mz.svg",
                             IsoCode = "MZ",
                             Name = "Mozambique"
                         },
                         new
                         {
-                            Id = "33b18b8d-c436-47d5-8e8f-94628be8e327",
+                            Id = "7d31779a-a417-457f-a62e-636840dfa84d",
                             FlagUrl = "flags/mm.svg",
                             IsoCode = "MM",
                             Name = "Myanmar"
                         },
                         new
                         {
-                            Id = "3fe9a8ec-412a-4e26-a79c-08c7781036f9",
+                            Id = "13db70f7-afd5-49d5-a81c-3d380e7890c2",
                             FlagUrl = "flags/na.svg",
                             IsoCode = "NA",
                             Name = "Namibia"
                         },
                         new
                         {
-                            Id = "e7cc8f02-f640-4ed5-81d0-9a57d6496648",
+                            Id = "2c29966b-3a1d-4d91-9b93-a1b010e32c09",
                             FlagUrl = "flags/nr.svg",
                             IsoCode = "NR",
                             Name = "Nauru"
                         },
                         new
                         {
-                            Id = "556416a8-d4ef-4c4d-8229-e5930c0fb2ba",
+                            Id = "9156542b-16b8-42f7-b44a-85b2e6223d43",
                             FlagUrl = "flags/np.svg",
                             IsoCode = "NP",
                             Name = "Nepal"
                         },
                         new
                         {
-                            Id = "a4dbd32a-24d3-4f47-bd10-1cdce624e48b",
+                            Id = "7f80a545-65d6-42db-b968-f6df1c19c2c3",
                             FlagUrl = "flags/nc.svg",
                             IsoCode = "NC",
                             Name = "New Caledonia"
                         },
                         new
                         {
-                            Id = "8fb50962-7899-49fa-b181-dbaf1fb1347a",
+                            Id = "9d39cb83-6ae5-4575-9674-5b0d5f071797",
                             FlagUrl = "flags/nz.svg",
                             IsoCode = "NZ",
                             Name = "New Zealand"
                         },
                         new
                         {
-                            Id = "03617351-0f0c-492c-a0bc-1ce6c0fe374e",
+                            Id = "38900017-8fcf-41b9-9dfa-bf8b4b4f10fa",
                             FlagUrl = "flags/ni.svg",
                             IsoCode = "NI",
                             Name = "Nicaragua"
                         },
                         new
                         {
-                            Id = "a2748d4c-a166-498c-92ab-d78f6783c40e",
+                            Id = "421e5d39-f2c2-4d55-8e64-2f460aac95bd",
                             FlagUrl = "flags/ne.svg",
                             IsoCode = "NE",
                             Name = "Niger"
                         },
                         new
                         {
-                            Id = "43343339-8de0-4772-b4d7-ee45193ca4e4",
+                            Id = "565dd1fe-200c-486f-bea1-a659e90fc071",
                             FlagUrl = "flags/ng.svg",
                             IsoCode = "NG",
                             Name = "Nigeria"
                         },
                         new
                         {
-                            Id = "fbf7eeca-b1bb-4b57-81da-c0ffec437b0c",
+                            Id = "e10c3f5f-8cee-43c8-b16d-ee65aaac23ab",
                             FlagUrl = "flags/nu.svg",
                             IsoCode = "NU",
                             Name = "Niue"
                         },
                         new
                         {
-                            Id = "7710a491-57e6-40d6-b78b-6719a8e0ea1d",
+                            Id = "e294d309-943c-49e6-bd9e-a7187e7a095f",
                             FlagUrl = "flags/nf.svg",
                             IsoCode = "NF",
                             Name = "Norfolk Island"
                         },
                         new
                         {
-                            Id = "0622bde3-2225-4c76-af83-079e1ac47b5e",
+                            Id = "94b009a8-3814-40a3-9a23-3668bbc42d33",
                             FlagUrl = "flags/kp.svg",
                             IsoCode = "KP",
                             Name = "North Korea"
                         },
                         new
                         {
-                            Id = "a1e0ee30-6624-4f74-86c1-84578bee88d3",
+                            Id = "99a02a0c-18ac-4f2c-acec-fe3e69c339e5",
                             FlagUrl = "flags/mk.svg",
                             IsoCode = "MK",
                             Name = "North Macedonia"
                         },
                         new
                         {
-                            Id = "7861dc9c-71c8-4689-be0e-0b1ad265ddeb",
+                            Id = "a7f9ee1e-6a12-4630-b3cb-82914699c6a2",
                             FlagUrl = "flags/om.svg",
                             IsoCode = "OM",
                             Name = "Oman"
                         },
                         new
                         {
-                            Id = "10b5b43a-d51c-447c-89ff-4e7aa1ac7d72",
+                            Id = "d7ddd83b-64a7-4559-bd4c-31ac26266d88",
                             FlagUrl = "flags/pk.svg",
                             IsoCode = "PK",
                             Name = "Pakistan"
                         },
                         new
                         {
-                            Id = "abdf0e77-5394-4a00-a1ec-44dce83e9589",
+                            Id = "617e65ba-0ae1-4e0b-93d2-6809803b0015",
                             FlagUrl = "flags/pw.svg",
                             IsoCode = "PW",
                             Name = "Palau"
                         },
                         new
                         {
-                            Id = "a48c9f38-6fae-480d-b033-b78d3bf02990",
+                            Id = "9bc50f7b-8b6a-4cdb-a5c0-96a60299727c",
                             FlagUrl = "flags/ps.svg",
                             IsoCode = "PS",
                             Name = "Palestine"
                         },
                         new
                         {
-                            Id = "0f2cdb16-8fa2-455a-8387-40a7e8722e12",
+                            Id = "d8c90089-4581-43cf-bcbc-08690972b845",
                             FlagUrl = "flags/pa.svg",
                             IsoCode = "PA",
                             Name = "Panama"
                         },
                         new
                         {
-                            Id = "1135eed6-a291-461e-9be9-b44863f84787",
+                            Id = "c6410da0-ca11-4cdc-bb43-cf5f575ceba9",
                             FlagUrl = "flags/pg.svg",
                             IsoCode = "PG",
                             Name = "Papua New Guinea"
                         },
                         new
                         {
-                            Id = "b01e18eb-cf11-4205-9335-df3354bf8882",
+                            Id = "8ec03e35-500a-4150-8f4a-8b12fcc16b60",
                             FlagUrl = "flags/py.svg",
                             IsoCode = "PY",
                             Name = "Paraguay"
                         },
                         new
                         {
-                            Id = "80bb2031-6471-4c4a-8c98-f39fe2c2a035",
+                            Id = "bf6c002b-c321-45a9-a593-bc63341fe3ba",
                             FlagUrl = "flags/pe.svg",
                             IsoCode = "PE",
                             Name = "Peru"
                         },
                         new
                         {
-                            Id = "ce9acc6e-500e-4950-aba7-ae00b2372839",
+                            Id = "ca16b199-de05-4fe5-8549-5bffeac110d6",
                             FlagUrl = "flags/ph.svg",
                             IsoCode = "PH",
                             Name = "Philippines"
                         },
                         new
                         {
-                            Id = "bf932d06-0e1a-4017-bc5b-c3bab5ac5204",
+                            Id = "d6c29fbd-680b-4dc1-a718-94bc8a169ec9",
                             FlagUrl = "flags/pn.svg",
                             IsoCode = "PN",
                             Name = "Pitcairn"
                         },
                         new
                         {
-                            Id = "36067979-b300-4e79-a878-3dee2f1bfcf5",
+                            Id = "855d6fc4-f4d0-4dbe-a6fa-fa2a99046048",
                             FlagUrl = "flags/pr.svg",
                             IsoCode = "PR",
                             Name = "Puerto Rico"
                         },
                         new
                         {
-                            Id = "f350cb40-f6c1-49a6-82ba-220e1182786b",
+                            Id = "a94cd35b-c486-4150-b894-56eecf6fa527",
                             FlagUrl = "flags/qa.svg",
                             IsoCode = "QA",
                             Name = "Qatar"
                         },
                         new
                         {
-                            Id = "10e578f3-2ad8-4c55-8fa9-1d6ad4ec5cfd",
+                            Id = "66f465af-c0e2-40df-85c3-fcb6589d5aa5",
                             FlagUrl = "flags/re.svg",
                             IsoCode = "RE",
                             Name = "Réunion"
                         },
                         new
                         {
-                            Id = "01b8b41b-d683-459c-bd6e-223e4d0e5367",
+                            Id = "f9be1e0e-9d00-4110-a709-06ab4d7e41c4",
                             FlagUrl = "flags/ro.svg",
                             IsoCode = "RO",
                             Name = "Romania"
                         },
                         new
                         {
-                            Id = "7f156a58-4a75-4b36-84d7-ca595208888d",
+                            Id = "a98efd7b-f062-47d2-970f-b911bce1c628",
                             FlagUrl = "flags/rw.svg",
                             IsoCode = "RW",
                             Name = "Rwanda"
                         },
                         new
                         {
-                            Id = "9b51b132-a72c-48c0-b4d1-6e3805b98b17",
+                            Id = "9f458ac0-caad-4ac6-bec8-0b205ccc7cf5",
                             FlagUrl = "flags/bl.svg",
                             IsoCode = "BL",
                             Name = "Saint Barthélemy"
                         },
                         new
                         {
-                            Id = "71716ece-6a3f-4f49-940b-334510cf0d55",
+                            Id = "ef982284-dd18-40da-b63a-b9894670138e",
                             FlagUrl = "flags/sh.svg",
                             IsoCode = "SH",
                             Name = "Saint Helena"
                         },
                         new
                         {
-                            Id = "e3c73f7d-bf03-4f3b-975e-9f6ab8839557",
+                            Id = "d2feb916-4b73-478f-8c4b-fdd3a0799eb8",
                             FlagUrl = "flags/kn.svg",
                             IsoCode = "KN",
                             Name = "Saint Kitts and Nevis"
                         },
                         new
                         {
-                            Id = "bf03bd3b-1cb0-453f-b11e-c968f0b6b117",
+                            Id = "9cb3c7f2-05d3-4d06-9a81-efede973dba0",
                             FlagUrl = "flags/lc.svg",
                             IsoCode = "LC",
                             Name = "Saint Lucia"
                         },
                         new
                         {
-                            Id = "5fb11b8d-b9b5-42c7-adf6-78426ca1475a",
+                            Id = "d75626cc-222c-4f84-89aa-d76767eb90ac",
                             FlagUrl = "flags/mf.svg",
                             IsoCode = "MF",
                             Name = "Saint Martin"
                         },
                         new
                         {
-                            Id = "17a38e9e-fa9a-4b56-857d-00ca3859da65",
+                            Id = "5acef974-4368-482d-a60e-5541c0d094d9",
                             FlagUrl = "flags/pm.svg",
                             IsoCode = "PM",
                             Name = "Saint Pierre and Miquelon"
                         },
                         new
                         {
-                            Id = "35ffc3a9-80ef-46ec-a625-df27dcdafa8f",
+                            Id = "127668c7-70ce-45ad-a232-5ea52ed3f688",
                             FlagUrl = "flags/vc.svg",
                             IsoCode = "VC",
                             Name = "Saint Vincent and the Grenadines"
                         },
                         new
                         {
-                            Id = "6a2dc678-10ef-4fd6-bd3a-56c326c31236",
+                            Id = "ff548900-37f0-4b6e-9645-629c134f6612",
                             FlagUrl = "flags/ws.svg",
                             IsoCode = "WS",
                             Name = "Samoa"
                         },
                         new
                         {
-                            Id = "d1d0b429-0840-4290-bf3a-1b78369ef264",
+                            Id = "2bc5f1c9-1583-4349-999c-065e68abeb37",
                             FlagUrl = "flags/sm.svg",
                             IsoCode = "SM",
                             Name = "San Marino"
                         },
                         new
                         {
-                            Id = "df309302-8b6d-4821-bcd3-71fd6d4d5f54",
+                            Id = "a6b1eabe-6492-4a18-a1fa-5270553fa462",
                             FlagUrl = "flags/st.svg",
                             IsoCode = "ST",
                             Name = "Sao Tome and Principe"
                         },
                         new
                         {
-                            Id = "fdf39de2-1a97-4be0-ba68-9771d827e742",
+                            Id = "547bbab4-33ea-4969-90fe-e12010c0b6fa",
                             FlagUrl = "flags/sa.svg",
                             IsoCode = "SA",
                             Name = "Saudi Arabia"
                         },
                         new
                         {
-                            Id = "0078015a-b706-460b-86a7-e6ee0e8523ab",
+                            Id = "79012a92-9b15-4b3d-97ca-bc4e7d995c4c",
                             FlagUrl = "flags/sn.svg",
                             IsoCode = "SN",
                             Name = "Senegal"
                         },
                         new
                         {
-                            Id = "35581434-de42-45e2-ab28-1aa078f98356",
+                            Id = "8c107c0f-1558-40d6-807f-92ddbcfbc98f",
                             FlagUrl = "flags/rs.svg",
                             IsoCode = "RS",
                             Name = "Serbia"
                         },
                         new
                         {
-                            Id = "e864ba8b-4960-4769-a678-a253374108e6",
+                            Id = "203300bb-5736-434d-9bf9-3abf4abe9dc6",
                             FlagUrl = "flags/sc.svg",
                             IsoCode = "SC",
                             Name = "Seychelles"
                         },
                         new
                         {
-                            Id = "b309ac47-de67-496b-89ea-dcbd7d478082",
+                            Id = "472360a6-688e-49ef-9072-5c98e0cebc6f",
                             FlagUrl = "flags/sl.svg",
                             IsoCode = "SL",
                             Name = "Sierra Leone"
                         },
                         new
                         {
-                            Id = "de5226a7-adac-490a-a9b7-f760fbadb54b",
+                            Id = "9349ee34-4a57-492b-bbb6-f9d82cf0bd0f",
                             FlagUrl = "flags/sg.svg",
                             IsoCode = "SG",
                             Name = "Singapore"
                         },
                         new
                         {
-                            Id = "afa52f85-8d90-4c8c-bac7-a9ed884fe857",
+                            Id = "604cc0bc-a5f9-4a2b-93d2-ce7b16d96545",
                             FlagUrl = "flags/sx.svg",
                             IsoCode = "SX",
                             Name = "Sint Maarten"
                         },
                         new
                         {
-                            Id = "25edbe4e-56f1-46ba-b41e-df33bb16ad6f",
+                            Id = "4416319c-e91b-489a-b301-898a2a6d7399",
                             FlagUrl = "flags/sk.svg",
                             IsoCode = "SK",
                             Name = "Slovakia"
                         },
                         new
                         {
-                            Id = "7d1e7806-21b7-4e51-8cb6-737010bdb985",
+                            Id = "7891960e-54b5-41a9-9a19-f3e5c8cbf067",
                             FlagUrl = "flags/si.svg",
                             IsoCode = "SI",
                             Name = "Slovenia"
                         },
                         new
                         {
-                            Id = "4c69a2fb-2234-45d9-b63e-11ae020f7ace",
+                            Id = "114cf883-69cf-4a22-a5b4-3bf3ce069f90",
                             FlagUrl = "flags/sb.svg",
                             IsoCode = "SB",
                             Name = "Solomon Islands"
                         },
                         new
                         {
-                            Id = "04d4ab0b-aaa8-44f7-b929-e211a60e6e70",
+                            Id = "e2856cf8-7434-4d88-9232-c67948c4712d",
                             FlagUrl = "flags/so.svg",
                             IsoCode = "SO",
                             Name = "Somalia"
                         },
                         new
                         {
-                            Id = "ce889b7c-ff05-4a28-8224-cd004841b8fc",
+                            Id = "e3109655-002f-4120-be5a-0958414c4bbf",
                             FlagUrl = "flags/za.svg",
                             IsoCode = "ZA",
                             Name = "South Africa"
                         },
                         new
                         {
-                            Id = "593e667d-a35b-40f3-b2c0-9dd04ac01614",
+                            Id = "96732473-4777-4c27-b8e9-1896f8d18ad1",
                             FlagUrl = "flags/gs.svg",
                             IsoCode = "GS",
                             Name = "South Georgia"
                         },
                         new
                         {
-                            Id = "f7b3cb35-cbcd-4e86-a84f-4d4cdc4887ed",
+                            Id = "c983be9b-2791-4c7f-8f30-e133de2fc4e3",
                             FlagUrl = "flags/kr.svg",
                             IsoCode = "KR",
                             Name = "South Korea"
                         },
                         new
                         {
-                            Id = "93f972d9-cb8c-4acc-b994-b721291fdc45",
+                            Id = "e00d8796-8b2a-4dc8-b436-d6870474bcc2",
                             FlagUrl = "flags/ss.svg",
                             IsoCode = "SS",
                             Name = "South Sudan"
                         },
                         new
                         {
-                            Id = "acbc1c26-9125-4477-ab05-0980a06c6e9c",
+                            Id = "13cbed90-0386-48dc-a218-7f28fd4a9123",
                             FlagUrl = "flags/lk.svg",
                             IsoCode = "LK",
                             Name = "Sri Lanka"
                         },
                         new
                         {
-                            Id = "fd3e80c8-eb08-48d4-a557-f97d1ae0ba55",
+                            Id = "1c11661c-8658-47fb-9ce3-b3b4497caa16",
                             FlagUrl = "flags/sd.svg",
                             IsoCode = "SD",
                             Name = "Sudan"
                         },
                         new
                         {
-                            Id = "802350f0-2689-4968-ae99-e68f0d54278c",
+                            Id = "15c67521-ce70-4970-9d98-3ce127ca6233",
                             FlagUrl = "flags/sr.svg",
                             IsoCode = "SR",
                             Name = "Suriname"
                         },
                         new
                         {
-                            Id = "32d0dd37-eb65-4457-bf29-9baac326fa90",
+                            Id = "2cafc5a3-0d00-4d64-a3f3-65d9bcdbc733",
                             FlagUrl = "flags/sj.svg",
                             IsoCode = "SJ",
                             Name = "Svalbard and Jan Mayen"
                         },
                         new
                         {
-                            Id = "7581b1d5-457f-4f24-81e1-ffe39eb0de1d",
+                            Id = "a6777a4b-8f9c-454a-9a1b-4240215b6205",
                             FlagUrl = "flags/tw.svg",
                             IsoCode = "TW",
                             Name = "Taiwan"
                         },
                         new
                         {
-                            Id = "baf72f2f-c8c4-4963-b866-8fbee6004a38",
+                            Id = "0a6869a3-3a63-4cb3-b3e4-1841fc45509e",
                             FlagUrl = "flags/tj.svg",
                             IsoCode = "TJ",
                             Name = "Tajikistan"
                         },
                         new
                         {
-                            Id = "59cb1f86-565f-4a8d-930b-e08369eba989",
+                            Id = "2be9e2eb-b08e-4fa5-803a-68f7670e1967",
                             FlagUrl = "flags/tz.svg",
                             IsoCode = "TZ",
                             Name = "Tanzania"
                         },
                         new
                         {
-                            Id = "77ec91cc-68a3-474a-a0a2-21f6cdb90cc5",
+                            Id = "b8d41d44-3f63-40ea-ba79-9dec4fcacfd7",
                             FlagUrl = "flags/th.svg",
                             IsoCode = "TH",
                             Name = "Thailand"
                         },
                         new
                         {
-                            Id = "cf626161-f3b8-4be2-950b-2c498f37fe81",
+                            Id = "d0bfacc7-681d-4aac-a6f5-5a4919e757f8",
                             FlagUrl = "flags/tl.svg",
                             IsoCode = "TL",
                             Name = "Timor-Leste"
                         },
                         new
                         {
-                            Id = "7718057d-2d49-4c12-abab-ac8c1da98f00",
+                            Id = "02294947-53f3-41a5-a2da-58d9f29bc72b",
                             FlagUrl = "flags/tg.svg",
                             IsoCode = "TG",
                             Name = "Togo"
                         },
                         new
                         {
-                            Id = "5a863084-2d76-4d9b-8255-0221245701ae",
+                            Id = "90c8b4f1-f568-4dca-846a-d6551a82c35e",
                             FlagUrl = "flags/tk.svg",
                             IsoCode = "TK",
                             Name = "Tokelau"
                         },
                         new
                         {
-                            Id = "08355d0c-b051-44b3-881e-b9ad5a830889",
+                            Id = "0bee38c1-0dd8-4c92-8648-ac7784f6e70b",
                             FlagUrl = "flags/to.svg",
                             IsoCode = "TO",
                             Name = "Tonga"
                         },
                         new
                         {
-                            Id = "1449c9e2-76bc-4a64-9a19-c2028d927c50",
+                            Id = "406f1188-d836-45cb-b1fe-5e79409c48d2",
                             FlagUrl = "flags/tt.svg",
                             IsoCode = "TT",
                             Name = "Trinidad and Tobago"
                         },
                         new
                         {
-                            Id = "30de7568-1e6b-4f31-8caa-334a9c637583",
+                            Id = "8841ceed-d281-4bfa-a8a6-ec74020f2e3f",
                             FlagUrl = "flags/tn.svg",
                             IsoCode = "TN",
                             Name = "Tunisia"
                         },
                         new
                         {
-                            Id = "86e96ae6-8d42-450a-a70c-e42efeeaa03d",
+                            Id = "794a920f-1a16-4907-8aa8-e5ebb3292f60",
                             FlagUrl = "flags/tm.svg",
                             IsoCode = "TM",
                             Name = "Turkmenistan"
                         },
                         new
                         {
-                            Id = "7c577163-95ad-4c67-b0e2-db6861fa31f7",
+                            Id = "21fe3464-3333-4bff-96c8-e4f7954a8a57",
                             FlagUrl = "flags/tc.svg",
                             IsoCode = "TC",
                             Name = "Turks and Caicos Islands"
                         },
                         new
                         {
-                            Id = "5c65e623-a6c3-48e2-8a7c-9b1d32417f73",
+                            Id = "55ebeb3d-f6a5-4392-81bb-b2056c3d11bc",
                             FlagUrl = "flags/tv.svg",
                             IsoCode = "TV",
                             Name = "Tuvalu"
                         },
                         new
                         {
-                            Id = "01811d98-022f-44b5-b3db-e8a41f7f6154",
+                            Id = "9b5d348f-2330-40f4-b246-3887c64d140f",
                             FlagUrl = "flags/ug.svg",
                             IsoCode = "UG",
                             Name = "Uganda"
                         },
                         new
                         {
-                            Id = "cc07b7ad-4484-46cc-a996-a7e4169d72ec",
+                            Id = "a9815df9-8b9d-4f70-b5d2-ebce309f5ad6",
                             FlagUrl = "flags/ae.svg",
                             IsoCode = "AE",
                             Name = "United Arab Emirates"
                         },
                         new
                         {
-                            Id = "33368b53-83ef-4018-87aa-cfe9af0de8fc",
+                            Id = "51e929cd-608f-4c5c-a00d-ebbf42c3eb1e",
                             FlagUrl = "flags/gb.svg",
                             IsoCode = "GB",
                             Name = "United Kingdom"
                         },
                         new
                         {
-                            Id = "ffc91892-4a79-44c8-8c15-2704f2750c64",
+                            Id = "055a266b-cc05-4e69-bfe5-c20ae2084759",
                             FlagUrl = "flags/um.svg",
                             IsoCode = "UM",
                             Name = "United States Minor Outlying Islands"
                         },
                         new
                         {
-                            Id = "079db9e8-aae3-4907-9ba7-969bd14437d4",
+                            Id = "b23c1bb3-f488-4e85-ae8d-45c9605ba81f",
                             FlagUrl = "flags/uy.svg",
                             IsoCode = "UY",
                             Name = "Uruguay"
                         },
                         new
                         {
-                            Id = "cd5cbdc7-a21a-4ddc-8678-01945b9024e9",
+                            Id = "98c7b687-9e6e-4ebc-8c31-e7bc5fd54145",
                             FlagUrl = "flags/uz.svg",
                             IsoCode = "UZ",
                             Name = "Uzbekistan"
                         },
                         new
                         {
-                            Id = "7c1e911c-0a93-4050-9563-7d32f454839b",
+                            Id = "a253d6b9-8ac9-4b97-8577-ffbf2177a676",
                             FlagUrl = "flags/vu.svg",
                             IsoCode = "VU",
                             Name = "Vanuatu"
                         },
                         new
                         {
-                            Id = "f51554c3-a228-4cef-84e2-259cd70dd7a3",
+                            Id = "69d21aa2-619b-4f3d-8a6c-ef2c70fddccf",
                             FlagUrl = "flags/va.svg",
                             IsoCode = "VA",
                             Name = "Vatican City"
                         },
                         new
                         {
-                            Id = "76de19fd-7bf1-4cc1-b4dc-7fd8d8bd1669",
+                            Id = "a5bcdf03-8a49-477e-8783-e6b5bf385ad8",
                             FlagUrl = "flags/ve.svg",
                             IsoCode = "VE",
                             Name = "Venezuela"
                         },
                         new
                         {
-                            Id = "d68ff333-15e7-4cb5-b12f-b2e1a5f9353d",
+                            Id = "27f239e4-8eaf-44ac-9fdb-ed5df43fcbd0",
                             FlagUrl = "flags/vn.svg",
                             IsoCode = "VN",
                             Name = "Vietnam"
                         },
                         new
                         {
-                            Id = "34b90eef-ef64-4ff1-89db-8483f0a69b78",
+                            Id = "130975fa-8716-44fe-b7b8-6c5a4618bf07",
                             FlagUrl = "flags/vg.svg",
                             IsoCode = "VG",
                             Name = "Virgin Islands (British)"
                         },
                         new
                         {
-                            Id = "87bdb944-e339-48b7-8eb7-0e59935d1e6a",
+                            Id = "9c7faa92-1c74-41ae-b06e-73612127a12e",
                             FlagUrl = "flags/vi.svg",
                             IsoCode = "VI",
                             Name = "Virgin Islands (U.S.)"
                         },
                         new
                         {
-                            Id = "84b27933-38d9-4fb6-8080-47c501fc80a9",
+                            Id = "9cdf7a91-3d58-427d-a83a-5277fc7d2857",
                             FlagUrl = "flags/wf.svg",
                             IsoCode = "WF",
                             Name = "Wallis and Futuna"
                         },
                         new
                         {
-                            Id = "5fb5c157-3f9e-4f7a-9baf-33cd22a0aa3a",
+                            Id = "4dbcf739-f21b-4e7c-a329-4d7e7d158f38",
                             FlagUrl = "flags/eh.svg",
                             IsoCode = "EH",
                             Name = "Western Sahara"
                         },
                         new
                         {
-                            Id = "07393d52-63a2-43a0-a781-a01db8989f13",
+                            Id = "4b8ebeee-3707-4512-9950-cbaf1c8f7964",
                             FlagUrl = "flags/ye.svg",
                             IsoCode = "YE",
                             Name = "Yemen"
                         },
                         new
                         {
-                            Id = "d6b66ac9-242e-41ee-86f1-29b69f5fb8fb",
+                            Id = "f092f589-513e-491b-b43d-10790de3b6b6",
                             FlagUrl = "flags/zm.svg",
                             IsoCode = "ZM",
                             Name = "Zambia"
                         },
                         new
                         {
-                            Id = "5f59d3e5-ad4f-4050-b5dc-b85b34607197",
+                            Id = "34576daf-9d58-41ef-b145-b86c6ec47464",
                             FlagUrl = "flags/zw.svg",
                             IsoCode = "ZW",
                             Name = "Zimbabwe"
