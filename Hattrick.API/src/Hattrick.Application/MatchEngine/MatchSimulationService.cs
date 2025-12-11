@@ -21,7 +21,7 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
                 }
             }
             
-            await Task.Delay(300); // .3 seconde per minuut
+            await Task.Delay(100); // .3 seconde per minuut
         }
     }
 
