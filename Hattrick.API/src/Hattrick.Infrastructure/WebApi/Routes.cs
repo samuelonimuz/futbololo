@@ -1,4 +1,5 @@
 ﻿using System.Net.Mime;
+using Hattrick.Application.Authentication;
 using Hattrick.Infrastructure.WebApi.Controllers;
 using Hattrick.Infrastructure.WebApi.Shared.Validators;
 using Microsoft.AspNetCore.Builder;
@@ -6,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
 
+namespace Hattrick.Infrastructure.WebApi;
 public static class Routes
 {
 
@@ -61,7 +63,12 @@ public static class Routes
                         .WithName("StartMatch")
                         .WithDescription("Starts a new match simulation between two lineups")
                         .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
-                        .AddEndpointFilter<BodyValidatorFilter<StartMatchBody>>()
+                        .AddEndpointFilter<BodyValidatorFilter<StartMatchBody>>();
+                        
+        authGroup.MapPost("/refresh-token", RequestNewRefreshTokenController.Invoke)
+                        .WithName("RefreshToken")
+                        .WithDescription("Uses refreshToken to get a new JWT token")
+                        .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .WithOpenApi();
     }
 }

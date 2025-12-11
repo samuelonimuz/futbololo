@@ -1,7 +1,7 @@
 ﻿using System;
 using Hattrick.Domain.Authentication;
-using Hattrick.Application.Security;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 
 namespace Hattrick.Application.Services;
 

@@ -2,7 +2,7 @@
 using System;
 using System.Security.Claims;
 using Microsoft.Extensions.Configuration;
-using Hattrick.Application.Security;
+using Hattrick.Application.Contracts;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using Hattrick.Domain.Authentication;

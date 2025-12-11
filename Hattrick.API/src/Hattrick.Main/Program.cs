@@ -7,6 +7,7 @@ using Hattrick.Infrastructure.WebApi.Hubs;
 using Hattrick.Main.Modules;
 using Hattrick.Main.Modules.Persistence;
 using Hattrick.Main.CustomExceptionHandler;
+using Hattrick.Main.Modules.WebApi;
 
 var builder = WebApplication.CreateBuilder(args);
 

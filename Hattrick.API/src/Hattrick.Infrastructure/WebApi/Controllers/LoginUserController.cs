@@ -1,20 +1,19 @@
 ﻿using System;
 using Hattrick.Application.Authentication;
-using Hattrick.Application.Authentication.Contracts;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Application.Shared;
-using Domaincrafters.Application;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
-using static Microsoft.AspNetCore.Http.Results;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
 public sealed record LoginUserBody
 {
-	public required string Email { get; init; }
-	public required string Password { get; init; }
+	[Required] public required string Email { get; init; }
+	[Required] public required string Password { get; init; }
 }
 
 

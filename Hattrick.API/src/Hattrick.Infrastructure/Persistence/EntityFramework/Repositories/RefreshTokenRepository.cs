@@ -3,7 +3,7 @@ using Hattrick.Domain.Authentication;
 using Microsoft.EntityFrameworkCore;
 using System;
 
-namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;
 public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRepository
 {
    public async Task<RefreshToken?> GetByTokenAsync(string token, CancellationToken ct)
@@ -50,5 +50,12 @@ public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRep
             throw new InvalidOperationException($"RefreshToken with ID {entity.Id} already exists.");
         }
         context.RefreshTokens.Add(entity);
+    }
+
+    public Task Update(RefreshToken entity)
+    {
+        context.RefreshTokens.Update(entity);
+    
+        return Task.CompletedTask;
     }
 }
