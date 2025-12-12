@@ -1,0 +1,77 @@
+﻿using Hattrick.Domain.Club;
+using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
+
+public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
+{
+    public void Configure(EntityTypeBuilder<Player> builder)
+    {
+        builder.ToTable("Players");
+
+        builder.HasKey(p => p.Id);
+
+        builder.Property(p => p.Id)
+            .HasConversion(
+                id => id.Value,
+                value => new PlayerId(value))
+            .ValueGeneratedNever();
+
+        builder.Property(p => p.FullName).IsRequired().HasMaxLength(120);
+        builder.Property(p => p.FaceUrl).IsRequired().HasMaxLength(200);
+        builder.Property(p => p.DateOfBirth).IsRequired();
+
+        builder.Property(p => p.TrainingLevel).IsRequired();
+
+        // ✅ NationalityId FK
+        builder.Property(p => p.NationalityId)
+            .HasConversion(
+                id => id.Value,
+                value => new CountryId(value))
+            .IsRequired();
+
+        // ✅ ClubId FK
+        builder.Property(p => p.CurrentClubId)
+            .HasConversion(
+                id => id.Value,
+                value => new ClubId(value))
+            .IsRequired();
+
+        builder.Property(p => p.HeightCm);
+        builder.Property(p => p.WeightKg);
+
+        builder.Property(p => p.PreferredFoot)
+            .HasConversion(
+                v => v.ToString(),
+                v => Enum.Parse<PreferredFoot>(v));
+
+        builder.Property(p => p.NaturalPosition)
+            .HasConversion(
+                v => v.ToString(),
+                v => Enum.Parse<PlayerPosition>(v));
+
+        builder.Property(p => p.SecondaryPosition)
+            .HasConversion<string?>()
+            .IsRequired(false);
+        
+        builder.Property(p => p.OverallRating).IsRequired();
+        builder.Property(p => p.ContractDurationSeasons).IsRequired();
+        builder.Property(p => p.ContractStart).IsRequired();
+        builder.Property(p => p.ContractEnd).IsRequired();
+        builder.Property(p => p.IsOnTransferList).IsRequired();
+        builder.Property(p => p.MarketValue).HasColumnType("numeric(18,2)").IsRequired();
+        builder.Property(p => p.ShirtNumber).IsRequired();
+        builder.Property(p => p.Titles).IsRequired();
+
+        // ✅ For NOW (as you said): ignore Stats/Status/SeasonStats so EF won’t try to create tables
+        builder.Ignore(p => p.Stats);
+        builder.Ignore(p => p.Status);
+        builder.Ignore(p => p.SeasonStats);
+
+        // ✅ Do NOT map navigation Player.Nationality for now (avoid your warning)
+        builder.Ignore(p => p.Nationality);
+    }
+}

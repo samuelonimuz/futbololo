@@ -29,10 +29,11 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
         builder.Property(c => c.ShieldUrl)
             .IsRequired()
             .HasMaxLength(200);
-
-        builder.Property(c => c.Catergory) // typo in domain, must match property name
+        
+        builder.Property(c => c.PlayerCount)
             .IsRequired()
-            .HasMaxLength(50);
+            .HasDefaultValue(0);
+        
 
         builder.Property(c => c.tShirtColor)
             .IsRequired()
@@ -44,21 +45,12 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
 
         builder.Property(c => c.IsBackgroundClub)
             .IsRequired();
-
-        builder.Property(c => c.TrainingSessionsLeft)
-            .IsRequired();
+        
 
         // Enum: Tier
         builder.Property(c => c.Tier)
             .IsRequired()
             .HasConversion<int>();
-
-        // ManagerId: optional for now (club unassigned until user picks it)
-        builder.Property(c => c.ManagerId)
-            .HasConversion(
-                id => id.Value,
-                value => new ManagerId(value))
-            .IsRequired(false); // allow "no manager yet"
 
         // CountryId FK
         builder.Property(c => c.CountryId)
@@ -85,18 +77,5 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
             .HasForeignKey(c => c.CountryId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // ⚠ Manager relationship:
-        // For now we don't configure FK to Manager,
-        // because clubs start "unassigned".
-        // Later you can add:
-        // builder.HasOne<Manager>()
-        //     .WithMany()
-        //     .HasForeignKey(c => c.ManagerId)
-        //     .OnDelete(DeleteBehavior.SetNull);
-        //
-        // as long as ManagerId column is nullable.
-        
-        // Players: the navigation List<Player> is best configured
-        // from the PlayerConfiguration (Player has ClubId).
     }
 }
