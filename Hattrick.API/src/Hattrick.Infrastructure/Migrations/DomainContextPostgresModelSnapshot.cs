@@ -96,11 +96,6 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
-                    b.Property<string>("Catergory")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
                     b.Property<string>("CountryId")
                         .IsRequired()
                         .HasColumnType("text");
@@ -112,13 +107,15 @@ namespace Hattrick.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("ManagerId")
-                        .HasColumnType("text");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<int>("PlayerCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
 
                     b.Property<string>("ShieldUrl")
                         .IsRequired()
@@ -133,9 +130,6 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<int>("Tier")
                         .HasColumnType("integer");
 
-                    b.Property<int>("TrainingSessionsLeft")
-                        .HasColumnType("integer");
-
                     b.Property<string>("tShirtColor")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -148,6 +142,81 @@ namespace Hattrick.Infrastructure.Migrations
                     b.HasIndex("LeagueId");
 
                     b.ToTable("Clubs", (string)null);
+                });
+
+            modelBuilder.Entity("Hattrick.Domain.Players.Player", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ContractDurationSeasons")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("ContractEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("ContractStart")
+                        .HasColumnType("date");
+
+                    b.Property<string>("CurrentClubId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("FaceUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<int?>("HeightCm")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsOnTransferList")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("MarketValue")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<string>("NationalityId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NaturalPosition")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("OverallRating")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PreferredFoot")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SecondaryPosition")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ShirtNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Titles")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TrainingLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("WeightKg")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Players", (string)null);
                 });
 
             modelBuilder.Entity("Hattrick.Domain.World.Country", b =>

@@ -19,8 +19,10 @@ public class PlayerStats : Entity<PlayerStatsId>
     public int Stamina { get; private set; }
     public int Goalkeeping { get; private set; }
     public int Mental { get; private set; }
+    
+    
 
-    private PlayerStats(PlayerStatsId id) : base(id) { }
+    public PlayerStats(PlayerStatsId id) : base(id) { }
 
     public PlayerStats(
         PlayerStatsId id,

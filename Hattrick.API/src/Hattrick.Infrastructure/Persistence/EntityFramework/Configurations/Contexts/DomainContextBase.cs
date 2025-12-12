@@ -15,6 +15,7 @@ public class DomainContextBase: DbContext
     public DbSet<Country> Countries { get; set; }
     public DbSet<League> Leagues { get; set; }
     public DbSet<Club> Clubs { get; set; }
+    public DbSet<Player> Players { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -24,9 +25,10 @@ public class DomainContextBase: DbContext
         modelBuilder.Ignore<CountryId>();
         modelBuilder.Ignore<LeagueId>();
         modelBuilder.Ignore<ManagerId>();
+        modelBuilder.Ignore<PlayerId>();
 
         // Ignore Player entity mapping as it's handled elsewhere
-        modelBuilder.Ignore<Player>();
+        // modelBuilder.Ignore<Player>();
         
         
         modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -35,6 +37,7 @@ public class DomainContextBase: DbContext
         modelBuilder.ApplyConfiguration(new CountryConfiguration());
         modelBuilder.ApplyConfiguration(new LeagueConfiguration());
         modelBuilder.ApplyConfiguration(new ClubConfiguration());
+        modelBuilder.ApplyConfiguration(new PlayerConfiguration());
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
         base.OnModelCreating(modelBuilder);
 

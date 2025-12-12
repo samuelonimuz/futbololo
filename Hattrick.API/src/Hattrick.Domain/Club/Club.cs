@@ -24,70 +24,61 @@ public class Club : Entity<ClubId>
 {
     public string Name { get; private set; }
     public string ShieldUrl { get; private set; }
-    public ManagerId ManagerId { get; private set; }
     public CountryId CountryId { get; private set; }
     public LeagueId LeagueId { get; private set; }
     public Tier Tier { get; private set; }
-    public string Catergory { get; private set; }
     public string tShirtColor { get; private set; }
-    public List<Player> Players { get; private set; } = new ();
+    public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
-    public int TrainingSessionsLeft { get; private set; }
 
     public Club(ClubId id,
                 string name,
                 string shieldUrl,
-                ManagerId managerId,
                 CountryId countryId,
                 LeagueId leagueId,
                 Tier tier,
-                string catergory,
                 string tShirtColor,
                 string stadiumName,
-                bool isBackgroundClub,
-                int trainingSessionsLeft)
+                bool isBackgroundClub)
                 : base(id)
     {
         Name = name;
         ShieldUrl = shieldUrl;
-        ManagerId = managerId;
         CountryId = countryId;
         LeagueId = leagueId;
         Tier = tier;
-        Catergory = catergory;
         this.tShirtColor = tShirtColor;
         StadiumName = stadiumName;
         IsBackgroundClub = isBackgroundClub;
-        TrainingSessionsLeft = trainingSessionsLeft;
     }
 
     public static Club Create(string name,
                               string shieldUrl,
-                              ManagerId managerId,
                               CountryId countryId,
                               LeagueId leagueId,
                               Tier tier,
-                              string catergory,
                               string tShirtColor,
                               string stadiumName,
-                              bool isBackgroundClub,
-                              int trainingSessionsLeft)
+                              bool isBackgroundClub)
     {
         Club newClub = new Club(ClubId.create(),
                                     name,
                                     shieldUrl,
-                                    managerId,
                                     countryId,
                                     leagueId,
                                     tier,
-                                    catergory,
                                     tShirtColor,
                                     stadiumName,
-                                    isBackgroundClub,
-                                    trainingSessionsLeft);
+                                    isBackgroundClub);
+        
         newClub.ValidateState();
         return newClub;
+    }
+    
+    public void SetPlayerCount(int count)
+    {
+        PlayerCount = count;
     }
 
 
@@ -99,12 +90,8 @@ public class Club : Entity<ClubId>
             throw new ArgumentException("Shield URL cannot be empty.", nameof(ShieldUrl));
         if (string.IsNullOrWhiteSpace(StadiumName))
             throw new ArgumentException("Stadium name cannot be empty.", nameof(StadiumName));
-        if (TrainingSessionsLeft < 0)
-            throw new ArgumentOutOfRangeException(nameof(TrainingSessionsLeft), "Training sessions left cannot be negative.");
         if (string.IsNullOrWhiteSpace(tShirtColor))
             throw new ArgumentException("T-Shirt color cannot be empty.", nameof(tShirtColor));
-        if (string.IsNullOrWhiteSpace(Catergory))
-            throw new ArgumentException("Category cannot be empty.", nameof(Catergory));
         if (CountryId == null)
             throw new ArgumentNullException(nameof(CountryId), "CountryId cannot be null.");
         if (LeagueId == null)
