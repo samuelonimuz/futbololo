@@ -14,7 +14,7 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
     {
         var events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway, lineupA, lineupB);
         
-        for (int i = 1; i < _matchEngine.GetConfig().DurationMinutes; i++)
+        for (int i = 0; i < _matchEngine.GetConfig().DurationMinutes; i++)
         {
             foreach (MatchEvent ev in events)
             {
