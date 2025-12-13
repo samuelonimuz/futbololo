@@ -12,7 +12,7 @@ public sealed class LineupPlayerId(string? id = "") : UuidEntityId(id)
 public class LineupPlayer : Entity<LineupPlayerId>
 {
     public LineupId LineupId { get; private set; }
-    public PlayerId PlayerId { get; private set; }
+    public string PlayerName { get; private set; }
 
     /// Position key "GK", "RB", "CB-L", "ST-C"
     public string PositionOnPitch { get; private set; }
@@ -25,13 +25,13 @@ public class LineupPlayer : Entity<LineupPlayerId>
     public LineupPlayer(
         LineupPlayerId id,
         LineupId lineupId,
-        PlayerId playerId,
+        string playerName,
         string positionOnPitch,
         bool isStarter,
         int shirtNumber) : base(id)
     {
         LineupId = lineupId;
-        PlayerId = playerId;
+        PlayerName = playerName;
         PositionOnPitch = positionOnPitch;
         IsStarter = isStarter;
         ShirtNumber = shirtNumber;
@@ -39,22 +39,22 @@ public class LineupPlayer : Entity<LineupPlayerId>
 
     public static LineupPlayer Create(
         LineupId lineupId,
-        PlayerId playerId,
+        string playerName,
         string positionOnPitch,
         bool isStarter,
         int shirtNumber)
         => new LineupPlayer(
             LineupPlayerId.Create(),
             lineupId,
-            playerId,
+            playerName,
             positionOnPitch,
             isStarter,
             shirtNumber);
 
     public override void ValidateState()
     {
-        if (PlayerId is null)
-            throw new ArgumentNullException(nameof(PlayerId), "PlayerId is required.");
+        if (PlayerName is null or "")
+            throw new ArgumentNullException(nameof(PlayerId), "Player name is required.");
         if (string.IsNullOrWhiteSpace(PositionOnPitch))
             throw new ArgumentException("PositionOnPitch required.", nameof(PositionOnPitch));
         if (ShirtNumber is < 1 or > 99)

@@ -133,7 +133,7 @@ public class Lineup : Entity<LineupId>
             throw new ArgumentException("All players in StartingLineup must have IsStarter=true.", nameof(StartingLineup));
 
         var allPlayers = _startingLineup.Concat(_substitutes).ToList();
-        if (allPlayers.GroupBy(p => p.PlayerId).Any(g => g.Count() > 1))
+        if (allPlayers.GroupBy(p => p.PlayerName).Any(g => g.Count() > 1))
             throw new ArgumentException("A player cannot appear twice in a lineup.", nameof(StartingLineup));
 
         if (!allPlayers.Any(p => p.PositionOnPitch.StartsWith("GK", StringComparison.OrdinalIgnoreCase)))

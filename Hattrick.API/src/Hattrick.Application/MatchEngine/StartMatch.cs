@@ -89,7 +89,7 @@ public class StartMatch(
             
             lineupPlayers.Add(LineupPlayer.Create(
                 LineupId.create(), // Dummy, wordt later overschreven
-                player.Id,
+                player.FullName,
                 position,
                 isStarter: true,
                 player.ShirtNumber));
