@@ -219,6 +219,47 @@ namespace Hattrick.Infrastructure.Migrations
                     b.ToTable("Players", (string)null);
                 });
 
+            modelBuilder.Entity("Hattrick.Domain.Players.PlayerStats", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Attacking")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Defending")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Dribbling")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Goalkeeping")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Mental")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Pace")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Passing")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Stamina")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerStats", (string)null);
+                });
+
             modelBuilder.Entity("Hattrick.Domain.World.Country", b =>
                 {
                     b.Property<string>("Id")
