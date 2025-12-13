@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+﻿using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using System;
-using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.Extensions.Configuration;
+
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 
 public class DomainContextPostgres : DomainContextBase
 {

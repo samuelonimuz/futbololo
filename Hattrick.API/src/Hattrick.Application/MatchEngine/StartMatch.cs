@@ -26,7 +26,7 @@ public class StartMatch(
             
             foreach (var player in playersA)
             {
-                Console.WriteLine($"Player A name: {player.Name}");
+                Console.WriteLine($"Player A name: {player.FullName}");
             }
             
             // MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(Match.Create().Id, input.TeamA, input.TeamB, input.RealTime);

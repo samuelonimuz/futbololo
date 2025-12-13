@@ -20,7 +20,7 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
                 value => new PlayerId(value))
             .IsRequired();
 
-        builder.Property(p => p.Name)
+        builder.Property(p => p.FullName)
             .IsRequired()
             .HasMaxLength(200);
 

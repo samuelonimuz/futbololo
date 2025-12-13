@@ -13,7 +13,7 @@ public class QueryContextPostgres(IConfiguration configuration): QueryContextBas
 
     private string BuildConnectionString()
     {
-        string connectionString = configuration.GetConnectionString("Database:ConnectionStrings:DefaultConnection")!;
+        string connectionString = configuration.GetValue<string>("ConnectionStrings:Database:ConnectionString")!;
 
         return connectionString;
     }
