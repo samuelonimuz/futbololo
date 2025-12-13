@@ -1,4 +1,5 @@
 ﻿using Hattrick.Application.MatchEngine.Contracts;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.MatchEngine;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Matches.MatchEvents;
@@ -9,9 +10,9 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
 {
     private readonly Domain.MatchEngine.MatchEngine _matchEngine = new(new MatchSimulationConfig());
 
-    private async Task SimulateRealTimeMatchAsync(Match match, Lineup lineupA, Lineup lineupB)
+    private async Task SimulateRealTimeMatchAsync(MatchId matchId, Club clubHome, Club clubAway, Lineup lineupA, Lineup lineupB)
     {
-        var events = _matchEngine.SimulateMatch(match, lineupA, lineupB);
+        var events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway, lineupA, lineupB);
         
         for (int i = 1; i < _matchEngine.GetConfig().DurationMinutes; i++)
         {
@@ -27,19 +28,19 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
         }
     }
 
-    public async Task<MatchResultResponse> SimulateMatchAsync(Match match, Lineup lineupA, Lineup lineupB, bool realTime = true)
+    public async Task<MatchResultResponse> SimulateMatchAsync(MatchId matchId, Club clubHome, Club clubAway, Lineup lineupA, Lineup lineupB, bool realTime = true)
     {
         MatchResultResponse result = new MatchResultResponse();
         
         if (realTime)
         {
             // Real-time simulatie met live events
-            await SimulateRealTimeMatchAsync(match, lineupA, lineupB);
+            await SimulateRealTimeMatchAsync(matchId, clubHome, clubAway, lineupA, lineupB);
         }
         else
         {
             // Instant simulatie (voor testen/backend)
-            List<MatchEvent> events = _matchEngine.SimulateMatch(match, lineupA, lineupB);
+            List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway, lineupA, lineupB);
             // await _eventPublisher.PublishMatchEventsAsync(events);
             result.Events = events;
         }

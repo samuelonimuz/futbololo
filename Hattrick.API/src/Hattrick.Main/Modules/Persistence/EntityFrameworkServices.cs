@@ -1,7 +1,10 @@
 ﻿using System;
 using Domaincrafters.Application;
+using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
-using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,10 +19,19 @@ public static class EntityFrameworkServices
     {
         services
             .AddDatabaseContext(configuration)
+            .AddQueries()
             .AddRepositories()
             .AddScoped<IUnitOfWork, EntityFrameworkUoW>();
 
         return services;
+    }
+    
+    private static IServiceCollection AddQueries(
+        this IServiceCollection services
+    )
+    {
+        return services
+            .AddScoped<IFindPlayersByClubIdQuery, FindPlayersByClubIdQuery>();
     }
 
     private static IServiceCollection AddDatabaseContext(
@@ -35,13 +47,13 @@ public static class EntityFrameworkServices
 
         services.AddDbContext<DomainContextPostgres>(options =>
             options.UseNpgsql(connectionString));
-        services.AddDbContext<QuerycontextPostgres>(options =>
+        services.AddDbContext<QueryContextPostgres>(options =>
             options.UseNpgsql(connectionString));
-
+        
         services.AddScoped<DomainContextBase>(sp =>
             sp.GetRequiredService<DomainContextPostgres>());
         services.AddScoped<QueryContextBase>(sp =>
-            sp.GetRequiredService<QuerycontextPostgres>());
+            sp.GetRequiredService<QueryContextPostgres>());
 
         return services;
     }

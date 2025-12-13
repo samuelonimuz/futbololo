@@ -2,6 +2,7 @@ using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.MatchEngine;
 using Hattrick.Infrastructure.InfrastructureModule;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 using Hattrick.Infrastructure.Security;
 using Hattrick.Infrastructure.WebApi.Hubs;

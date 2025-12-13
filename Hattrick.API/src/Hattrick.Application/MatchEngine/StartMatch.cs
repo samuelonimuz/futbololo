@@ -1,13 +1,18 @@
 ﻿using Domaincrafters.Application;
+using Hattrick.Application.Contracts.Data;
+using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
+using Hattrick.Domain.Players;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
 
-public record StartMatchInput(Lineup TeamA, Lineup TeamB, bool RealTime = true);
+public record StartMatchInput(string ClubIdA, string ClubIdB, bool RealTime);
 
 public class StartMatch(
+    IFindPlayersByClubIdQuery query,
     IMatchSimulationService _matchEngine,
     ILogger<StartMatch> _logger
     ): IUseCase<StartMatchInput, Task<MatchResultResponse>>
@@ -16,10 +21,17 @@ public class StartMatch(
     {
         Console.WriteLine("[DEBUG] StartMatch use case executed");
         try
-        {
-            MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(Match.Create(), input.TeamA, input.TeamB, input.RealTime);
+        { 
+            IReadOnlyList<PlayerData> playersA = await query.Fetch(input.ClubIdA);
+            
+            foreach (var player in playersA)
+            {
+                Console.WriteLine($"Player A name: {player.Name}");
+            }
+            
+            // MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(Match.Create().Id, input.TeamA, input.TeamB, input.RealTime);
             _logger.LogInformation("Match simulated successfully between Team A and Team B");
-            return resultEvents;
+            return new();
         }
         catch (Exception e)
         {

@@ -10,8 +10,8 @@ namespace Hattrick.Infrastructure.WebApi.Controllers;
 
 public sealed record StartMatchBody // TODO: fix alleen match id hier en zoek zo alles voor game engine
 {
-    [Required] public required Lineup LineupA { get; init; }
-    [Required] public required Lineup LineupB { get; init; }
+    [Required] public required string ClubIdA { get; init; }
+    [Required] public required string ClubIdB { get; init; }
 }
 
 public class StartMatchController
@@ -21,9 +21,8 @@ public class StartMatchController
         [FromServices] IUseCase<StartMatchInput, Task<MatchResultResponse>> startMatch,
         [FromQuery] bool live = true)
     {
-        Console.WriteLine($"[DEBUG] body: {body}");
         Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
-        StartMatchInput input = new StartMatchInput(body.LineupA, body.LineupB, live);
+        StartMatchInput input = new StartMatchInput(body.ClubIdA, body.ClubIdA, live);
 
         MatchResultResponse matchReport = await startMatch.Execute(input);
 

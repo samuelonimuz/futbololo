@@ -1,6 +1,8 @@
-﻿namespace Hattrick.Domain.Clubs;
+﻿using Aornis;
+using Domaincrafters.Domain;
 
-public class IClubRepository
+namespace Hattrick.Domain.Clubs;
+
+public interface IClubRepository : IRepository<Club, ClubId>
 {
-    
 }

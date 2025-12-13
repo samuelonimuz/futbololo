@@ -1,11 +1,11 @@
 ﻿using Hattrick.Domain.Authentication;
-using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
-using Hattrick.Domain.World;
-using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
-using Microsoft.EntityFrameworkCore;
-using System;
-using Hattrick.Domain.Club;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
 public class DomainContextBase: DbContext
 {

@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Club;
+﻿using Hattrick.Application.Contracts.Data;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,12 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
     public void Configure(EntityTypeBuilder<Player> builder)
     {
         builder.ToTable("Players");
+        
+        // relation to player data
+        builder.HasOne<PlayerData>()
+            .WithOne()
+            .HasForeignKey<PlayerData>(pd => pd.Id)
+            .HasPrincipalKey<Player>(p => p.Id);
 
         builder.HasKey(p => p.Id);
 

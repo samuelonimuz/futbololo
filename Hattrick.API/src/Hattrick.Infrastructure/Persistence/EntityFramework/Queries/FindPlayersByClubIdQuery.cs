@@ -1,6 +1,16 @@
-﻿namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
+﻿using Hattrick.Application.Contracts.Data;
+using Hattrick.Application.Contracts.Ports;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
 
-public sealed class FindPlayersByClubId
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
+
+public sealed class FindPlayersByClubIdQuery(
+    QueryContextBase context
+) : IFindPlayersByClubIdQuery
 {
-    
+    public async Task<IReadOnlyList<PlayerData>> Fetch(string clubId)
+    {
+        return await context.Players.Where(p => p.CurrentClubId.Value == clubId).ToListAsync();
+    }
 }

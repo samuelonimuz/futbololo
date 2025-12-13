@@ -1,6 +1,8 @@
-﻿namespace Hattrick.Application.Contracts.Ports;
+﻿using Hattrick.Application.Contracts.Data;
 
-public class Queries
+namespace Hattrick.Application.Contracts.Ports;
+
+public interface IFindPlayersByClubIdQuery
 {
-    
+    Task<IReadOnlyList<PlayerData>> Fetch(string clubId);
 }

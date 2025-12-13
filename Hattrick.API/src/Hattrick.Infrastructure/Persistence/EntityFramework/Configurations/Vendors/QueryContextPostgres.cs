@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using System;
 
-public class QuerycontextPostgres(IConfiguration configuration): QueryContextBase
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
+
+public class QueryContextPostgres(IConfiguration configuration): QueryContextBase
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

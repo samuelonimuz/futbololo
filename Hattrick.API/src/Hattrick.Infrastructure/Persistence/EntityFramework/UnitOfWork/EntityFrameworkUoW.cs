@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Domaincrafters.Application;
 using System;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
 public class EntityFrameworkUoW(
     DomainContextBase domainContext,

@@ -1,9 +1,7 @@
 using Domaincrafters.Domain;
-using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
-using Hattrick.Domain.Authentication;
 
-namespace Hattrick.Domain.Club;
+namespace Hattrick.Domain.Clubs;
 
 public sealed class ClubId(string? id = "") : UuidEntityId(id)
 {

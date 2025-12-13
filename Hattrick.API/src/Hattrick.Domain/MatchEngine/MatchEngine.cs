@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Matches;
+﻿using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.Matches.MatchEvents;
 
 namespace Hattrick.Domain.MatchEngine;
@@ -16,13 +17,13 @@ public class MatchEngine
     
     public MatchSimulationConfig GetConfig() => _config;
     
-    public List<MatchEvent> SimulateMatch(Match match, Lineup teamA, Lineup teamB)
+    public List<MatchEvent> SimulateMatch(MatchId matchId, Club clubHome, Club clubAway, Lineup lineupA, Lineup lineupB)
     {
-        Console.WriteLine("[DEBUG] Simulating match between two teams");
+        Console.WriteLine($"[DEBUG] Simulating match between {clubHome.Name} and {clubAway.Name}");
         var events = new List<MatchEvent>();
 
-        double strengthA = CalculateTeamStrength(teamA);
-        double strengthB = CalculateTeamStrength(teamB);
+        double strengthA = CalculateTeamStrength(lineupA);
+        double strengthB = CalculateTeamStrength(lineupB);
 
         double possessionA = strengthA / (strengthA + strengthB);
 
@@ -31,14 +32,14 @@ public class MatchEngine
 
         for (int minute = 0; minute <= _config.DurationMinutes; minute++)
         {
-            events.Add(MinuteEvent.Create(match.Id, minute));
+            events.Add(MinuteEvent.Create(matchId, minute));
             
             // kans op attack
             if (Random.Shared.NextDouble() > _config.AttackChancePerMinute)
                 continue;
 
             bool teamAHasBall = Random.Shared.NextDouble() < possessionA;
-            var attackingTeam = teamAHasBall ? teamA : teamB;
+            var attackingTeam = teamAHasBall ? lineupA : lineupB;
             double attackingStrength = teamAHasBall ? strengthA : strengthB;
 
             // goal kans bepalen
@@ -67,7 +68,7 @@ public class MatchEngine
             
             events.Add(
                 GoalEvent.Create(
-                    match.Id, 
+                    matchId, 
                     minute, 
                     scorer.PlayerId.ToString(), 
                     teamAHasBall ? "TeamLeft" : "TeamRight")
@@ -99,39 +100,3 @@ public class MatchEngine
         return Math.Clamp(baseChance, cfg.MinGoalChance, cfg.MaxGoalChance);
     }
 }
-
-// TODO: delete these temp classes when real ones are implemented
-#region Temp Classes
-
-// public class Lineup
-// {
-//     public List<LineupPlayer> Players { get; set; } = new();
-// }
-//
-// public record LineupPlayer
-// {
-//     public string Id { get; set; } = string.Empty;
-//     public string LineupId { get; set; } = string.Empty;
-//     public string PlayerId { get; set; } = string.Empty;
-//     public double Rating { get; set; }
-// }
-//
-// public record Player
-// {
-//     public string Id { get; set; } = string.Empty;
-//     public string Name { get; set; } = string.Empty;
-//     public double Attack { get; set; }
-//     public double Defense { get; set; }
-// }
-
-// public record MatchEvent
-// {
-//     public string MatchId { get; set; } = string.Empty;
-//     public int Minute { get; set; }
-//     public Player Player { get; set; } = new();
-//     public string Type { get; set; } = string.Empty;
-//     public string TeamId { get; set; } = string.Empty;
-//     public string Description { get; set; } = string.Empty;
-// }
-
-#endregion

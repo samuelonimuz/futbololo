@@ -1,6 +1,10 @@
-﻿namespace Hattrick.Domain.Players;
+﻿using Aornis;
+using Domaincrafters.Domain;
+using Hattrick.Domain.Clubs;
 
-public class IPlayerRepository
+namespace Hattrick.Domain.Players;
+
+public interface IPlayerRepository : IRepository<Player, PlayerId>
 {
     
 }

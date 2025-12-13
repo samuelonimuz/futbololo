@@ -1,8 +1,6 @@
 using System;
 using Domaincrafters.Domain;
-using Hattrick.Domain.World;
-using Hattrick.Domain.Club;
-using Hattrick.Domain.Players;
+using Hattrick.Domain.Clubs;
 namespace Hattrick.Domain.Matches;
 
 public sealed class LineupProfileId(string? id = "") : UuidEntityId(id)

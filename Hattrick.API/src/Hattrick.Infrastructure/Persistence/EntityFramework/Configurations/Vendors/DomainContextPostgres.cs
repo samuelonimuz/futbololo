@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
 public class DomainContextPostgres : DomainContextBase
 {
@@ -27,6 +28,6 @@ public class DomainContextPostgres : DomainContextBase
 
     private string BuildConnectionString()
     {
-        return _configuration.GetConnectionString("Database:ConnectionStrings:DefaultConnection")!;
+        return _configuration.GetConnectionString("ConnectionStrings:Database:ConnectionString")!;
     }
 }

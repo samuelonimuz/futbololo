@@ -1,4 +1,5 @@
 ﻿using Hattrick.Domain.World;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;

@@ -6,6 +6,7 @@ using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Application.Shared;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
+using Hattrick.Application.Contracts.Ports;
 
 namespace Hattrick.Main.Modules;
 
@@ -24,9 +25,10 @@ public static class UseCaseServices
         return services
             .AddScoped<IUseCase<StartMatchInput, Task<MatchResultResponse>>>(provider =>
         {
+            var playerQuery = provider.GetRequiredService<IFindPlayersByClubIdQuery>();
             var logger = provider.GetRequiredService<ILogger<StartMatch>>();
             var matchSimulationService = provider.GetRequiredService<IMatchSimulationService>();
-            return new StartMatch( matchSimulationService, logger);
+            return new StartMatch(playerQuery, matchSimulationService, logger);
         })
             .AskNewRefreshToken();
     }
