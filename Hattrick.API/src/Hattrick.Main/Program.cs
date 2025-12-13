@@ -2,12 +2,14 @@ using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.MatchEngine;
 using Hattrick.Infrastructure.InfrastructureModule;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 using Hattrick.Infrastructure.Security;
 using Hattrick.Infrastructure.WebApi.Hubs;
 using Hattrick.Main.Modules;
 using Hattrick.Main.Modules.Persistence;
 using Hattrick.Main.CustomExceptionHandler;
 using Hattrick.Main.Modules.WebApi;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,6 +50,15 @@ builder.Services.AddCors(options =>
 
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<DomainContextBase>();
+    await db.Database.MigrateAsync();   // schema
+    await WorldSeeder.SeedAsync(db);    // data
+}
+
+
 app.UsePersistenceModule();
 app.UseExceptionHandler();
 app.UseWebApiModule();

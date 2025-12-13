@@ -9,11 +9,10 @@ public sealed class CountryId(string? id = "") : UuidEntityId(id)
 
 public class Country : Entity<CountryId>
 {
-    public string Name { get; private set; } = default!;
-    public string IsoCode { get; private set; } = default!;  // ISO 3166-1 alpha-2 code (e.g., "ES", "EN")
-    public string FlagUrl { get; private set; } = default!;
+    public string Name { get; private set; } 
+    public string IsoCode { get; private set; } // ISO 3166-1 alpha-2 code (e.g., "ES", "EN")
+    public string FlagUrl { get; private set; }
 
-    private Country(CountryId id) : base(id) { }
 
     public Country(CountryId id, string name, string isoCode, string flagUrl) : base(id)
     {

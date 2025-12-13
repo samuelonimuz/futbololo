@@ -4,6 +4,8 @@ using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 using Microsoft.EntityFrameworkCore;
 using System;
+using Hattrick.Domain.Club;
+using Hattrick.Domain.Players;
 
 public class DomainContextBase: DbContext
 {
@@ -11,17 +13,35 @@ public class DomainContextBase: DbContext
     public DbSet<Manager> Managers { get; set; }
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<Country> Countries { get; set; }
-
+    public DbSet<League> Leagues { get; set; }
+    public DbSet<Club> Clubs { get; set; }
+    public DbSet<Player> Players { get; set; }
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        
+        // Ignore ID value objects to prevent EF from trying to map them directly
+        modelBuilder.Ignore<ClubId>();
+        modelBuilder.Ignore<CountryId>();
+        modelBuilder.Ignore<LeagueId>();
+        modelBuilder.Ignore<ManagerId>();
+        modelBuilder.Ignore<PlayerId>();
+
+        // Ignore Player entity mapping as it's handled elsewhere
+        // modelBuilder.Ignore<Player>();
+        
+        
         modelBuilder.ApplyConfiguration(new UserConfiguration());
         modelBuilder.ApplyConfiguration(new ManagerConfiguration());
         modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
         modelBuilder.ApplyConfiguration(new CountryConfiguration());
+        modelBuilder.ApplyConfiguration(new LeagueConfiguration());
+        modelBuilder.ApplyConfiguration(new ClubConfiguration());
+        modelBuilder.ApplyConfiguration(new PlayerConfiguration());
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.SeedCountries();
+
 
     }
     protected DomainContextBase(DbContextOptions options)

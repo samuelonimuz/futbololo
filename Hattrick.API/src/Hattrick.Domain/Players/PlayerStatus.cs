@@ -30,7 +30,7 @@ public class PlayerStatus : Entity<PlayerStatusId>
 
     public int SuspensionMatchesLeft { get; private set; }
 
-    private PlayerStatus(PlayerStatusId id) : base(id) { }
+    public PlayerStatus(PlayerStatusId id) : base(id) { }
 
     public PlayerStatus(
         PlayerStatusId id,

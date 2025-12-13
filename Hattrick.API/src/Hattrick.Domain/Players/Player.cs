@@ -43,8 +43,8 @@ public class Player : Entity<PlayerId>
 
     /// 1..10 progression purchased via training system :contentReference[oaicite:4]{index=4}
     public int TrainingLevel { get; private set; }
-
-    public Country Nationality { get; private set; }
+    public CountryId NationalityId { get; private set; }
+    public Country? Nationality { get; private set; }
     public int? HeightCm { get; private set; }
     public int? WeightKg { get; private set; }
     public PreferredFoot PreferredFoot { get; private set; }
@@ -68,12 +68,16 @@ public class Player : Entity<PlayerId>
     private readonly List<PlayerSeasonStats> _seasonStats = new();
     public IReadOnlyCollection<PlayerSeasonStats> SeasonStats => _seasonStats.AsReadOnly();
 
+    public Player() : base(new PlayerId("")) 
+    {
+    }
+    
     public Player(PlayerId id,
                   string fullName,
                   string faceUrl,
                   DateOnly dateOfBirth,
                   int trainingLevel,
-                  Country nationality,
+                  CountryId nationalityId,
                   int? heightCm,
                   int? weightKg,
                   PreferredFoot preferredFoot,
@@ -95,7 +99,7 @@ public class Player : Entity<PlayerId>
         FaceUrl = faceUrl;
         DateOfBirth = dateOfBirth;
         TrainingLevel = trainingLevel;
-        Nationality = nationality;
+        NationalityId = nationalityId;
         HeightCm = heightCm;
         WeightKg = weightKg;
         PreferredFoot = preferredFoot;
@@ -114,53 +118,75 @@ public class Player : Entity<PlayerId>
         Status = status;
     }
 
-    public static Player Create (string fullName,
-                                 string faceUrl,
-                                 DateOnly dateOfBirth,
-                                 Country nationality,
-                                 int? heightCm,
-                                 int? weightKg,
-                                 PreferredFoot preferredFoot,
-                                 PlayerPosition naturalPosition,
-                                 PlayerPosition? secondaryPosition,
-                                 ClubId currentClubId,
-                                 int overallRating,
-                                 int contractDurationSeasons,
-                                 DateOnly contractStart,
-                                 DateOnly contractEnd,
-                                 decimal marketValue,
-                                 int shirtNumber,
-                                 PlayerStats stats,
-                                 PlayerStatus status,
-                                 int trainingLevel = 1,
-                                 bool isOnTransferList = false,
-                                 int titles = 0
-                                 )
+    public static Player Create(
+        string fullName,
+        string faceUrl,
+        DateOnly dateOfBirth,
+        CountryId nationalityId,
+        int? heightCm,
+        int? weightKg,
+        PreferredFoot preferredFoot,
+        PlayerPosition naturalPosition,
+        PlayerPosition? secondaryPosition,
+        ClubId currentClubId,
+        int overallRating,
+        int contractDurationSeasons,
+        DateOnly contractStart,
+        DateOnly contractEnd,
+        decimal marketValue,
+        int shirtNumber,
+        int trainingLevel = 1,
+        bool isOnTransferList = false,
+        int titles = 0
+    )
     {
-        Player newPlayer = new Player(PlayerId.create(),
-                                      fullName,
-                                      faceUrl,
-                                      dateOfBirth,
-                                      trainingLevel,
-                                      nationality,
-                                      heightCm,
-                                      weightKg,
-                                      preferredFoot,
-                                      naturalPosition,
-                                      secondaryPosition,
-                                      currentClubId,
-                                      overallRating,
-                                      contractDurationSeasons,
-                                      contractStart,
-                                      contractEnd,
-                                      isOnTransferList,
-                                      marketValue,
-                                      shirtNumber,
-                                      titles,
-                                      stats,
-                                      status);
-        newPlayer.ValidateState();
-        return newPlayer;
+        // 1) Generate the PlayerId first
+        var playerId = PlayerId.create();
+
+        // 2) Neutral / basic stats for now (all 0)
+        var stats = PlayerStats.Create(
+            playerId,
+            attacking: 0,
+            defending: 0,
+            passing: 0,
+            dribbling: 0,
+            pace: 0,
+            stamina: 0,
+            goalkeeping: 0,
+            mental: 0
+        );
+
+        // 3) Fresh status (morale 50, fatigue 0, available)
+        var status = PlayerStatus.CreateFresh(playerId);
+
+        // 4) Construct player with full ctor
+        var player = new Player(
+            playerId,
+            fullName,
+            faceUrl,
+            dateOfBirth,
+            trainingLevel,
+            nationalityId,
+            heightCm,
+            weightKg,
+            preferredFoot,
+            naturalPosition,
+            secondaryPosition,
+            currentClubId,
+            overallRating,
+            contractDurationSeasons,
+            contractStart,
+            contractEnd,
+            isOnTransferList,
+            marketValue,
+            shirtNumber,
+            titles,
+            stats,
+            status
+        );
+
+        player.ValidateState();
+        return player;
     }
 
     public bool CanIncreaseTrainingLevel() => TrainingLevel < MaxTrainingLevel;
@@ -216,12 +242,7 @@ public class Player : Entity<PlayerId>
 
         if (ShirtNumber is < 1 or > 99)
             throw new ArgumentOutOfRangeException(nameof(ShirtNumber), "ShirtNumber must be 1–99.");
-
-        if (Stats is null)
-            throw new ArgumentNullException(nameof(Stats), "PlayerStats cannot be null.");
-
-        if (Status is null)
-            throw new ArgumentNullException(nameof(Status), "PlayerStatus cannot be null.");
+        
     }
 
 
