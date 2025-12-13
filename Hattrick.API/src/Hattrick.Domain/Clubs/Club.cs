@@ -5,7 +5,7 @@ namespace Hattrick.Domain.Clubs;
 
 public sealed class ClubId(string? id = "") : UuidEntityId(id)
 {
-    public static ClubId create() => new ClubId(Guid.NewGuid().ToString());
+    public static ClubId Create(string id = "") => new ClubId(id);
 }
 
 public enum Tier
@@ -60,7 +60,7 @@ public class Club : Entity<ClubId>
                               string stadiumName,
                               bool isBackgroundClub)
     {
-        Club newClub = new Club(ClubId.create(),
+        Club newClub = new Club(ClubId.Create(),
                                     name,
                                     shieldUrl,
                                     countryId,

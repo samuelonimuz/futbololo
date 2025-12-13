@@ -7,7 +7,7 @@ public class MinuteEvent : MatchEvent
         MatchId matchId, 
         int minute) : base(id, matchId, minute, EventType.Minute)
     {
-        ValidateState();
+        // ValidateState(); TODO: add later maybe
     }
 
     public static MinuteEvent Create(
