@@ -22,7 +22,7 @@ public class StartMatchController
         [FromQuery] bool live = true)
     {
         Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
-        StartMatchInput input = new StartMatchInput(body.ClubIdA, body.ClubIdA, live);
+        StartMatchInput input = new StartMatchInput(body.ClubIdA, body.ClubIdB, live);
 
         MatchResultResponse matchReport = await startMatch.Execute(input);
 
