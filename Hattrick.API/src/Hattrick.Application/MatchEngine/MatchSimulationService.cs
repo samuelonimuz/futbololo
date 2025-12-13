@@ -1,5 +1,7 @@
 ﻿using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.MatchEngine;
+using Hattrick.Domain.Matches;
+using Hattrick.Domain.Matches.MatchEvents;
 
 namespace Hattrick.Application.MatchEngine;
 
@@ -7,9 +9,9 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
 {
     private readonly Domain.MatchEngine.MatchEngine _matchEngine = new(new MatchSimulationConfig());
 
-    private async Task SimulateRealTimeMatchAsync(string matchId, Lineup lineupA, Lineup lineupB)
+    private async Task SimulateRealTimeMatchAsync(Match match, Lineup lineupA, Lineup lineupB)
     {
-        var events = _matchEngine.SimulateMatch(lineupA, lineupB);
+        var events = _matchEngine.SimulateMatch(match, lineupA, lineupB);
         
         for (int i = 1; i < _matchEngine.GetConfig().DurationMinutes; i++)
         {
@@ -21,25 +23,25 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
                 }
             }
             
-            await Task.Delay(100); // .3 seconde per minuut
+            await Task.Delay(100); // .1 seconde per minute
         }
     }
 
-    public async Task<MatchResultResponse> SimulateMatchAsync(string matchId, Lineup lineupA, Lineup lineupB, bool realTime = true)
+    public async Task<MatchResultResponse> SimulateMatchAsync(Match match, Lineup lineupA, Lineup lineupB, bool realTime = true)
     {
         MatchResultResponse result = new MatchResultResponse();
         
         if (realTime)
         {
             // Real-time simulatie met live events
-            await SimulateRealTimeMatchAsync(matchId, lineupA, lineupB);
+            await SimulateRealTimeMatchAsync(match, lineupA, lineupB);
         }
         else
         {
             // Instant simulatie (voor testen/backend)
-            var events = _matchEngine.SimulateMatch(lineupA, lineupB);
+            List<MatchEvent> events = _matchEngine.SimulateMatch(match, lineupA, lineupB);
             // await _eventPublisher.PublishMatchEventsAsync(events);
-            result.Events = events.ToList();
+            result.Events = events;
         }
         
         return result;  

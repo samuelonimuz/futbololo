@@ -1,4 +1,6 @@
-﻿namespace Hattrick.Domain.MatchEngine;
+﻿using Hattrick.Domain.Matches.MatchEvents;
+
+namespace Hattrick.Domain.MatchEngine;
 
 public interface IMatchEventPublisher
 {

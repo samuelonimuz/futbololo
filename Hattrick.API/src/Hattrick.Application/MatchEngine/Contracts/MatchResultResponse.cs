@@ -1,4 +1,4 @@
-﻿using Hattrick.Domain.MatchEngine;
+﻿using Hattrick.Domain.Matches.MatchEvents;
 
 namespace Hattrick.Application.MatchEngine.Contracts;
 

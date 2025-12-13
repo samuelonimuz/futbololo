@@ -1,4 +1,5 @@
 ﻿using Hattrick.Domain.MatchEngine;
+using Hattrick.Domain.Matches.MatchEvents;
 using Microsoft.AspNetCore.SignalR;
 
 namespace Hattrick.Infrastructure.WebApi.Hubs;

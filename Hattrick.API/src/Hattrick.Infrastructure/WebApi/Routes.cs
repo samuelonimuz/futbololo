@@ -34,6 +34,26 @@ public static class Routes
                             .WithTags("Authentication")
                             .WithDescription("Endpoints related to authentication and authorization")
                             .WithOpenApi();
+        
+        authGroup.MapPost("/register", RegisterNewUserController.Invoke)
+            .WithName("RegisterNewUser")
+            .WithDescription("Register a new user")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<RegisterNewUserBody>>()
+            .WithOpenApi();
+
+        authGroup.MapPost("/login", LoginUserController.Invoke)
+            .WithName("LoginUser")
+            .WithDescription("Logs in a user and returns a JWT token")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<LoginUserBody>>()
+            .WithOpenApi();
+        
+        authGroup.MapPost("/refresh-token", RequestNewRefreshTokenController.Invoke)
+            .WithName("RefreshToken")
+            .WithDescription("Uses refreshToken to get a new JWT token")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
 
         var userGroup = app.MapGroup("/api/users")
                             .WithTags("Users")
@@ -44,20 +64,6 @@ public static class Routes
                             .WithTags("Matches")
                             .WithDescription("Endpoints related to match simulation")
                             .WithOpenApi();
-
-        authGroup.MapPost("/register", RegisterNewUserController.Invoke)
-            .WithName("RegisterNewUser")
-            .WithDescription("Register a new user")
-            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
-            .AddEndpointFilter<BodyValidatorFilter<RegisterNewUserBody>>()
-            .WithOpenApi();
-
-        authGroup.MapPost("/login", LoginUserController.Invoke)
-                        .WithName("LoginUser")
-                        .WithDescription("Logs in a user and returns a JWT token")
-                        .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
-                        .AddEndpointFilter<BodyValidatorFilter<LoginUserBody>>()
-                        .WithOpenApi();
         
         matchGroup.MapPost("/start", StartMatchController.Invoke)
                         .WithName("StartMatch")
@@ -65,10 +71,6 @@ public static class Routes
                         .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .AddEndpointFilter<BodyValidatorFilter<StartMatchBody>>();
                         
-        authGroup.MapPost("/refresh-token", RequestNewRefreshTokenController.Invoke)
-                        .WithName("RefreshToken")
-                        .WithDescription("Uses refreshToken to get a new JWT token")
-                        .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
-                        .WithOpenApi();
+        
     }
 }

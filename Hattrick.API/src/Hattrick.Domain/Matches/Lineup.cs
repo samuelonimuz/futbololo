@@ -1,9 +1,7 @@
 using Domaincrafters.Domain;
-using Hattrick.Domain.World;
-using Hattrick.Domain.Players;
 using Hattrick.Domain.Club;
 
-namespace Hattrick.Domain.Match;
+namespace Hattrick.Domain.Matches;
 
 public sealed class LineupId(string? id = "") : UuidEntityId(id)
 {
@@ -54,7 +52,7 @@ public class Lineup : Entity<LineupId>
     private readonly List<LineupPlayer> _substitutes = new();
 
     public IReadOnlyCollection<LineupPlayer> StartingLineup => _startingLineup.AsReadOnly();
-    public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
+    // public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
 
     private Lineup(LineupId id) : base(id) { }
 
@@ -65,8 +63,7 @@ public class Lineup : Entity<LineupId>
         string name,
         string fotoUrl,
         LineupProfileId lineupProfileId,
-        IEnumerable<LineupPlayer> startingLineup,
-        IEnumerable<LineupPlayer> substitutes) : base(id)
+        IEnumerable<LineupPlayer> startingLineup) : base(id)
     {
         MatchId = matchId;
         ClubId = clubId;
@@ -74,8 +71,27 @@ public class Lineup : Entity<LineupId>
         FotoUrl = fotoUrl;
         LineupProfileId = lineupProfileId;
         _startingLineup = startingLineup.ToList();
-        _substitutes = substitutes.ToList();
     }
+    
+    // TODO: put back old one if new one fails, dont forget the create
+    // public Lineup(
+    //     LineupId id,
+    //     MatchId matchId,
+    //     ClubId clubId,
+    //     string name,
+    //     string fotoUrl,
+    //     LineupProfileId lineupProfileId,
+    //     IEnumerable<LineupPlayer> startingLineup,
+    //     IEnumerable<LineupPlayer> substitutes) : base(id)
+    // {
+    //     MatchId = matchId;
+    //     ClubId = clubId;
+    //     Name = name;
+    //     FotoUrl = fotoUrl;
+    //     LineupProfileId = lineupProfileId;
+    //     _startingLineup = startingLineup.ToList();
+    //     _substitutes = substitutes.ToList();
+    // }
 
     public static Lineup Create(
         MatchId matchId,
@@ -93,8 +109,7 @@ public class Lineup : Entity<LineupId>
             name,
             fotoUrl,
             lineupProfileId,
-            startingLineup,
-            substitutes);
+            startingLineup);
 
         newLineup.ValidateState();
         return newLineup;

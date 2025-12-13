@@ -1,9 +1,10 @@
-﻿using Hattrick.Domain.MatchEngine;
+﻿
+using Hattrick.Domain.Matches;
 
 namespace Hattrick.Application.MatchEngine.Contracts;
 
 public interface IMatchSimulationService
 {
-    Task<MatchResultResponse> SimulateMatchAsync(string matchId, Lineup lineupA, Lineup lineupB, bool realTime = true);
+    Task<MatchResultResponse> SimulateMatchAsync(Match match, Lineup lineupA, Lineup lineupB, bool realTime = true);
     
 }

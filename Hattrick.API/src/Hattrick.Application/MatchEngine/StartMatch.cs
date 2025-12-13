@@ -1,6 +1,6 @@
 ﻿using Domaincrafters.Application;
 using Hattrick.Application.MatchEngine.Contracts;
-using Hattrick.Domain.MatchEngine;
+using Hattrick.Domain.Matches;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
@@ -17,7 +17,7 @@ public class StartMatch(
         Console.WriteLine("[DEBUG] StartMatch use case executed");
         try
         {
-            MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync("demo match", input.TeamA, input.TeamB, input.RealTime);
+            MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(Match.Create(), input.TeamA, input.TeamB, input.RealTime);
             _logger.LogInformation("Match simulated successfully between Team A and Team B");
             return resultEvents;
         }
