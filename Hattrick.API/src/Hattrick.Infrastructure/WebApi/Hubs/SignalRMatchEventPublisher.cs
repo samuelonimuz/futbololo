@@ -29,6 +29,9 @@ public class SignalRMatchEventPublisher(IHubContext<MatchHub, IMatchHubClient> h
                 await hubContext.Clients.All.MinuteEvent(
                     minuteEv.Minute);
                 break;
+            case StartMatchEvent startEv:
+                await hubContext.Clients.All.StartMatchEvent(startEv.TeamLeft, startEv.TeamRight);
+                break;
             default:
                 // Log error of throw exception
                 throw new ArgumentException("Event type not yet implemented", nameof(matchEvent));

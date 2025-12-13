@@ -5,7 +5,6 @@ public class GoalEvent : MatchEvent
     public string ScoringTeam { get; private set; }
     public string Scorer { get; private set; }
 
-    // Private constructor met parameters
     private GoalEvent(
         MatchEventId id, 
         MatchId matchId, 

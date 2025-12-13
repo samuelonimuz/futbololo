@@ -14,7 +14,7 @@ public class MatchHub : Hub<IMatchHubClient>
 public interface IMatchHubClient
 {
     Task Connected(string message);
-    Task MatchStart(string message);
+    Task StartMatchEvent(string teamLeft, string teamRight);
     Task RedCardEvent(string team, string playerName, int minute);
     Task YellowCardEvent(string team, string playerName, int minute);
     Task GoalEvent(string scoringTeam, string playerName, int minute);

@@ -21,6 +21,7 @@ public class MatchEngine
     {
         Console.WriteLine($"[DEBUG] Simulating match between {clubHome.Name} and {clubAway.Name}");
         var events = new List<MatchEvent>();
+        events.Add(StartMatchEvent.Create(matchId, 0, clubHome.Name, clubAway.Name));
 
         double strengthA = CalculateTeamStrength(lineupA);
         double strengthB = CalculateTeamStrength(lineupB);

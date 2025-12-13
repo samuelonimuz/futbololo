@@ -29,7 +29,8 @@ public abstract class MatchEvent : Entity<MatchEventId>
 public enum EventType
 {
     Goal,
-    Minute
+    Minute,
+    StartMatch
 }
 
 public static class EventTypeExtentions
