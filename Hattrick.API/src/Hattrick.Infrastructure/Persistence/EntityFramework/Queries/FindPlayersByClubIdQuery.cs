@@ -12,6 +12,9 @@ public sealed class FindPlayersByClubIdQuery(
 {
     public async Task<IReadOnlyList<PlayerData>> Fetch(string clubId)
     {
-        return await context.Players.Where(p => p.CurrentClubId == new ClubId(clubId)).ToListAsync();
+        return await context.Players
+            .Where(p => p.CurrentClubId == new ClubId(clubId))
+            .Include(p => p.CurrentClub)
+            .ToListAsync();
     }
 }

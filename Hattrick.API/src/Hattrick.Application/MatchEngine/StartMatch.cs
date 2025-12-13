@@ -24,13 +24,13 @@ public class StartMatch(
         { 
             IReadOnlyList<PlayerData> playersA = await query.Fetch(input.ClubIdA);
             
-            foreach (var player in playersA)
+            foreach (PlayerData player in playersA)
             {
-                Console.WriteLine($"Player A name: {player.FullName}");
+                Console.WriteLine($"Player A name: {player.FullName} club name: {player.CurrentClub.Name}");
             }
             
             // MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(Match.Create().Id, input.TeamA, input.TeamB, input.RealTime);
-            _logger.LogInformation("Match simulated successfully between Team A and Team B");
+            _logger.LogInformation($"Match simulated successfully between {playersA.ElementAt(0).CurrentClub.Name} and Team B");
             return new();
         }
         catch (Exception e)
