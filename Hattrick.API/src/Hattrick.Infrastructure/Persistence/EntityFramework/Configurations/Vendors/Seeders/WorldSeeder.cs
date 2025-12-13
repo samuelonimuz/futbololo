@@ -1,3 +1,4 @@
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 
 public static class WorldSeeder

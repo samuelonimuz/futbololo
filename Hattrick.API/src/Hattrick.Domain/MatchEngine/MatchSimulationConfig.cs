@@ -1,0 +1,16 @@
+﻿namespace Hattrick.Domain.MatchEngine;
+
+public class MatchSimulationConfig
+{
+    public int DurationMinutes { get; init; } = 91;
+    public double AttackChancePerMinute { get; init; } = 0.08; 
+
+    public double MinGoalChance { get; init; } = 0.03; 
+    public double MaxGoalChance { get; init; } = 0.15; 
+
+    public double StrengthNormalization { get; init; } = 6000.0;
+
+    public int MaxGoalsPerTeam { get; init; } = 7;
+
+    public double RandomVariance { get; init; } = 1.0;
+}

@@ -2,8 +2,9 @@ using Aornis;
 using Hattrick.Domain.Authentication;
 using Microsoft.EntityFrameworkCore;
 using System;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
-namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;
 
 public class UserRepository(DomainContextBase context) : IUserRepository
 {

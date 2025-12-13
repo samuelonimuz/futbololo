@@ -1,5 +1,6 @@
-using Hattrick.Domain.Club;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;

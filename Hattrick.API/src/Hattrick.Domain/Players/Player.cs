@@ -1,5 +1,5 @@
 using Domaincrafters.Domain;
-using Hattrick.Domain.Club;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Players;
