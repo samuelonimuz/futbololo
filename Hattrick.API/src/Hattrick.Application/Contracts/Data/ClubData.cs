@@ -14,4 +14,5 @@ public class ClubData
     public required int PlayerCount { get; init; }
     public required string StadiumName { get; init; }
     public required bool IsBackgroundClub { get; init; }
+    public required List<PlayerData> Players { get; init; }
 }
