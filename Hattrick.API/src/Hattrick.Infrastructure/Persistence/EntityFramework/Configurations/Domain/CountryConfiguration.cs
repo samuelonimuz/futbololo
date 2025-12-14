@@ -17,7 +17,8 @@ public class CountryConfiguration : IEntityTypeConfiguration<Country>
         builder.Property(c => c.Id)
             .HasConversion(
                 id => id.Value,
-                value => new CountryId(value.ToString()));
+                value => new CountryId(value.ToString()))
+            .ValueGeneratedNever();
 
         builder.Property(c => c.Name)
             .IsRequired()

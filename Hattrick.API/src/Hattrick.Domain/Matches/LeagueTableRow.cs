@@ -1,6 +1,6 @@
 using Domaincrafters.Domain;
 
-namespace Hattrick.Domain.Match;
+namespace Hattrick.Domain.Matches;
 
 public sealed class LeagueTableRowId(string? id = "") : UuidEntityId(id)
 {

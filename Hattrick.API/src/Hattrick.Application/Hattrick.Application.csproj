@@ -6,7 +6,12 @@
 
   <ItemGroup>
     <PackageReference Include="Domaincrafters.Application" Version="1.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.2.0" />
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Contracts\Data\" />
   </ItemGroup>
 
   <PropertyGroup>

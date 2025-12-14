@@ -1,7 +1,10 @@
 ﻿using System;
 using Domaincrafters.Application;
+using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
-using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Repositories;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,9 +19,19 @@ public static class EntityFrameworkServices
     {
         services
             .AddDatabaseContext(configuration)
+            // .AddQueries()
             .AddRepositories()
             .AddScoped<IUnitOfWork, EntityFrameworkUoW>();
 
+        return services;
+    }
+    
+    private static IServiceCollection AddQueries(
+        this IServiceCollection services
+    )
+    {
+        // return services
+        //     .AddScoped<IFindPlayersByClubIdQuery, FindPlayersByClubIdQuery>();
         return services;
     }
 
@@ -35,13 +48,13 @@ public static class EntityFrameworkServices
 
         services.AddDbContext<DomainContextPostgres>(options =>
             options.UseNpgsql(connectionString));
-        services.AddDbContext<QuerycontextPostgres>(options =>
+        services.AddDbContext<QueryContextPostgres>(options =>
             options.UseNpgsql(connectionString));
-
+        
         services.AddScoped<DomainContextBase>(sp =>
             sp.GetRequiredService<DomainContextPostgres>());
         services.AddScoped<QueryContextBase>(sp =>
-            sp.GetRequiredService<QuerycontextPostgres>());
+            sp.GetRequiredService<QueryContextPostgres>());
 
         return services;
     }
@@ -61,6 +74,26 @@ public static class EntityFrameworkServices
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<DomainContextBase>>();
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
 
+        logger.LogInformation("Dumping Countries and Leagues for debug...");
+
+        var countries = context.Countries
+            .Select(c => new { c.Id, c.Name, c.IsoCode })
+            .ToList();
+
+        foreach (var c in countries)
+        {
+            logger.LogInformation($"Country: {c.Name} ({c.IsoCode}) -> Id = {c.Id}");
+        }
+
+        var leagues = context.Leagues
+            .Select(l => new { l.Id, l.Name, l.ShortName, l.CountryId })
+            .ToList();
+
+        foreach (var l in leagues)
+        {
+            logger.LogInformation($"League: {l.Name} ({l.ShortName}) -> Id = {l.Id}, CountryId = {l.CountryId}");
+        }
+        
         var connectionString = config["ConnectionStrings:Database:ConnectionString"];
         try
         {

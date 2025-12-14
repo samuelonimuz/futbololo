@@ -2,6 +2,7 @@
 using Hattrick.Domain.Authentication;
 using Microsoft.EntityFrameworkCore;
 using System;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
 public class ManagerRepository(DomainContextBase context) : IManagerRepository
 { 

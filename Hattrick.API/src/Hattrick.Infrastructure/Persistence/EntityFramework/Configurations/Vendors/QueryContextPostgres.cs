@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using System;
 
-public class QuerycontextPostgres(IConfiguration configuration): QueryContextBase
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
+
+public class QueryContextPostgres(IConfiguration configuration): QueryContextBase
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -11,7 +13,7 @@ public class QuerycontextPostgres(IConfiguration configuration): QueryContextBas
 
     private string BuildConnectionString()
     {
-        string connectionString = configuration.GetConnectionString("Database:ConnectionStrings:DefaultConnection")!;
+        string connectionString = configuration.GetValue<string>("ConnectionStrings:Database:ConnectionString")!;
 
         return connectionString;
     }
