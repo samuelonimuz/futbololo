@@ -61,6 +61,7 @@ public class Player : Entity<PlayerId>
     public DateOnly ContractEnd { get; private set; }
     // Navigation objects (1–1)
     public int Titles { get; private set; }
+    public PlayerStatsId PlayerStatsId { get; private set; } 
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
 
@@ -92,6 +93,7 @@ public class Player : Entity<PlayerId>
                   decimal marketValue,
                   int shirtNumber,
                   int titles,
+                  PlayerStatsId statsId,
                   PlayerStats stats,
                   PlayerStatus status): base(id)
     {
@@ -114,6 +116,7 @@ public class Player : Entity<PlayerId>
         MarketValue = marketValue;
         ShirtNumber = shirtNumber;
         Titles = titles;
+        PlayerStatsId = statsId;
         Stats = stats;
         Status = status;
     }
@@ -138,14 +141,11 @@ public class Player : Entity<PlayerId>
         int trainingLevel = 1,
         bool isOnTransferList = false,
         int titles = 0
-    )
+        )
     {
-        // 1) Generate the PlayerId first
         var playerId = PlayerId.create();
 
-        // 2) Neutral / basic stats for now (all 0)
         var stats = PlayerStats.Create(
-            playerId,
             attacking: 0,
             defending: 0,
             passing: 0,
@@ -156,35 +156,33 @@ public class Player : Entity<PlayerId>
             mental: 0
         );
 
-        // 3) Fresh status (morale 50, fatigue 0, available)
         var status = PlayerStatus.CreateFresh(playerId);
 
-        // 4) Construct player with full ctor
         var player = new Player(
-            playerId,
-            fullName,
-            faceUrl,
-            dateOfBirth,
-            trainingLevel,
-            nationalityId,
-            heightCm,
-            weightKg,
-            preferredFoot,
-            naturalPosition,
-            secondaryPosition,
-            currentClubId,
-            overallRating,
-            contractDurationSeasons,
-            contractStart,
-            contractEnd,
-            isOnTransferList,
-            marketValue,
-            shirtNumber,
-            titles,
-            stats,
-            status
+            id: playerId,
+            fullName: fullName,
+            faceUrl: faceUrl,
+            dateOfBirth: dateOfBirth,
+            trainingLevel: trainingLevel,
+            nationalityId: nationalityId,
+            heightCm: heightCm,
+            weightKg: weightKg,
+            preferredFoot: preferredFoot,
+            naturalPosition: naturalPosition,
+            secondaryPosition: secondaryPosition,
+            currentClubId: currentClubId,
+            overallRating: overallRating,
+            contractDurationSeasons: contractDurationSeasons,
+            contractStart: contractStart,
+            contractEnd: contractEnd,
+            isOnTransferList: isOnTransferList,
+            marketValue: marketValue,
+            shirtNumber: shirtNumber,
+            titles: titles,
+            statsId: stats.Id,    
+            stats: stats,
+            status: status
         );
-
         player.ValidateState();
         return player;
     }
@@ -205,6 +203,12 @@ public class Player : Entity<PlayerId>
             throw new ArgumentOutOfRangeException(nameof(newValue), "Market value cannot be negative.");
 
         MarketValue = newValue;
+    }
+    
+    public void AssignStats(PlayerStats stats)
+    {
+        Stats = stats;
+        PlayerStatsId = stats.Id;
     }
 
     public void PutOnTransferList() => IsOnTransferList = true;

@@ -627,6 +627,15 @@ namespace Hattrick.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Hattrick.Domain.Players.PlayerStats", b =>
+                {
+                    b.HasOne("Hattrick.Domain.Players.Player", null)
+                        .WithOne()
+                        .HasForeignKey("Hattrick.Domain.Players.PlayerStats", "PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Hattrick.Domain.World.League", b =>
                 {
                     b.HasOne("Hattrick.Domain.World.Country", "Country")

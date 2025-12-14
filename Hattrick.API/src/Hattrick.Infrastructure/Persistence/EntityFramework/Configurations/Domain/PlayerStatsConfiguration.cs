@@ -13,14 +13,11 @@ public sealed class PlayerStatsConfiguration : IEntityTypeConfiguration<PlayerSt
         builder.HasKey(s => s.Id);
 
         builder.Property(s => s.Id)
-            .HasConversion(id => id.Value, value => new PlayerStatsId(value))
+            .HasConversion(
+                id => id.Value,
+                value => new PlayerStatsId(value))
             .ValueGeneratedNever();
 
-        builder.Property(s => s.PlayerId)
-            .HasConversion(id => id.Value, value => new PlayerId(value))
-            .IsRequired();
-
-        builder.HasIndex(s => s.PlayerId).IsUnique(); // 1 stats row per player
 
         builder.Property(s => s.Attacking).IsRequired();
         builder.Property(s => s.Defending).IsRequired();

@@ -1,6 +1,8 @@
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
+
 public static class WorldSeeder
 {
     public static async Task SeedAsync(DomainContextBase db)

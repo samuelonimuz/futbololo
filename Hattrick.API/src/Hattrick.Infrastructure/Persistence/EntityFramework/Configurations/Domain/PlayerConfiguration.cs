@@ -13,7 +13,6 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
     {
         builder.ToTable("Players");
         
-        // relation to player data
         builder.HasOne<PlayerData>()
             .WithOne()
             .HasForeignKey<PlayerData>(pd => pd.Id)
@@ -33,14 +32,12 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
 
         builder.Property(p => p.TrainingLevel).IsRequired();
 
-        // ✅ NationalityId FK
         builder.Property(p => p.NationalityId)
             .HasConversion(
                 id => id.Value,
                 value => new CountryId(value))
             .IsRequired();
 
-        // ✅ ClubId FK
         builder.Property(p => p.CurrentClubId)
             .HasConversion(
                 id => id.Value,
@@ -61,7 +58,9 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
                 v => Enum.Parse<PlayerPosition>(v));
 
         builder.Property(p => p.SecondaryPosition)
-            .HasConversion<string?>()
+            .HasConversion(
+                v => v.HasValue ? v.Value.ToString() : null,
+                v => string.IsNullOrWhiteSpace(v) ? null : Enum.Parse<PlayerPosition>(v))
             .IsRequired(false);
         
         builder.Property(p => p.OverallRating).IsRequired();
@@ -72,13 +71,24 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.MarketValue).HasColumnType("numeric(18,2)").IsRequired();
         builder.Property(p => p.ShirtNumber).IsRequired();
         builder.Property(p => p.Titles).IsRequired();
+        
+        builder.Property(p => p.PlayerStatsId)
+            .HasConversion(
+                id => id.Value,
+                value => new PlayerStatsId(value))
+            .IsRequired();
 
-        // ✅ For NOW (as you said): ignore Stats/Status/SeasonStats so EF won’t try to create tables
-        builder.Ignore(p => p.Stats);
+        builder.HasOne(p => p.Stats)                // navigation on Player
+            .WithOne()                              // no navigation on PlayerStats
+            .HasForeignKey<Player>(p => p.PlayerStatsId)        // FK lives in Players
+            .HasPrincipalKey<PlayerStats>(s => s.Id)            // PK in PlayerStats
+            .OnDelete(DeleteBehavior.Cascade);
+        
+        builder.HasIndex(p => p.PlayerStatsId).IsUnique();
+        
         builder.Ignore(p => p.Status);
         builder.Ignore(p => p.SeasonStats);
 
-        // ✅ Do NOT map navigation Player.Nationality for now (avoid your warning)
         builder.Ignore(p => p.Nationality);
     }
 }
