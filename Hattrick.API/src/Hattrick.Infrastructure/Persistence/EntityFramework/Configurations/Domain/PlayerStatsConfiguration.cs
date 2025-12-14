@@ -18,6 +18,16 @@ public sealed class PlayerStatsConfiguration : IEntityTypeConfiguration<PlayerSt
                 value => new PlayerStatsId(value))
             .ValueGeneratedNever();
 
+        // Foreign key naar Player
+        builder.Property(s => s.PlayerId)
+            .HasConversion(
+                id => id.Value,
+                value => new PlayerId(value))
+            .IsRequired();
+
+        // UNIQUE CONSTRAINT voor one-to-one relatie
+        builder.HasIndex(s => s.PlayerId)
+            .IsUnique();
 
         builder.Property(s => s.Attacking).IsRequired();
         builder.Property(s => s.Defending).IsRequired();

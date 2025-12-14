@@ -16,7 +16,6 @@ public enum PreferredFoot
     Both
 }
 
-// TODO expand as needed for training feature
 public enum TrainingFocus
 {
     None,
@@ -33,15 +32,11 @@ public enum TrainingFocus
 
 public class Player : Entity<PlayerId>
 {
-    //Training level for later
     public const int MaxTrainingLevel = 10;
 
     public string FullName { get; private set; } = default!;
     public string FaceUrl { get; private set; } = default!;
-
-    public DateOnly DateOfBirth { get; private set; } // age 
-
-    /// 1..10 progression purchased via training system :contentReference[oaicite:4]{index=4}
+    public DateOnly DateOfBirth { get; private set; }
     public int TrainingLevel { get; private set; }
     public CountryId NationalityId { get; private set; }
     public Country? Nationality { get; private set; }
@@ -49,23 +44,20 @@ public class Player : Entity<PlayerId>
     public int? WeightKg { get; private set; }
     public PreferredFoot PreferredFoot { get; private set; }
     public PlayerPosition NaturalPosition { get; private set; }
-    // TODO for position in lineup later
     public PlayerPosition? SecondaryPosition { get; private set; }
     public ClubId CurrentClubId { get; private set; }
     public int OverallRating { get; private set; }
-    public int ContractDurationSeasons { get; private set; } // 1 season or 2 seasons 
+    public int ContractDurationSeasons { get; private set; }
     public bool IsOnTransferList { get; private set; }
     public decimal MarketValue { get; private set; }
     public int ShirtNumber { get; private set; }
     public DateOnly ContractStart { get; private set; }
     public DateOnly ContractEnd { get; private set; }
-    // Navigation objects (1–1)
     public int Titles { get; private set; }
     public PlayerStatsId PlayerStatsId { get; private set; } 
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
 
-    // 1–many seasons
     private readonly List<PlayerSeasonStats> _seasonStats = new();
     public IReadOnlyCollection<PlayerSeasonStats> SeasonStats => _seasonStats.AsReadOnly();
 
@@ -140,12 +132,13 @@ public class Player : Entity<PlayerId>
         int shirtNumber,
         int trainingLevel = 1,
         bool isOnTransferList = false,
-        int titles = 0
-        )
+        int titles = 0)
     {
         var playerId = PlayerId.create();
 
+        // Stats aanmaken MET PlayerId
         var stats = PlayerStats.Create(
+            playerId: playerId,  // ← PlayerId meegeven
             attacking: 0,
             defending: 0,
             passing: 0,
@@ -246,9 +239,5 @@ public class Player : Entity<PlayerId>
 
         if (ShirtNumber is < 1 or > 99)
             throw new ArgumentOutOfRangeException(nameof(ShirtNumber), "ShirtNumber must be 1–99.");
-        
     }
-
-
-
 }

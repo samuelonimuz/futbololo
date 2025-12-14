@@ -14,6 +14,6 @@ public static class WorldSeeder
         await PlayersSeeder.SeedPlayersForAllClubsAsync(db, playersPerClub: 25);
 
         // NEW:
-        await PlayerStatsSeeder.SeedAsync(db);
+        // await PlayerStatsSeeder.SeedAsync(db);
     }
 }

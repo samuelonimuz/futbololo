@@ -1,4 +1,4 @@
-﻿using Hattrick.Application.Contracts.Data;
+﻿// using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
@@ -13,10 +13,11 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
     {
         builder.ToTable("Players");
         
-        builder.HasOne<PlayerData>()
-            .WithOne()
-            .HasForeignKey<PlayerData>(pd => pd.Id)
-            .HasPrincipalKey<Player>(p => p.Id);
+        // Verwijder deze als je PlayerData niet meer gebruikt als entity:
+        // builder.HasOne<PlayerData>()
+        //     .WithOne()
+        //     .HasForeignKey<PlayerData>(pd => pd.Id)
+        //     .HasPrincipalKey<Player>(p => p.Id);
 
         builder.HasKey(p => p.Id);
 
@@ -29,7 +30,6 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.FullName).IsRequired().HasMaxLength(120);
         builder.Property(p => p.FaceUrl).IsRequired().HasMaxLength(200);
         builder.Property(p => p.DateOfBirth).IsRequired();
-
         builder.Property(p => p.TrainingLevel).IsRequired();
 
         builder.Property(p => p.NationalityId)
@@ -78,17 +78,15 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
                 value => new PlayerStatsId(value))
             .IsRequired();
 
-        builder.HasOne(p => p.Stats)                // navigation on Player
-            .WithOne()                              // no navigation on PlayerStats
-            .HasForeignKey<Player>(p => p.PlayerStatsId)        // FK lives in Players
-            .HasPrincipalKey<PlayerStats>(s => s.Id)            // PK in PlayerStats
+        // CORRECTE one-to-one relatie:
+        builder.HasOne(p => p.Stats)
+            .WithOne(s => s.Player)  // Navigation property in PlayerStats
+            .HasForeignKey<PlayerStats>(s => s.PlayerId)  // FK zit in PlayerStats
+            .HasPrincipalKey<Player>(p => p.Id)  // PK in Player
             .OnDelete(DeleteBehavior.Cascade);
-        
-        builder.HasIndex(p => p.PlayerStatsId).IsUnique();
         
         builder.Ignore(p => p.Status);
         builder.Ignore(p => p.SeasonStats);
-
         builder.Ignore(p => p.Nationality);
     }
 }

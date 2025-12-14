@@ -30,6 +30,11 @@
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 	
+	<ItemGroup>
+	  <Folder Include="Migrations\" />
+	  <Folder Include="Persistence\EntityFramework\Configurations\Data\" />
+	</ItemGroup>
+	
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

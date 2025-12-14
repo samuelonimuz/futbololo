@@ -23,218 +23,6 @@ namespace Hattrick.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Hattrick.Application.Contracts.Data.ClubData", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("CountryId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsBackgroundClub")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("LeagueId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<int>("PlayerCount")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(0);
-
-                    b.Property<string>("ShieldUrl")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<string>("StadiumName")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
-
-                    b.Property<int>("Tier")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("tShirtColor")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Clubs", null, t =>
-                        {
-                            t.Property("CountryId")
-                                .HasColumnName("ClubData_CountryId");
-
-                            t.Property("IsBackgroundClub")
-                                .HasColumnName("ClubData_IsBackgroundClub");
-
-                            t.Property("LeagueId")
-                                .HasColumnName("ClubData_LeagueId");
-
-                            t.Property("Name")
-                                .HasColumnName("ClubData_Name");
-
-                            t.Property("PlayerCount")
-                                .HasColumnName("ClubData_PlayerCount");
-
-                            t.Property("ShieldUrl")
-                                .HasColumnName("ClubData_ShieldUrl");
-
-                            t.Property("StadiumName")
-                                .HasColumnName("ClubData_StadiumName");
-
-                            t.Property("Tier")
-                                .HasColumnName("ClubData_Tier");
-
-                            t.Property("tShirtColor")
-                                .HasColumnName("ClubData_tShirtColor");
-                        });
-                });
-
-            modelBuilder.Entity("Hattrick.Application.Contracts.Data.PlayerData", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
-
-                    b.Property<int>("ContractDurationSeasons")
-                        .HasColumnType("integer");
-
-                    b.Property<DateOnly>("ContractEnd")
-                        .HasColumnType("date");
-
-                    b.Property<DateOnly>("ContractStart")
-                        .HasColumnType("date");
-
-                    b.Property<string>("CurrentClubId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateOnly>("DateOfBirth")
-                        .HasColumnType("date");
-
-                    b.Property<string>("FaceUrl")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
-
-                    b.Property<int?>("HeightCm")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsOnTransferList")
-                        .HasColumnType("boolean");
-
-                    b.Property<decimal>("MarketValue")
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<string>("NationalityId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("NaturalPosition")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("OverallRating")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("PreferredFoot")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SecondaryPosition")
-                        .HasColumnType("text");
-
-                    b.Property<int>("ShirtNumber")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Titles")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("TrainingLevel")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("WeightKg")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CurrentClubId");
-
-                    b.ToTable("Players", null, t =>
-                        {
-                            t.Property("ContractDurationSeasons")
-                                .HasColumnName("PlayerData_ContractDurationSeasons");
-
-                            t.Property("ContractEnd")
-                                .HasColumnName("PlayerData_ContractEnd");
-
-                            t.Property("ContractStart")
-                                .HasColumnName("PlayerData_ContractStart");
-
-                            t.Property("CurrentClubId")
-                                .HasColumnName("PlayerData_CurrentClubId");
-
-                            t.Property("DateOfBirth")
-                                .HasColumnName("PlayerData_DateOfBirth");
-
-                            t.Property("FaceUrl")
-                                .HasColumnName("PlayerData_FaceUrl");
-
-                            t.Property("FullName")
-                                .HasColumnName("PlayerData_FullName");
-
-                            t.Property("HeightCm")
-                                .HasColumnName("PlayerData_HeightCm");
-
-                            t.Property("IsOnTransferList")
-                                .HasColumnName("PlayerData_IsOnTransferList");
-
-                            t.Property("MarketValue")
-                                .HasColumnName("PlayerData_MarketValue");
-
-                            t.Property("NationalityId")
-                                .HasColumnName("PlayerData_NationalityId");
-
-                            t.Property("NaturalPosition")
-                                .HasColumnName("PlayerData_NaturalPosition");
-
-                            t.Property("OverallRating")
-                                .HasColumnName("PlayerData_OverallRating");
-
-                            t.Property("PreferredFoot")
-                                .HasColumnName("PlayerData_PreferredFoot");
-
-                            t.Property("SecondaryPosition")
-                                .HasColumnName("PlayerData_SecondaryPosition");
-
-                            t.Property("ShirtNumber")
-                                .HasColumnName("PlayerData_ShirtNumber");
-
-                            t.Property("Titles")
-                                .HasColumnName("PlayerData_Titles");
-
-                            t.Property("TrainingLevel")
-                                .HasColumnName("PlayerData_TrainingLevel");
-
-                            t.Property("WeightKg")
-                                .HasColumnName("PlayerData_WeightKg");
-                        });
-                });
-
             modelBuilder.Entity("Hattrick.Domain.Authentication.Manager", b =>
                 {
                     b.Property<string>("Id")
@@ -408,6 +196,10 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<int>("OverallRating")
                         .HasColumnType("integer");
 
+                    b.Property<string>("PlayerStatsId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("PreferredFoot")
                         .IsRequired()
                         .HasColumnType("text");
@@ -575,32 +367,6 @@ namespace Hattrick.Infrastructure.Migrations
                     b.ToTable("RefreshTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Hattrick.Application.Contracts.Data.ClubData", b =>
-                {
-                    b.HasOne("Hattrick.Domain.Clubs.Club", null)
-                        .WithOne()
-                        .HasForeignKey("Hattrick.Application.Contracts.Data.ClubData", "Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Hattrick.Application.Contracts.Data.PlayerData", b =>
-                {
-                    b.HasOne("Hattrick.Application.Contracts.Data.ClubData", "CurrentClub")
-                        .WithMany()
-                        .HasForeignKey("CurrentClubId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Hattrick.Domain.Players.Player", null)
-                        .WithOne()
-                        .HasForeignKey("Hattrick.Application.Contracts.Data.PlayerData", "Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CurrentClub");
-                });
-
             modelBuilder.Entity("Hattrick.Domain.Authentication.Manager", b =>
                 {
                     b.HasOne("Hattrick.Domain.Authentication.User", "User")
@@ -629,11 +395,13 @@ namespace Hattrick.Infrastructure.Migrations
 
             modelBuilder.Entity("Hattrick.Domain.Players.PlayerStats", b =>
                 {
-                    b.HasOne("Hattrick.Domain.Players.Player", null)
-                        .WithOne()
+                    b.HasOne("Hattrick.Domain.Players.Player", "Player")
+                        .WithOne("Stats")
                         .HasForeignKey("Hattrick.Domain.Players.PlayerStats", "PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Player");
                 });
 
             modelBuilder.Entity("Hattrick.Domain.World.League", b =>
@@ -663,6 +431,12 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Navigation("AuthTokens");
 
                     b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("Hattrick.Domain.Players.Player", b =>
+                {
+                    b.Navigation("Stats")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

@@ -9,6 +9,7 @@ public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
 
 public class PlayerStats : Entity<PlayerStatsId>
 {
+    public PlayerId PlayerId { get; private set; }  // Foreign key naar Player
     public int Attacking { get; private set; }
     public int Defending { get; private set; }
     public int Passing { get; private set; }
@@ -18,8 +19,12 @@ public class PlayerStats : Entity<PlayerStatsId>
     public int Goalkeeping { get; private set; }
     public int Mental { get; private set; }
 
+    // Navigation property terug naar Player
+    public Player Player { get; private set; }
+
     public PlayerStats(
         PlayerStatsId id,
+        PlayerId playerId,  // ← NIEUW: PlayerId parameter toevoegen
         int attacking,
         int defending,
         int passing,
@@ -29,6 +34,7 @@ public class PlayerStats : Entity<PlayerStatsId>
         int goalkeeping,
         int mental) : base(id)
     {
+        PlayerId = playerId;  // ← PlayerId instellen
         Attacking = attacking;
         Defending = defending;
         Passing = passing;
@@ -40,6 +46,7 @@ public class PlayerStats : Entity<PlayerStatsId>
     }
 
     public static PlayerStats Create(
+        PlayerId playerId,  // ← NIEUW: PlayerId parameter
         int attacking,
         int defending,
         int passing,
@@ -51,6 +58,7 @@ public class PlayerStats : Entity<PlayerStatsId>
     {
         var stats = new PlayerStats(
             PlayerStatsId.create(),
+            playerId,  // ← PlayerId meegeven
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
         stats.ValidateState();
