@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251214201915_PlayerStatsFix6")]
-    partial class PlayerStatsFix6
+    [Migration("20251214223457_RandomStats")]
+    partial class RandomStats
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

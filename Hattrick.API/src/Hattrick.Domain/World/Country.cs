@@ -4,7 +4,7 @@ namespace Hattrick.Domain.World;
 
 public sealed class CountryId(string? id = "") : UuidEntityId(id)
 {
-    public static CountryId create() => new CountryId(Guid.NewGuid().ToString());
+    public static CountryId Create(string id = "") => new CountryId(id);
 }
 
 public class Country : Entity<CountryId>
@@ -27,7 +27,7 @@ public class Country : Entity<CountryId>
         string flagPath = $"flags/{normalizedIso.ToLowerInvariant()}.svg";
 
         Country newCountry = new(
-            CountryId.create(),
+            CountryId.Create(),
             name,
             normalizedIso,
             flagPath

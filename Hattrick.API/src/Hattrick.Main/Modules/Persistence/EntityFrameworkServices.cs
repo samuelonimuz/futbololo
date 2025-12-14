@@ -19,8 +19,8 @@ public static class EntityFrameworkServices
     {
         services
             .AddDatabaseContext(configuration)
-            // .AddQueries()
             .AddRepositories()
+            .AddQueries()
             .AddScoped<IUnitOfWork, EntityFrameworkUoW>();
 
         return services;
@@ -30,9 +30,8 @@ public static class EntityFrameworkServices
         this IServiceCollection services
     )
     {
-        // return services
-        //     .AddScoped<IFindPlayersByClubIdQuery, FindPlayersByClubIdQuery>();
-        return services;
+        return services
+            .AddScoped<IFindPlayersByClubIdQuery, FindPlayersByClubIdQuery>();
     }
 
     private static IServiceCollection AddDatabaseContext(

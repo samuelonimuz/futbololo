@@ -4,7 +4,7 @@ namespace Hattrick.Domain.World;
 
 public sealed class LeagueId(string? id = "") : UuidEntityId(id)
 {
-    public static LeagueId create() => new LeagueId(Guid.NewGuid().ToString());
+    public static LeagueId Create(string id = "") => new LeagueId(id);
 }
 
 public enum LeagueType
@@ -78,7 +78,7 @@ public class League : Entity<LeagueId>
         int relegationSlots)
     {
         League newLeague = new (
-            LeagueId.create(),
+            LeagueId.Create(),
             name,
             shortName,
             countryId,

@@ -135,18 +135,29 @@ public class Player : Entity<PlayerId>
         int titles = 0)
     {
         var playerId = PlayerId.create();
+        
+        Random rng = new Random();
+        
+        int attacking = rng.Next(40, 99);      // 40-90
+        int defending = rng.Next(40, 99);      // 40-90
+        int passing = rng.Next(40, 99);        // 40-90
+        int dribbling = rng.Next(40, 99);      // 40-90
+        int pace = rng.Next(40, 99);           // 40-90
+        int stamina = rng.Next(40, 99);        // 40-90
+        int goalkeeping = rng.Next(40, 99);    // 40-90
+        int mental = rng.Next(40, 99);
 
         // Stats aanmaken MET PlayerId
         var stats = PlayerStats.Create(
             playerId: playerId,  // ← PlayerId meegeven
-            attacking: 0,
-            defending: 0,
-            passing: 0,
-            dribbling: 0,
-            pace: 0,
-            stamina: 0,
-            goalkeeping: 0,
-            mental: 0
+            attacking: attacking,
+            defending: defending,
+            passing: passing,
+            dribbling: dribbling,
+            pace: pace,
+            stamina: stamina,
+            goalkeeping: goalkeeping,
+            mental: mental
         );
 
         var status = PlayerStatus.CreateFresh(playerId);
