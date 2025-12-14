@@ -10,8 +10,8 @@ public sealed record PlayerData
     public required DateOnly DateOfBirth { get; init; }
     public required int TrainingLevel { get; init; }
     public required string NationalityId { get; init; }
-    public required int? HeightCm { get; init; }
-    public required int? WeightKg { get; init; }
+    public required int HeightCm { get; init; }
+    public required int WeightKg { get; init; }
     public required PreferredFoot PreferredFoot { get; init; }
     public required PlayerPosition NaturalPosition { get; init; }
     public required PlayerPosition? SecondaryPosition { get; init; }

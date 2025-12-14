@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class PlayerStatsFix6 : Migration
+    public partial class QueriesAdded6 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

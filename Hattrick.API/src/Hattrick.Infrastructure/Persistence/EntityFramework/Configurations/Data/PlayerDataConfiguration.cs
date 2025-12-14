@@ -1,4 +1,6 @@
 ﻿using Hattrick.Application.Contracts.Data;
+using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,7 +12,19 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
     {
         builder.ToTable("Players").HasKey(p => p.Id);
         
-        builder.Property(p => p.Id).IsRequired();
+        // builder.Property(p => p.Id).IsRequired();
+        
+        builder.Property(p => p.Id)
+            .HasConversion(
+                id => id, // PlayerData.Id is al string, dus doorgeven
+                value => value) // Database string komt terug als string
+            .IsRequired();
+        
+        builder.Property(p => p.CurrentClubId)
+            .HasConversion(
+                id => id, // string doorgeven
+                value => value) // string terugkrijgen
+            .IsRequired();
             
         builder.Property(p => p.FullName)
             .IsRequired()
@@ -74,7 +88,7 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         
         // Ignore DTO/navigation properties
         builder.Ignore(p => p.Stats);
-        builder.Ignore(p => p.CurrentClub);
+        // builder.Ignore(p => p.CurrentClub);
         builder.Ignore(p => p.Age);
         builder.Ignore(p => p.IsExpiringSoon);
         builder.Ignore(p => p.CanIncreaseTrainingLevel);

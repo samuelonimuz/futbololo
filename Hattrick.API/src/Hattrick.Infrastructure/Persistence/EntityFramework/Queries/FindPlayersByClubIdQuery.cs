@@ -1,5 +1,6 @@
 ﻿using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Domain.Clubs;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 

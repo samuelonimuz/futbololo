@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
-public class DomainContextBase: DbContext
+public abstract class DomainContextBase: DbContext
 {
     public DbSet<User> Users { get; set; }
     public DbSet<Manager> Managers { get; set; }
@@ -16,7 +16,7 @@ public class DomainContextBase: DbContext
     public DbSet<League> Leagues { get; set; }
     public DbSet<Club> Clubs { get; set; }
     public DbSet<Player> Players { get; set; }
-    // public DbSet<PlayerStats> PlayerStats { get; set; }
+    public DbSet<PlayerStats> PlayerStats { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,8 +41,8 @@ public class DomainContextBase: DbContext
         modelBuilder.ApplyConfiguration(new LeagueConfiguration());
         modelBuilder.ApplyConfiguration(new ClubConfiguration());
         modelBuilder.ApplyConfiguration(new PlayerConfiguration());
-        // modelBuilder.ApplyConfiguration(new PlayerStatsConfiguration());
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
+        modelBuilder.ApplyConfiguration(new PlayerStatsConfiguration());
+        // modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
         base.OnModelCreating(modelBuilder);
 
 

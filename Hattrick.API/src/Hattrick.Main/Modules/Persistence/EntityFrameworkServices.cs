@@ -19,8 +19,8 @@ public static class EntityFrameworkServices
     {
         services
             .AddDatabaseContext(configuration)
-            .AddQueries()
             .AddRepositories()
+            .AddQueries()
             .AddScoped<IUnitOfWork, EntityFrameworkUoW>();
 
         return services;

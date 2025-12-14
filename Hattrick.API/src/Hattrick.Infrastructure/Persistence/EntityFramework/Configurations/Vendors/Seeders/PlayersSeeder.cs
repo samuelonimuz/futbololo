@@ -86,24 +86,6 @@ public static class PlayersSeeder
                     marketValue: 0m,
                     shirtNumber: shirtNumber
                 );
-                
-                // Player.Create() maakt AL PlayerStats aan! 
-                // Dus je hoeft geen extra stats te maken!
-                // Alleen als Player.Create() dat niet doet, dan dit:
-                
-                // var stats = PlayerStats.Create(
-                //     player.Id,
-                //     attacking: 0,
-                //     defending: 0,
-                //     passing: 0,
-                //     dribbling: 0,
-                //     pace: 0,
-                //     stamina: 0,
-                //     goalkeeping: 0,
-                //     mental: 0
-                // );
-                // statsToAdd.Add(stats);
-                // player.AssignStats(stats);
 
                 playersToAdd.Add(player);
             }
@@ -115,13 +97,6 @@ public static class PlayersSeeder
             await db.Players.AddRangeAsync(playersToAdd);
             await db.SaveChangesAsync();
         }
-
-        // Verwijder deze: stats worden al opgeslagen via cascade
-        // if (statsToAdd.Count > 0)
-        // {
-        //     await db.PlayerStats.AddRangeAsync(statsToAdd);
-        //     await db.SaveChangesAsync();
-        // }
 
         // Update PlayerCount on clubs
         var counts = await db.Players

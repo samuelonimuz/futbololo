@@ -26,7 +26,10 @@ public sealed class ClubDataConfiguration : IEntityTypeConfiguration<ClubData>
         builder.Property(c => c.LeagueId).IsRequired();
             
         builder.Property(c => c.Tier)
-            .HasConversion<string>() // Of .HasConversion<int>() als je int opslaat
+            .HasConversion(
+                tier => (int)tier,           // Enum -> int
+                value => (Tier)value         // int -> Enum
+            )
             .IsRequired();
             
         builder.Property(c => c.tShirtColor)
