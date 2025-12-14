@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class addPlayerStats2 : Migration
+    public partial class PlayerStatsFix : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -24,26 +24,6 @@ namespace Hattrick.Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Countries", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "PlayerStats",
-                columns: table => new
-                {
-                    Id = table.Column<string>(type: "text", nullable: false),
-                    PlayerId = table.Column<string>(type: "text", nullable: false),
-                    Attacking = table.Column<int>(type: "integer", nullable: false),
-                    Defending = table.Column<int>(type: "integer", nullable: false),
-                    Passing = table.Column<int>(type: "integer", nullable: false),
-                    Dribbling = table.Column<int>(type: "integer", nullable: false),
-                    Pace = table.Column<int>(type: "integer", nullable: false),
-                    Stamina = table.Column<int>(type: "integer", nullable: false),
-                    Goalkeeping = table.Column<int>(type: "integer", nullable: false),
-                    Mental = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PlayerStats", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -227,6 +207,31 @@ namespace Hattrick.Infrastructure.Migrations
                         onDelete: ReferentialAction.Restrict);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "PlayerStats",
+                columns: table => new
+                {
+                    PlayerId = table.Column<string>(type: "text", nullable: false),
+                    Attacking = table.Column<int>(type: "integer", nullable: false),
+                    Defending = table.Column<int>(type: "integer", nullable: false),
+                    Passing = table.Column<int>(type: "integer", nullable: false),
+                    Dribbling = table.Column<int>(type: "integer", nullable: false),
+                    Pace = table.Column<int>(type: "integer", nullable: false),
+                    Stamina = table.Column<int>(type: "integer", nullable: false),
+                    Goalkeeping = table.Column<int>(type: "integer", nullable: false),
+                    Mental = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlayerStats", x => x.PlayerId);
+                    table.ForeignKey(
+                        name: "FK_PlayerStats_Players_PlayerId",
+                        column: x => x.PlayerId,
+                        principalTable: "Players",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Clubs_CountryId",
                 table: "Clubs",
@@ -252,12 +257,6 @@ namespace Hattrick.Infrastructure.Migrations
                 name: "IX_Players_PlayerData_CurrentClubId",
                 table: "Players",
                 column: "PlayerData_CurrentClubId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_PlayerStats_PlayerId",
-                table: "PlayerStats",
-                column: "PlayerId",
-                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshTokens_Token",
@@ -290,19 +289,19 @@ namespace Hattrick.Infrastructure.Migrations
                 name: "Managers");
 
             migrationBuilder.DropTable(
-                name: "Players");
-
-            migrationBuilder.DropTable(
                 name: "PlayerStats");
 
             migrationBuilder.DropTable(
                 name: "RefreshTokens");
 
             migrationBuilder.DropTable(
-                name: "Clubs");
+                name: "Players");
 
             migrationBuilder.DropTable(
                 name: "Users");
+
+            migrationBuilder.DropTable(
+                name: "Clubs");
 
             migrationBuilder.DropTable(
                 name: "Leagues");
