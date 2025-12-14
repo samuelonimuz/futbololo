@@ -1,5 +1,6 @@
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -67,7 +68,11 @@ public static class PlayersSeeder
                 var contractStart = new DateOnly(2025, 7, 1);
                 var contractEnd = contractStart.AddYears(3);
                 
+<<<<<<< HEAD
                 // 1. Player aanmaken
+=======
+                // Stats worden automatisch gegenereerd door Player.Create()
+>>>>>>> origin/main
                 var player = Player.Create(
                     fullName: fullName,
                     faceUrl: faceUrl,
@@ -87,6 +92,7 @@ public static class PlayersSeeder
                     shirtNumber: shirtNumber
                 );
                 
+<<<<<<< HEAD
                 // Player.Create() maakt AL PlayerStats aan! 
                 // Dus je hoeft geen extra stats te maken!
                 // Alleen als Player.Create() dat niet doet, dan dit:
@@ -115,6 +121,11 @@ public static class PlayersSeeder
             await db.Players.AddRangeAsync(playersToAdd);
             await db.SaveChangesAsync();
         }
+=======
+                playersToAdd.Add(player);
+            }
+        }
+>>>>>>> origin/main
 
         // Verwijder deze: stats worden al opgeslagen via cascade
         // if (statsToAdd.Count > 0)
@@ -138,7 +149,6 @@ public static class PlayersSeeder
 
         await db.SaveChangesAsync();
     }
-
 
     private static T PickRandom<T>(IReadOnlyList<T> list, Random random)
         => list[random.Next(list.Count)];

@@ -85,7 +85,7 @@ public class Player : Entity<PlayerId>
                   decimal marketValue,
                   int shirtNumber,
                   int titles,
-                  PlayerStatsId statsId,
+                  PlayerStatsId playerStatsId,
                   PlayerStats stats,
                   PlayerStatus status): base(id)
     {
@@ -108,7 +108,7 @@ public class Player : Entity<PlayerId>
         MarketValue = marketValue;
         ShirtNumber = shirtNumber;
         Titles = titles;
-        PlayerStatsId = statsId;
+        PlayerStatsId = playerStatsId;
         Stats = stats;
         Status = status;
     }
@@ -172,7 +172,7 @@ public class Player : Entity<PlayerId>
             marketValue: marketValue,
             shirtNumber: shirtNumber,
             titles: titles,
-            statsId: stats.Id,    
+            playerStatsId: stats.Id,    
             stats: stats,
             status: status
         );
@@ -201,7 +201,7 @@ public class Player : Entity<PlayerId>
     public void AssignStats(PlayerStats stats)
     {
         Stats = stats;
-        PlayerStatsId = stats.Id;
+        // PlayerStatsId = stats.Id;
     }
 
     public void PutOnTransferList() => IsOnTransferList = true;

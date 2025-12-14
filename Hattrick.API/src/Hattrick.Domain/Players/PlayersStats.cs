@@ -18,7 +18,7 @@ public class PlayerStats : Entity<PlayerStatsId>
     public int Stamina { get; private set; }
     public int Goalkeeping { get; private set; }
     public int Mental { get; private set; }
-
+    
     // Navigation property terug naar Player
     public Player Player { get; private set; }
 
@@ -61,15 +61,7 @@ public class PlayerStats : Entity<PlayerStatsId>
             playerId,  // ← PlayerId meegeven
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
-        stats.ValidateState();
         return stats;
-    }
-
-    public override void ValidateState()
-    {
-        int[] all = { Attacking, Defending, Passing, Dribbling, Pace, Stamina, Goalkeeping, Mental };
-        if (all.Any(v => v < 0 || v > 99))
-            throw new ArgumentOutOfRangeException("Stats", "All stats must be between 0 and 99.");
     }
 
     // Hook for stat-based training (small +1 bumps later)
@@ -102,5 +94,10 @@ public class PlayerStats : Entity<PlayerStatsId>
                 if (Mental < 99) Mental++;
                 break;
         }
+    }
+
+    public override void ValidateState()
+    {
+        throw new NotImplementedException();
     }
 }
