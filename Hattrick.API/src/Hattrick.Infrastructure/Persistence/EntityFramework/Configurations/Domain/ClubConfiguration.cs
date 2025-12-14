@@ -1,4 +1,4 @@
-﻿using Hattrick.Application.Contracts.Data;
+﻿// using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
@@ -13,10 +13,10 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
         builder.ToTable("Clubs");
         
         // relation with club data
-        builder.HasOne<ClubData>()
-            .WithOne()
-            .HasForeignKey<ClubData>(cd => cd.Id)
-            .HasPrincipalKey<Club>(c => c.Id);
+        // builder.HasOne<ClubData>()
+        //     .WithOne()
+        //     .HasForeignKey<ClubData>(cd => cd.Id)
+        //     .HasPrincipalKey<Club>(c => c.Id);
 
         // PK
         builder.HasKey(c => c.Id);

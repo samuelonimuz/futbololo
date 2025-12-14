@@ -1,4 +1,4 @@
-﻿using Hattrick.Application.Contracts.Data;
+﻿// using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
@@ -13,10 +13,11 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
     {
         builder.ToTable("Players");
         
-        builder.HasOne<PlayerData>()
-            .WithOne()
-            .HasForeignKey<PlayerData>(pd => pd.Id)
-            .HasPrincipalKey<Player>(p => p.Id);
+        // Verwijder deze als je PlayerData niet meer gebruikt als entity:
+        // builder.HasOne<PlayerData>()
+        //     .WithOne()
+        //     .HasForeignKey<PlayerData>(pd => pd.Id)
+        //     .HasPrincipalKey<Player>(p => p.Id);
 
         builder.HasKey(p => p.Id);
 
@@ -29,7 +30,6 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.FullName).IsRequired().HasMaxLength(120);
         builder.Property(p => p.FaceUrl).IsRequired().HasMaxLength(200);
         builder.Property(p => p.DateOfBirth).IsRequired();
-
         builder.Property(p => p.TrainingLevel).IsRequired();
 
         builder.Property(p => p.NationalityId)
@@ -72,30 +72,21 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.ShirtNumber).IsRequired();
         builder.Property(p => p.Titles).IsRequired();
         
-        // Configureer PlayerStats als owned entity
-        builder.OwnsOne(p => p.Stats, statsBuilder =>
-        {
-            statsBuilder.ToTable("PlayerStats");
-        
-            // PlayerId is de primary key voor PlayerStats
-            statsBuilder.WithOwner()
-                .HasForeignKey("PlayerId");  // Shadow property
-        
-            // Configureer properties
-            statsBuilder.Property(s => s.Attacking).IsRequired();
-            statsBuilder.Property(s => s.Defending).IsRequired();
-            statsBuilder.Property(s => s.Passing).IsRequired();
-            statsBuilder.Property(s => s.Dribbling).IsRequired();
-            statsBuilder.Property(s => s.Pace).IsRequired();
-            statsBuilder.Property(s => s.Stamina).IsRequired();
-            statsBuilder.Property(s => s.Goalkeeping).IsRequired();
-            statsBuilder.Property(s => s.Mental).IsRequired();
-        });
-        
+        builder.Property(p => p.PlayerStatsId)
+            .HasConversion(
+                id => id.Value,
+                value => new PlayerStatsId(value))
+            .IsRequired();
+
+        // CORRECTE one-to-one relatie:
+        builder.HasOne(p => p.Stats)
+            .WithOne(s => s.Player)  // Navigation property in PlayerStats
+            .HasForeignKey<PlayerStats>(s => s.PlayerId)  // FK zit in PlayerStats
+            .HasPrincipalKey<Player>(p => p.Id)  // PK in Player
+            .OnDelete(DeleteBehavior.Cascade);
         
         builder.Ignore(p => p.Status);
         builder.Ignore(p => p.SeasonStats);
-
         builder.Ignore(p => p.Nationality);
     }
 }

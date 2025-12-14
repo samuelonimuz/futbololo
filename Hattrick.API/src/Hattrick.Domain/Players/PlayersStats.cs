@@ -2,9 +2,14 @@ using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.Players;
 
-public class PlayerStats
+public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
 {
+    public static PlayerStatsId create() => new PlayerStatsId(Guid.NewGuid().ToString());
+}
 
+public class PlayerStats : Entity<PlayerStatsId>
+{
+    public PlayerId PlayerId { get; private set; }  // Foreign key naar Player
     public int Attacking { get; private set; }
     public int Defending { get; private set; }
     public int Passing { get; private set; }
@@ -14,12 +19,12 @@ public class PlayerStats
     public int Goalkeeping { get; private set; }
     public int Mental { get; private set; }
     
-    // Parameterloze constructor voor EF Core
-    protected PlayerStats()  // default! voor de base constructor
-    {
-    }
+    // Navigation property terug naar Player
+    public Player Player { get; private set; }
 
     public PlayerStats(
+        PlayerStatsId id,
+        PlayerId playerId,  // ← NIEUW: PlayerId parameter toevoegen
         int attacking,
         int defending,
         int passing,
@@ -27,8 +32,9 @@ public class PlayerStats
         int pace,
         int stamina,
         int goalkeeping,
-        int mental)
+        int mental) : base(id)
     {
+        PlayerId = playerId;  // ← PlayerId instellen
         Attacking = attacking;
         Defending = defending;
         Passing = passing;
@@ -40,6 +46,7 @@ public class PlayerStats
     }
 
     public static PlayerStats Create(
+        PlayerId playerId,  // ← NIEUW: PlayerId parameter
         int attacking,
         int defending,
         int passing,
@@ -50,6 +57,8 @@ public class PlayerStats
         int mental)
     {
         var stats = new PlayerStats(
+            PlayerStatsId.create(),
+            playerId,  // ← PlayerId meegeven
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
         return stats;
@@ -85,5 +94,10 @@ public class PlayerStats
                 if (Mental < 99) Mental++;
                 break;
         }
+    }
+
+    public override void ValidateState()
+    {
+        throw new NotImplementedException();
     }
 }

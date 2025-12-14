@@ -1,6 +1,5 @@
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,7 +11,7 @@ public static class PlayersSeeder
         DomainContextBase db,
         int playersPerClub = 25)
     {
-        // 1) Get tracked clubs from DB (NOT from previous seeder lists)
+        // 1) Get tracked clubs from DB
         var clubs = await db.Clubs.ToListAsync();
         if (clubs.Count == 0) return;
 
@@ -20,7 +19,7 @@ public static class PlayersSeeder
         var countryIds = await db.Countries.Select(c => c.Id).ToListAsync();
         if (countryIds.Count == 0) return;
 
-        // 3) Existing player counts per club (single query)
+        // 3) Existing player counts per club
         var existingCounts = await db.Players
             .GroupBy(p => p.CurrentClubId)
             .Select(g => new { ClubId = g.Key, Count = g.Count() })
@@ -29,18 +28,16 @@ public static class PlayersSeeder
         var existingByClub = existingCounts.ToDictionary(x => x.ClubId, x => x.Count);
 
         var playersToAdd = new List<Player>();
+        var statsToAdd = new List<PlayerStats>();
 
         foreach (var club in clubs)
         {
             int existing = existingByClub.GetValueOrDefault(club.Id, 0);
             if (existing >= playersPerClub) continue;
 
-            // deterministic random per club => stable-ish results across runs
             var random = new Random(HashCode.Combine(club.Id.Value));
-
             var positions = BuildPositionListForSquad(playersPerClub);
 
-            // get used shirt numbers for this club (only when needed)
             var usedNumbers = new HashSet<int>(
                 await db.Players
                     .Where(p => p.CurrentClubId == club.Id)
@@ -51,7 +48,7 @@ public static class PlayersSeeder
             for (int i = existing; i < playersPerClub; i++)
             {
                 var fullName = $"{PickRandom(PlayerNamePools.FirstNames, random)} {PickRandom(PlayerNamePools.LastNames, random)}";
-                var faceUrl  = $"faces/{club.Id.Value}_{i + 1}.png";
+                var faceUrl = $"faces/{club.Id.Value}_{i + 1}.png";
 
                 var dob = RandomDob(18, 34, random);
                 var nationalityId = PickRandom(countryIds, random);
@@ -68,9 +65,9 @@ public static class PlayersSeeder
                 int shirtNumber = PickUniqueShirtNumber(usedNumbers, random);
 
                 var contractStart = new DateOnly(2025, 7, 1);
-                var contractEnd   = contractStart.AddYears(3);
+                var contractEnd = contractStart.AddYears(3);
                 
-                // Stats worden automatisch gegenereerd door Player.Create()
+                // 1. Player aanmaken
                 var player = Player.Create(
                     fullName: fullName,
                     faceUrl: faceUrl,
@@ -90,17 +87,43 @@ public static class PlayersSeeder
                     shirtNumber: shirtNumber
                 );
                 
+                // Player.Create() maakt AL PlayerStats aan! 
+                // Dus je hoeft geen extra stats te maken!
+                // Alleen als Player.Create() dat niet doet, dan dit:
+                
+                // var stats = PlayerStats.Create(
+                //     player.Id,
+                //     attacking: 0,
+                //     defending: 0,
+                //     passing: 0,
+                //     dribbling: 0,
+                //     pace: 0,
+                //     stamina: 0,
+                //     goalkeeping: 0,
+                //     mental: 0
+                // );
+                // statsToAdd.Add(stats);
+                // player.AssignStats(stats);
+
                 playersToAdd.Add(player);
             }
         }
 
+        // ALLEEN Players opslaan (Stats worden via cascade opgeslagen)
         if (playersToAdd.Count > 0)
         {
             await db.Players.AddRangeAsync(playersToAdd);
             await db.SaveChangesAsync();
         }
 
-        // 4) Update PlayerCount on clubs (tracked)
+        // Verwijder deze: stats worden al opgeslagen via cascade
+        // if (statsToAdd.Count > 0)
+        // {
+        //     await db.PlayerStats.AddRangeAsync(statsToAdd);
+        //     await db.SaveChangesAsync();
+        // }
+
+        // Update PlayerCount on clubs
         var counts = await db.Players
             .GroupBy(p => p.CurrentClubId)
             .Select(g => new { ClubId = g.Key, Count = g.Count() })
@@ -115,6 +138,7 @@ public static class PlayersSeeder
 
         await db.SaveChangesAsync();
     }
+
 
     private static T PickRandom<T>(IReadOnlyList<T> list, Random random)
         => list[random.Next(list.Count)];
