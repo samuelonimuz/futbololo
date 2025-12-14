@@ -7,11 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
-    public partial class PlayerStatsFix5 : Migration
-========
-    public partial class PlayerStatsFix : Migration
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
+    public partial class PlayerStatsFix6 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -31,7 +27,6 @@ namespace Hattrick.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
                 name: "Players",
                 columns: table => new
                 {
@@ -63,8 +58,6 @@ namespace Hattrick.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-========
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
                 name: "Users",
                 columns: table => new
                 {
@@ -207,89 +200,6 @@ namespace Hattrick.Infrastructure.Migrations
                         onDelete: ReferentialAction.Restrict);
                 });
 
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
-========
-            migrationBuilder.CreateTable(
-                name: "Players",
-                columns: table => new
-                {
-                    Id = table.Column<string>(type: "text", nullable: false),
-                    FullName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: false),
-                    FaceUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
-                    TrainingLevel = table.Column<int>(type: "integer", nullable: false),
-                    NationalityId = table.Column<string>(type: "text", nullable: false),
-                    HeightCm = table.Column<int>(type: "integer", nullable: true),
-                    WeightKg = table.Column<int>(type: "integer", nullable: true),
-                    PreferredFoot = table.Column<string>(type: "text", nullable: false),
-                    NaturalPosition = table.Column<string>(type: "text", nullable: false),
-                    SecondaryPosition = table.Column<string>(type: "text", nullable: true),
-                    CurrentClubId = table.Column<string>(type: "text", nullable: false),
-                    OverallRating = table.Column<int>(type: "integer", nullable: false),
-                    ContractDurationSeasons = table.Column<int>(type: "integer", nullable: false),
-                    IsOnTransferList = table.Column<bool>(type: "boolean", nullable: false),
-                    MarketValue = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
-                    ShirtNumber = table.Column<int>(type: "integer", nullable: false),
-                    ContractStart = table.Column<DateOnly>(type: "date", nullable: false),
-                    ContractEnd = table.Column<DateOnly>(type: "date", nullable: false),
-                    Titles = table.Column<int>(type: "integer", nullable: false),
-                    PlayerData_FullName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: true),
-                    PlayerData_FaceUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: true),
-                    PlayerData_DateOfBirth = table.Column<DateOnly>(type: "date", nullable: true),
-                    PlayerData_TrainingLevel = table.Column<int>(type: "integer", nullable: true),
-                    PlayerData_NationalityId = table.Column<string>(type: "text", nullable: true),
-                    PlayerData_CurrentClubId = table.Column<string>(type: "text", nullable: true),
-                    PlayerData_HeightCm = table.Column<int>(type: "integer", nullable: true),
-                    PlayerData_WeightKg = table.Column<int>(type: "integer", nullable: true),
-                    PlayerData_PreferredFoot = table.Column<string>(type: "text", nullable: true),
-                    PlayerData_NaturalPosition = table.Column<string>(type: "text", nullable: true),
-                    PlayerData_SecondaryPosition = table.Column<string>(type: "text", nullable: true),
-                    PlayerData_OverallRating = table.Column<int>(type: "integer", nullable: true),
-                    PlayerData_ContractDurationSeasons = table.Column<int>(type: "integer", nullable: true),
-                    PlayerData_ContractStart = table.Column<DateOnly>(type: "date", nullable: true),
-                    PlayerData_ContractEnd = table.Column<DateOnly>(type: "date", nullable: true),
-                    PlayerData_IsOnTransferList = table.Column<bool>(type: "boolean", nullable: true),
-                    PlayerData_MarketValue = table.Column<decimal>(type: "numeric(18,2)", nullable: true),
-                    PlayerData_ShirtNumber = table.Column<int>(type: "integer", nullable: true),
-                    PlayerData_Titles = table.Column<int>(type: "integer", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Players", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Players_Clubs_PlayerData_CurrentClubId",
-                        column: x => x.PlayerData_CurrentClubId,
-                        principalTable: "Clubs",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "PlayerStats",
-                columns: table => new
-                {
-                    PlayerId = table.Column<string>(type: "text", nullable: false),
-                    Attacking = table.Column<int>(type: "integer", nullable: false),
-                    Defending = table.Column<int>(type: "integer", nullable: false),
-                    Passing = table.Column<int>(type: "integer", nullable: false),
-                    Dribbling = table.Column<int>(type: "integer", nullable: false),
-                    Pace = table.Column<int>(type: "integer", nullable: false),
-                    Stamina = table.Column<int>(type: "integer", nullable: false),
-                    Goalkeeping = table.Column<int>(type: "integer", nullable: false),
-                    Mental = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PlayerStats", x => x.PlayerId);
-                    table.ForeignKey(
-                        name: "FK_PlayerStats_Players_PlayerId",
-                        column: x => x.PlayerId,
-                        principalTable: "Players",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
             migrationBuilder.CreateIndex(
                 name: "IX_Clubs_CountryId",
                 table: "Clubs",
@@ -312,16 +222,10 @@ namespace Hattrick.Infrastructure.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
                 name: "IX_PlayerStats_PlayerId",
                 table: "PlayerStats",
                 column: "PlayerId",
                 unique: true);
-========
-                name: "IX_Players_PlayerData_CurrentClubId",
-                table: "Players",
-                column: "PlayerData_CurrentClubId");
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshTokens_Token",
@@ -354,39 +258,24 @@ namespace Hattrick.Infrastructure.Migrations
                 name: "Clubs");
 
             migrationBuilder.DropTable(
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
                 name: "Managers");
 
             migrationBuilder.DropTable(
-========
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
                 name: "PlayerStats");
 
             migrationBuilder.DropTable(
                 name: "RefreshTokens");
 
             migrationBuilder.DropTable(
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
                 name: "Leagues");
 
             migrationBuilder.DropTable(
-========
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
                 name: "Players");
 
             migrationBuilder.DropTable(
                 name: "Users");
 
             migrationBuilder.DropTable(
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.cs
-========
-                name: "Clubs");
-
-            migrationBuilder.DropTable(
-                name: "Leagues");
-
-            migrationBuilder.DropTable(
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.cs
                 name: "Countries");
         }
     }

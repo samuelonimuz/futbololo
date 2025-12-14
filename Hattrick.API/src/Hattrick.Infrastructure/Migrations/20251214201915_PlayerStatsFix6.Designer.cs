@@ -13,13 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.Designer.cs
-    [Migration("20251214193735_PlayerStatsFix5")]
-    partial class PlayerStatsFix5
-========
-    [Migration("20251214162833_PlayerStatsFix")]
-    partial class PlayerStatsFix
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.Designer.cs
+    [Migration("20251214201915_PlayerStatsFix6")]
+    partial class PlayerStatsFix6
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -232,6 +227,47 @@ namespace Hattrick.Infrastructure.Migrations
                     b.ToTable("Players", (string)null);
                 });
 
+            modelBuilder.Entity("Hattrick.Domain.Players.PlayerStats", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Attacking")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Defending")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Dribbling")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Goalkeeping")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Mental")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Pace")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Passing")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Stamina")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerStats", (string)null);
+                });
+
             modelBuilder.Entity("Hattrick.Domain.World.Country", b =>
                 {
                     b.Property<string>("Id")
@@ -360,7 +396,6 @@ namespace Hattrick.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-<<<<<<<< HEAD:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214193735_PlayerStatsFix5.Designer.cs
             modelBuilder.Entity("Hattrick.Domain.Players.PlayerStats", b =>
                 {
                     b.HasOne("Hattrick.Domain.Players.Player", "Player")
@@ -370,49 +405,6 @@ namespace Hattrick.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Player");
-========
-            modelBuilder.Entity("Hattrick.Domain.Players.Player", b =>
-                {
-                    b.OwnsOne("Hattrick.Domain.Players.PlayerStats", "Stats", b1 =>
-                        {
-                            b1.Property<string>("PlayerId")
-                                .HasColumnType("text");
-
-                            b1.Property<int>("Attacking")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Defending")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Dribbling")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Goalkeeping")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Mental")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Pace")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Passing")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Stamina")
-                                .HasColumnType("integer");
-
-                            b1.HasKey("PlayerId");
-
-                            b1.ToTable("PlayerStats", (string)null);
-
-                            b1.WithOwner()
-                                .HasForeignKey("PlayerId");
-                        });
-
-                    b.Navigation("Stats")
-                        .IsRequired();
->>>>>>>> origin/main:Hattrick.API/src/Hattrick.Infrastructure/Migrations/20251214162833_PlayerStatsFix.Designer.cs
                 });
 
             modelBuilder.Entity("Hattrick.Domain.World.League", b =>
