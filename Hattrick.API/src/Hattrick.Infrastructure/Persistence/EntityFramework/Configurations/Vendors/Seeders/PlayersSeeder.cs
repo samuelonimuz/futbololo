@@ -1,5 +1,6 @@
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,9 +28,7 @@ public static class PlayersSeeder
 
         var existingByClub = existingCounts.ToDictionary(x => x.ClubId, x => x.Count);
 
-        
         var playersToAdd = new List<Player>();
-        var statsToAdd   = new List<PlayerStats>();
 
         foreach (var club in clubs)
         {
@@ -71,21 +70,7 @@ public static class PlayersSeeder
                 var contractStart = new DateOnly(2025, 7, 1);
                 var contractEnd   = contractStart.AddYears(3);
                 
-                var stats = PlayerStats.Create(
-                    attacking: 0,
-                    defending: 0,
-                    passing: 0,
-                    dribbling: 0,
-                    pace: 0,
-                    stamina: 0,
-                    goalkeeping: 0,
-                    mental: 0
-                );
-                
-                statsToAdd.Add(stats);
-                
-
-
+                // Stats worden automatisch gegenereerd door Player.Create()
                 var player = Player.Create(
                     fullName: fullName,
                     faceUrl: faceUrl,
@@ -105,20 +90,8 @@ public static class PlayersSeeder
                     shirtNumber: shirtNumber
                 );
                 
-                player.AssignStats(stats);
-
                 playersToAdd.Add(player);
             }
-        }
-        
-                        
-        if (statsToAdd.Count > 0)
-            await db.PlayerStats.AddRangeAsync(statsToAdd);
-
-        if (playersToAdd.Count > 0)
-        {
-            await db.Players.AddRangeAsync(playersToAdd);
-            await db.SaveChangesAsync();
         }
 
         if (playersToAdd.Count > 0)
@@ -142,7 +115,6 @@ public static class PlayersSeeder
 
         await db.SaveChangesAsync();
     }
-
 
     private static T PickRandom<T>(IReadOnlyList<T> list, Random random)
         => list[random.Next(list.Count)];

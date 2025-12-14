@@ -72,19 +72,26 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.ShirtNumber).IsRequired();
         builder.Property(p => p.Titles).IsRequired();
         
-        builder.Property(p => p.PlayerStatsId)
-            .HasConversion(
-                id => id.Value,
-                value => new PlayerStatsId(value))
-            .IsRequired();
-
-        builder.HasOne(p => p.Stats)                // navigation on Player
-            .WithOne()                              // no navigation on PlayerStats
-            .HasForeignKey<Player>(p => p.PlayerStatsId)        // FK lives in Players
-            .HasPrincipalKey<PlayerStats>(s => s.Id)            // PK in PlayerStats
-            .OnDelete(DeleteBehavior.Cascade);
+        // Configureer PlayerStats als owned entity
+        builder.OwnsOne(p => p.Stats, statsBuilder =>
+        {
+            statsBuilder.ToTable("PlayerStats");
         
-        builder.HasIndex(p => p.PlayerStatsId).IsUnique();
+            // PlayerId is de primary key voor PlayerStats
+            statsBuilder.WithOwner()
+                .HasForeignKey("PlayerId");  // Shadow property
+        
+            // Configureer properties
+            statsBuilder.Property(s => s.Attacking).IsRequired();
+            statsBuilder.Property(s => s.Defending).IsRequired();
+            statsBuilder.Property(s => s.Passing).IsRequired();
+            statsBuilder.Property(s => s.Dribbling).IsRequired();
+            statsBuilder.Property(s => s.Pace).IsRequired();
+            statsBuilder.Property(s => s.Stamina).IsRequired();
+            statsBuilder.Property(s => s.Goalkeeping).IsRequired();
+            statsBuilder.Property(s => s.Mental).IsRequired();
+        });
+        
         
         builder.Ignore(p => p.Status);
         builder.Ignore(p => p.SeasonStats);

@@ -2,13 +2,9 @@ using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.Players;
 
-public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
+public class PlayerStats
 {
-    public static PlayerStatsId create() => new PlayerStatsId(Guid.NewGuid().ToString());
-}
 
-public class PlayerStats : Entity<PlayerStatsId>
-{
     public int Attacking { get; private set; }
     public int Defending { get; private set; }
     public int Passing { get; private set; }
@@ -17,9 +13,13 @@ public class PlayerStats : Entity<PlayerStatsId>
     public int Stamina { get; private set; }
     public int Goalkeeping { get; private set; }
     public int Mental { get; private set; }
+    
+    // Parameterloze constructor voor EF Core
+    protected PlayerStats()  // default! voor de base constructor
+    {
+    }
 
     public PlayerStats(
-        PlayerStatsId id,
         int attacking,
         int defending,
         int passing,
@@ -27,7 +27,7 @@ public class PlayerStats : Entity<PlayerStatsId>
         int pace,
         int stamina,
         int goalkeeping,
-        int mental) : base(id)
+        int mental)
     {
         Attacking = attacking;
         Defending = defending;
@@ -50,18 +50,9 @@ public class PlayerStats : Entity<PlayerStatsId>
         int mental)
     {
         var stats = new PlayerStats(
-            PlayerStatsId.create(),
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
-        stats.ValidateState();
         return stats;
-    }
-
-    public override void ValidateState()
-    {
-        int[] all = { Attacking, Defending, Passing, Dribbling, Pace, Stamina, Goalkeeping, Mental };
-        if (all.Any(v => v < 0 || v > 99))
-            throw new ArgumentOutOfRangeException("Stats", "All stats must be between 0 and 99.");
     }
 
     // Hook for stat-based training (small +1 bumps later)
