@@ -27,28 +27,17 @@ public class StartMatch(
             MatchId matchId = MatchId.Create();
             
             IReadOnlyList<PlayerData> playersA = await query.Fetch(input.ClubIdA);
+            IReadOnlyList<PlayerData> playersB = await query.Fetch(input.ClubIdB);
             
-            _logger.LogInformation($"players count: {playersA.Count}");
+            Club clubA = MapToClub(playersA?.ElementAt(0)?.CurrentClub);
+            Club clubB = MapToClub(playersB?.ElementAt(0)?.CurrentClub);
             
-            _logger.LogInformation($"club name: {playersA?.ElementAt(0)?.CurrentClub?.Name}");
+            Lineup lA = MapPlayerDataToLineup(playersA, ClubId.Create(input.ClubIdA), matchId);
+            Lineup lB = MapPlayerDataToLineup(playersB, ClubId.Create(input.ClubIdB), matchId);
             
-            _logger.LogInformation($"Pname: {playersA?.ElementAt(0)?.FullName} id: {playersA?.ElementAt(0)?.Id}");
-            
-            _logger.LogInformation($"Attack: {playersA?.ElementAt(0)?.Stats?.Attacking}");
-            
-            // IReadOnlyList<PlayerData> playersB = await query.Fetch(input.ClubIdB);
-            
-            // Club clubA = MapToClub(playersA.ElementAt(0).CurrentClub);
-            // Club clubB = MapToClub(playersB.ElementAt(0).CurrentClub);
-            
-            // Lineup lA = MapPlayerDataToLineup(playersA, ClubId.Create(input.ClubIdA), matchId);
-            // Lineup lB = MapPlayerDataToLineup(playersB, ClubId.Create(input.ClubIdB), matchId);
-            
-            // MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(matchId, clubA, clubB, lA, lB, input.RealTime);
-            // _logger.LogInformation($"Match simulated successfully between {clubA.Name} and {clubB.Name} events: {resultEvents.Events.Count}");
-            // return resultEvents;
-
-            return new();
+            MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(matchId, clubA, clubB, lA, lB, input.RealTime);
+            _logger.LogInformation($"Match simulated successfully between {clubA.Name} and {clubB.Name} events: {resultEvents.Events.Count}");
+            return resultEvents;
         }
         catch (Exception e)
         {
