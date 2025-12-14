@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251213181410_FixBugHopefully")]
-    partial class FixBugHopefully
+    [Migration("20251213195525_AddPlayerStatsTable")]
+    partial class AddPlayerStatsTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -627,6 +627,15 @@ namespace Hattrick.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("LeagueId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Hattrick.Domain.Players.PlayerStats", b =>
+                {
+                    b.HasOne("Hattrick.Domain.Players.Player", null)
+                        .WithOne()
+                        .HasForeignKey("Hattrick.Domain.Players.PlayerStats", "PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 

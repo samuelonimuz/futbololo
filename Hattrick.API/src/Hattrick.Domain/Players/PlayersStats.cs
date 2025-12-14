@@ -9,8 +9,6 @@ public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
 
 public class PlayerStats : Entity<PlayerStatsId>
 {
-    public PlayerId PlayerId { get; private set; }
-
     public int Attacking { get; private set; }
     public int Defending { get; private set; }
     public int Passing { get; private set; }
@@ -22,7 +20,6 @@ public class PlayerStats : Entity<PlayerStatsId>
 
     public PlayerStats(
         PlayerStatsId id,
-        PlayerId playerId,
         int attacking,
         int defending,
         int passing,
@@ -32,7 +29,6 @@ public class PlayerStats : Entity<PlayerStatsId>
         int goalkeeping,
         int mental) : base(id)
     {
-        PlayerId = playerId;
         Attacking = attacking;
         Defending = defending;
         Passing = passing;
@@ -44,7 +40,6 @@ public class PlayerStats : Entity<PlayerStatsId>
     }
 
     public static PlayerStats Create(
-        PlayerId playerId,
         int attacking,
         int defending,
         int passing,
@@ -56,7 +51,6 @@ public class PlayerStats : Entity<PlayerStatsId>
     {
         var stats = new PlayerStats(
             PlayerStatsId.create(),
-            playerId,
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
         stats.ValidateState();
@@ -65,9 +59,6 @@ public class PlayerStats : Entity<PlayerStatsId>
 
     public override void ValidateState()
     {
-        if (PlayerId is null)
-            throw new ArgumentNullException(nameof(PlayerId), "PlayerId is required.");
-
         int[] all = { Attacking, Defending, Passing, Dribbling, Pace, Stamina, Goalkeeping, Mental };
         if (all.Any(v => v < 0 || v > 99))
             throw new ArgumentOutOfRangeException("Stats", "All stats must be between 0 and 99.");

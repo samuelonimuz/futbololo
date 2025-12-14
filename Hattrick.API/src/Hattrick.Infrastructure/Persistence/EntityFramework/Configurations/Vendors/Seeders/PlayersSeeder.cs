@@ -27,7 +27,9 @@ public static class PlayersSeeder
 
         var existingByClub = existingCounts.ToDictionary(x => x.ClubId, x => x.Count);
 
+        
         var playersToAdd = new List<Player>();
+        var statsToAdd   = new List<PlayerStats>();
 
         foreach (var club in clubs)
         {
@@ -68,6 +70,21 @@ public static class PlayersSeeder
 
                 var contractStart = new DateOnly(2025, 7, 1);
                 var contractEnd   = contractStart.AddYears(3);
+                
+                var stats = PlayerStats.Create(
+                    attacking: 0,
+                    defending: 0,
+                    passing: 0,
+                    dribbling: 0,
+                    pace: 0,
+                    stamina: 0,
+                    goalkeeping: 0,
+                    mental: 0
+                );
+                
+                statsToAdd.Add(stats);
+                
+
 
                 var player = Player.Create(
                     fullName: fullName,
@@ -87,9 +104,21 @@ public static class PlayersSeeder
                     marketValue: 0m,
                     shirtNumber: shirtNumber
                 );
+                
+                player.AssignStats(stats);
 
                 playersToAdd.Add(player);
             }
+        }
+        
+                        
+        if (statsToAdd.Count > 0)
+            await db.PlayerStats.AddRangeAsync(statsToAdd);
+
+        if (playersToAdd.Count > 0)
+        {
+            await db.Players.AddRangeAsync(playersToAdd);
+            await db.SaveChangesAsync();
         }
 
         if (playersToAdd.Count > 0)
@@ -114,7 +143,6 @@ public static class PlayersSeeder
         await db.SaveChangesAsync();
     }
 
-    // ---------------- Helpers ----------------
 
     private static T PickRandom<T>(IReadOnlyList<T> list, Random random)
         => list[random.Next(list.Count)];
@@ -131,7 +159,6 @@ public static class PlayersSeeder
 
     private static List<PlayerPosition> BuildPositionListForSquad(int size)
     {
-        // for 25 -> standard squad
         if (size == 25)
         {
             return new List<PlayerPosition>
@@ -146,7 +173,6 @@ public static class PlayersSeeder
             };
         }
 
-        // fallback: fill with sensible defaults
         var list = new List<PlayerPosition>();
         while (list.Count < size) list.Add(PlayerPosition.CM);
         return list;
