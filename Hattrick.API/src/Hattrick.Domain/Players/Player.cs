@@ -30,7 +30,7 @@ public enum TrainingFocus
     Recovery
 }
 
-public class Player : Entity<PlayerId>
+public class Player : Entity<PlayerId> // TODO create PlayerInformation
 {
     public const int MaxTrainingLevel = 10;
     public string FullName { get; private set; } = default!;
@@ -45,7 +45,7 @@ public class Player : Entity<PlayerId>
     public PlayerPosition NaturalPosition { get; private set; }
     public PlayerPosition? SecondaryPosition { get; private set; }
     public ClubId CurrentClubId { get; private set; }
-    public int OverallRating { get; private set; }
+    public int OverallRating { get; private set; } // TODO make calculated property from stats
     public int ContractDurationSeasons { get; private set; }
     public bool IsOnTransferList { get; private set; }
     public decimal MarketValue { get; private set; }

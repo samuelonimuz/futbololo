@@ -3,11 +3,6 @@ using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.Matches;
 
-public sealed class LineupId(string? id = "") : UuidEntityId(id)
-{
-    public static LineupId create() => new LineupId(Guid.NewGuid().ToString());
-}
-
 public enum LineupName
 {
     _4_3_3,
@@ -37,7 +32,7 @@ public static class LineupNameExtensions
         _ => throw new ArgumentOutOfRangeException(nameof(name), name, null)
     };
 }
-public class Lineup : Entity<LineupId>
+public class Lineup
 {
     public MatchId MatchId { get; private set; }
     public ClubId ClubId { get; private set; }
@@ -46,7 +41,6 @@ public class Lineup : Entity<LineupId>
 
     public string FotoUrl { get; private set; }
 
-    public LineupProfileId LineupProfileId { get; private set; }
 
     private readonly List<LineupPlayer> _startingLineup = new();
     private readonly List<LineupPlayer> _substitutes = new();
@@ -54,69 +48,45 @@ public class Lineup : Entity<LineupId>
     public IReadOnlyCollection<LineupPlayer> StartingLineup => _startingLineup.AsReadOnly();
     // public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
 
-    private Lineup(LineupId id) : base(id) { }
-
     public Lineup(
-        LineupId id,
-        MatchId matchId,
         ClubId clubId,
         string name,
         string fotoUrl,
-        LineupProfileId lineupProfileId,
-        IEnumerable<LineupPlayer> startingLineup) : base(id)
+        IEnumerable<LineupPlayer> startingLineup)
     {
-        MatchId = matchId;
         ClubId = clubId;
         Name = name;
         FotoUrl = fotoUrl;
-        LineupProfileId = lineupProfileId;
         _startingLineup = startingLineup.ToList();
     }
 
     public static Lineup Create(
-        MatchId matchId,
         ClubId clubId,
         string name,
         string fotoUrl,
-        LineupProfileId lineupProfileId,
-        IEnumerable<LineupPlayer> startingLineup,
-        IEnumerable<LineupPlayer> substitutes)
+        IEnumerable<LineupPlayer> startingLineup)
     {
         var newLineup = new Lineup(
-            LineupId.create(),
-            matchId,
             clubId,
             name,
             fotoUrl,
-            lineupProfileId,
             startingLineup);
 
         newLineup.ValidateState();
         return newLineup;
     }
 
-    public override void ValidateState()
+    public void ValidateState()
     {
         if (MatchId is null)
             throw new ArgumentNullException(nameof(MatchId), "MatchId is required.");
         if (ClubId is null)
             throw new ArgumentNullException(nameof(ClubId), "ClubId is required.");
-        if (LineupProfileId is null)
-            throw new ArgumentNullException(nameof(LineupProfileId), "LineupProfileId is required.");
         if (string.IsNullOrWhiteSpace(Name))
             throw new ArgumentException("Name is required.", nameof(Name));
 
         if (_startingLineup.Count != 11)
             throw new ArgumentException("Exactly 11 starters are required.", nameof(StartingLineup));
-
-        if (_startingLineup.Any(p => !p.IsStarter))
-            throw new ArgumentException("All players in StartingLineup must have IsStarter=true.", nameof(StartingLineup));
-
-        var allPlayers = _startingLineup.Concat(_substitutes).ToList();
-        if (allPlayers.GroupBy(p => p.Player.FullName).Any(g => g.Count() > 1))
-            throw new ArgumentException("A player cannot appear twice in a lineup.", nameof(StartingLineup));
-
-        if (!allPlayers.Any(p => p.PositionOnPitch.StartsWith("GK", StringComparison.OrdinalIgnoreCase)))
-            throw new ArgumentException("Lineup must contain at least one goalkeeper.", nameof(StartingLineup));
+        // TODO add more validations later
     }
 }

@@ -29,6 +29,8 @@ public class Club : Entity<ClubId>
     public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
+    public ClubStats ClubStats { get; private set; }
+    
 
     public Club(ClubId id,
                 string name,
@@ -38,7 +40,8 @@ public class Club : Entity<ClubId>
                 Tier tier,
                 string tShirtColor,
                 string stadiumName,
-                bool isBackgroundClub)
+                bool isBackgroundClub,
+                ClubStats clubStats)
                 : base(id)
     {
         Name = name;
@@ -49,6 +52,7 @@ public class Club : Entity<ClubId>
         this.tShirtColor = tShirtColor;
         StadiumName = stadiumName;
         IsBackgroundClub = isBackgroundClub;
+        ClubStats = clubStats;
     }
 
     public static Club Create(string name,
@@ -58,7 +62,8 @@ public class Club : Entity<ClubId>
                               Tier tier,
                               string tShirtColor,
                               string stadiumName,
-                              bool isBackgroundClub)
+                              bool isBackgroundClub,
+                              ClubStats clubStats)
     {
         Club newClub = new Club(ClubId.Create(),
                                     name,
@@ -68,7 +73,8 @@ public class Club : Entity<ClubId>
                                     tier,
                                     tShirtColor,
                                     stadiumName,
-                                    isBackgroundClub);
+                                    isBackgroundClub,
+                                    clubStats);
         
         newClub.ValidateState();
         return newClub;
