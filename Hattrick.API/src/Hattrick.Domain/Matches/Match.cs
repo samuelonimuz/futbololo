@@ -1,23 +1,37 @@
 using Domaincrafters.Domain;
+using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.Matches;
 
 public sealed class MatchId(string? id = "") : UuidEntityId(id)
 {
-    public static MatchId Create() => new MatchId(Guid.NewGuid().ToString());
+    public static MatchId Create(string id = "") => new MatchId(id);
 }
 
 public class Match : Entity<MatchId>
 {
-    private Match(MatchId id) : base(id)
+    public ClubId HomeClubId { get; private set; }
+    public ClubId AwayClubId { get; private set; }
+    public bool IsPlayed { get; private set; } = false;
+    public int HomeGoals { get; private set; } = 0;
+    public int AwayGoals { get; private set; } = 0;
+    public int RoundNumber { get; private set; }
+    
+    
+    private Match(MatchId id, ClubId homeClubId, ClubId awayClubId, int roundNumber) : base(id)
     {
+        HomeClubId = homeClubId;
+        AwayClubId = awayClubId;
+        RoundNumber = roundNumber;
     }
 
-    public static Match Create()
+    public static Match Create(ClubId homeClubId, ClubId awayClubId, int roundNumber)
     {
-        return new Match(MatchId.Create());
+        Match match = new Match(MatchId.Create(), homeClubId, awayClubId, roundNumber);
+        match.ValidateState();
+        return match;
     }
-
+    
     public override void ValidateState()
     {
         throw new NotImplementedException();
