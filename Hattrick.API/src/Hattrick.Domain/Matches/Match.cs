@@ -34,6 +34,22 @@ public class Match : Entity<MatchId>
     
     public override void ValidateState()
     {
-        throw new NotImplementedException();
+        if (HomeClubId is null) throw new ArgumentNullException(nameof(HomeClubId));
+        if (AwayClubId is null) throw new ArgumentNullException(nameof(AwayClubId));
+
+        if (HomeClubId == AwayClubId)
+            throw new ArgumentException("Home club and away club must be different.");
+
+        if (RoundNumber <= 0)
+            throw new ArgumentOutOfRangeException(nameof(RoundNumber), "RoundNumber must be > 0.");
+
+        if (IsPlayed == false)
+        {
+            if (HomeGoals != 0 || AwayGoals != 0)
+                throw new InvalidOperationException("A match that is not played must have 0-0 score.");
+        }
+
+        if (HomeGoals < 0) throw new ArgumentOutOfRangeException(nameof(HomeGoals));
+        if (AwayGoals < 0) throw new ArgumentOutOfRangeException(nameof(AwayGoals));
     }
 }
