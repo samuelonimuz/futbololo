@@ -37,7 +37,7 @@ public class Manager : Entity<ManagerId>
         currentClubId = string.Empty;
     }
 
-    public static Manager Create(UserId userId, string displayName, List<string> titles, Status status, string currentClubId) 
+    protected internal static Manager Create(UserId userId, string displayName, List<string> titles, Status status, string currentClubId) 
     {
         Manager manager = new Manager(new ManagerId(),userId, displayName, titles, status, currentClubId);
 

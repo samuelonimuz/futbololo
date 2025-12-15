@@ -7,7 +7,7 @@ using Hattrick.Application.Shared;
 
 namespace Hattrick.Application.Authentication;
 
-public record RegisterNewUserRequest(string Username, string Email, string Password);
+public record RegisterNewUserInput(string Username, Email Email, string Password);
 
 
 public class RegisterNewUser(
@@ -16,15 +16,15 @@ public class RegisterNewUser(
     IAuthService authService,
     IUnitOfWork unitOfWork,
     ILogger<RegisterNewUser> logger
-    ) : IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResult>>
+    ) : IUseCaseCustom<RegisterNewUserInput, Task<AuthenticationResult>>
 {
-    public async Task<AuthenticationResult> Execute(RegisterNewUserRequest input, CancellationToken ct = default)
+    public async Task<AuthenticationResult> Execute(RegisterNewUserInput input, CancellationToken ct = default)
     {
         var passwordHash = passwordHashingService.Hash(input.Password);
         try
         {
             User user = User.Create(input.Username, input.Email, passwordHash);
-
+            
             await userRepository.Save(user);
             await unitOfWork.Do();
 

@@ -10,7 +10,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Hattrick.Application.Authentication;
 
-public record LoginUserRequest(string Email, string Password);
+public record LoginUserInput(Email Email, string Password);
 
 public class LoginUser(
         IUserRepository userRepository,
@@ -18,9 +18,9 @@ public class LoginUser(
 		IAuthService authService,
 		IUnitOfWork unitOfWork,
 		ILogger<LoginUser> logger 
-        ) : IUseCaseCustom<LoginUserRequest, Task<AuthenticationResult>>
+        ) : IUseCaseCustom<LoginUserInput, Task<AuthenticationResult>>
 {
-	public async Task<AuthenticationResult> Execute(LoginUserRequest input, CancellationToken ct)
+	public async Task<AuthenticationResult> Execute(LoginUserInput input, CancellationToken ct)
 	{
 		try {
 			var user = await userRepository.ByEmail(input.Email);
