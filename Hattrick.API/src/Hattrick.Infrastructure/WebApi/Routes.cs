@@ -34,6 +34,10 @@ public static class Routes
                             .WithTags("Authentication")
                             .WithDescription("Endpoints related to authentication and authorization")
                             .WithOpenApi();
+        var clubGroup = app.MapGroup("/api/clubs")
+                            .WithTags("Clubs")
+                            .WithDescription("Endpoints related to club management")
+                            .WithOpenApi();
         
         authGroup.MapPost("/register", RegisterNewUserController.Invoke)
             .WithName("RegisterNewUser")
@@ -71,6 +75,11 @@ public static class Routes
                         .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .AddEndpointFilter<BodyValidatorFilter<StartMatchBody>>();
                         
+        clubGroup.MapGet("/{clubId}", FindClubByIdController.Invoke)
+                        .WithName("GetClubById")
+                        .WithDescription("Retrieves club information by its ID")
+                        .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+                        .WithOpenApi();
         
     }
 }

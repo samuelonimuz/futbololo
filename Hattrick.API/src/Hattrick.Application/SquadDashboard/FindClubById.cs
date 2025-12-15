@@ -7,16 +7,16 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.SquadDashboard;
 
-public record FindClubByManagerIdRequest(string ManagerId);
+public record FindClubByIdInput(string ManagerId);
 
-public class FindClubByManagerId(
-    IFindClubByManagerIdQuery findClubByManagerIdQuery,
-    ILogger<FindClubByManagerId> logger
-    ) : IUseCaseCustom<FindClubByManagerIdRequest, Task<ClubData>>
+public class FindClubById(
+    IFindClubByIdQuery findClubByIdQuery,
+    ILogger<FindClubById> logger
+    ) : IUseCaseCustom<FindClubByIdInput, Task<ClubData>>
 {
-    public async Task<ClubData> Execute(FindClubByManagerIdRequest input, CancellationToken ct = default)
+    public async Task<ClubData> Execute(FindClubByIdInput input, CancellationToken ct = default)
     {
-        return await findClubByManagerIdQuery.Fetch(input.ManagerId).ContinueWith(
+        return await findClubByIdQuery.Fetch(input.ManagerId).ContinueWith(
             task =>
             {
                 if (task.Result.Count != 0) return task.Result.First();

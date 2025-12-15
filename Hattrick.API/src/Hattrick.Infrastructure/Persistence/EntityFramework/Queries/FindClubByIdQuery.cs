@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
-public class FindClubByManagerIdQuery(
+public class FindClubByIdQuery(
     QueryContextBase context
-) : IFindClubByManagerIdQuery
+) : IFindClubByIdQuery
 {
     public async Task<IReadOnlyList<ClubData>> Fetch(string managerId)
     {

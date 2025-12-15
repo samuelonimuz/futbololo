@@ -1,4 +1,4 @@
-﻿namespace Hattrick.Application.SquadDashboard;
+﻿namespace Hattrick.Application.contracts.Data;
 
 public record PlayerBasicData
 {

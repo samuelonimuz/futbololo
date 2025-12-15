@@ -1,12 +1,9 @@
-﻿using Hattrick.Domain.Clubs;
-using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
-
+﻿using Hattrick.Application.contracts.Data;
 namespace Hattrick.Application.SquadDashboard;
 
 public record ClubData
 {
-    public ClubData(string id, string name, string shieldUrl, string countryCode, string league, string tier, string tShirtColor, IEnumerable<Player> players, string stadiumName, bool isBackgroundClub)
+    public ClubData(string id, string name, string shieldUrl, string countryCode, string league, string tier, string tShirtColor, IEnumerable<PlayerBasicData> players, string stadiumName, bool isBackgroundClub)
     {
         Id = id;
         Name = name;
@@ -27,7 +24,7 @@ public record ClubData
     public string League { get; private set; }
     public string Tier { get; private set; }
     public string tShirtColor { get; private set; }
-    public IEnumerable<Player> Players { get; private set; }
+    public IEnumerable<PlayerBasicData> Players { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
 }

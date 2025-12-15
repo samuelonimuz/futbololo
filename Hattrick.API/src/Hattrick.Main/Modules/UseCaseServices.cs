@@ -7,6 +7,7 @@ using Hattrick.Application.Shared;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Application.SquadDashboard;
 
 namespace Hattrick.Main.Modules;
 
@@ -17,7 +18,8 @@ public static class UseCaseServices
         return services
             .RegisterNewUser()
             .LoginUser()
-            .StartMatch();
+            .StartMatch()
+            .FindClubById();
     }
     
     public static IServiceCollection StartMatch(this IServiceCollection services)
@@ -74,5 +76,15 @@ public static class UseCaseServices
                 var logger = provider.GetRequiredService<ILogger<RequestNewRefreshToken>>();
                 return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
+    }
+    public static IServiceCollection FindClubById(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<FindClubByIdInput, Task<ClubData>>>(provider =>
+        {
+            var clubQuery = provider.GetRequiredService<IFindClubByIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindClubById>>();
+            return new FindClubById(clubQuery, logger);
+        });
     }
 }
