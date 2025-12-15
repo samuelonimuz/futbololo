@@ -35,8 +35,6 @@ public class StartMatch(
             Lineup lA = MapPlayerDataToLineup(playersA, ClubId.Create(input.ClubIdA), matchId);
             Lineup lB = MapPlayerDataToLineup(playersB, ClubId.Create(input.ClubIdB), matchId);
             
-            _logger.LogInformation($"PlayerID: {lA.StartingLineup.First().Player.Id.Value} \n Attack: {lA.StartingLineup.First().Player.Stats.Attacking}");
-            
             MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(matchId, clubA, clubB, lA, lB, input.RealTime);
             _logger.LogInformation($"Match simulated successfully between {clubA.Name} and {clubB.Name} events: {resultEvents.Events.Count}");
             return resultEvents;
