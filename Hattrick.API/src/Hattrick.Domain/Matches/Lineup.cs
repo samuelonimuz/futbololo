@@ -72,26 +72,6 @@ public class Lineup : Entity<LineupId>
         LineupProfileId = lineupProfileId;
         _startingLineup = startingLineup.ToList();
     }
-    
-    // TODO: put back old one if new one fails, dont forget the create
-    // public Lineup(
-    //     LineupId id,
-    //     MatchId matchId,
-    //     ClubId clubId,
-    //     string name,
-    //     string fotoUrl,
-    //     LineupProfileId lineupProfileId,
-    //     IEnumerable<LineupPlayer> startingLineup,
-    //     IEnumerable<LineupPlayer> substitutes) : base(id)
-    // {
-    //     MatchId = matchId;
-    //     ClubId = clubId;
-    //     Name = name;
-    //     FotoUrl = fotoUrl;
-    //     LineupProfileId = lineupProfileId;
-    //     _startingLineup = startingLineup.ToList();
-    //     _substitutes = substitutes.ToList();
-    // }
 
     public static Lineup Create(
         MatchId matchId,
@@ -133,7 +113,7 @@ public class Lineup : Entity<LineupId>
             throw new ArgumentException("All players in StartingLineup must have IsStarter=true.", nameof(StartingLineup));
 
         var allPlayers = _startingLineup.Concat(_substitutes).ToList();
-        if (allPlayers.GroupBy(p => p.PlayerName).Any(g => g.Count() > 1))
+        if (allPlayers.GroupBy(p => p.Player.FullName).Any(g => g.Count() > 1))
             throw new ArgumentException("A player cannot appear twice in a lineup.", nameof(StartingLineup));
 
         if (!allPlayers.Any(p => p.PositionOnPitch.StartsWith("GK", StringComparison.OrdinalIgnoreCase)))

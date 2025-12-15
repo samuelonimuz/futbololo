@@ -6,7 +6,7 @@ namespace Hattrick.Domain.Players;
 
 public sealed class PlayerId(string? id = "") : UuidEntityId(id)
 {
-    public static PlayerId create() => new PlayerId(Guid.NewGuid().ToString());
+    public static PlayerId Create(string id = "") => new PlayerId(id);
 }
 
 public enum PreferredFoot
@@ -134,7 +134,7 @@ public class Player : Entity<PlayerId>
         bool isOnTransferList = false,
         int titles = 0)
     {
-        var playerId = PlayerId.create();
+        var playerId = PlayerId.Create();
         
         Random rng = new Random();
         
@@ -187,6 +187,62 @@ public class Player : Entity<PlayerId>
             stats: stats,
             status: status
         );
+        player.ValidateState();
+        return player;
+    }
+    
+    public static Player Create(
+        PlayerId id,
+        string fullName,
+        string faceUrl,
+        DateOnly dateOfBirth,
+        CountryId nationalityId,
+        int? heightCm,
+        int? weightKg,
+        PreferredFoot preferredFoot,
+        PlayerPosition naturalPosition,
+        PlayerPosition? secondaryPosition,
+        ClubId currentClubId,
+        int overallRating,
+        int contractDurationSeasons,
+        DateOnly contractStart,
+        DateOnly contractEnd,
+        decimal marketValue,
+        int shirtNumber,
+        PlayerStats existingStats,
+        int trainingLevel = 1,
+        bool isOnTransferList = false,
+        int titles = 0)
+    {
+        
+        var status = PlayerStatus.CreateFresh(id);
+
+        Player player = new Player(
+            id: id,
+            fullName: fullName,
+            faceUrl: faceUrl,
+            dateOfBirth: dateOfBirth,
+            trainingLevel: trainingLevel,
+            nationalityId: nationalityId,
+            heightCm: heightCm,
+            weightKg: weightKg,
+            preferredFoot: preferredFoot,
+            naturalPosition: naturalPosition,
+            secondaryPosition: secondaryPosition,
+            currentClubId: currentClubId,
+            overallRating: overallRating,
+            contractDurationSeasons: contractDurationSeasons,
+            contractStart: contractStart,
+            contractEnd: contractEnd,
+            isOnTransferList: isOnTransferList,
+            marketValue: marketValue,
+            shirtNumber: shirtNumber,
+            titles: titles,
+            playerStatsId: existingStats.Id,    
+            stats: existingStats,
+            status: status
+        );
+
         player.ValidateState();
         return player;
     }

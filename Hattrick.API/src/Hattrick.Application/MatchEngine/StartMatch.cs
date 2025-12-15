@@ -35,6 +35,8 @@ public class StartMatch(
             Lineup lA = MapPlayerDataToLineup(playersA, ClubId.Create(input.ClubIdA), matchId);
             Lineup lB = MapPlayerDataToLineup(playersB, ClubId.Create(input.ClubIdB), matchId);
             
+            _logger.LogInformation($"PlayerID: {lA.StartingLineup.First().Player.Id.Value} \n Attack: {lA.StartingLineup.First().Player.Stats.Attacking}");
+            
             MatchResultResponse resultEvents = await _matchEngine.SimulateMatchAsync(matchId, clubA, clubB, lA, lB, input.RealTime);
             _logger.LogInformation($"Match simulated successfully between {clubA.Name} and {clubB.Name} events: {resultEvents.Events.Count}");
             return resultEvents;
@@ -86,12 +88,13 @@ public class StartMatch(
         // Gebruik de natuurlijke positie van de speler of assign default
         for (int i = 0; i < Math.Min(players.Count, 11); i++)
         {
-            var player = players[i];
-            var position = GetPositionForPlayer(player, i, positions);
+            PlayerData playerData = players[i];
+            Player player = MapToplayer(players[i]);
+            var position = GetPositionForPlayer(playerData, i, positions);
             
             lineupPlayers.Add(LineupPlayer.Create(
                 LineupId.create(), // Dummy, wordt later overschreven
-                player.FullName,
+                player,
                 position,
                 isStarter: true,
                 player.ShirtNumber));
@@ -99,7 +102,47 @@ public class StartMatch(
         
         return lineupPlayers;
     }
-    
+
+    private Player MapToplayer(PlayerData player)
+    {
+        return Player.Create(
+            PlayerId.Create(player.Id),
+            player.FullName,
+            player.FaceUrl,
+            player.DateOfBirth,
+            CountryId.Create(player.NationalityId),
+            player.HeightCm,
+            player.WeightKg,
+            player.PreferredFoot,
+            player.NaturalPosition,
+            player.SecondaryPosition,
+            ClubId.Create(player.CurrentClubId),
+            player.OverallRating,
+            player.ContractDurationSeasons,
+            player.ContractStart,
+            player.ContractEnd,
+            player.MarketValue,
+            player.ShirtNumber,
+            MapPlayerStats(player.Stats)
+            );
+    }
+
+    private PlayerStats MapPlayerStats(PlayerStatsData? playerStats)
+    {
+        return PlayerStats.Create(
+            PlayerStatsId.Create(playerStats.Id),
+            PlayerId.Create(playerStats.PlayerId),
+            playerStats.Attacking,
+            playerStats.Defending,
+            playerStats.Passing,
+            playerStats.Dribbling,
+            playerStats.Pace,
+            playerStats.Stamina,
+            playerStats.Goalkeeping,
+            playerStats.Mental
+            );
+    }
+
     private string GetPositionForPlayer(PlayerData player, int index, string[] defaultPositions)
     {
         // Probeer eerst de natuurlijke positie
