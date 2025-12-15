@@ -1,6 +1,8 @@
-﻿namespace Hattrick.Domain.Matches;
+﻿using Domaincrafters.Domain;
 
-public interface IMatchRepository
+namespace Hattrick.Domain.Matches;
+
+public interface IMatchRepository : IRepository<Match, MatchId>
 {
     
 }

@@ -12,12 +12,6 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
     public void Configure(EntityTypeBuilder<Player> builder)
     {
         builder.ToTable("Players");
-        
-        // Verwijder deze als je PlayerData niet meer gebruikt als entity:
-        // builder.HasOne<PlayerData>()
-        //     .WithOne()
-        //     .HasForeignKey<PlayerData>(pd => pd.Id)
-        //     .HasPrincipalKey<Player>(p => p.Id);
 
         builder.HasKey(p => p.Id);
 
@@ -80,7 +74,6 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
             .OnDelete(DeleteBehavior.Cascade);
         
         builder.Ignore(p => p.Status);
-        builder.Ignore(p => p.SeasonStats);
         builder.Ignore(p => p.Nationality);
     }
 }
