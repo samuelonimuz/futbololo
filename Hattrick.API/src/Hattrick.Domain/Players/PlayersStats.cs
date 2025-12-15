@@ -4,7 +4,7 @@ namespace Hattrick.Domain.Players;
 
 public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
 {
-    public static PlayerStatsId create() => new PlayerStatsId(Guid.NewGuid().ToString());
+    public static PlayerStatsId Create(string id = "") => new PlayerStatsId(id);
 }
 
 public class PlayerStats : Entity<PlayerStatsId>
@@ -57,7 +57,27 @@ public class PlayerStats : Entity<PlayerStatsId>
         int mental)
     {
         var stats = new PlayerStats(
-            PlayerStatsId.create(),
+            PlayerStatsId.Create(),
+            playerId,  // ← PlayerId meegeven
+            attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
+
+        return stats;
+    }
+    
+    public static PlayerStats Create(
+        PlayerStatsId id,
+        PlayerId playerId,  // ← NIEUW: PlayerId parameter
+        int attacking,
+        int defending,
+        int passing,
+        int dribbling,
+        int pace,
+        int stamina,
+        int goalkeeping,
+        int mental)
+    {
+        var stats = new PlayerStats(
+            id,
             playerId,  // ← PlayerId meegeven
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 

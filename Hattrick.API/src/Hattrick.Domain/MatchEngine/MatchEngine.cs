@@ -71,7 +71,7 @@ public class MatchEngine
                 GoalEvent.Create(
                     matchId, 
                     minute, 
-                    scorer.PlayerName, 
+                    scorer.Player.FullName, 
                     teamAHasBall ? "TeamLeft" : "TeamRight")
             );
         }
