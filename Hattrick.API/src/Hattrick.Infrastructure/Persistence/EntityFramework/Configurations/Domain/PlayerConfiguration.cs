@@ -26,11 +26,11 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.DateOfBirth).IsRequired();
         builder.Property(p => p.TrainingLevel).IsRequired();
 
-        builder.Property(p => p.NationalityId)
-            .HasConversion(
-                id => id.Value,
-                value => new CountryId(value))
-            .IsRequired();
+        // builder.Property(p => p.NationalityId)
+        //     .HasConversion(
+        //         id => id.Value,
+        //         value => new CountryId(value))
+        //     .IsRequired();
 
         builder.Property(p => p.CurrentClubId)
             .HasConversion(

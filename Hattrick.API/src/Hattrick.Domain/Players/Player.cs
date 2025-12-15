@@ -37,7 +37,6 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     public string FaceUrl { get; private set; } = default!;
     public DateOnly DateOfBirth { get; private set; }
     public int TrainingLevel { get; private set; }
-    public CountryId NationalityId { get; private set; }
     public Country? Nationality { get; private set; }
     public int? HeightCm { get; private set; }
     public int? WeightKg { get; private set; }
@@ -65,7 +64,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
                   string faceUrl,
                   DateOnly dateOfBirth,
                   int trainingLevel,
-                  CountryId nationalityId,
+                  Country nationality,
                   int? heightCm,
                   int? weightKg,
                   PreferredFoot preferredFoot,
@@ -87,7 +86,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         FaceUrl = faceUrl;
         DateOfBirth = dateOfBirth;
         TrainingLevel = trainingLevel;
-        NationalityId = nationalityId;
+        Nationality = nationality;
         HeightCm = heightCm;
         WeightKg = weightKg;
         PreferredFoot = preferredFoot;
@@ -110,7 +109,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         string fullName,
         string faceUrl,
         DateOnly dateOfBirth,
-        CountryId nationalityId,
+        Country nationality,
         int? heightCm,
         int? weightKg,
         PreferredFoot preferredFoot,
@@ -160,7 +159,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
             faceUrl: faceUrl,
             dateOfBirth: dateOfBirth,
             trainingLevel: trainingLevel,
-            nationalityId: nationalityId,
+            nationality: nationality,
             heightCm: heightCm,
             weightKg: weightKg,
             preferredFoot: preferredFoot,
@@ -187,7 +186,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         string fullName,
         string faceUrl,
         DateOnly dateOfBirth,
-        CountryId nationalityId,
+        Country nationality,
         int? heightCm,
         int? weightKg,
         PreferredFoot preferredFoot,
@@ -213,7 +212,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
             faceUrl: faceUrl,
             dateOfBirth: dateOfBirth,
             trainingLevel: trainingLevel,
-            nationalityId: nationalityId,
+            nationality: nationality,
             heightCm: heightCm,
             weightKg: weightKg,
             preferredFoot: preferredFoot,

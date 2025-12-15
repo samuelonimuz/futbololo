@@ -23,7 +23,6 @@ public abstract class DomainContextBase: DbContext
         
         // Ignore ID value objects to prevent EF from trying to map them directly
         modelBuilder.Ignore<ClubId>();
-        modelBuilder.Ignore<CountryId>();
         modelBuilder.Ignore<LeagueId>();
         modelBuilder.Ignore<ManagerId>();
         modelBuilder.Ignore<PlayerId>();

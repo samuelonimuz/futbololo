@@ -23,7 +23,7 @@ public class Club : Entity<ClubId>
 {
     public string Name { get; private set; }
     public string ShieldUrl { get; private set; }
-    public CountryId CountryId { get; private set; }
+    public Country Country { get; private set; }
     public LeagueId LeagueId { get; private set; }
     public Tier Tier { get; private set; }
     public string tShirtColor { get; private set; }
@@ -37,7 +37,7 @@ public class Club : Entity<ClubId>
     public Club(ClubId id,
                 string name,
                 string shieldUrl,
-                CountryId countryId,
+                Country country,
                 LeagueId leagueId,
                 Tier tier,
                 string tShirtColor,
@@ -49,7 +49,7 @@ public class Club : Entity<ClubId>
     {
         Name = name;
         ShieldUrl = shieldUrl;
-        CountryId = countryId;
+        Country = country;
         LeagueId = leagueId;
         Tier = tier;
         this.tShirtColor = tShirtColor;
@@ -61,7 +61,7 @@ public class Club : Entity<ClubId>
 
     public static Club Create(string name,
                               string shieldUrl,
-                              CountryId countryId,
+                              Country country,
                               LeagueId leagueId,
                               Tier tier,
                               string tShirtColor,
@@ -73,7 +73,7 @@ public class Club : Entity<ClubId>
         Club newClub = new Club(ClubId.Create(),
                                     name,
                                     shieldUrl,
-                                    countryId,
+                                    country,
                                     leagueId,
                                     tier,
                                     tShirtColor,
@@ -102,8 +102,8 @@ public class Club : Entity<ClubId>
             throw new ArgumentException("Stadium name cannot be empty.", nameof(StadiumName));
         if (string.IsNullOrWhiteSpace(tShirtColor))
             throw new ArgumentException("T-Shirt color cannot be empty.", nameof(tShirtColor));
-        if (CountryId == null)
-            throw new ArgumentNullException(nameof(CountryId), "CountryId cannot be null.");
+        if (Country == null)
+            throw new ArgumentNullException(nameof(Country), "Country cannot be null.");
         if (LeagueId == null)
             throw new ArgumentNullException(nameof(LeagueId), "LeagueId cannot be null.");
         if (!Enum.IsDefined(typeof(Tier), Tier))

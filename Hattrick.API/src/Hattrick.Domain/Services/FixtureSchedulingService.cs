@@ -6,7 +6,7 @@ namespace Hattrick.Domain.Services;
 
 public class FixtureSchedulingService
 {
-    public List<Match> GenerateFixtures(SeasonId seasonId, List<ClubId> clubIds)
+    public static List<Match> GenerateFixtures(List<ClubId> clubIds)
     {
         List<Match> matches = new();
         int numberOfClubs = clubIds.Count;

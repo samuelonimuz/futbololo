@@ -45,15 +45,15 @@ public class LeagueConfiguration : IEntityTypeConfiguration<League>
             .IsRequired()
             .HasConversion<int>();
 
-        builder.Property(l => l.CountryId)
-            .HasConversion(
-                id => id.Value,
-                value => new CountryId(value))
-            .IsRequired();
-
-        builder.HasOne(l => l.Country)          // 👈 navigation property
-            .WithMany()                      // or .WithMany(c => c.Leagues)
-            .HasForeignKey(l => l.CountryId) // 👈 FK property
-            .OnDelete(DeleteBehavior.Restrict);
+        // builder.Property(l => l.CountryId)
+        //     .HasConversion(
+        //         id => id.Value,
+        //         value => new CountryId(value))
+        //     .IsRequired();
+        //
+        // builder.HasOne(l => l.Country)          // 👈 navigation property
+        //     .WithMany()                      // or .WithMany(c => c.Leagues)
+        //     .HasForeignKey(l => l.CountryId) // 👈 FK property
+        //     .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -27,9 +27,6 @@ public class League : Entity<LeagueId>
 
     /// Short code: "ENG1", "ESP1", "BEL1", ...
     public string ShortName { get; private set; }
-
-    /// FK → Country (England, Spain, etc.)
-    public CountryId CountryId { get; private set; }
     public Country Country { get; private set; }
     
     public DifficultyLevel DifficultyLevel { get; private set; }
@@ -49,7 +46,7 @@ public class League : Entity<LeagueId>
         LeagueId id,
         string name,
         string shortName,
-        CountryId countryId,
+        Country country,
         DifficultyLevel difficultyLevel,
         LeagueType type,
         int maxTeams,
@@ -58,7 +55,7 @@ public class League : Entity<LeagueId>
     {
         Name = name;
         ShortName = shortName;
-        CountryId = countryId;
+        Country = country;
         DifficultyLevel = difficultyLevel;
         Type = type;
         MaxTeams = maxTeams;
@@ -70,7 +67,7 @@ public class League : Entity<LeagueId>
     public static League Create(
         string name,
         string shortName,
-        CountryId countryId,
+        Country country,
         DifficultyLevel difficultyLevel,
         LeagueType type,
         int maxTeams,
@@ -81,7 +78,7 @@ public class League : Entity<LeagueId>
             LeagueId.Create(),
             name,
             shortName,
-            countryId,
+            country,
             difficultyLevel,
             type,
             maxTeams,
@@ -103,8 +100,8 @@ public class League : Entity<LeagueId>
         if (ShortName.Length > 10)
             throw new ArgumentException("League short name cannot exceed 10 characters.", nameof(ShortName));
 
-        if (CountryId is null)
-            throw new ArgumentException("CountryId is required.", nameof(CountryId));
+        if (Country is null)
+            throw new ArgumentException("Country is required.", nameof(Country));
 
         if (DifficultyLevel < DifficultyLevel.Easy || DifficultyLevel > DifficultyLevel.Hard)
             throw new ArgumentException("Invalid DifficultyLevel value.", nameof(DifficultyLevel));
