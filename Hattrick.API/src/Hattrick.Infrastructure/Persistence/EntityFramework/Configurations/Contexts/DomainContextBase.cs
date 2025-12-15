@@ -9,14 +9,14 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Con
 
 public abstract class DomainContextBase: DbContext
 {
-    public DbSet<User> Users { get; set; }
-    public DbSet<Manager> Managers { get; set; }
-    public DbSet<RefreshToken> RefreshTokens { get; set; }
-    public DbSet<Country> Countries { get; set; }
-    public DbSet<League> Leagues { get; set; }
-    public DbSet<Club> Clubs { get; set; }
-    public DbSet<Player> Players { get; set; }
-    public DbSet<PlayerStats> PlayerStats { get; set; }
+    // public DbSet<User> Users { get; set; }
+    // public DbSet<Manager> Managers { get; set; }
+    // public DbSet<RefreshToken> RefreshTokens { get; set; }
+    // public DbSet<Country> Countries { get; set; }
+    // public DbSet<League> Leagues { get; set; }
+    // public DbSet<Club> Clubs { get; set; }
+    // public DbSet<Player> Players { get; set; }
+    // public DbSet<PlayerStats> PlayerStats { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -33,15 +33,15 @@ public abstract class DomainContextBase: DbContext
         // Ignore Player entity mapping as it's handled elsewhere
         // modelBuilder.Ignore<Player>();
         
-        
-        modelBuilder.ApplyConfiguration(new UserConfiguration());
-        modelBuilder.ApplyConfiguration(new ManagerConfiguration());
-        modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
-        modelBuilder.ApplyConfiguration(new CountryConfiguration());
-        modelBuilder.ApplyConfiguration(new LeagueConfiguration());
-        modelBuilder.ApplyConfiguration(new ClubConfiguration());
-        modelBuilder.ApplyConfiguration(new PlayerConfiguration());
-        modelBuilder.ApplyConfiguration(new PlayerStatsConfiguration());
+        //
+        // modelBuilder.ApplyConfiguration(new UserConfiguration());
+        // modelBuilder.ApplyConfiguration(new ManagerConfiguration());
+        // modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
+        // modelBuilder.ApplyConfiguration(new CountryConfiguration());
+        // modelBuilder.ApplyConfiguration(new LeagueConfiguration());
+        // modelBuilder.ApplyConfiguration(new ClubConfiguration());
+        // modelBuilder.ApplyConfiguration(new PlayerConfiguration());
+        // modelBuilder.ApplyConfiguration(new PlayerStatsConfiguration());
         // modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
         base.OnModelCreating(modelBuilder);
 

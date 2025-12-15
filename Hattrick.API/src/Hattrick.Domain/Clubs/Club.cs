@@ -1,4 +1,5 @@
 using Domaincrafters.Domain;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Clubs;
@@ -30,6 +31,7 @@ public class Club : Entity<ClubId>
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
     public ClubStats ClubStats { get; private set; }
+    public Lineup? CurrentLineup { get; private set; } = null;
     
 
     public Club(ClubId id,
@@ -41,7 +43,8 @@ public class Club : Entity<ClubId>
                 string tShirtColor,
                 string stadiumName,
                 bool isBackgroundClub,
-                ClubStats clubStats)
+                ClubStats clubStats, 
+                Lineup? currentLineup = null)
                 : base(id)
     {
         Name = name;
@@ -53,6 +56,7 @@ public class Club : Entity<ClubId>
         StadiumName = stadiumName;
         IsBackgroundClub = isBackgroundClub;
         ClubStats = clubStats;
+        CurrentLineup = currentLineup;
     }
 
     public static Club Create(string name,
@@ -63,7 +67,8 @@ public class Club : Entity<ClubId>
                               string tShirtColor,
                               string stadiumName,
                               bool isBackgroundClub,
-                              ClubStats clubStats)
+                              ClubStats clubStats,
+                              Lineup? currentLineup = null)
     {
         Club newClub = new Club(ClubId.Create(),
                                     name,
@@ -74,7 +79,8 @@ public class Club : Entity<ClubId>
                                     tShirtColor,
                                     stadiumName,
                                     isBackgroundClub,
-                                    clubStats);
+                                    clubStats,
+                                    currentLineup);
         
         newClub.ValidateState();
         return newClub;

@@ -14,9 +14,9 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Con
 
 public abstract class QueryContextBase: DbContext
 {
-    public DbSet<PlayerData> Players { get; set; } = null!;
-    public DbSet<ClubData> Clubs { get; set; } = null!;
-    public DbSet<PlayerStatsData> PlayerStats { get; set; } = null!;
+    // public DbSet<PlayerData> Players { get; set; } = null!;
+    // public DbSet<ClubData> Clubs { get; set; } = null!;
+    // public DbSet<PlayerStatsData> PlayerStats { get; set; } = null!;
     
     protected QueryContextBase()
     {
@@ -25,26 +25,9 @@ public abstract class QueryContextBase: DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // FIRST: Ignore ALL domain entities and value objects
-        // modelBuilder.Ignore<Player>();
-        // modelBuilder.Ignore<Club>();
-        // modelBuilder.Ignore<Country>();
-        // modelBuilder.Ignore<League>();
-        // modelBuilder.Ignore<PlayerStats>();
-        // modelBuilder.Ignore<PlayerSeasonStats>();
-        // modelBuilder.Ignore<PlayerStatus>();
-        //
-        // modelBuilder.Ignore<PlayerId>();
-        // modelBuilder.Ignore<ClubId>();
-        // modelBuilder.Ignore<CountryId>();
-        // modelBuilder.Ignore<LeagueId>();
-        // modelBuilder.Ignore<PlayerStatsId>();
-        // modelBuilder.Ignore<PlayerSeasonStatsId>();
-        // modelBuilder.Ignore<SeasonId>();
-        
-        modelBuilder.ApplyConfiguration(new PlayerDataConfiguration());
-        modelBuilder.ApplyConfiguration(new ClubDataConfiguration());
-        modelBuilder.ApplyConfiguration(new PlayerStatsDataConfiguration());
+        // modelBuilder.ApplyConfiguration(new PlayerDataConfiguration());
+        // modelBuilder.ApplyConfiguration(new ClubDataConfiguration());
+        // modelBuilder.ApplyConfiguration(new PlayerStatsDataConfiguration());
         base.OnModelCreating(modelBuilder);
     }
 }
