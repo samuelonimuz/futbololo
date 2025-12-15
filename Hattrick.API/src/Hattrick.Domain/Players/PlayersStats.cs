@@ -2,10 +2,6 @@ using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.Players;
 
-public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
-{
-    public static PlayerStatsId Create(string id = "") => new PlayerStatsId(id);
-}
 
 public class PlayerStats
 {

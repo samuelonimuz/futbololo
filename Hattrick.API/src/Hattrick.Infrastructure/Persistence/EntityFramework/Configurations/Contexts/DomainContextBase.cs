@@ -26,7 +26,6 @@ public abstract class DomainContextBase: DbContext
         modelBuilder.Ignore<LeagueId>();
         modelBuilder.Ignore<ManagerId>();
         modelBuilder.Ignore<PlayerId>();
-        modelBuilder.Ignore<PlayerStatsId>();
         
 
         // Ignore Player entity mapping as it's handled elsewhere
