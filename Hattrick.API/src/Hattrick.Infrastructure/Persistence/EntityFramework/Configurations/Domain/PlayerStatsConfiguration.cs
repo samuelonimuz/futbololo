@@ -8,7 +8,7 @@ public sealed class PlayerStatsConfiguration : IEntityTypeConfiguration<PlayerSt
 {
     public void Configure(EntityTypeBuilder<PlayerStats> builder)
     {
-        builder.ToTable("PlayerStats");
+       /* builder.ToTable("PlayerStats");
 
         builder.HasKey(s => s.Id);
 
@@ -26,7 +26,7 @@ public sealed class PlayerStatsConfiguration : IEntityTypeConfiguration<PlayerSt
             .IsRequired();
 
         // UNIQUE CONSTRAINT voor one-to-one relatie
-        builder.HasIndex(s => s.PlayerId)
+       builder.HasIndex(s => s.PlayerId)
             .IsUnique();
 
         builder.Property(s => s.Attacking).IsRequired();
@@ -36,6 +36,6 @@ public sealed class PlayerStatsConfiguration : IEntityTypeConfiguration<PlayerSt
         builder.Property(s => s.Pace).IsRequired();
         builder.Property(s => s.Stamina).IsRequired();
         builder.Property(s => s.Goalkeeping).IsRequired();
-        builder.Property(s => s.Mental).IsRequired();
+        builder.Property(s => s.Mental).IsRequired();*/
     }
 }

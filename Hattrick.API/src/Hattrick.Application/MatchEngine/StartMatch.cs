@@ -104,7 +104,6 @@ public class StartMatch(
     private Player MapToplayer(PlayerData player)
     {
         return Player.Create(
-            PlayerId.Create(player.Id),
             player.FullName,
             player.FaceUrl,
             player.DateOfBirth,
@@ -120,16 +119,13 @@ public class StartMatch(
             player.ContractStart,
             player.ContractEnd,
             player.MarketValue,
-            player.ShirtNumber,
-            MapPlayerStats(player.Stats)
+            player.ShirtNumber
             );
     }
 
     private PlayerStats MapPlayerStats(PlayerStatsData? playerStats)
     {
         return PlayerStats.Create(
-            PlayerStatsId.Create(playerStats.Id),
-            PlayerId.Create(playerStats.PlayerId),
             playerStats.Attacking,
             playerStats.Defending,
             playerStats.Passing,

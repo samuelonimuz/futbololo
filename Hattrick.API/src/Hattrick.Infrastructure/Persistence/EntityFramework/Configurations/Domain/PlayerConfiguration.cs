@@ -72,16 +72,10 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.ShirtNumber).IsRequired();
         builder.Property(p => p.Titles).IsRequired();
         
-        builder.Property(p => p.PlayerStatsId)
-            .HasConversion(
-                id => id.Value,
-                value => new PlayerStatsId(value))
-            .IsRequired();
 
         // CORRECTE one-to-one relatie:
         builder.HasOne(p => p.Stats)
             .WithOne(s => s.Player)  // Navigation property in PlayerStats
-            .HasForeignKey<PlayerStats>(s => s.PlayerId)  // FK zit in PlayerStats
             .HasPrincipalKey<Player>(p => p.Id)  // PK in Player
             .OnDelete(DeleteBehavior.Cascade);
         
