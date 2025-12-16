@@ -34,9 +34,6 @@ public static class LineupNameExtensions
 }
 public class Lineup
 {
-    public MatchId MatchId { get; private set; }
-    public ClubId ClubId { get; private set; }
-
     public string Name { get; private set; }
 
     public string FotoUrl { get; private set; }
@@ -49,25 +46,21 @@ public class Lineup
     // public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
 
     public Lineup(
-        ClubId clubId,
         string name,
         string fotoUrl,
         IEnumerable<LineupPlayer> startingLineup)
     {
-        ClubId = clubId;
         Name = name;
         FotoUrl = fotoUrl;
         _startingLineup = startingLineup.ToList();
     }
 
     public static Lineup Create(
-        ClubId clubId,
         string name,
         string fotoUrl,
         IEnumerable<LineupPlayer> startingLineup)
     {
         var newLineup = new Lineup(
-            clubId,
             name,
             fotoUrl,
             startingLineup);
@@ -78,10 +71,6 @@ public class Lineup
 
     public void ValidateState()
     {
-        if (MatchId is null)
-            throw new ArgumentNullException(nameof(MatchId), "MatchId is required.");
-        if (ClubId is null)
-            throw new ArgumentNullException(nameof(ClubId), "ClubId is required.");
         if (string.IsNullOrWhiteSpace(Name))
             throw new ArgumentException("Name is required.", nameof(Name));
 

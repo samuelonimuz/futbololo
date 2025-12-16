@@ -30,10 +30,9 @@ public class Club : Entity<ClubId>
     public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
-    public ClubStats ClubStats { get; private set; }
     public Lineup? CurrentLineup { get; private set; } = null;
     
-
+    
     public Club(ClubId id,
                 string name,
                 string shieldUrl,
@@ -43,7 +42,6 @@ public class Club : Entity<ClubId>
                 string tShirtColor,
                 string stadiumName,
                 bool isBackgroundClub,
-                ClubStats clubStats, 
                 Lineup? currentLineup = null)
                 : base(id)
     {
@@ -55,7 +53,6 @@ public class Club : Entity<ClubId>
         this.tShirtColor = tShirtColor;
         StadiumName = stadiumName;
         IsBackgroundClub = isBackgroundClub;
-        ClubStats = clubStats;
         CurrentLineup = currentLineup;
     }
 
@@ -67,7 +64,6 @@ public class Club : Entity<ClubId>
                               string tShirtColor,
                               string stadiumName,
                               bool isBackgroundClub,
-                              ClubStats clubStats,
                               Lineup? currentLineup = null)
     {
         Club newClub = new Club(ClubId.Create(),
@@ -79,7 +75,6 @@ public class Club : Entity<ClubId>
                                     tShirtColor,
                                     stadiumName,
                                     isBackgroundClub,
-                                    clubStats,
                                     currentLineup);
         
         newClub.ValidateState();
@@ -88,7 +83,13 @@ public class Club : Entity<ClubId>
     
     public void SetPlayerCount(int count)
     {
+        if (count < 0) throw new ArgumentOutOfRangeException(nameof(count), "Player Count cannot be less than zero.");
         PlayerCount = count;
+    }
+
+    public void AssignLineup(Lineup lineup)
+    {
+        CurrentLineup =  lineup;
     }
 
 
