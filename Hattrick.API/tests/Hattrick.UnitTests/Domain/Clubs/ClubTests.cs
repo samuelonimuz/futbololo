@@ -209,7 +209,7 @@ public class ClubTests
             club.SetPlayerCount(-5)
         );
         
-
+        
         // Assert
         Assert.Contains("Player Count cannot be less than zero.", ex.Message);
         Assert.True(club.PlayerCount >= 0);

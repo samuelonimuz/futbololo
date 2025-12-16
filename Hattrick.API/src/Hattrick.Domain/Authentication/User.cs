@@ -10,14 +10,16 @@ public class User : Entity<UserId>
 	public Email Email { get; private set; } 
 	public string PasswordHash { get; private set; }
 	public Manager? Manager { get; set; }
-    public ICollection<RefreshToken> AuthTokens { get; set; } = new List<RefreshToken>();
+	private readonly List<RefreshToken> _authTokens = new();
+	public IReadOnlyCollection<RefreshToken> AuthTokens => _authTokens.AsReadOnly();
+
 
     public User() : base(new UserId())
     {
         Username = string.Empty;
         Email = new Email();
         PasswordHash = string.Empty;
-        AuthTokens = new List<RefreshToken>();
+        _authTokens = new List<RefreshToken>();
     }
 
     private User(UserId userId, string username, Email email, string password) : base(userId)
@@ -36,20 +38,29 @@ public class User : Entity<UserId>
 
 	public void CreateManager(string displayName, List<string> titles, Status status, ClubId? currentClubId = null)
 	{
+		if (Manager != null)
+			throw new InvalidOperationException("User already has a manager.");
 		Manager = Manager.Create(displayName, titles, status, currentClubId);
 	}
 
     public override void ValidateState()
     {
 		EnsureValidUsername();
+		EnsureEmailNotNull();
 		// Email validates itself on creation
+    }
+
+    private void EnsureEmailNotNull()
+    {
+	    if (Email is null)
+		    throw new ArgumentNullException(nameof(Email));
     }
 
     private void EnsureValidUsername()
 	{
 		if (string.IsNullOrWhiteSpace(Username))
 		{
-			throw new InvalidOperationException("Username cannot be empty.");
+			throw new ArgumentException("Username cannot be empty or have whitespace.");
         }
     }
 }

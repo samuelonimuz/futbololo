@@ -6,8 +6,8 @@ namespace Hattrick.Domain.Authentication;
 
 public enum Status
 {
-    hired,
-    jobless
+    Hired,
+    Jobless
 }
 
 public class Manager
@@ -50,7 +50,7 @@ public class Manager
     }
     private void EnsureValidTitles()
     {
-        if (Titles == null || Titles.Count == 0)
+        if (Titles == null)
         {
             throw new InvalidOperationException("Titles cannot be empty.");
         }
