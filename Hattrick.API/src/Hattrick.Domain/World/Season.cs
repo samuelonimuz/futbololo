@@ -68,9 +68,13 @@ public class Season: Entity<SeasonId>
         SortTable();
     }
 
-    public void RegisterClub(ClubId clubId)
+    public void RegisterClubs(IEnumerable<ClubId> clubIds)
     {
-        _tableEntries.Add(TableEntry.Create(clubId));
+        foreach (var clubId in clubIds)
+        {
+            _tableEntries.Add(TableEntry.Create(clubId));
+        }
+        SortTable();
     }
     private void SortTable()
     {

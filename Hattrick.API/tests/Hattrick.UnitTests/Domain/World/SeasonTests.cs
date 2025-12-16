@@ -78,19 +78,25 @@ public class SeasonTests
     // --- Logic Flaws & Missing Features (These will FAIL currently) ---
 
     [Fact] 
-    public void MissingLogic_RegisterClub_ShouldAddTableEntry()
+    public void RegisterClubs_ShouldAddTableEntrys()
     {
         // Arrange
         var season = Season.Create(_leagueId, 2024, _fixtures);
         var clubId = ClubId.Create();
+        var clubIdA = ClubId.Create();
+        var clubIdB = ClubId.Create();
+        var clubIdC = ClubId.Create();
+        season.RegisterClubs(new[] { clubIdA,  clubIdB, clubIdC}); // Initial registration
 
         // Act
-        season.RegisterClub(clubId); 
 
         // Assert
-        Assert.Single(season.TableEntries);
-        Assert.Contains(season.TableEntries, x => x.ClubId == clubId);
-        
+        Assert.Multiple(() => 
+        {
+            Assert.Contains(season.TableEntries, x => x.ClubId == clubIdA);
+            Assert.Contains(season.TableEntries, x => x.ClubId == clubIdB);
+            Assert.Contains(season.TableEntries, x => x.ClubId == clubIdC);
+        });
     }
 
     [Fact] // FAIL: ProcessMatchResult throws because TableEntries is empty and cannot be populated
@@ -101,18 +107,8 @@ public class SeasonTests
         var homeClub = ClubId.Create();
         var awayClub = ClubId.Create();
 
-        // FORCED SETUP: Using Reflection to inject data because public API is missing
-        var tableList = (List<TableEntry>)season.GetType()
-            .GetProperty("TableEntries")!
-            .GetValue(season)!;
-        
-        // We have to use reflection to create TableEntry too since constructor is private
-        var ctor = typeof(TableEntry).GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, null, new[] { typeof(ClubId) }, null);
-        var homeEntry = (TableEntry)ctor!.Invoke(new object[] { homeClub });
-        var awayEntry = (TableEntry)ctor!.Invoke(new object[] { awayClub });
-        
-        tableList.Add(homeEntry);
-        tableList.Add(awayEntry);
+        // FIX: Use the public API we added, not Reflection
+        season.RegisterClubs(new[] { homeClub, awayClub });
 
         // Act
         // Home wins 3-0
@@ -120,25 +116,30 @@ public class SeasonTests
 
         // Assert
         var winner = season.TableEntries.First(x => x.ClubId == homeClub);
+    
+        // Winner stats
         Assert.Equal(3, winner.Points);
         Assert.Equal(3, winner.GoalsFor);
+        Assert.Equal(1, winner.Won);
+
+        // Loser stats (good to verify these too)
+        var loser = season.TableEntries.First(x => x.ClubId == awayClub);
+        Assert.Equal(0, loser.Points);
+        Assert.Equal(1, loser.Lost);
     }
 
     [Fact] 
     public void ProcessMatchResult_UpdatesPositions_BasedOnRank()
     {
-        // Arrange
         var season = Season.Create(_leagueId, 2024, _fixtures);
-        var club1 = ClubId.Create(); // Will win
-        var club2 = ClubId.Create(); // Will lose
+        var club1 = ClubId.Create(); 
+        var club2 = ClubId.Create(); 
 
-        // Reflection Setup
-        var tableList = (List<TableEntry>)season.GetType().GetProperty("TableEntries")!.GetValue(season)!;
-        var ctor = typeof(TableEntry).GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, null, new[] { typeof(ClubId) }, null);
-        tableList.Add((TableEntry)ctor!.Invoke(new object[] { club1 }));
-        tableList.Add((TableEntry)ctor!.Invoke(new object[] { club2 }));
+        // FIX: Do not use Reflection. Use the public method.
+        season.RegisterClubs(new[] { club1, club2 });
 
         // Act
+        // Club 1 wins 5-0
         season.ProcessMatchResult(club1, club2, 5, 0);
 
         // Assert
@@ -146,6 +147,6 @@ public class SeasonTests
         var loser = season.TableEntries.First(x => x.ClubId == club2);
 
         Assert.Equal(1, leader.Position); 
-        Assert.Equal(2, loser.Position);  
+        Assert.Equal(2, loser.Position); 
     }
 }
