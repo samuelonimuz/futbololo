@@ -9,8 +9,8 @@ public sealed class LeagueId(string? id = "") : UuidEntityId(id)
 
 public enum LeagueType
 {
-    League = 0,   // normal round-robin league
-    Cup    = 1    // for future cups if you want
+    League = 0,
+    Cup    = 1
 }
 
 public enum DifficultyLevel
@@ -22,24 +22,17 @@ public enum DifficultyLevel
 
 public class League : Entity<LeagueId>
 {
-    /// Display name: "Premier League", "LaLiga", ...
     public string Name { get; private set; }
-
-    /// Short code: "ENG1", "ESP1", "BEL1", ...
     public string ShortName { get; private set; }
     public Country Country { get; private set; }
     
     public DifficultyLevel DifficultyLevel { get; private set; }
-    /// League vs Cup (future proof)
     public LeagueType Type { get; private set; }
 
-    /// Max number of clubs the league supports (for you: always 10)
     public int MaxTeams { get; private set; }
 
-    /// How many go up from this league (for now 0 – you have no real promotion)
     public int PromotionSlots { get; private set; }
 
-    /// How many go down / get “relegation penalty” (you use 2: positions 9 & 10) 
     public int RelegationSlots { get; private set; }
     
     public League(
@@ -63,7 +56,6 @@ public class League : Entity<LeagueId>
         RelegationSlots = relegationSlots;
     }
 
-    /// Factory for normal usage (IDs inside)
     public static League Create(
         string name,
         string shortName,

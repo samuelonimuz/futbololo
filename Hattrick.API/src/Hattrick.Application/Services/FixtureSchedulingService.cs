@@ -2,7 +2,7 @@
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 
-namespace Hattrick.Domain.Services;
+namespace Hattrick.Application.Services;
 
 public class FixtureSchedulingService
 {
