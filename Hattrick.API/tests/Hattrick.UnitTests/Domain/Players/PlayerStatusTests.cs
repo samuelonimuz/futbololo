@@ -7,7 +7,7 @@ public class PlayerStatusTests
     [Fact]
     public void CreateFresh_SetsDefaults()
     {
-        var playerId = PlayerId.Create("p1");
+        PlayerId playerId = PlayerId.Create(Guid.NewGuid().ToString());
 
         var status = PlayerStatus.CreateFresh(playerId);
 
@@ -27,7 +27,7 @@ public class PlayerStatusTests
     public void ValidateState_InvalidFatigue_Throws(int fatigue)
     {
         var s = new PlayerStatus(
-            playerId: PlayerId.Create("p1"),
+            playerId: PlayerId.Create(Guid.NewGuid().ToString()),
             isAvailable: true,
             isInjured: false,
             injuryUntil: null,
@@ -43,7 +43,7 @@ public class PlayerStatusTests
     [Fact]
     public void ApplyMatchFatigue_ClampsBetween0And100()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
 
         status.ApplyMatchFatigue(120);
         Assert.Equal(100, status.FatigueLevel);
@@ -55,7 +55,7 @@ public class PlayerStatusTests
     [Fact]
     public void RecoverFatigue_ClampsBetween0And100()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
 
         status.ApplyMatchFatigue(80);
         status.RecoverFatigue(30);
@@ -68,7 +68,7 @@ public class PlayerStatusTests
     [Fact]
     public void ChangeMorale_ClampsBetween0And100()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
 
         status.ChangeMorale(1000);
         Assert.Equal(100, status.MoraleLevel);
@@ -80,8 +80,8 @@ public class PlayerStatusTests
     [Fact]
     public void SetInjury_MakesPlayerUnavailable()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
-        var until = new DateOnly(2026, 1, 1);
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
+        DateOnly until = new DateOnly(2026, 1, 1);
 
         status.SetInjury(until);
 
@@ -93,7 +93,7 @@ public class PlayerStatusTests
     [Fact]
     public void ClearInjury_MakesPlayerAvailable()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
         status.SetInjury(new DateOnly(2026, 1, 1));
 
         status.ClearInjury();
@@ -106,7 +106,7 @@ public class PlayerStatusTests
     [Fact]
     public void StartSuspension_SetsMatchesAndAvailability()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
 
         status.StartSuspension(2);
 
@@ -117,7 +117,7 @@ public class PlayerStatusTests
     [Fact]
     public void ConsumeSuspensionMatch_DecreasesAndBecomesAvailableWhenZero()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
         status.StartSuspension(2);
 
         status.ConsumeSuspensionMatch();
@@ -132,7 +132,7 @@ public class PlayerStatusTests
     [Fact]
     public void SetTrainingFocus_ResetsProgress()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
 
         status.SetTrainingFocus(TrainingFocus.Attacking);
         Assert.Equal(TrainingFocus.Attacking, status.TrainingFocus);
@@ -142,7 +142,7 @@ public class PlayerStatusTests
     [Fact]
     public void AddTrainingProgress_NoneOrRecovery_ReturnsFalseAndDoesNotProgress()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
 
         status.SetTrainingFocus(TrainingFocus.None);
         var completed = status.AddTrainingProgress(50);
@@ -158,7 +158,7 @@ public class PlayerStatusTests
     [Fact]
     public void AddTrainingProgress_Reaches100_ReturnsTrueAndClamps()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
         status.SetTrainingFocus(TrainingFocus.Passing);
 
         var completed = status.AddTrainingProgress(60);
@@ -173,7 +173,7 @@ public class PlayerStatusTests
     [Fact]
     public void ResetTrainingProgress_SetsToZero()
     {
-        var status = PlayerStatus.CreateFresh(PlayerId.Create("p1"));
+        PlayerStatus status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
         status.SetTrainingFocus(TrainingFocus.Dribbling);
         status.AddTrainingProgress(80);
 
