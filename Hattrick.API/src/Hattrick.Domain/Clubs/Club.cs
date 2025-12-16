@@ -90,6 +90,7 @@ public class Club : Entity<ClubId>
     {
         PlayerCount = count;
     }
+    
 
 
     public override void ValidateState()
