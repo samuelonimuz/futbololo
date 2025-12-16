@@ -95,13 +95,13 @@ public class Club : Entity<ClubId>
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Club name cannot be empty.", nameof(Name));
+            throw new ArgumentException("Club name cannot be empty or have white space.", nameof(Name));
         if (string.IsNullOrWhiteSpace(ShieldUrl))
-            throw new ArgumentException("Shield URL cannot be empty.", nameof(ShieldUrl));
+            throw new ArgumentException("Shield URL cannot be empty or have white space.", nameof(ShieldUrl));
         if (string.IsNullOrWhiteSpace(StadiumName))
-            throw new ArgumentException("Stadium name cannot be empty.", nameof(StadiumName));
+            throw new ArgumentException("Stadium name cannot be empty or have white space.", nameof(StadiumName));
         if (string.IsNullOrWhiteSpace(tShirtColor))
-            throw new ArgumentException("T-Shirt color cannot be empty.", nameof(tShirtColor));
+            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", nameof(tShirtColor));
         if (Country == null)
             throw new ArgumentNullException(nameof(Country), "Country cannot be null.");
         if (LeagueId == null)

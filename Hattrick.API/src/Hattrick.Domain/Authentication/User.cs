@@ -1,4 +1,5 @@
 ﻿using Domaincrafters.Domain;
+using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.Authentication;
 public sealed class UserId(string? id = "") : UuidEntityId(id);
@@ -33,16 +34,18 @@ public class User : Entity<UserId>
 		return user;
     }
 
-	public void CreateManager(string displayName, List<string> titles, Status status, string currentClubId)
+	public void CreateManager(string displayName, List<string> titles, Status status, ClubId? currentClubId = null)
 	{
-		Manager = Manager.Create(this.Id, displayName, titles, status, currentClubId);
+		Manager = Manager.Create(displayName, titles, status, currentClubId);
 	}
 
     public override void ValidateState()
     {
 		EnsureValidUsername();
+		// Email validates itself on creation
     }
-	private void EnsureValidUsername()
+
+    private void EnsureValidUsername()
 	{
 		if (string.IsNullOrWhiteSpace(Username))
 		{

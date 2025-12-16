@@ -24,8 +24,7 @@ public class PlayerStatus
     public int MoraleLevel { get; private set; }
 
     public int SuspensionMatchesLeft { get; private set; }
-
-
+    
     public PlayerStatus(
         PlayerId playerId,
         bool isAvailable,
