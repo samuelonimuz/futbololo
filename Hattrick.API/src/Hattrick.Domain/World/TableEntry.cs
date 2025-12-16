@@ -30,11 +30,13 @@ public class TableEntry
 
     public static TableEntry Create(ClubId clubId)
     {
+        if(clubId is null) throw new ArgumentNullException(nameof(clubId));
         return new TableEntry(clubId);
     }
     
     public void RecordMatch(int goalsFor, int goalsAgainst)
     {
+        ValidateState(goalsFor, goalsAgainst);
         GoalsFor += goalsFor;
         GoalsAgainst += goalsAgainst;
 
@@ -55,6 +57,13 @@ public class TableEntry
     }
     public void UpdatePosition(int position)
     {
+        if(position <= 0) throw new ArgumentOutOfRangeException(nameof(position), "Position must be greater than zero.");
         Position = position;
+    }
+    
+    private void ValidateState(int goalsFor, int goalsAgainst)
+    {
+        if (goalsFor < 0) throw new ArgumentOutOfRangeException(nameof(goalsFor), "GoalsFor cannot be negative.");
+        if (goalsAgainst < 0) throw new ArgumentOutOfRangeException(nameof(goalsAgainst), "GoalsAgainst cannot be negative.");
     }
 }

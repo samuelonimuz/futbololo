@@ -98,9 +98,6 @@ public class League : Entity<LeagueId>
         if (DifficultyLevel < DifficultyLevel.Easy || DifficultyLevel > DifficultyLevel.Hard)
             throw new ArgumentException("Invalid DifficultyLevel value.", nameof(DifficultyLevel));
 
-        if (MaxTeams <= 0)
-            throw new ArgumentException("MaxTeams must be greater than 0.", nameof(MaxTeams));
-
         if (PromotionSlots < 0)
             throw new ArgumentException("PromotionSlots cannot be negative.", nameof(PromotionSlots));
 
@@ -109,5 +106,11 @@ public class League : Entity<LeagueId>
 
         if (PromotionSlots + RelegationSlots > MaxTeams)
             throw new ArgumentException("Sum of promotion and relegation slots cannot exceed MaxTeams.", nameof(PromotionSlots));
+        
+        if (!Enum.IsDefined(typeof(LeagueType), Type))
+            throw new ArgumentException("Invalid LeagueType value.", nameof(Type));
+
+        if (MaxTeams < 2) 
+            throw new ArgumentException("League must have at least 2 teams.", nameof(MaxTeams));
     }
 }

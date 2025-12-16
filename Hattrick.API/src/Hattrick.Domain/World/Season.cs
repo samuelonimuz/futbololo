@@ -15,15 +15,18 @@ public class Season: Entity<SeasonId>
     public LeagueId LeagueId { get; private set; }
     public int StartYear { get; private set; }
     public int EndYear => StartYear + 1;
-    public List<MatchId> Fixtures { get; private set; } = new();
     
-    public IEnumerable<TableEntry> TableEntries { get; private set; } = new List<TableEntry>();
+    private readonly List<MatchId> _fixtures = new();
+    public IReadOnlyCollection<MatchId> Fixtures => _fixtures.AsReadOnly();
+
+    private readonly List<TableEntry> _tableEntries = new();
+    public IReadOnlyCollection<TableEntry> TableEntries => _tableEntries.AsReadOnly();
     
     private Season(SeasonId id, LeagueId leagueId, int startYear, List<MatchId> fixtures) : base(id)
     {
         LeagueId = leagueId;
         StartYear = startYear;
-        Fixtures = fixtures;
+        _fixtures = fixtures;
     }
     
     public static Season Create(LeagueId leagueId, int startYear, List<MatchId> fixtures)
@@ -46,31 +49,43 @@ public class Season: Entity<SeasonId>
             throw new ArgumentOutOfRangeException(nameof(StartYear), "StartYear must be between 1900 and 3000.");
         if(StartYear +1 != EndYear)
             throw new ArgumentException("EndYear must be StartYear + 1.");
-        if(Fixtures is null)
+        if(_fixtures is null)
             throw new ArgumentNullException(nameof(Fixtures), "No fixtures assigned to the season.");
     }
 
     public void AssignFixtures(IEnumerable<MatchId> fixtureMatchIds)
     {
-        Fixtures.AddRange(fixtureMatchIds);
+        _fixtures.AddRange(fixtureMatchIds);
     }
     public void ProcessMatchResult(ClubId homeClubId, ClubId awayClubId, int homeGoals, int awayGoals)
     {
-        TableEntry homeClubEntry = TableEntries.FirstOrDefault(te => te.ClubId == homeClubId) 
-                          ?? throw new ArgumentException("Home club not found in the league table.");
-        TableEntry awayClubEntry = TableEntries.FirstOrDefault(te => te.ClubId == awayClubId)
+        TableEntry homeClubEntry = _tableEntries.FirstOrDefault(te => te.ClubId == homeClubId) 
+                                   ?? throw new ArgumentException("Home club not found in the league table.");
+        TableEntry awayClubEntry = _tableEntries.FirstOrDefault(te => te.ClubId == awayClubId)
                                    ?? throw new ArgumentException("Away club not found in the league table.");
         homeClubEntry.RecordMatch(homeGoals, awayGoals);
         awayClubEntry.RecordMatch(awayGoals, homeGoals);
         SortTable();
     }
 
+    public void RegisterClub(ClubId clubId)
+    {
+        _tableEntries.Add(TableEntry.Create(clubId));
+    }
     private void SortTable()
     {
-        TableEntries.OrderByDescending(te => te.Points)
-                    .ThenByDescending(te => te.GoalDifference)
-                    .ThenByDescending(te => te.GoalsFor)
-                    .ToList()
-                    .ForEach((te) => te.UpdatePosition(te.Position+1));
+        var sortedEntries = _tableEntries
+            .OrderByDescending(te => te.Points)
+            .ThenByDescending(te => te.GoalDifference)
+            .ThenByDescending(te => te.GoalsFor)
+            .ToList();
+        
+        _tableEntries.Clear();
+        _tableEntries.AddRange(sortedEntries);
+
+        for (int i = 0; i < _tableEntries.Count; i++)
+        {
+            _tableEntries[i].UpdatePosition(i + 1);
+        }
     }
 }
