@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
@@ -12,31 +13,83 @@ public sealed class SeasonId(string? id = "") : UuidEntityId(id)
 public class Season: Entity<SeasonId>
 {
     public LeagueId LeagueId { get; private set; }
-    public int Year { get; private set; }
-    public List<MatchId> Fixtures { get; private set; } = new();
+    public int StartYear { get; private set; }
+    public int EndYear => StartYear + 1;
     
-    private Season(SeasonId id, LeagueId leagueId, int year, List<MatchId> fixtures) : base(id)
+    private readonly List<MatchId> _fixtures = new();
+    public IReadOnlyCollection<MatchId> Fixtures => _fixtures.AsReadOnly();
+
+    private readonly List<TableEntry> _tableEntries = new();
+    public IReadOnlyCollection<TableEntry> TableEntries => _tableEntries.AsReadOnly();
+    
+    private Season(SeasonId id, LeagueId leagueId, int startYear, List<MatchId> fixtures) : base(id)
     {
         LeagueId = leagueId;
-        Year = year;
-        Fixtures = fixtures;
+        StartYear = startYear;
+        _fixtures = fixtures;
     }
     
-    public static Season Create(LeagueId leagueId, int year, List<MatchId> fixtures)
+    public static Season Create(LeagueId leagueId, int startYear, List<MatchId> fixtures)
     {
-        Season season = new Season(SeasonId.Create(), leagueId, year, fixtures);
+        Season season = new Season(SeasonId.Create(), leagueId, startYear, fixtures);
         season.ValidateState();
         return season;
     }
-    public static Season Create(SeasonId seasonId, LeagueId leagueId, int year, List<MatchId> fixtures)
+    public static Season Create(SeasonId seasonId, LeagueId leagueId, int startYear, List<MatchId> fixtures)
     {
-        Season season = new Season(seasonId, leagueId, year, fixtures);
+        Season season = new Season(seasonId, leagueId, startYear, fixtures);
         season.ValidateState();
         return season;
     }
     
     public override void ValidateState()
     {
-        throw new NotImplementedException();
+        if (LeagueId is null) throw new ArgumentNullException(nameof(LeagueId));
+        if (StartYear < 1900 || StartYear > 3000)
+            throw new ArgumentOutOfRangeException(nameof(StartYear), "StartYear must be between 1900 and 3000.");
+        if(StartYear +1 != EndYear)
+            throw new ArgumentException("EndYear must be StartYear + 1.");
+        if(_fixtures is null)
+            throw new ArgumentNullException(nameof(Fixtures), "No fixtures assigned to the season.");
+    }
+
+    public void AssignFixtures(IEnumerable<MatchId> fixtureMatchIds)
+    {
+        _fixtures.AddRange(fixtureMatchIds);
+    }
+    public void ProcessMatchResult(ClubId homeClubId, ClubId awayClubId, int homeGoals, int awayGoals)
+    {
+        TableEntry homeClubEntry = _tableEntries.FirstOrDefault(te => te.ClubId == homeClubId) 
+                                   ?? throw new ArgumentException("Home club not found in the league table.");
+        TableEntry awayClubEntry = _tableEntries.FirstOrDefault(te => te.ClubId == awayClubId)
+                                   ?? throw new ArgumentException("Away club not found in the league table.");
+        homeClubEntry.RecordMatch(homeGoals, awayGoals);
+        awayClubEntry.RecordMatch(awayGoals, homeGoals);
+        SortTable();
+    }
+
+    public void RegisterClubs(IEnumerable<ClubId> clubIds)
+    {
+        foreach (var clubId in clubIds)
+        {
+            _tableEntries.Add(TableEntry.Create(clubId));
+        }
+        SortTable();
+    }
+    private void SortTable()
+    {
+        var sortedEntries = _tableEntries
+            .OrderByDescending(te => te.Points)
+            .ThenByDescending(te => te.GoalDifference)
+            .ThenByDescending(te => te.GoalsFor)
+            .ToList();
+        
+        _tableEntries.Clear();
+        _tableEntries.AddRange(sortedEntries);
+
+        for (int i = 0; i < _tableEntries.Count; i++)
+        {
+            _tableEntries[i].UpdatePosition(i + 1);
+        }
     }
 }

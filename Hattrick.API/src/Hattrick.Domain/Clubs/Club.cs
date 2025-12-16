@@ -86,6 +86,7 @@ public class Club : Entity<ClubId>
         if (count < 0) throw new ArgumentOutOfRangeException(nameof(count), "Player Count cannot be less than zero.");
         PlayerCount = count;
     }
+    
 
     public void AssignLineup(Lineup lineup)
     {
