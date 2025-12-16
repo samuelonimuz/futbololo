@@ -35,6 +35,8 @@ public class Country
             throw new ArgumentException("Country name is required.", nameof(Name));
         if (string.IsNullOrWhiteSpace(IsoCode))
             throw new ArgumentException("Country IsoCode is required.", nameof(IsoCode));
+        if(IsoCode.Length > 3 || IsoCode.Length < 2)
+            throw new ArgumentException("Country IsoCode must be 2 characters long.", nameof(IsoCode));
         if (string.IsNullOrWhiteSpace(FlagUrl))
             throw new ArgumentException("Flag URL is required.", nameof(FlagUrl));
     }
