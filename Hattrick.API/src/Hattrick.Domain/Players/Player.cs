@@ -6,6 +6,10 @@ namespace Hattrick.Domain.Players;
 
 public sealed class PlayerId(string? id = "") : UuidEntityId(id)
 {
+    private PlayerId() : this(default!)
+    {
+    }
+
     public static PlayerId Create(string id = "") => new PlayerId(id);
 }
 

@@ -2,8 +2,6 @@
 
 public class PlayerStatsData
 {
-    public required string Id { get; init; }
-    public required string PlayerId { get; init; }
     public required int Attacking { get; init; }
     public required int Defending { get; init; }
     public required int Passing { get; init; }

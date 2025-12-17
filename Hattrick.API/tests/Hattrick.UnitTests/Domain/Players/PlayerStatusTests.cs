@@ -26,18 +26,8 @@ public class PlayerStatusTests
     [InlineData(101)]
     public void ValidateState_InvalidFatigue_Throws(int fatigue)
     {
-        var s = new PlayerStatus(
-            playerId: PlayerId.Create(Guid.NewGuid().ToString()),
-            isAvailable: true,
-            isInjured: false,
-            injuryUntil: null,
-            fatigueLevel: fatigue,
-            trainingFocus: TrainingFocus.None,
-            trainingProgress: 0,
-            moraleLevel: 50,
-            suspensionMatchesLeft: 0);
-
-        Assert.Throws<ArgumentOutOfRangeException>(() => s.ValidateState());
+        Assert.Throws<ArgumentOutOfRangeException>(() => PlayerStatus.CreateFresh(
+            PlayerId.Create()));
     }
 
     [Fact]

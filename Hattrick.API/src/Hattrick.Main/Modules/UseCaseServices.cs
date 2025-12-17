@@ -25,7 +25,7 @@ public static class UseCaseServices
         return services
             .AddScoped<IUseCase<StartMatchInput, Task<MatchResultResponse>>>(provider =>
         {
-            var playerQuery = provider.GetRequiredService<IFindPlayersByClubIdQuery>();
+            var playerQuery = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
             var logger = provider.GetRequiredService<ILogger<StartMatch>>();
             var matchSimulationService = provider.GetRequiredService<IMatchSimulationService>();
             return new StartMatch(playerQuery, matchSimulationService, logger);
