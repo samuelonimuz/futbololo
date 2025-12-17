@@ -8,7 +8,7 @@ public class ClubData
     public required string Name { get; init; }
     public required string ShieldUrl { get; init; }
     public required string CountryCode { get; init; }
-    public required string LeagueId { get; init; }
+    public required string League { get; init; }
     public required Tier Tier { get; init; }
     public required string tShirtColor { get; init; }
     public required int PlayerCount { get; init; }

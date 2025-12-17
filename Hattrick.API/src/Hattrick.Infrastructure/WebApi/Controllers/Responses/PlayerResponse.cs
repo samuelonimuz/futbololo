@@ -6,9 +6,9 @@ public record PlayerResponse(
     int Age,
     string Country,
     int OverallRating,
-    int MarketValue,
+    decimal MarketValue,
     int Attacking,
     int Defending,
-    DateTime ContractStartYear,
-    DateTime ContractEndYear
+    DateOnly ContractStartYear,
+    DateOnly ContractEndYear
 );

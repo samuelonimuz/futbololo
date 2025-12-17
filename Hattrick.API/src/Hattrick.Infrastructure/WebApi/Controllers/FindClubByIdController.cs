@@ -38,13 +38,27 @@ public class FindClubByIdController
     }
     private static ClubResponse BuildResponse(ClubData club)
     {
+        var players = club.Players
+            .Select(player => new PlayerResponse(
+                player.FullName,
+                player.NaturalPosition.ToString(),
+                player.Age,
+                player.Nationality,
+                player.OverallRating,
+                player.MarketValue,
+                player.Stats.Attacking,
+                player.Stats.Defending,
+                player.ContractStart,
+                player.ContractEnd
+            ))
+            .ToList();
+        int playerCount = players.Count;
         return new ClubResponse(
             club.Id,
             club.Name,
-            club.ShieldUrl,
-            club.CountryCode,
-            club.LeagueId,
-            club.Tier.ToString(),
+            club.League,
+            players,
+            playerCount
         );
     }
 }

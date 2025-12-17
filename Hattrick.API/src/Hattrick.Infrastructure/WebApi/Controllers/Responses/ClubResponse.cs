@@ -7,6 +7,5 @@ public record ClubResponse(
     string Name,
     string League,
     List<PlayerResponse> Players,
-    int PlayersCount,
-    
+    int PlayersCount
 );
