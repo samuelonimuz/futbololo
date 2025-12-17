@@ -63,6 +63,7 @@ public static class Routes
             .WithName("GetClubById")
             .WithDescription("Retrieves club information by its ID")
             .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<FindClubByIdParameter>>()
             .WithOpenApi();
         
         var userGroup = app.MapGroup("/api/users")

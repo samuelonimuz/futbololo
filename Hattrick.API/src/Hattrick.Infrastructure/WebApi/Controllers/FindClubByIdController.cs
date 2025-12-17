@@ -9,22 +9,25 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
+public record FindClubByIdParameter(
+    [property: FromRoute(Name = "clubId"), Required] string ClubId
+);
 public class FindClubByIdController
 {
     public static async Task<Results<Ok<ClubResponse>, BadRequest<string>>> Invoke(
-        [FromRoute] string clubId,
+        [AsParameters] FindClubByIdParameter parameter,
         [FromServices] IUseCaseCustom<FindClubByIdInput, Task<ClubData>> findClubById
     )
     {
         try
         {
-            FindClubByIdInput input = new(clubId);
+            FindClubByIdInput input = new(parameter.ClubId);
             ClubData club = await findClubById.Execute(input);
             return TypedResults.Ok(BuildResponse(club));
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            return TypedResults.BadRequest(e.ToString());
+            return TypedResults.BadRequest("Club not found or invalid ID.");
         }
     }
     private static ClubResponse BuildResponse(ClubData club)
@@ -45,7 +48,7 @@ public class FindClubByIdController
         foreach (var player in playersData)
         {
             players.Add(new PlayerResponse(
-                player.Id,
+                player.FullName,
                 player.NaturalPosition.ToString(),
                 player.Age,
                 player.OverallRating,
