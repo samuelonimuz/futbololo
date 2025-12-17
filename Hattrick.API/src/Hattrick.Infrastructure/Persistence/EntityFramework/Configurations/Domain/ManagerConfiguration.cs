@@ -3,7 +3,6 @@ using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
 
@@ -21,8 +20,6 @@ public class ManagerConfiguration : IEntityTypeConfiguration<Manager>
         builder.Property(m => m.UserId)
             .HasConversion(id => id.Value, value => UserId.Create(value))
             .IsRequired();
-        
-        builder.Ignore(m => m.User);
         
         builder.Property(m => m.DisplayName)
             .IsRequired();

@@ -12,26 +12,24 @@ public sealed class ManagerId(string? id = "") : UuidEntityId(id)
 public class Manager : Entity<ManagerId>
 {
     public UserId UserId { get; set; }
-    public User User { get; set; }
     public string DisplayName { get; private set; }
     public List<string> Titles { get; private set; }
     public Status Status { get; private set; }
     public ClubId? CurrentClubId { get; private set; } = null;
 
-    private Manager(ManagerId id, User user, string displayName, List<string> titles, Status status, ClubId? currentClub = null) : base(id)
+    private Manager(ManagerId id, UserId userId, string displayName, List<string> titles, Status status, ClubId? currentClub = null) : base(id)
     {
-        UserId = user.Id;
-        User = user;
+        UserId = userId;
         DisplayName = displayName;
         Titles = titles;
         Status = status;
         CurrentClubId = currentClub;
     } 
 
-    protected internal static Manager Create(User user, string displayName, List<string> titles, Status status, ClubId? currentClubId = null)
+    protected internal static Manager Create(UserId userId, string displayName, List<string> titles, Status status, ClubId? currentClubId = null)
     {
         ManagerId id = ManagerId.Create();
-        Manager manager = new Manager(id, user, displayName, titles, status, currentClubId);
+        Manager manager = new Manager(id, userId, displayName, titles, status, currentClubId);
 
         manager.ValidateState();
 
