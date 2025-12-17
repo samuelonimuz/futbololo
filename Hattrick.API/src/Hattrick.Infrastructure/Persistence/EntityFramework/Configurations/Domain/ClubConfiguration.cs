@@ -47,24 +47,8 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
                 v => v.ToString(),
                 v => Enum.Parse<Tier>(v))
             .IsRequired();
-
-        builder.OwnsOne(c => c.Country, country =>
-        {
-            country.Property(c => c.IsoCode)
-                .HasColumnName("CountryCode")
-                .HasMaxLength(3)
-                .IsRequired();
-
-            country.Property(c => c.Name)
-                .HasColumnName("CountryName")
-                .HasMaxLength(100)
-                .IsRequired();
-            
-            country.Property(c => c.FlagUrl)
-                .HasColumnName("FlagUrl")
-                .HasMaxLength(200)
-                .IsRequired();
-        });
+        
+        builder.Ignore(c => c.CurrentLineup);
 
         builder.Property(c => c.LeagueId)
             .HasConversion(

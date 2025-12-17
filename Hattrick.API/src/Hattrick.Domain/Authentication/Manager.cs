@@ -16,6 +16,11 @@ public class Manager : Entity<ManagerId>
     public List<string> Titles { get; private set; }
     public Status Status { get; private set; }
     public ClubId? CurrentClubId { get; private set; } = null;
+    
+    private Manager() : base(default!)
+    {
+        // Leeg voor EF Core
+    }
 
     private Manager(ManagerId id, UserId userId, string displayName, List<string> titles, Status status, ClubId? currentClub = null) : base(id)
     {

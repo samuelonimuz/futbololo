@@ -20,7 +20,6 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
             .IsRequired();
 
         builder.Property(s => s.StartYear).IsRequired();
-        builder.Property(s => s.EndYear).IsRequired();
         
         builder.Property(m => m.Fixtures)
             .HasColumnType("jsonb")

@@ -28,7 +28,7 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         {
             country.Property(c => c.IsoCode)
                 .HasColumnName("CountryCode")
-                .HasMaxLength(3)
+                .HasMaxLength(4)
                 .IsRequired();
 
             country.Property(c => c.Name)
@@ -68,9 +68,9 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
             .IsRequired(false);
         
         builder.Property(p => p.OverallRating).IsRequired();
-        builder.Property(p => p.ContractDurationSeasons).IsRequired();
-        builder.Property(p => p.ContractStart).IsRequired();
-        builder.Property(p => p.ContractEnd).IsRequired();
+        builder.Ignore(p => p.ContractDurationSeasons);
+        builder.Ignore(p => p.ContractStart);
+        builder.Ignore(p => p.ContractEnd);
         builder.Property(p => p.IsOnTransferList).IsRequired();
         builder.Property(p => p.MarketValue).HasColumnType("numeric(18,2)").IsRequired();
         builder.Property(p => p.ShirtNumber).IsRequired();

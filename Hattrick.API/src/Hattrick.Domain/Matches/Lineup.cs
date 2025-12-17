@@ -45,7 +45,11 @@ public class Lineup
     public IReadOnlyCollection<LineupPlayer> StartingLineup => _startingLineup.AsReadOnly();
     // public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
 
-    public Lineup(
+    private Lineup()
+    {
+    }
+
+    private Lineup(
         string name,
         string fotoUrl,
         IEnumerable<LineupPlayer> startingLineup)

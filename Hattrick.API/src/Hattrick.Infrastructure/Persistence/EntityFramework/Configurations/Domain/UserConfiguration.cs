@@ -24,8 +24,12 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
                 .IsUnique();
 
         builder.Property(u => u.Email)
-                .IsRequired()
-                .HasMaxLength(100);
+            .IsRequired()
+            .HasMaxLength(100)
+            .HasConversion(
+                email => email.Value,
+                value => new Email(value)
+            );
 
         builder.HasIndex(u => u.Email)
                .IsUnique();
