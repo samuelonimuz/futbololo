@@ -16,22 +16,26 @@ public class TableEntry
     public int PlayedGames => Won + Drawn + Lost;
     public int GoalDifference => GoalsFor - GoalsAgainst;
 
-    private TableEntry(ClubId clubId)
+    private TableEntry(ClubId clubId, int position, int won,  int drawn, int lost, int goalsFor, int goalsAgainst, int points)
     {
         ClubId = clubId;
-        Position = 0;
-        Won = 0;
-        Drawn = 0;
-        Lost = 0;
-        GoalsFor = 0;
-        GoalsAgainst = 0;
-        Points = 0;
+        Position = position;
+        Won = won;
+        Drawn = drawn;
+        Lost = lost;
+        GoalsFor = goalsFor;
+        GoalsAgainst = goalsAgainst;
+        Points = points;
     }
 
-    public static TableEntry Create(ClubId clubId)
+    public static TableEntry Create(ClubId clubId, int position = 0, int won = 0,  int drawn = 0, int lost = 0, int goalsFor = 0, int goalsAgainst = 0, int points = 0)
     {
         if(clubId is null) throw new ArgumentNullException(nameof(clubId));
-        return new TableEntry(clubId);
+
+        return new TableEntry(
+            clubId,
+            position,
+            won, drawn, lost, goalsFor, goalsAgainst, points);
     }
     
     public void RecordMatch(int goalsFor, int goalsAgainst)

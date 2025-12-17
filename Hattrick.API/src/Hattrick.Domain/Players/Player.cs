@@ -37,7 +37,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     public string FaceUrl { get; private set; } = default!;
     public DateOnly DateOfBirth { get; private set; }
     public int TrainingLevel { get; private set; }
-    public Country? Nationality { get; private set; }
+    public Country Nationality { get; private set; }
     public int? HeightCm { get; private set; }
     public int? WeightKg { get; private set; }
     public PreferredFoot PreferredFoot { get; private set; }
@@ -45,13 +45,13 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     public PlayerPosition? SecondaryPosition { get; private set; }
     public ClubId CurrentClubId { get; private set; }
     public int OverallRating { get; private set; } // TODO make calculated property from stats
-    public int ContractDurationSeasons { get; private set; }
+    public int? ContractDurationSeasons { get; private set; }
     public bool IsOnTransferList { get; private set; }
     public decimal MarketValue { get; private set; }
     public int ShirtNumber { get; private set; }
-    public DateOnly ContractStart { get; private set; }
-    public DateOnly ContractEnd { get; private set; }
-    public int Titles { get; private set; }
+    public DateOnly? ContractStart { get; private set; }
+    public DateOnly? ContractEnd { get; private set; }
+    public List<string> Titles { get; private set; } // TODO: make value object maybe
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
 
@@ -78,7 +78,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
                   bool isOnTransferList,
                   decimal marketValue,
                   int shirtNumber,
-                  int titles,
+                  List<string> titles,
                   PlayerStats stats,
                   PlayerStatus status): base(id)
     {
@@ -123,8 +123,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         decimal marketValue,
         int shirtNumber,
         int trainingLevel = 1,
-        bool isOnTransferList = false,
-        int titles = 0)
+        bool isOnTransferList = false)
     {
         var playerId = PlayerId.Create();
         
@@ -173,7 +172,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
             isOnTransferList: isOnTransferList,
             marketValue: marketValue,
             shirtNumber: shirtNumber,
-            titles: titles,  
+            titles: new List<string>(),  
             stats: stats,
             status: status
         );
@@ -201,8 +200,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         int shirtNumber,
         PlayerStats stats,  // Stats als parameter!
         int trainingLevel = 1,
-        bool isOnTransferList = false,
-        int titles = 0)
+        bool isOnTransferList = false)
     {
         PlayerStatus status = PlayerStatus.CreateFresh(playerId);
         
@@ -226,7 +224,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
             isOnTransferList: isOnTransferList,
             marketValue: marketValue,
             shirtNumber: shirtNumber,
-            titles: titles,  
+            titles: new List<string>(),  
             stats: stats,
             status: status
         );
@@ -290,5 +288,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
 
         if (ShirtNumber is < 1 or > 99)
             throw new ArgumentOutOfRangeException(nameof(ShirtNumber), "ShirtNumber must be 1–99.");
+        
+        if (Nationality == null) throw new ArgumentNullException(nameof(Nationality), "Nationality cannot be null.");
     }
 }

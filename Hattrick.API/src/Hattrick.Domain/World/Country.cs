@@ -6,8 +6,14 @@ public class Country
     public string IsoCode { get; private set; } // ISO 3166-1 alpha-2 code (e.g., "ES", "EN")
     public string FlagUrl { get; private set; }
 
+    private Country()
+    {
+        Name = string.Empty;
+        IsoCode = string.Empty;
+        FlagUrl = string.Empty;
+    }
 
-    public Country(string name, string isoCode, string flagUrl)
+    private Country(string name, string isoCode, string flagUrl)
     {
         Name = name;
         IsoCode = isoCode;

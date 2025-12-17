@@ -21,7 +21,11 @@ public class Season: Entity<SeasonId>
 
     private readonly List<TableEntry> _tableEntries = new();
     public IReadOnlyCollection<TableEntry> TableEntries => _tableEntries.AsReadOnly();
-    
+
+    private Season() : base(default!)
+    {
+    }
+
     private Season(SeasonId id, LeagueId leagueId, int startYear, List<MatchId> fixtures) : base(id)
     {
         LeagueId = leagueId;
