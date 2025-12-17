@@ -12,12 +12,10 @@ public class LeagueConfiguration : IEntityTypeConfiguration<League>
         builder.ToTable("Leagues");
 
         builder.HasKey(l => l.Id);
-
-        // 🔹 Convert LeagueId <-> Guid
         builder.Property(l => l.Id)
             .HasConversion(
-                id => id.Value,          // to DB
-                value => new LeagueId(value))  // from DB
+                id => id.Value,
+                value => new LeagueId(value))
             .ValueGeneratedNever();
 
         builder.Property(l => l.Name)
@@ -44,16 +42,23 @@ public class LeagueConfiguration : IEntityTypeConfiguration<League>
         builder.Property(l => l.Type)
             .IsRequired()
             .HasConversion<int>();
+        
+        builder.OwnsOne(c => c.Country, country =>
+        {
+            country.Property(c => c.IsoCode)
+                .HasColumnName("CountryCode")
+                .HasMaxLength(3)
+                .IsRequired();
 
-        builder.Property(l => l.CountryId)
-            .HasConversion(
-                id => id.Value,
-                value => new CountryId(value))
-            .IsRequired();
-
-        builder.HasOne(l => l.Country)          // 👈 navigation property
-            .WithMany()                      // or .WithMany(c => c.Leagues)
-            .HasForeignKey(l => l.CountryId) // 👈 FK property
-            .OnDelete(DeleteBehavior.Restrict);
+            country.Property(c => c.Name)
+                .HasColumnName("CountryName")
+                .HasMaxLength(100)
+                .IsRequired();
+            
+            country.Property(c => c.FlagUrl)
+                .HasColumnName("FlagUrl")
+                .HasMaxLength(200)
+                .IsRequired();
+        });
     }
 }

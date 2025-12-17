@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Shared;
+using Hattrick.Domain.Authentication;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
@@ -20,12 +21,12 @@ public class RegisterNewUserController
 {
     public static async Task<Created<RegisterResponse>> Invoke(
         [FromBody] RegisterNewUserBody body,
-        [FromServices] IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResult>> registerNewUser,
+        [FromServices] IUseCaseCustom<RegisterNewUserInput, Task<AuthenticationResult>> registerNewUser,
         HttpContext context,
         CancellationToken ct
     )
     {
-        var input = new RegisterNewUserRequest(body.Username, body.Email, body.Password);
+        var input = new RegisterNewUserInput(body.Username, new Email(body.Email), body.Password);
         
         var authResult = await registerNewUser.Execute(input);
 

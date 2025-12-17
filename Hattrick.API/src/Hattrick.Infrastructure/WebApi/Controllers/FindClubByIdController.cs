@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
@@ -42,8 +43,8 @@ public class FindClubByIdController
             club.Name,
             club.ShieldUrl,
             club.CountryCode,
-            club.League,
-            club.Tier
+            club.LeagueId,
+            club.Tier.ToString(),
         );
     }
 }

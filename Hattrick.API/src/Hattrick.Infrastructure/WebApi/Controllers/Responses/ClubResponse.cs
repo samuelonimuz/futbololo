@@ -8,5 +8,5 @@ public record ClubResponse(
     string ShieldUrl,
     string CountryCode,
     string League,
-    string Tier
+    
 );

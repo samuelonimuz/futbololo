@@ -1,4 +1,5 @@
-﻿using Hattrick.Application.Contracts.Ports;
+﻿using Hattrick.Application.Contracts.Data;
+using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;

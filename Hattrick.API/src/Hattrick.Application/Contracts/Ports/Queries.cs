@@ -1,4 +1,4 @@
-﻿// using Hattrick.Application.Contracts.Data;
+﻿using Hattrick.Application.Contracts.Data;
 
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Domain.Clubs;

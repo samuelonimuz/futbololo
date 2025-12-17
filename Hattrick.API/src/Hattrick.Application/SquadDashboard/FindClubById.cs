@@ -1,4 +1,5 @@
 ﻿using Domaincrafters.Application;
+using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Shared;
 using Hattrick.Domain.Clubs;

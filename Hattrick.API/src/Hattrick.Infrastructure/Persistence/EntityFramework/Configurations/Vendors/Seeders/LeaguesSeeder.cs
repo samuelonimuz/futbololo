@@ -12,7 +12,7 @@ public class LeaguesSeeder
     {
         if (await db.Leagues.AnyAsync())
             return await db.Leagues.ToListAsync();
-
+    
         var countryByName = countries.ToDictionary(c => c.Name);
         
         var leagues = new List<League>
@@ -20,7 +20,7 @@ public class LeaguesSeeder
             League.Create(
                 "English League",
                 "ENG1",
-                countryByName["England"].Id,   // CountryId from the saved entity
+                countryByName["England"],
                 DifficultyLevel.Hard,
                 LeagueType.League,
                 12, 2, 2
@@ -28,7 +28,7 @@ public class LeaguesSeeder
             League.Create(
                 "Spanish League",
                 "ESP1",
-                countryByName["Spain"].Id,
+                countryByName["Spain"],
                 DifficultyLevel.Hard,
                 LeagueType.League,
                 12, 2, 2
@@ -36,7 +36,7 @@ public class LeaguesSeeder
             League.Create(
                 "Italian League",
                 "ITA1",
-                countryByName["Italy"].Id,
+                countryByName["Italy"],
                 DifficultyLevel.Medium,
                 LeagueType.League,
                 10, 1, 2
@@ -44,7 +44,7 @@ public class LeaguesSeeder
             League.Create(
                 "French League",
                 "FRA1",
-                countryByName["France"].Id,
+                countryByName["France"],
                 DifficultyLevel.Medium,
                 LeagueType.League,
                 10, 1, 2
@@ -52,7 +52,7 @@ public class LeaguesSeeder
             League.Create(
                 "German League",
                 "GER1",
-                countryByName["Germany"].Id,
+                countryByName["Germany"],
                 DifficultyLevel.Medium,
                 LeagueType.League,
                 10, 1, 2
@@ -60,13 +60,13 @@ public class LeaguesSeeder
             League.Create(
                 "Belgian League",
                 "BEL1",
-                countryByName["Belgium"].Id,
+                countryByName["Belgium"],
                 DifficultyLevel.Easy,
                 LeagueType.League,
                 8, 1, 2
             )
         };
-
+    
         db.Leagues.AddRange(leagues);
         await db.SaveChangesAsync();
         

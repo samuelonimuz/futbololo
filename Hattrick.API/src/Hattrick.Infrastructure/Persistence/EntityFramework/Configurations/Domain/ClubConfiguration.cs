@@ -12,22 +12,13 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
     {
         builder.ToTable("Clubs");
         
-        // relation with club data
-        // builder.HasOne<ClubData>()
-        //     .WithOne()
-        //     .HasForeignKey<ClubData>(cd => cd.Id)
-        //     .HasPrincipalKey<Club>(c => c.Id);
-
-        // PK
         builder.HasKey(c => c.Id);
-
         builder.Property(c => c.Id)
             .HasConversion(
                 id => id.Value,
                 value => new ClubId(value))
             .ValueGeneratedNever();
 
-        // Basic fields
         builder.Property(c => c.Name)
             .IsRequired()
             .HasMaxLength(100);
@@ -40,7 +31,6 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
             .IsRequired()
             .HasDefaultValue(0);
         
-
         builder.Property(c => c.tShirtColor)
             .IsRequired()
             .HasMaxLength(20);
@@ -52,35 +42,23 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
         builder.Property(c => c.IsBackgroundClub)
             .IsRequired();
         
-
-        // Enum: Tier
         builder.Property(c => c.Tier)
-            .IsRequired()
-            .HasConversion<int>();
-
-        // CountryId FK
-        builder.Property(c => c.CountryId)
             .HasConversion(
-                id => id.Value,
-                value => new CountryId(value))
+                v => v.ToString(),
+                v => Enum.Parse<Tier>(v))
             .IsRequired();
+        
+        builder.Ignore(c => c.CurrentLineup);
 
-        // LeagueId FK
         builder.Property(c => c.LeagueId)
             .HasConversion(
                 id => id.Value,
                 value => new LeagueId(value))
             .IsRequired();
-
-        // Relationships
-        builder.HasOne<League>()                 // Club -> League (many clubs per league)
+        
+        builder.HasOne<League>()
             .WithMany()
             .HasForeignKey(c => c.LeagueId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne<Country>()                // Club -> Country
-            .WithMany()
-            .HasForeignKey(c => c.CountryId)
             .OnDelete(DeleteBehavior.Restrict);
 
     }

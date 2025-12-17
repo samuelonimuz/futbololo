@@ -19,8 +19,8 @@ public static class EntityFrameworkServices
     {
         services
             .AddDatabaseContext(configuration)
-             .AddQueries()
             .AddRepositories()
+            .AddQueries()
             .AddScoped<IUnitOfWork, EntityFrameworkUoW>();
 
         return services;
@@ -31,8 +31,7 @@ public static class EntityFrameworkServices
     )
     {
         return services
-            .AddScoped<IFindClubByIdQuery, FindClubByIdQuery>();
-        //return services;
+            .AddScoped<IFindPlayersByClubIdQuery, FindPlayersByClubIdQuery>();
     }
 
     private static IServiceCollection AddDatabaseContext(
@@ -75,25 +74,25 @@ public static class EntityFrameworkServices
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
 
         logger.LogInformation("Dumping Countries and Leagues for debug...");
-
-        var countries = context.Countries
-            .Select(c => new { c.Id, c.Name, c.IsoCode })
-            .ToList();
-
-        foreach (var c in countries)
-        {
-            logger.LogInformation($"Country: {c.Name} ({c.IsoCode}) -> Id = {c.Id}");
-        }
-
-        var leagues = context.Leagues
-            .Select(l => new { l.Id, l.Name, l.ShortName, l.CountryId })
-            .ToList();
-
-        foreach (var l in leagues)
-        {
-            logger.LogInformation($"League: {l.Name} ({l.ShortName}) -> Id = {l.Id}, CountryId = {l.CountryId}");
-        }
-        
+        //
+        // var countries = context.Countries
+        //     .Select(c => new { c.Id, c.Name, c.IsoCode })
+        //     .ToList();
+        //
+        // foreach (var c in countries)
+        // {
+        //     logger.LogInformation($"Country: {c.Name} ({c.IsoCode}) -> Id = {c.Id}");
+        // }
+        //
+        // var leagues = context.Leagues
+        //     .Select(l => new { l.Id, l.Name, l.ShortName, l.CountryId })
+        //     .ToList();
+        //
+        // foreach (var l in leagues)
+        // {
+        //     logger.LogInformation($"League: {l.Name} ({l.ShortName}) -> Id = {l.Id}, CountryId = {l.CountryId}");
+        // }
+        //
         var connectionString = config["ConnectionStrings:Database:ConnectionString"];
         try
         {

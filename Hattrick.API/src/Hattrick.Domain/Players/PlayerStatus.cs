@@ -3,12 +3,7 @@ using Hattrick.Domain.Players;
 
 namespace Hattrick.Domain.Players;
 
-public sealed class PlayerStatusId(string? id = "") : UuidEntityId(id)
-{
-    public static PlayerStatusId create() => new PlayerStatusId(Guid.NewGuid().ToString());
-}
-
-public class PlayerStatus : Entity<PlayerStatusId>
+public class PlayerStatus
 {
     public PlayerId PlayerId { get; private set; }
 
@@ -29,11 +24,8 @@ public class PlayerStatus : Entity<PlayerStatusId>
     public int MoraleLevel { get; private set; }
 
     public int SuspensionMatchesLeft { get; private set; }
-
-    public PlayerStatus(PlayerStatusId id) : base(id) { }
-
+    
     public PlayerStatus(
-        PlayerStatusId id,
         PlayerId playerId,
         bool isAvailable,
         bool isInjured,
@@ -42,7 +34,7 @@ public class PlayerStatus : Entity<PlayerStatusId>
         TrainingFocus trainingFocus,
         int trainingProgress,
         int moraleLevel,
-        int suspensionMatchesLeft) : base(id)
+        int suspensionMatchesLeft)
     {
         PlayerId = playerId;
         IsAvailable = isAvailable;
@@ -58,7 +50,6 @@ public class PlayerStatus : Entity<PlayerStatusId>
     public static PlayerStatus CreateFresh(PlayerId playerId)
     {
         var status = new PlayerStatus(
-            PlayerStatusId.create(),
             playerId,
             isAvailable: true,
             isInjured: false,
@@ -73,7 +64,7 @@ public class PlayerStatus : Entity<PlayerStatusId>
         return status;
     }
 
-    public override void ValidateState()
+    public void ValidateState()
     {
         if (FatigueLevel is < 0 or > 100)
             throw new ArgumentOutOfRangeException(nameof(FatigueLevel), "FatigueLevel must be 0–100.");
@@ -88,7 +79,7 @@ public class PlayerStatus : Entity<PlayerStatusId>
             throw new ArgumentOutOfRangeException(nameof(SuspensionMatchesLeft), "SuspensionMatchesLeft cannot be negative.");
     }
 
-    // ---- Match engine for fatiguu
+    // ---- Match engine for fatigue
     public void ApplyMatchFatigue(int delta)
     {
         FatigueLevel = Math.Clamp(FatigueLevel + delta, 0, 100);

@@ -1,10 +1,12 @@
 ﻿using Domaincrafters.Application;
+using Hattrick.Application.Contracts.Data;
 // using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
@@ -22,13 +24,13 @@ public class StartMatch(
         Console.WriteLine("[DEBUG] StartMatch use case executed");
         try
         { 
-            MatchId matchId = MatchId.Create();
-            
+            // MatchId matchId = MatchId.Create();
+            //
             // IReadOnlyList<PlayerData> playersA = await query.Fetch(input.ClubIdA);
             // IReadOnlyList<PlayerData> playersB = await query.Fetch(input.ClubIdB);
             //
-            // Club clubA = MapToClub(playersA.ElementAt(0).CurrentClub);
-            // Club clubB = MapToClub(playersB.ElementAt(0).CurrentClub);
+            // Club clubA = MapToClub(playersA?.ElementAt(0)?.CurrentClub);
+            // Club clubB = MapToClub(playersB?.ElementAt(0)?.CurrentClub);
             //
             // Lineup lA = MapPlayerDataToLineup(playersA, ClubId.Create(input.ClubIdA), matchId);
             // Lineup lB = MapPlayerDataToLineup(playersB, ClubId.Create(input.ClubIdB), matchId);
@@ -48,18 +50,18 @@ public class StartMatch(
 
     // private Club MapToClub(ClubData clubData)
     // {
-    //     return Club.Create(
-    //         clubData.Name,
-    //         clubData.ShieldUrl,
-    //         clubData.CountryId,
-    //         clubData.LeagueId,
-    //         clubData.Tier,
-    //         clubData.tShirtColor,
-    //         clubData.StadiumName,
-    //         clubData.IsBackgroundClub
-    //         );
+    //     // return Club.Create(
+    //     //     clubData.Name,
+    //     //     clubData.ShieldUrl,
+    //     //     CountryId.Create(clubData.CountryId),
+    //     //     LeagueId.Create(clubData.LeagueId),
+    //     //     clubData.Tier,
+    //     //     clubData.tShirtColor,
+    //     //     clubData.StadiumName,
+    //     //     clubData.IsBackgroundClub
+    //     //     );
     // }
-    //
+    
     // private Lineup MapPlayerDataToLineup(IReadOnlyList<PlayerData> players, ClubId clubId, MatchId matchId)
     // {
     //     // De eerste speler heeft de club data via Include
@@ -85,18 +87,53 @@ public class StartMatch(
     //     // Gebruik de natuurlijke positie van de speler of assign default
     //     for (int i = 0; i < Math.Min(players.Count, 11); i++)
     //     {
-    //         var player = players[i];
-    //         var position = GetPositionForPlayer(player, i, positions);
+    //         PlayerData playerData = players[i];
+    //         Player player = MapToplayer(players[i]);
+    //         var position = GetPositionForPlayer(playerData, i, positions);
     //         
-    //         lineupPlayers.Add(LineupPlayer.Create(
-    //             LineupId.create(), // Dummy, wordt later overschreven
-    //             player.FullName,
-    //             position,
-    //             isStarter: true,
-    //             player.ShirtNumber));
+    //             // lineupPlayers.Add(LineupPlayer.Create(
+    //             // player,
+    //             // position,
+    //             // player.ShirtNumber));
     //     }
     //     
     //     return lineupPlayers;
+    // }
+    //
+    // private Player MapToplayer(PlayerData player)
+    // {
+    //     return Player.Create(
+    //         player.FullName,
+    //         player.FaceUrl,
+    //         player.DateOfBirth,
+    //         CountryId.Create(player.NationalityId),
+    //         player.HeightCm,
+    //         player.WeightKg,
+    //         player.PreferredFoot,
+    //         player.NaturalPosition,
+    //         player.SecondaryPosition,
+    //         ClubId.Create(player.CurrentClubId),
+    //         player.OverallRating,
+    //         player.ContractDurationSeasons,
+    //         player.ContractStart,
+    //         player.ContractEnd,
+    //         player.MarketValue,
+    //         player.ShirtNumber
+    //         );
+    // }
+    //
+    // private PlayerStats MapPlayerStats(PlayerStatsData? playerStats)
+    // {
+    //     return PlayerStats.Create(
+    //         playerStats.Attacking,
+    //         playerStats.Defending,
+    //         playerStats.Passing,
+    //         playerStats.Dribbling,
+    //         playerStats.Pace,
+    //         playerStats.Stamina,
+    //         playerStats.Goalkeeping,
+    //         playerStats.Mental
+    //         );
     // }
     //
     // private string GetPositionForPlayer(PlayerData player, int index, string[] defaultPositions)

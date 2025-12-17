@@ -1,14 +1,14 @@
 ﻿using Domaincrafters.Domain;
-using Hattrick.Domain.Authentication;
-using System;
+
+namespace Hattrick.Domain.Authentication;
 
 public sealed class RefreshTokenId(string? id = "") : UuidEntityId(id);
 
 public class RefreshToken : Entity<RefreshTokenId>
 {
-	public UserId UserId { get; private set; }
+    public UserId UserId { get; private set; }
     public User User { get; private set; } = null!;
-    public string Token { get; private set; } = string.Empty;
+    public string Token { get; private set; }
 
     public DateTime ExpiresAt { get; set; }
     public DateTime CreatedAt { get; private set; }
@@ -47,13 +47,6 @@ public class RefreshToken : Entity<RefreshTokenId>
         if (IsRevoked) return;
 
         IsRevoked = true;
-    }
-
-    public void Rotate(RefreshTokenId refreshTokenId)
-    {
-        if (IsUsed) throw new InvalidOperationException("Token already used");
-        if (IsRevoked) throw new InvalidOperationException("Token is revoked");
-        IsUsed = true;
     }
 
     public override void ValidateState()

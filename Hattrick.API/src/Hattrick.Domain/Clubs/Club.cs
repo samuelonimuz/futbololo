@@ -1,4 +1,5 @@
 using Domaincrafters.Domain;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Clubs;
@@ -22,53 +23,58 @@ public class Club : Entity<ClubId>
 {
     public string Name { get; private set; }
     public string ShieldUrl { get; private set; }
-    public CountryId CountryId { get; private set; }
     public LeagueId LeagueId { get; private set; }
     public Tier Tier { get; private set; }
     public string tShirtColor { get; private set; }
     public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
+    public Lineup? CurrentLineup { get; private set; } = null;
 
+    private Club() : base(default!)
+    {
+        
+    }
+    
     public Club(ClubId id,
                 string name,
                 string shieldUrl,
-                CountryId countryId,
                 LeagueId leagueId,
                 Tier tier,
                 string tShirtColor,
                 string stadiumName,
-                bool isBackgroundClub)
+                bool isBackgroundClub,
+                Lineup? currentLineup = null)
                 : base(id)
     {
         Name = name;
         ShieldUrl = shieldUrl;
-        CountryId = countryId;
         LeagueId = leagueId;
         Tier = tier;
         this.tShirtColor = tShirtColor;
         StadiumName = stadiumName;
         IsBackgroundClub = isBackgroundClub;
+        CurrentLineup = currentLineup;
     }
 
     public static Club Create(string name,
                               string shieldUrl,
-                              CountryId countryId,
                               LeagueId leagueId,
                               Tier tier,
                               string tShirtColor,
                               string stadiumName,
-                              bool isBackgroundClub)
+                              bool isBackgroundClub,
+                              Lineup? currentLineup = null)
     {
         Club newClub = new Club(ClubId.Create(),
                                     name,
                                     shieldUrl,
-                                    countryId,
                                     leagueId,
                                     tier,
                                     tShirtColor,
                                     stadiumName,
-                                    isBackgroundClub);
+                                    isBackgroundClub,
+                                    currentLineup);
         
         newClub.ValidateState();
         return newClub;
@@ -76,22 +82,27 @@ public class Club : Entity<ClubId>
     
     public void SetPlayerCount(int count)
     {
+        if (count < 0) throw new ArgumentOutOfRangeException(nameof(count), "Player Count cannot be less than zero.");
         PlayerCount = count;
+    }
+    
+
+    public void AssignLineup(Lineup lineup)
+    {
+        CurrentLineup =  lineup;
     }
 
 
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Club name cannot be empty.", nameof(Name));
+            throw new ArgumentException("Club name cannot be empty or have white space.", nameof(Name));
         if (string.IsNullOrWhiteSpace(ShieldUrl))
-            throw new ArgumentException("Shield URL cannot be empty.", nameof(ShieldUrl));
+            throw new ArgumentException("Shield URL cannot be empty or have white space.", nameof(ShieldUrl));
         if (string.IsNullOrWhiteSpace(StadiumName))
-            throw new ArgumentException("Stadium name cannot be empty.", nameof(StadiumName));
+            throw new ArgumentException("Stadium name cannot be empty or have white space.", nameof(StadiumName));
         if (string.IsNullOrWhiteSpace(tShirtColor))
-            throw new ArgumentException("T-Shirt color cannot be empty.", nameof(tShirtColor));
-        if (CountryId == null)
-            throw new ArgumentNullException(nameof(CountryId), "CountryId cannot be null.");
+            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", nameof(tShirtColor));
         if (LeagueId == null)
             throw new ArgumentNullException(nameof(LeagueId), "LeagueId cannot be null.");
         if (!Enum.IsDefined(typeof(Tier), Tier))

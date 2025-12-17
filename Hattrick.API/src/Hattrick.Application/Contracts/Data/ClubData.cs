@@ -1,30 +1,18 @@
-﻿using Hattrick.Application.contracts.Data;
-namespace Hattrick.Application.SquadDashboard;
+﻿using Hattrick.Domain.Clubs;
 
-public record ClubData
+namespace Hattrick.Application.Contracts.Data;
+
+public class ClubData
 {
-    public ClubData(string id, string name, string shieldUrl, string countryCode, string league, string tier, string tShirtColor, IEnumerable<PlayerBasicData> players, string stadiumName, bool isBackgroundClub)
-    {
-        Id = id;
-        Name = name;
-        ShieldUrl = shieldUrl;
-        CountryCode = countryCode;
-        League = league;
-        Tier = tier;
-        this.tShirtColor = tShirtColor;
-        Players = players;
-        StadiumName = stadiumName;
-        IsBackgroundClub = isBackgroundClub;
-    }
-
-    public string Id { get; private set; }
-    public string Name { get; private set; }
-    public string ShieldUrl { get; private set; }
-    public string CountryCode { get; private set; }
-    public string League { get; private set; }
-    public string Tier { get; private set; }
-    public string tShirtColor { get; private set; }
-    public IEnumerable<PlayerBasicData> Players { get; private set; }
-    public string StadiumName { get; private set; }
-    public bool IsBackgroundClub { get; private set; }
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public required string ShieldUrl { get; init; }
+    public required string CountryCode { get; init; }
+    public required string LeagueId { get; init; }
+    public required Tier Tier { get; init; }
+    public required string tShirtColor { get; init; }
+    public required int PlayerCount { get; init; }
+    public required string StadiumName { get; init; }
+    public required bool IsBackgroundClub { get; init; }
+    public required List<PlayerData> Players { get; init; }
 }
