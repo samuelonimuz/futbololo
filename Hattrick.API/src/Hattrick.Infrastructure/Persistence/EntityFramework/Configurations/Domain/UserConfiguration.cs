@@ -33,19 +33,10 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.PasswordHash)
                 .IsRequired()
                 .HasMaxLength(256);
-
-
-        // builder.HasOne(u => u.Manager)
-        //                .WithOne(m => m.User)
-        //                .HasForeignKey<Manager>(m => m.UserId) 
-        //                .OnDelete(DeleteBehavior.Cascade); //user deleted = manager deleted
-
-        
         
         builder.HasMany(u => u.AuthTokens)
                .WithOne(t => t.User)
                .HasForeignKey(t => t.UserId)
                .OnDelete(DeleteBehavior.Cascade); //user deleted = tokens deleted
-
     }
 }

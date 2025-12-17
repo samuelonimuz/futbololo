@@ -9,7 +9,6 @@ public class User : Entity<UserId>
 	public string Username { get; private set; }
 	public Email Email { get; private set; } 
 	public string PasswordHash { get; private set; }
-	public ManagerId? ManagerId { get; set; }
 	private readonly List<RefreshToken> _authTokens = new();
 	public IReadOnlyCollection<RefreshToken> AuthTokens => _authTokens.AsReadOnly();
 
