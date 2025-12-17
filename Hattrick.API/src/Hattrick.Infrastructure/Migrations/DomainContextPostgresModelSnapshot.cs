@@ -321,8 +321,8 @@ namespace Hattrick.Infrastructure.Migrations
 
                             b1.Property<string>("IsoCode")
                                 .IsRequired()
-                                .HasMaxLength(3)
-                                .HasColumnType("character varying(3)")
+                                .HasMaxLength(4)
+                                .HasColumnType("character varying(4)")
                                 .HasColumnName("CountryCode");
 
                             b1.Property<string>("Name")
