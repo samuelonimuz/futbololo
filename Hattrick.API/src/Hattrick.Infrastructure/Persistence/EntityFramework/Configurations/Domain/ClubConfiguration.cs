@@ -12,9 +12,7 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
     {
         builder.ToTable("Clubs");
         
-        // PK
         builder.HasKey(c => c.Id);
-
         builder.Property(c => c.Id)
             .HasConversion(
                 id => id.Value,
@@ -73,7 +71,6 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
                 id => id.Value,
                 value => new LeagueId(value))
             .IsRequired();
-
         
         builder.HasOne<League>()
             .WithMany()
