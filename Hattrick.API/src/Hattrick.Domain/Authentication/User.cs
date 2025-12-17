@@ -2,18 +2,20 @@
 using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.Authentication;
-public sealed class UserId(string? id = "") : UuidEntityId(id);
+
+public sealed class UserId(string? id = "") : UuidEntityId(id)
+{
+	public static UserId Create(string id = "") => new UserId(id);
+}
 
 public class User : Entity<UserId>
 {
 	public string Username { get; private set; }
 	public Email Email { get; private set; } 
 	public string PasswordHash { get; private set; }
-	public Manager? Manager { get; set; }
 	private readonly List<RefreshToken> _authTokens = new();
 	public IReadOnlyCollection<RefreshToken> AuthTokens => _authTokens.AsReadOnly();
-
-
+	
     public User() : base(new UserId())
     {
         Username = string.Empty;
@@ -35,13 +37,6 @@ public class User : Entity<UserId>
 		user.ValidateState();
 		return user;
     }
-
-	public void CreateManager(string displayName, List<string> titles, Status status, ClubId? currentClubId = null)
-	{
-		if (Manager != null)
-			throw new InvalidOperationException("User already has a manager.");
-		Manager = Manager.Create(displayName, titles, status, currentClubId);
-	}
 
     public override void ValidateState()
     {

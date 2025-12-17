@@ -13,7 +13,6 @@ public class ClubTests
         return Club.Create(
             "Valid Club",
             "url",
-            Country.Create("Belgium", "BE"),
             LeagueId.Create(),
             Tier.A,
             "Red",
@@ -40,7 +39,6 @@ public class ClubTests
         Club club = Club.Create(
             name,
             shieldUrl,
-            country,
             leagueId,
             tier,
             tShirtColor,
@@ -52,7 +50,6 @@ public class ClubTests
         Assert.NotNull(club);
         Assert.Equal(name, club.Name);
         Assert.Equal(shieldUrl, club.ShieldUrl);
-        Assert.Equal(country, club.Country);
         Assert.Equal(leagueId, club.LeagueId);
         Assert.Equal(tier, club.Tier);
         Assert.Equal(tShirtColor, club.tShirtColor);
@@ -70,7 +67,6 @@ public class ClubTests
             Club.Create(
                 " ",
                 "url",
-                Country.Create("Belgium", "BE"),
                 LeagueId.Create(),
                 Tier.B,
                 "Blue",
@@ -89,7 +85,6 @@ public class ClubTests
             Club.Create(
                 "Club",
                 "",
-                Country.Create("Belgium", "BE"),
                 LeagueId.Create(),
                 Tier.B,
                 "Blue",
@@ -108,7 +103,6 @@ public class ClubTests
             Club.Create(
                 "Club",
                 "url",
-                Country.Create("Belgium", "BE"),
                 LeagueId.Create(),
                 Tier.C,
                 "Red",
@@ -127,7 +121,6 @@ public class ClubTests
             Club.Create(
                 "Club",
                 "url",
-                Country.Create("Belgium", "BE"),
                 LeagueId.Create(),
                 Tier.C,
                 "",
@@ -147,7 +140,6 @@ public class ClubTests
                 "Club",
                 "url",
                 null!,
-                LeagueId.Create(),
                 Tier.B,
                 "Blue",
                 "Stadium",
@@ -165,7 +157,6 @@ public class ClubTests
             Club.Create(
                 "Club",
                 "url",
-                Country.Create("Belgium", "BE"),
                 null!,
                 Tier.B,
                 "Blue",
@@ -187,7 +178,6 @@ public class ClubTests
             Club.Create(
                 "Club",
                 "url",
-                Country.Create("Belgium", "BE"),
                 LeagueId.Create(),
                 invalidTier,
                 "Blue",
