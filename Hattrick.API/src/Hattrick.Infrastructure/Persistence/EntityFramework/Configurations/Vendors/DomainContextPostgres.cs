@@ -19,16 +19,19 @@ public class DomainContextPostgres : DomainContextBase
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        base.OnConfiguring(optionsBuilder);
-
-        //PendingModelChangesWarning as an exception for debuging
-        optionsBuilder.ConfigureWarnings(w =>
-            w.Ignore(RelationalEventId.PendingModelChangesWarning));
+        // base.OnConfiguring(optionsBuilder);
+        //
+        // //PendingModelChangesWarning as an exception for debuging
+        // optionsBuilder.ConfigureWarnings(w =>
+        //     w.Ignore(RelationalEventId.PendingModelChangesWarning));
+        
+        optionsBuilder.UseNpgsql(BuildConnectionString());
 
     }
 
     private string BuildConnectionString()
     {
-        return _configuration.GetConnectionString("ConnectionStrings:Database:ConnectionString")!;
+        string connectionString = _configuration.GetValue<string>("Database:ConnectionString")!;
+        return connectionString;
     }
 }

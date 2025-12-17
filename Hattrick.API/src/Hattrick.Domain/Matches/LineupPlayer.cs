@@ -14,7 +14,7 @@ public class LineupPlayer
     // TODO add status later
     public int ShirtNumber { get; private set; }
 
-    public LineupPlayer(
+    private LineupPlayer(
         string fullName,
         PlayerPosition positionOnPitch,
         int shirtNumber,

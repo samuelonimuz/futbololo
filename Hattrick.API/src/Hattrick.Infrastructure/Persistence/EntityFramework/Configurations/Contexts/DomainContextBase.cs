@@ -29,8 +29,6 @@ public abstract class DomainContextBase: DbContext
         modelBuilder.ApplyConfiguration(new PlayerConfiguration());
         modelBuilder.ApplyConfiguration(new SeasonConfiguration());
         
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(DomainContextBase).Assembly);
-        
         base.OnModelCreating(modelBuilder);
     }
     
