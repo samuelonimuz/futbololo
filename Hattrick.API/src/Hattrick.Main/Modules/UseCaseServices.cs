@@ -6,7 +6,9 @@ using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Application.Shared;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
+using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Application.SquadDashboard;
 
 namespace Hattrick.Main.Modules;
 
@@ -15,12 +17,13 @@ public static class UseCaseServices
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
         return services
-            .RegisterNewUser()
-            .LoginUser()
-            .StartMatch();
+            .AddRegisterNewUser()
+            .AddLoginUser()
+            .AddStartMatch()
+            .AddFindClubById();
     }
     
-    public static IServiceCollection StartMatch(this IServiceCollection services)
+    public static IServiceCollection AddStartMatch(this IServiceCollection services)
     {
         return services
             .AddScoped<IUseCase<StartMatchInput, Task<MatchResultResponse>>>(provider =>
@@ -30,10 +33,10 @@ public static class UseCaseServices
             var matchSimulationService = provider.GetRequiredService<IMatchSimulationService>();
             return new StartMatch(playerQuery, matchSimulationService, logger);
         })
-            .AskNewRefreshToken();
+            .AddRequestNewRefreshToken();
     }
 
-    public static IServiceCollection RegisterNewUser(this IServiceCollection services)
+    public static IServiceCollection AddRegisterNewUser(this IServiceCollection services)
     {
         return services
             .AddScoped<IUseCaseCustom<RegisterNewUserInput, Task<AuthenticationResult>>>(provider =>
@@ -47,7 +50,7 @@ public static class UseCaseServices
         });
     }
 
-    public static IServiceCollection LoginUser(this IServiceCollection services)
+    public static IServiceCollection AddLoginUser(this IServiceCollection services)
     {
         return services
             .AddScoped<IUseCaseCustom<LoginUserInput, Task<AuthenticationResult>>>(provider =>
@@ -62,7 +65,7 @@ public static class UseCaseServices
         });
     }
 
-    public static IServiceCollection AskNewRefreshToken(this IServiceCollection services)
+    public static IServiceCollection AddRequestNewRefreshToken(this IServiceCollection services)
     {
         return services
             .AddScoped<IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>>(provider =>
@@ -74,5 +77,15 @@ public static class UseCaseServices
                 var logger = provider.GetRequiredService<ILogger<RequestNewRefreshToken>>();
                 return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
+    }
+    public static IServiceCollection AddFindClubById(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<FindClubByIdInput, Task<ClubData>>>(provider =>
+        {
+            var clubQuery = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindClubById>>();
+            return new FindClubById(clubQuery, logger);
+        });
     }
 }

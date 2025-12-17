@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class DomainReset2 : Migration
+    public partial class PlayerConfigReset : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -58,7 +58,7 @@ namespace Hattrick.Infrastructure.Migrations
                     DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     TrainingLevel = table.Column<int>(type: "integer", nullable: false),
                     CountryName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    CountryCode = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
+                    CountryCode = table.Column<string>(type: "character varying(4)", maxLength: 4, nullable: false),
                     FlagUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     HeightCm = table.Column<int>(type: "integer", nullable: true),
                     WeightKg = table.Column<int>(type: "integer", nullable: true),
@@ -67,9 +67,12 @@ namespace Hattrick.Infrastructure.Migrations
                     SecondaryPosition = table.Column<string>(type: "text", nullable: true),
                     CurrentClubId = table.Column<string>(type: "text", nullable: false),
                     OverallRating = table.Column<int>(type: "integer", nullable: false),
+                    ContractDurationSeasons = table.Column<int>(type: "integer", nullable: false),
                     IsOnTransferList = table.Column<bool>(type: "boolean", nullable: false),
                     MarketValue = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
                     ShirtNumber = table.Column<int>(type: "integer", nullable: false),
+                    ContractStart = table.Column<DateOnly>(type: "date", nullable: false),
+                    ContractEnd = table.Column<DateOnly>(type: "date", nullable: false),
                     Titles = table.Column<string>(type: "jsonb", nullable: false),
                     Stats_Attacking = table.Column<int>(type: "integer", nullable: false),
                     Stats_Defending = table.Column<int>(type: "integer", nullable: false),
