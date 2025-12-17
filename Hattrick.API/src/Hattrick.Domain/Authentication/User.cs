@@ -9,7 +9,7 @@ public class User : Entity<UserId>
 	public string Username { get; private set; }
 	public Email Email { get; private set; } 
 	public string PasswordHash { get; private set; }
-	public Manager? Manager { get; set; }
+	public ManagerId? ManagerId { get; set; }
 	private readonly List<RefreshToken> _authTokens = new();
 	public IReadOnlyCollection<RefreshToken> AuthTokens => _authTokens.AsReadOnly();
 
@@ -35,13 +35,6 @@ public class User : Entity<UserId>
 		user.ValidateState();
 		return user;
     }
-
-	public void CreateManager(string displayName, List<string> titles, Status status, ClubId? currentClubId = null)
-	{
-		if (Manager != null)
-			throw new InvalidOperationException("User already has a manager.");
-		Manager = Manager.Create(displayName, titles, status, currentClubId);
-	}
 
     public override void ValidateState()
     {
