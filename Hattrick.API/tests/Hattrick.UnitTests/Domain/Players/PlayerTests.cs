@@ -51,8 +51,7 @@ public class PlayerTests
             shirtNumber: shirtNumber,
             stats: stats,
             trainingLevel: trainingLevel,
-            isOnTransferList: isOnTransferList,
-            titles: 0
+            isOnTransferList: isOnTransferList
         );
     }
 
