@@ -2,14 +2,9 @@ using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.Players;
 
-public sealed class PlayerStatsId(string? id = "") : UuidEntityId(id)
-{
-    public static PlayerStatsId Create(string id = "") => new PlayerStatsId(id);
-}
 
-public class PlayerStats : Entity<PlayerStatsId>
+public class PlayerStats
 {
-    public PlayerId PlayerId { get; private set; }  // Foreign key naar Player
     public int Attacking { get; private set; }
     public int Defending { get; private set; }
     public int Passing { get; private set; }
@@ -23,8 +18,6 @@ public class PlayerStats : Entity<PlayerStatsId>
     public Player Player { get; private set; }
 
     public PlayerStats(
-        PlayerStatsId id,
-        PlayerId playerId,  // ← NIEUW: PlayerId parameter toevoegen
         int attacking,
         int defending,
         int passing,
@@ -32,9 +25,8 @@ public class PlayerStats : Entity<PlayerStatsId>
         int pace,
         int stamina,
         int goalkeeping,
-        int mental) : base(id)
+        int mental)
     {
-        PlayerId = playerId;  // ← PlayerId instellen
         Attacking = attacking;
         Defending = defending;
         Passing = passing;
@@ -46,7 +38,6 @@ public class PlayerStats : Entity<PlayerStatsId>
     }
 
     public static PlayerStats Create(
-        PlayerId playerId,  // ← NIEUW: PlayerId parameter
         int attacking,
         int defending,
         int passing,
@@ -57,32 +48,11 @@ public class PlayerStats : Entity<PlayerStatsId>
         int mental)
     {
         var stats = new PlayerStats(
-            PlayerStatsId.Create(),
-            playerId,  // ← PlayerId meegeven
             attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
 
         return stats;
     }
     
-    public static PlayerStats Create(
-        PlayerStatsId id,
-        PlayerId playerId,  // ← NIEUW: PlayerId parameter
-        int attacking,
-        int defending,
-        int passing,
-        int dribbling,
-        int pace,
-        int stamina,
-        int goalkeeping,
-        int mental)
-    {
-        var stats = new PlayerStats(
-            id,
-            playerId,  // ← PlayerId meegeven
-            attacking, defending, passing, dribbling, pace, stamina, goalkeeping, mental);
-
-        return stats;
-    }
 
     // Hook for stat-based training (small +1 bumps later)
     public void IncreaseStat(TrainingFocus focus)
@@ -114,10 +84,5 @@ public class PlayerStats : Entity<PlayerStatsId>
                 if (Mental < 99) Mental++;
                 break;
         }
-    }
-
-    public override void ValidateState()
-    {
-        throw new NotImplementedException();
     }
 }

@@ -12,12 +12,6 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
     {
         builder.ToTable("Clubs");
         
-        // relation with club data
-        // builder.HasOne<ClubData>()
-        //     .WithOne()
-        //     .HasForeignKey<ClubData>(cd => cd.Id)
-        //     .HasPrincipalKey<Club>(c => c.Id);
-
         // PK
         builder.HasKey(c => c.Id);
 
@@ -59,11 +53,11 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
             .HasConversion<int>();
 
         // CountryId FK
-        builder.Property(c => c.CountryId)
-            .HasConversion(
-                id => id.Value,
-                value => new CountryId(value))
-            .IsRequired();
+        // builder.Property(c => c.Country)
+        //     .HasConversion(
+        //         id => id.Value,
+        //         value => new CountryId(value))
+        //     .IsRequired();
 
         // LeagueId FK
         builder.Property(c => c.LeagueId)
@@ -78,10 +72,10 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
             .HasForeignKey(c => c.LeagueId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<Country>()                // Club -> Country
-            .WithMany()
-            .HasForeignKey(c => c.CountryId)
-            .OnDelete(DeleteBehavior.Restrict);
+        // builder.HasOne<Country>()                // Club -> Country
+        //     .WithMany()
+        //     .HasForeignKey(c => c.CountryId)
+        //     .OnDelete(DeleteBehavior.Restrict);
 
     }
 }

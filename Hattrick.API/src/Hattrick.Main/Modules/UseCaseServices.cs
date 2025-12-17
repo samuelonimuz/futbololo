@@ -36,7 +36,7 @@ public static class UseCaseServices
     public static IServiceCollection RegisterNewUser(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCaseCustom<RegisterNewUserRequest, Task<AuthenticationResult>>>(provider =>
+            .AddScoped<IUseCaseCustom<RegisterNewUserInput, Task<AuthenticationResult>>>(provider =>
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
@@ -50,7 +50,7 @@ public static class UseCaseServices
     public static IServiceCollection LoginUser(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCaseCustom<LoginUserRequest, Task<AuthenticationResult>>>(provider =>
+            .AddScoped<IUseCaseCustom<LoginUserInput, Task<AuthenticationResult>>>(provider =>
         {
             var userRepo = provider.GetRequiredService<IUserRepository>();
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();

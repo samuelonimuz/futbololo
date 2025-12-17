@@ -1,20 +1,13 @@
-using Domaincrafters.Domain;
-
 namespace Hattrick.Domain.World;
 
-public sealed class CountryId(string? id = "") : UuidEntityId(id)
-{
-    public static CountryId Create(string id = "") => new CountryId(id);
-}
-
-public class Country : Entity<CountryId>
+public class Country
 {
     public string Name { get; private set; } 
     public string IsoCode { get; private set; } // ISO 3166-1 alpha-2 code (e.g., "ES", "EN")
     public string FlagUrl { get; private set; }
 
 
-    public Country(CountryId id, string name, string isoCode, string flagUrl) : base(id)
+    public Country(string name, string isoCode, string flagUrl)
     {
         Name = name;
         IsoCode = isoCode;
@@ -27,7 +20,6 @@ public class Country : Entity<CountryId>
         string flagPath = $"flags/{normalizedIso.ToLowerInvariant()}.svg";
 
         Country newCountry = new(
-            CountryId.Create(),
             name,
             normalizedIso,
             flagPath
@@ -37,12 +29,14 @@ public class Country : Entity<CountryId>
         return newCountry;
     }
 
-    public override void ValidateState()
+    public void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
             throw new ArgumentException("Country name is required.", nameof(Name));
         if (string.IsNullOrWhiteSpace(IsoCode))
             throw new ArgumentException("Country IsoCode is required.", nameof(IsoCode));
+        if(IsoCode.Length > 3 || IsoCode.Length < 2)
+            throw new ArgumentException("Country IsoCode must be 2 characters long.", nameof(IsoCode));
         if (string.IsNullOrWhiteSpace(FlagUrl))
             throw new ArgumentException("Flag URL is required.", nameof(FlagUrl));
     }

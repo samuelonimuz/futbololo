@@ -1,65 +1,46 @@
 using Domaincrafters.Domain;
 using System;
+using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.Authentication;
 
-public class ManagerId(string? id = "") : UuidEntityId(id);
 public enum Status
 {
-    hired,
-    jobless
+    Hired,
+    Jobless
 }
 
-public class Manager : Entity<ManagerId>
+public class Manager
 {
-    public UserId UserId { get; private set; }
-    public User User { get; private set; } = null!;
     public string DisplayName { get; private set; }
     public List<string> Titles { get; private set; }
     public Status Status { get; private set; }
-    public DateTime CreatedAt = DateTime.UtcNow;
-    public string currentClubId { get; private set; } = "";
+    public ClubId? CurrentClubId { get; private set; } = null;
 
-    private Manager(ManagerId managerId, UserId userId, string displayName, List<string> titles, Status status, string currentClub) : base(managerId)
+    private Manager(string displayName, List<string> titles, Status status, ClubId? currentClub = null)
     {
-        UserId = userId;
         DisplayName = displayName;
         Titles = titles;
         Status = status;
-        currentClubId = currentClub;
-    }
-    // Parameterless constructor for EF
-    public Manager() : base(new ManagerId())
-    {
-        Titles = new List<string>();
-        DisplayName = string.Empty;
-        Status = Status.jobless;
-        currentClubId = string.Empty;
+        CurrentClubId = currentClub;
     }
 
-    public static Manager Create(UserId userId, string displayName, List<string> titles, Status status, string currentClubId) 
+    protected internal static Manager Create(string displayName, List<string> titles, Status status, ClubId? currentClubId = null) 
     {
-        Manager manager = new Manager(new ManagerId(),userId, displayName, titles, status, currentClubId);
+        Manager manager = new Manager(displayName, titles, status, currentClubId);
 
         manager.ValidateState();
 
         return manager;
     }
 
-    public override void ValidateState()
+    public void ValidateState()
     {
         EnsureValidDisplayName();
         EnsureValidTitles();
         EnsureValidStatus();
-        EnsureValidUserId();
     }
-    private void EnsureValidUserId()
-    {
-        if (UserId == null)
-        {
-            throw new InvalidOperationException("UserId cannot be null.");
-        }
-    }
+    
     private void EnsureValidDisplayName()
     {
         if (string.IsNullOrWhiteSpace(DisplayName))
@@ -69,7 +50,7 @@ public class Manager : Entity<ManagerId>
     }
     private void EnsureValidTitles()
     {
-        if (Titles == null || Titles.Count == 0)
+        if (Titles == null)
         {
             throw new InvalidOperationException("Titles cannot be empty.");
         }

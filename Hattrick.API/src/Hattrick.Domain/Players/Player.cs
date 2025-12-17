@@ -30,15 +30,13 @@ public enum TrainingFocus
     Recovery
 }
 
-public class Player : Entity<PlayerId>
+public class Player : Entity<PlayerId> // TODO create PlayerInformation
 {
     public const int MaxTrainingLevel = 10;
-
     public string FullName { get; private set; } = default!;
     public string FaceUrl { get; private set; } = default!;
     public DateOnly DateOfBirth { get; private set; }
     public int TrainingLevel { get; private set; }
-    public CountryId NationalityId { get; private set; }
     public Country? Nationality { get; private set; }
     public int? HeightCm { get; private set; }
     public int? WeightKg { get; private set; }
@@ -46,7 +44,7 @@ public class Player : Entity<PlayerId>
     public PlayerPosition NaturalPosition { get; private set; }
     public PlayerPosition? SecondaryPosition { get; private set; }
     public ClubId CurrentClubId { get; private set; }
-    public int OverallRating { get; private set; }
+    public int OverallRating { get; private set; } // TODO make calculated property from stats
     public int ContractDurationSeasons { get; private set; }
     public bool IsOnTransferList { get; private set; }
     public decimal MarketValue { get; private set; }
@@ -54,12 +52,8 @@ public class Player : Entity<PlayerId>
     public DateOnly ContractStart { get; private set; }
     public DateOnly ContractEnd { get; private set; }
     public int Titles { get; private set; }
-    public PlayerStatsId PlayerStatsId { get; private set; } 
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
-
-    private readonly List<PlayerSeasonStats> _seasonStats = new();
-    public IReadOnlyCollection<PlayerSeasonStats> SeasonStats => _seasonStats.AsReadOnly();
 
     public Player() : base(new PlayerId("")) 
     {
@@ -70,7 +64,7 @@ public class Player : Entity<PlayerId>
                   string faceUrl,
                   DateOnly dateOfBirth,
                   int trainingLevel,
-                  CountryId nationalityId,
+                  Country nationality,
                   int? heightCm,
                   int? weightKg,
                   PreferredFoot preferredFoot,
@@ -85,7 +79,6 @@ public class Player : Entity<PlayerId>
                   decimal marketValue,
                   int shirtNumber,
                   int titles,
-                  PlayerStatsId playerStatsId,
                   PlayerStats stats,
                   PlayerStatus status): base(id)
     {
@@ -93,7 +86,7 @@ public class Player : Entity<PlayerId>
         FaceUrl = faceUrl;
         DateOfBirth = dateOfBirth;
         TrainingLevel = trainingLevel;
-        NationalityId = nationalityId;
+        Nationality = nationality;
         HeightCm = heightCm;
         WeightKg = weightKg;
         PreferredFoot = preferredFoot;
@@ -108,7 +101,6 @@ public class Player : Entity<PlayerId>
         MarketValue = marketValue;
         ShirtNumber = shirtNumber;
         Titles = titles;
-        PlayerStatsId = playerStatsId;
         Stats = stats;
         Status = status;
     }
@@ -117,7 +109,7 @@ public class Player : Entity<PlayerId>
         string fullName,
         string faceUrl,
         DateOnly dateOfBirth,
-        CountryId nationalityId,
+        Country nationality,
         int? heightCm,
         int? weightKg,
         PreferredFoot preferredFoot,
@@ -148,8 +140,7 @@ public class Player : Entity<PlayerId>
         int mental = rng.Next(40, 99);
 
         // Stats aanmaken MET PlayerId
-        var stats = PlayerStats.Create(
-            playerId: playerId,  // ← PlayerId meegeven
+        PlayerStats stats = PlayerStats.Create(
             attacking: attacking,
             defending: defending,
             passing: passing,
@@ -160,15 +151,15 @@ public class Player : Entity<PlayerId>
             mental: mental
         );
 
-        var status = PlayerStatus.CreateFresh(playerId);
+        PlayerStatus status = PlayerStatus.CreateFresh(playerId);
 
-        var player = new Player(
+        Player player = new Player(
             id: playerId,
             fullName: fullName,
             faceUrl: faceUrl,
             dateOfBirth: dateOfBirth,
             trainingLevel: trainingLevel,
-            nationalityId: nationalityId,
+            nationality: nationality,
             heightCm: heightCm,
             weightKg: weightKg,
             preferredFoot: preferredFoot,
@@ -182,8 +173,7 @@ public class Player : Entity<PlayerId>
             isOnTransferList: isOnTransferList,
             marketValue: marketValue,
             shirtNumber: shirtNumber,
-            titles: titles,
-            playerStatsId: stats.Id,    
+            titles: titles,  
             stats: stats,
             status: status
         );
@@ -191,12 +181,12 @@ public class Player : Entity<PlayerId>
         return player;
     }
     
-    public static Player Create(
-        PlayerId id,
+    public static Player CreateWithStats(
+        PlayerId playerId,
         string fullName,
         string faceUrl,
         DateOnly dateOfBirth,
-        CountryId nationalityId,
+        Country nationality,
         int? heightCm,
         int? weightKg,
         PreferredFoot preferredFoot,
@@ -209,21 +199,20 @@ public class Player : Entity<PlayerId>
         DateOnly contractEnd,
         decimal marketValue,
         int shirtNumber,
-        PlayerStats existingStats,
+        PlayerStats stats,  // Stats als parameter!
         int trainingLevel = 1,
         bool isOnTransferList = false,
         int titles = 0)
     {
+        PlayerStatus status = PlayerStatus.CreateFresh(playerId);
         
-        var status = PlayerStatus.CreateFresh(id);
-
-        Player player = new Player(
-            id: id,
+        var player = new Player(
+            id: playerId,
             fullName: fullName,
             faceUrl: faceUrl,
             dateOfBirth: dateOfBirth,
             trainingLevel: trainingLevel,
-            nationalityId: nationalityId,
+            nationality: nationality,
             heightCm: heightCm,
             weightKg: weightKg,
             preferredFoot: preferredFoot,
@@ -237,15 +226,15 @@ public class Player : Entity<PlayerId>
             isOnTransferList: isOnTransferList,
             marketValue: marketValue,
             shirtNumber: shirtNumber,
-            titles: titles,
-            playerStatsId: existingStats.Id,    
-            stats: existingStats,
+            titles: titles,  
+            stats: stats,
             status: status
         );
-
+        
         player.ValidateState();
         return player;
     }
+    
 
     public bool CanIncreaseTrainingLevel() => TrainingLevel < MaxTrainingLevel;
 
@@ -280,11 +269,6 @@ public class Player : Entity<PlayerId>
         ContractStart = newContractStart;
         ContractEnd = newContractEnd;
         ShirtNumber = newShirtNumber;
-    }
-
-    public void AddSeasonStats(PlayerSeasonStats stats)
-    {
-        _seasonStats.Add(stats);
     }
 
     public override void ValidateState()

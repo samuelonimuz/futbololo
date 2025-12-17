@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using Hattrick.Domain.Authentication;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
@@ -21,12 +22,12 @@ public class LoginUserController
 {
     public static async Task<Ok<LoginResponse>> Invoke(
         [FromBody] LoginUserBody body,
-        [FromServices] IUseCaseCustom<LoginUserRequest, Task<AuthenticationResult>> loginUseCase,
+        [FromServices] IUseCaseCustom<LoginUserInput, Task<AuthenticationResult>> loginUseCase,
         HttpContext context,
         CancellationToken ct
         )
 	{
-        var input = new LoginUserRequest(body.Email, body.Password);
+        var input = new LoginUserInput(new Email(body.Email), body.Password);
 
         var authResult = await loginUseCase.Execute(input);
 

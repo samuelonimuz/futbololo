@@ -23,7 +23,7 @@ public class JwtTokenGenerator : ITokenGenerator
 		var claims = new[]
 		{
 			new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-			new Claim(JwtRegisteredClaimNames.Email, user.Email),
+			new Claim(JwtRegisteredClaimNames.Email, user.Email.ToString()),
         };
 
 		var secret = _config["JwtSettings:Secret"] ?? throw new InvalidOperationException("JwtSettings:Secret not found in configuration");

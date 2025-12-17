@@ -35,10 +35,10 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
                 .HasMaxLength(256);
 
 
-        builder.HasOne(u => u.Manager)
-                       .WithOne(m => m.User)
-                       .HasForeignKey<Manager>(m => m.UserId) 
-                       .OnDelete(DeleteBehavior.Cascade); //user deleted = manager deleted
+        // builder.HasOne(u => u.Manager)
+        //                .WithOne(m => m.User)
+        //                .HasForeignKey<Manager>(m => m.UserId) 
+        //                .OnDelete(DeleteBehavior.Cascade); //user deleted = manager deleted
 
         
         
