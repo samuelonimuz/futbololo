@@ -59,6 +59,12 @@ public static class Routes
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .WithOpenApi();
 
+        clubGroup.MapGet("/{clubId}", FindClubByIdController.Invoke)
+            .WithName("GetClubById")
+            .WithDescription("Retrieves club information by its ID")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
         var userGroup = app.MapGroup("/api/users")
                             .WithTags("Users")
                             .WithDescription("Endpoints related to user management")
@@ -75,11 +81,6 @@ public static class Routes
                         .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
                         .AddEndpointFilter<BodyValidatorFilter<StartMatchBody>>();
                         
-        clubGroup.MapGet("/{clubId}", FindClubByIdController.Invoke)
-                        .WithName("GetClubById")
-                        .WithDescription("Retrieves club information by its ID")
-                        .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
-                        .WithOpenApi();
         
     }
 }

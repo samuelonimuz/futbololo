@@ -45,9 +45,9 @@ public sealed class ClubDataConfiguration : IEntityTypeConfiguration<ClubData>
             .IsRequired();
         
         // BELANGRIJK: Bidirectionele relatie met PlayerData
-        // builder.HasMany(c => c.Players)  // Club heeft veel Players
-        //     .WithOne(p => p.CurrentClub)  // Elke Player heeft één Club
-        //     .HasForeignKey(p => p.CurrentClubId)
-        //     .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(c => c.Players)  // Club heeft veel Players
+            .WithOne(p => p.CurrentClub)  // Elke Player heeft één Club
+            .HasForeignKey(p => p.CurrentClubId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

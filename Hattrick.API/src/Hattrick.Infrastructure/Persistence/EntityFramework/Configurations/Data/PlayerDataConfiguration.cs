@@ -69,14 +69,14 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         builder.Property(p => p.OverallRating)
             .IsRequired();
             
-        // builder.Property(p => p.ContractDurationSeasons)
-        //     .IsRequired();
-        //     
-        // builder.Property(p => p.ContractStart)
-        //     .IsRequired();
-        //     
-        // builder.Property(p => p.ContractEnd)
-        //     .IsRequired();
+        builder.Property(p => p.ContractDurationSeasons)
+            .IsRequired();
+            
+        builder.Property(p => p.ContractStart)
+            .IsRequired();
+            
+        builder.Property(p => p.ContractEnd)
+            .IsRequired();
             
         builder.Property(p => p.IsOnTransferList)
             .IsRequired();
@@ -104,10 +104,10 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         builder.Ignore(p => p.CanIncreaseTrainingLevel);
         
         // RELATIE met ClubData
-        builder.HasOne(p => p.CurrentClub)
-            .WithMany(c => c.Players)  // ← VERANDERD: WithMany(c => c.Players)
-            .HasForeignKey(p => p.CurrentClubId)
-            .OnDelete(DeleteBehavior.Restrict);
+        // builder.HasOne(p => p.CurrentClub)
+        //     .WithMany(c => c.Players)  // ← VERANDERD: WithMany(c => c.Players)
+        //     .HasForeignKey(p => p.CurrentClubId)
+        //     .OnDelete(DeleteBehavior.Restrict);
         
         // ONE-TO-ONE RELATIE met PlayerStatsData
         // builder.HasOne(p => p.Stats)

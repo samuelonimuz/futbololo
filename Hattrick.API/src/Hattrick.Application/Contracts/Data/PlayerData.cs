@@ -18,9 +18,9 @@ public sealed record PlayerData
     public required PlayerPosition? SecondaryPosition { get; init; }
     public required string CurrentClubId { get; init; }
     public required int OverallRating { get; init; }
-    // public required int ContractDurationSeasons { get; init; }
-    // public required DateOnly ContractStart { get; init; }
-    // public required DateOnly ContractEnd { get; init; }
+     public required int ContractDurationSeasons { get; init; }
+     public required DateOnly ContractStart { get; init; }
+     public required DateOnly ContractEnd { get; init; }
     public required bool IsOnTransferList { get; init; }
     public required decimal MarketValue { get; init; }
     public required int ShirtNumber { get; init; }

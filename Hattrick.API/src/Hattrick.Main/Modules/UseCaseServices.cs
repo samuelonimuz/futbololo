@@ -83,7 +83,7 @@ public static class UseCaseServices
         return services
             .AddScoped<IUseCaseCustom<FindClubByIdInput, Task<ClubData>>>(provider =>
         {
-            var clubQuery = provider.GetRequiredService<IFindClubByIdQuery>();
+            var clubQuery = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
             var logger = provider.GetRequiredService<ILogger<FindClubById>>();
             return new FindClubById(clubQuery, logger);
         });

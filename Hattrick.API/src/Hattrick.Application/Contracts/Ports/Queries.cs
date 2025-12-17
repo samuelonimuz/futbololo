@@ -10,7 +10,7 @@ public interface IFindPlayersByClubIdQuery
     // Task<IReadOnlyList<PlayerData>> Fetch(string clubId);
 }
 
-public interface IFindClubByIdQuery
+public interface IFindClubWithPlayersByIdQuery
 {
-    Task<IReadOnlyList<ClubData>> Fetch(string managerId);
+    Task<ClubData?> Fetch(string clubId);
 }
