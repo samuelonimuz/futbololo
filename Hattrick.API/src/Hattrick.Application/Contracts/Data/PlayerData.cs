@@ -1,4 +1,5 @@
 ﻿using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 
 namespace Hattrick.Application.Contracts.Data;
 
@@ -9,7 +10,7 @@ public sealed record PlayerData
     public required string FaceUrl { get; init; }
     public required DateOnly DateOfBirth { get; init; }
     public required int TrainingLevel { get; init; }
-    public required string Nationality { get; init; }
+    public required CountryData? Nationality { get; init; }
     public required int HeightCm { get; init; }
     public required int WeightKg { get; init; }
     public required PreferredFoot PreferredFoot { get; init; }
@@ -23,8 +24,8 @@ public sealed record PlayerData
     public required bool IsOnTransferList { get; init; }
     public required decimal MarketValue { get; init; }
     public required int ShirtNumber { get; init; }
-    public required int Titles { get; init; }
-    public required string Stats { get; init; }
+    public required List<string> Titles { get; init; }
+    public required PlayerStatsData? Stats { get; init; }
     
     public ClubData? CurrentClub { get; init; }
     

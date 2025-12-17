@@ -39,15 +39,7 @@ public static class EntityFrameworkServices
         IConfiguration configuration
     )
     {
-        // DEBUG: Log alle Database configuraties
-        Console.WriteLine("=== DATABASE CONFIG ===");
-        Console.WriteLine($"Database:Provider = {configuration["Database:Provider"]}");
-        Console.WriteLine($"Connection string = {configuration["Database:ConnectionString"]}");
-        
-        
         string provider = configuration.GetValue<string>("Database:Provider")!;
-        var connectionString = configuration["Database:ConnectionString"];
-
         switch (provider)
         {
             case "PostgreSQL":
@@ -57,19 +49,6 @@ public static class EntityFrameworkServices
             default:
                 throw new NotSupportedException($"Database provider '{provider}' is not supported.");
         }
-
-        Console.WriteLine($"🔧 Using database provider: {provider}");
-        Console.WriteLine($"🔧 Using connection string: {connectionString}");
-
-        // services.AddDbContext<DomainContextPostgres>(options =>
-        //     options.UseNpgsql(connectionString));
-        // services.AddDbContext<QueryContextPostgres>(options =>
-        //     options.UseNpgsql(connectionString));
-        
-        // services.AddScoped<DomainContextBase>(sp =>
-        //     sp.GetRequiredService<DomainContextPostgres>());
-        // services.AddScoped<QueryContextBase>(sp =>
-        //     sp.GetRequiredService<QueryContextPostgres>());
 
         return services;
     }

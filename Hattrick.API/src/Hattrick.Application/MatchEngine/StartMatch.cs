@@ -24,11 +24,13 @@ public class StartMatch(
         Console.WriteLine("[DEBUG] StartMatch use case executed");
         try
         { 
-            // MatchId matchId = MatchId.Create();
-            //
-            // IReadOnlyList<PlayerData> playersA = await query.Fetch(input.ClubIdA);
-            // IReadOnlyList<PlayerData> playersB = await query.Fetch(input.ClubIdB);
-            //
+            MatchId matchId = MatchId.Create();
+            
+            IReadOnlyList<PlayerData> playersA = await query.Fetch(input.ClubIdA);
+            IReadOnlyList<PlayerData> playersB = await query.Fetch(input.ClubIdB);
+
+            Console.WriteLine($"PlayerA1 Name: {playersA.First().FullName} | {playersA.First().Id}");
+            
             // Club clubA = MapToClub(playersA?.ElementAt(0)?.CurrentClub);
             // Club clubB = MapToClub(playersB?.ElementAt(0)?.CurrentClub);
             //

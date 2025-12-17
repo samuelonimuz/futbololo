@@ -1,4 +1,5 @@
-﻿using Hattrick.Application.Contracts.Data;
+﻿using System.Text.Json;
+using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
@@ -8,23 +9,12 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Dat
 
 public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
 {
-        public void Configure(EntityTypeBuilder<PlayerData> builder)
+    public void Configure(EntityTypeBuilder<PlayerData> builder)
     {
         builder.ToTable("Players").HasKey(p => p.Id);
         
-        // builder.Property(p => p.Id).IsRequired();
-        
-        builder.Property(p => p.Id)
-            .HasConversion(
-                id => id, // PlayerData.Id is al string, dus doorgeven
-                value => value) // Database string komt terug als string
-            .IsRequired();
-        
-        builder.Property(p => p.CurrentClubId)
-            .HasConversion(
-                id => id, // string doorgeven
-                value => value) // string terugkrijgen
-            .IsRequired();
+        builder.Property(p => p.Id).IsRequired().ValueGeneratedNever();
+        builder.Property(p => p.CurrentClubId).IsRequired();
             
         builder.Property(p => p.FullName)
             .IsRequired()
@@ -40,7 +30,24 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         builder.Property(p => p.TrainingLevel)
             .IsRequired();
             
-        builder.Property(p => p.Nationality).IsRequired();
+        builder.OwnsOne(p => p.Nationality, country =>
+        {
+            country.Property(c => c.IsoCode).HasColumnName("CountryCode");
+            country.Property(c => c.Name).HasColumnName("CountryName");
+            country.Property(c => c.FlagUrl).HasColumnName("FlagUrl");
+        });
+        
+        builder.OwnsOne(p => p.Stats, stats =>
+        {
+            stats.Property(s => s.Attacking).HasColumnName("Stats_Attacking").IsRequired();
+            stats.Property(s => s.Defending).HasColumnName("Stats_Defending").IsRequired();
+            stats.Property(s => s.Passing).HasColumnName("Stats_Passing").IsRequired();
+            stats.Property(s => s.Dribbling).HasColumnName("Stats_Dribbling").IsRequired();
+            stats.Property(s => s.Pace).HasColumnName("Stats_Pace").IsRequired();
+            stats.Property(s => s.Stamina).HasColumnName("Stats_Stamina").IsRequired();
+            stats.Property(s => s.Goalkeeping).HasColumnName("Stats_Goalkeeping").IsRequired();
+            stats.Property(s => s.Mental).HasColumnName("Stats_Mental").IsRequired();
+        });
             
         builder.Property(p => p.CurrentClubId).IsRequired();
             
@@ -82,9 +89,12 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
             .IsRequired();
             
         builder.Property(p => p.Titles)
-            .IsRequired();
+            .HasColumnType("jsonb")
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
+                v => JsonSerializer.Deserialize<List<string>>(v, JsonSerializerOptions.Default) ?? new List<string>()
+            );
             
-        builder.Property(p => p.Stats).IsRequired();
         
         // Ignore DTO/navigation properties
         // builder.Ignore(p => p.Stats);

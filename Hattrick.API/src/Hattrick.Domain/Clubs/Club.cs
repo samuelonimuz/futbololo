@@ -6,6 +6,11 @@ namespace Hattrick.Domain.Clubs;
 
 public sealed class ClubId(string? id = "") : UuidEntityId(id)
 {
+    private ClubId() : this(default!)
+    {
+        
+    }
+    
     public static ClubId Create(string id = "") => new ClubId(id);
 }
 

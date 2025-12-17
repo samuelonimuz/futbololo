@@ -14,7 +14,7 @@ public sealed class FindPlayersByClubIdQuery(
     {
         return await context.Players
             .Where(p => p.CurrentClubId == clubId)
-            .Include(p => p.CurrentClub)
+            // .Include(p => p.CurrentClub)
             .ToListAsync();
     }
 }

@@ -11,5 +11,5 @@ public class ClubData
     public required Tier Tier { get; init; }
     public required int PlayerCount { get; init; }
     public required bool IsBackgroundClub { get; init; }
-    public required List<PlayerData> Players { get; init; }
+    public List<PlayerData>? Players { get; init; }
 }
