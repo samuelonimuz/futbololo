@@ -1,20 +1,19 @@
-﻿using Hattrick.Application.Contracts.Data;
+﻿using Aornis;
+using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
-using Hattrick.Domain.Clubs;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
-public sealed class FindPlayersByClubIdQuery(
+public sealed class FindClubWithPlayersByIdQuery(
     QueryContextBase context
-) : IFindPlayersByClubIdQuery
+) : IFindClubWithPlayersByIdQuery
 {
-    public async Task<IReadOnlyList<PlayerData>> Fetch(string clubId)
+    public async Task<ClubData?> Fetch(string clubId)
     {
-        return await context.Players
-            .Where(p => p.CurrentClubId == clubId)
-            // .Include(p => p.CurrentClub)
-            .ToListAsync();
+        return await context.Clubs
+            .Include(c => c.Players)
+            .FirstOrDefaultAsync(c => c.Id == clubId);
     }
 }

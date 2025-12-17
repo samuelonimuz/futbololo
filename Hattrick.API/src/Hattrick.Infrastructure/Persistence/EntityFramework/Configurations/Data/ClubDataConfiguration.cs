@@ -25,21 +25,21 @@ public sealed class ClubDataConfiguration : IEntityTypeConfiguration<ClubData>
             
         builder.Property(c => c.Tier)
             .HasConversion(
-                tier => (int)tier,           // Enum -> int
-                value => (Tier)value         // int -> Enum
+                v => v.ToString(),
+                v => (Tier)Enum.Parse(typeof(Tier), v)
             )
             .IsRequired();
             
-        // builder.Property(c => c.tShirtColor)
-        //     .IsRequired()
-        //     .HasMaxLength(50);
+        builder.Property(c => c.tShirtColor)
+            .IsRequired()
+            .HasMaxLength(50);
             
         builder.Property(c => c.PlayerCount)
             .IsRequired();
             
-        // builder.Property(c => c.StadiumName)
-        //     .IsRequired()
-        //     .HasMaxLength(100);
+        builder.Property(c => c.StadiumName)
+            .IsRequired()
+            .HasMaxLength(100);
             
         builder.Property(c => c.IsBackgroundClub)
             .IsRequired();

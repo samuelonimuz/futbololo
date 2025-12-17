@@ -10,9 +10,9 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
 {
     private readonly Domain.MatchEngine.MatchEngine _matchEngine = new(new MatchSimulationConfig());
 
-    private async Task SimulateRealTimeMatchAsync(MatchId matchId, Club clubHome, Club clubAway, Lineup lineupA, Lineup lineupB)
+    private async Task SimulateRealTimeMatchAsync(MatchId matchId, Club clubHome, Club clubAway)
     {
-        var events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway, lineupA, lineupB);
+        var events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
         
         for (int i = 0; i < _matchEngine.GetConfig().DurationMinutes; i++)
         {
@@ -28,19 +28,19 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
         }
     }
 
-    public async Task<MatchResultResponse> SimulateMatchAsync(MatchId matchId, Club clubHome, Club clubAway, Lineup lineupA, Lineup lineupB, bool realTime = true)
+    public async Task<MatchResultResponse> SimulateMatchAsync(MatchId matchId, Club clubHome, Club clubAway, bool realTime = true)
     {
         MatchResultResponse result = new MatchResultResponse();
         
         if (realTime)
         {
             // Real-time simulatie met live events
-            await SimulateRealTimeMatchAsync(matchId, clubHome, clubAway, lineupA, lineupB);
+            await SimulateRealTimeMatchAsync(matchId, clubHome, clubAway);
         }
         else
         {
             // Instant simulatie (voor testen/backend)
-            List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway, lineupA, lineupB);
+            List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
             // await _eventPublisher.PublishMatchEventsAsync(events);
             result.Events = events;
         }

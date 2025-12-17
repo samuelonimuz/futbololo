@@ -69,9 +69,11 @@ public class Club : Entity<ClubId>
                               string tShirtColor,
                               string stadiumName,
                               bool isBackgroundClub,
-                              Lineup? currentLineup = null)
+                              Lineup? currentLineup = null,
+                              ClubId? clubId = null)
     {
-        Club newClub = new Club(ClubId.Create(),
+        ClubId id = clubId ?? new ClubId();
+        Club newClub = new Club(id,
                                     name,
                                     shieldUrl,
                                     leagueId,

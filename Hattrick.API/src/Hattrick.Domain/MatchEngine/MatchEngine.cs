@@ -17,14 +17,14 @@ public class MatchEngine
     
     public MatchSimulationConfig GetConfig() => _config;
     
-    public List<MatchEvent> SimulateMatch(MatchId matchId, Club clubHome, Club clubAway, Lineup lineupA, Lineup lineupB)
+    public List<MatchEvent> SimulateMatch(MatchId matchId, Club clubHome, Club clubAway)
     {
         Console.WriteLine($"[DEBUG] Simulating match between {clubHome.Name} and {clubAway.Name}");
         var events = new List<MatchEvent>();
         events.Add(StartMatchEvent.Create(matchId, 0, clubHome.Name, clubAway.Name));
 
-        double strengthA = CalculateTeamStrength(lineupA);
-        double strengthB = CalculateTeamStrength(lineupB);
+        double strengthA = CalculateTeamStrength();
+        double strengthB = CalculateTeamStrength();
 
         double possessionA = strengthA / (strengthA + strengthB);
 
@@ -40,7 +40,7 @@ public class MatchEngine
                 continue;
 
             bool teamAHasBall = Random.Shared.NextDouble() < possessionA;
-            var attackingTeam = teamAHasBall ? lineupA : lineupB;
+            var attackingTeam = teamAHasBall ? clubHome.CurrentLineup : clubAway.CurrentLineup;
             double attackingStrength = teamAHasBall ? strengthA : strengthB;
 
             // goal kans bepalen
@@ -79,10 +79,8 @@ public class MatchEngine
         return events;
     }
     
-    private static double CalculateTeamStrength(Lineup team)
+    private static double CalculateTeamStrength()
     {
-        // return team.StartingLineup.Sum(p => p.Rating);
-        
         // For prototype purposes random for now TODO: fix this later
         double min = 784;
         double max = 894;
