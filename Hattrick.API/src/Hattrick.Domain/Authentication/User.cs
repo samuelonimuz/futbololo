@@ -2,7 +2,11 @@
 using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.Authentication;
-public sealed class UserId(string? id = "") : UuidEntityId(id);
+
+public sealed class UserId(string? id = "") : UuidEntityId(id)
+{
+	public static UserId Create(string id = "") => new UserId(id);
+}
 
 public class User : Entity<UserId>
 {
@@ -11,8 +15,9 @@ public class User : Entity<UserId>
 	public string PasswordHash { get; private set; }
 	private readonly List<RefreshToken> _authTokens = new();
 	public IReadOnlyCollection<RefreshToken> AuthTokens => _authTokens.AsReadOnly();
-
-
+	private readonly List<Manager> _managers = new();
+	public IReadOnlyCollection<Manager> Managers => _managers.AsReadOnly();
+	
     public User() : base(new UserId())
     {
         Username = string.Empty;

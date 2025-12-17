@@ -38,5 +38,11 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
                .WithOne(t => t.User)
                .HasForeignKey(t => t.UserId)
                .OnDelete(DeleteBehavior.Cascade); //user deleted = tokens deleted
+        
+        builder.HasMany(u => u.Managers)
+            .WithOne(m => m.User)
+            .HasForeignKey(m => m.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
     }
 }
