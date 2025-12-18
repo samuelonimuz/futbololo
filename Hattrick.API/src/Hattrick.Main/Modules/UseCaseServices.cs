@@ -22,7 +22,8 @@ public static class UseCaseServices
             .AddRegisterNewUser()
             .AddLoginUser()
             .AddStartMatch()
-            .AddFindClubById();
+            .AddFindClubById()
+            .AddRenewPlayerContract();
     }
     
     public static IServiceCollection AddStartMatch(this IServiceCollection services)
@@ -96,9 +97,10 @@ public static class UseCaseServices
             .AddScoped<IUseCaseCustom<RenewPlayerContractInput, Task<RenewPlayerContractResult>>>(provider =>
         {
             var playerRepository = provider.GetRequiredService<IPlayerRepository>();
+            var managerRepository = provider.GetRequiredService<IManagerRepository>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<RenewPlayerContract>>();
-            return new RenewPlayerContract(playerRepository, unitOfWork, logger);
+            return new RenewPlayerContract(playerRepository,managerRepository, unitOfWork, logger);
         });
     }
 }

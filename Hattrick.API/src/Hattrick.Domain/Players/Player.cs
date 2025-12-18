@@ -278,7 +278,8 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         if (ContractEnd is null)
             throw new InvalidOperationException("Contract end date is not set.");
         ContractEnd = ContractEnd.Value.AddMonths(additionalMonths);
-        ContractDurationSeasons = ContractEnd.Value.Year - ContractStart!.Value.Year;
+        ContractDurationSeasons = (ContractEnd.Value.Year - ContractStart!.Value.Year) + 
+                                  (ContractEnd.Value.Month > ContractStart.Value.Month ? 0 : -1);
     }
     public override void ValidateState()
     {

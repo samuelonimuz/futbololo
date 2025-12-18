@@ -40,7 +40,7 @@ public class RenewPlayerContractController
             result.Player.NaturalPosition.ToString(),
             result.Player.Age,
             result.Player.OverallRating,
-            result.Player.OverallRating,
+            result.Player.MarketValue,
             result.Player.Stats.Attacking,
             result.Player.Stats.Defending,
             result.Player.ContractStart,

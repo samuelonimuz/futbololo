@@ -39,7 +39,7 @@ public class RenewPlayerContract(
         await playerRepository.Update(player);
         await unitOfWork.Do();
         
-        logger.LogInformation($"Player contract renewed for player ID: {input.PlayerId}, new length: {input.NewContractLengthInMonths} months");
+        logger.LogInformation($"Player contract renewed for player ID: {input.PlayerId}, extended with: {input.NewContractLengthInMonths} months");
         
         return new RenewPlayerContractResult(BuildPlayer(player));
     }
