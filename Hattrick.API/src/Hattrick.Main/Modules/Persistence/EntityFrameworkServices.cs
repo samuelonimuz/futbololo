@@ -2,6 +2,7 @@
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
@@ -57,7 +58,9 @@ public static class EntityFrameworkServices
     {
         return services
             .AddScoped<IUserRepository, UserRepository>()
-            .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+            .AddScoped<IManagerRepository, ManagerRepository>()
+            .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>()
+            .AddScoped<IPlayerRepository, PlayerRepository>();
     }
 
     public static WebApplication ApplyMigrations(this WebApplication app)

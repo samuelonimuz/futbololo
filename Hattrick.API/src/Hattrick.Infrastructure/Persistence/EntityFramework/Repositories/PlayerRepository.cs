@@ -16,16 +16,31 @@ public class PlayerRepository(DomainContextBase context) : IPlayerRepository
 
     public Task<Optional<Player>> ById(PlayerId id)
     {
-        throw new NotImplementedException();
+        return context.Players.FirstOrDefaultAsync(p => p.Id == id).ContinueWith(t => Optional.Of(t.Result));
     }
 
-    public Task Save(Player entity)
+    public async Task Save(Player entity)
     {
-        throw new NotImplementedException();
+        bool exists = await context.Players.AnyAsync(m => m.Id == entity.Id);
+        if(exists)
+        {
+            throw new InvalidOperationException($"Player with ID {entity.Id} already exists.");
+        }
+        context.Players.Add(entity);
+    }
+    public async Task Update(Player entity)
+    {
+        bool exists = await context.Players.AnyAsync(m => m.Id == entity.Id);
+        if(!exists)
+        {
+            throw new InvalidOperationException($"Player with ID {entity.Id} does not exist.");
+        }
+        context.Players.Update(entity);
     }
 
     public Task Remove(Player entity)
     {
         throw new NotImplementedException();
     }
+
 }

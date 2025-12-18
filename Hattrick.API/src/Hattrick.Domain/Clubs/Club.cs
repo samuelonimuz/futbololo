@@ -40,7 +40,7 @@ public class Club : Entity<ClubId>
     {
         
     }
-    
+     // TODO: Add budget and budget management later
     public Club(ClubId id,
                 string name,
                 string shieldUrl,

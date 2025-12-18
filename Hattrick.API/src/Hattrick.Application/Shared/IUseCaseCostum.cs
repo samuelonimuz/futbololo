@@ -1,4 +1,5 @@
 ﻿using System;
+using Hattrick.Application.SquadDashboard.Contracts;
 
 namespace Hattrick.Application.Shared;
 
