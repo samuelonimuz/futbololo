@@ -22,6 +22,7 @@ public static class UseCaseServices
             .AddRegisterNewUser()
             .AddLoginUser()
             .AddStartMatch()
+            .AddCreateManager()
             .AddFindClubById()
             .AddRenewPlayerContract();
     }
@@ -81,6 +82,20 @@ public static class UseCaseServices
                 return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
     }
+    
+    public static IServiceCollection AddCreateManager(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCase<CreateManagerInput, Task<string>>>(provider =>
+            {
+                var repo = provider.GetRequiredService<IManagerRepository>();
+                var uow = provider.GetRequiredService<IUnitOfWork>();
+                var logger = provider.GetRequiredService<ILogger<CreateManager>>();
+                return new CreateManager(repo, uow, logger);
+            });
+    }
+
+    
     public static IServiceCollection AddFindClubById(this IServiceCollection services)
     {
         return services
