@@ -30,7 +30,7 @@ public sealed record StartMatchLineupBody
 public sealed record StartingLineupPlayerBody
 {
     [Required] public required string FullName { get; init; }
-    [Required] public required int PositionOnPitch { get; init; }
+    [Required] public required string PositionOnPitch { get; init; }
     [Required] public required int ShirtNumber { get; init; }
     [Required] public required PlayerStatsBody Stats { get; init; }
 }
@@ -56,8 +56,6 @@ public class StartMatchController
     {
         Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
         StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, live); // TODO: add lineups
-
-        Console.WriteLine($"[DEBUG] StartMatchController invoked, Lineup name: {body.ClubHome.Lineup.Name}");
 
         MatchResultResponse matchReport = await startMatch.Execute(input);
 
