@@ -2,13 +2,13 @@
 
 public class EndMatchEvent : MatchEvent
 {
-    public int BallPossessionHome { get; set; }
-    public int BallPossessionAway { get; set; }
+    public double BallPossessionHome { get; set; }
+    public double BallPossessionAway { get; set; }
 
     public int HomeScore { get; set; }
     public int AwayScore { get; set; }
     
-    private EndMatchEvent(MatchId matchId, int minute, int homeScore, int awayScore, int ballPossessionHome, int ballPossessionAway) : base(matchId, minute, EventType.EndMatch)
+    private EndMatchEvent(MatchId matchId, int minute, int homeScore, int awayScore, double ballPossessionHome, double ballPossessionAway) : base(matchId, minute, EventType.EndMatch)
     {
         BallPossessionHome = ballPossessionHome;
         BallPossessionAway = ballPossessionAway;
@@ -16,7 +16,7 @@ public class EndMatchEvent : MatchEvent
         AwayScore = awayScore;
     }
 
-    public static EndMatchEvent Create(MatchId matchId, int minute, int homeScore, int awayScore,  int ballPossessionHome, int ballPossessionAway)
+    public static EndMatchEvent Create(MatchId matchId, int minute, int homeScore, int awayScore, double ballPossessionHome, double ballPossessionAway)
     {
         return new EndMatchEvent(
             matchId,

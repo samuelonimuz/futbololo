@@ -26,6 +26,8 @@ public class MatchEngine
         // Score bijhouden
         int homeScore = 0;
         int awayScore = 0;
+        int homePossession = 0;
+        int awayPossession = 0;
         
         // Bereken team ratings
         var homeTeamStats = CalculateTeamStats(clubHome.CurrentLineup!);
@@ -35,13 +37,15 @@ public class MatchEngine
         double baseGoalChance = 0.025; // 2.5% kans per interval TODO: zet in config
         
         // Simuleer de wedstrijd in intervallen (bijv. 90 intervallen voor 90 minuten)
-        for (int minute = 1; minute <= 90; minute++)
+        for (int minute = 1; minute <= _config.DurationMinutes; minute++)
         {
             events.Add(MinuteEvent.Create(matchId, minute));
             
             // Bepaal welke team een kans krijgt
             var chanceTeam = DetermineChanceTeam(homeTeamStats, awayTeamStats, minute);
             bool isHomeChance = chanceTeam == TeamType.Home;
+            
+            _ = isHomeChance ? homePossession++ : awayPossession++;
             
             // Bereken kans op goal voor deze kans
             double goalProbability = CalculateGoalProbability(
@@ -93,7 +97,9 @@ public class MatchEngine
         }
         
         // Einde wedstrijd
-        events.Add(EndMatchEvent.Create(matchId, 90, homeScore, awayScore, 0, 0)); // TODO add ball possession stat
+        double homePossessionProcent = Math.Round((double)homePossession / _config.DurationMinutes * 100, 2);
+        double awayPossessionProcent = Math.Round((double)awayPossession / _config.DurationMinutes * 100, 2);
+        events.Add(EndMatchEvent.Create(matchId, _config.DurationMinutes, homeScore, awayScore, homePossessionProcent, awayPossessionProcent)); // TODO add ball possession stat
         
         return events;
     }
