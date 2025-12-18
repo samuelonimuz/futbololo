@@ -10,6 +10,7 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Application.World;
 using Hattrick.Domain.Players;
 
 namespace Hattrick.Main.Modules;
@@ -23,6 +24,7 @@ public static class UseCaseServices
             .AddLoginUser()
             .AddStartMatch()
             .AddCreateManager()
+            .AddGetAllLeagues()
             .AddFindClubById()
             .AddRenewPlayerContract();
     }
@@ -93,6 +95,18 @@ public static class UseCaseServices
                 var logger = provider.GetRequiredService<ILogger<CreateManager>>();
                 return new CreateManager(repo, uow, logger);
             });
+    }
+    
+    public static IServiceCollection AddGetAllLeagues(this IServiceCollection services)
+    {
+        return services.AddScoped<
+            IUseCase<GetAllLeaguesInput, Task<IReadOnlyList<LeagueData>>>>(provider =>
+        {
+            var query = provider.GetRequiredService<IFindAllLeaguesQuery>();
+            var managerRepo = provider.GetRequiredService<IManagerRepository>();
+            var logger = provider.GetRequiredService<ILogger<GetAllLeagues>>();
+            return new GetAllLeagues(query, managerRepo, logger);
+        });
     }
 
     

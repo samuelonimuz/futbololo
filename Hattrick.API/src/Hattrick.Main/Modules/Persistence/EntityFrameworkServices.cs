@@ -32,7 +32,8 @@ public static class EntityFrameworkServices
     )
     {
         return services
-            .AddScoped<IFindClubWithPlayersByIdQuery, FindClubWithPlayersByIdQuery>();
+            .AddScoped<IFindClubWithPlayersByIdQuery, FindClubWithPlayersByIdQuery>()
+            .AddScoped<IFindAllLeaguesQuery, FindAllLeaguesQuery>();
     }
 
     private static IServiceCollection AddDatabaseContext(
@@ -59,6 +60,7 @@ public static class EntityFrameworkServices
         return services
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IManagerRepository, ManagerRepository>()
+            
             .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>()
             .AddScoped<IPlayerRepository, PlayerRepository>();
     }

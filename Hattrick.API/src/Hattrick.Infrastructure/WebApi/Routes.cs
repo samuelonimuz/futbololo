@@ -78,11 +78,22 @@ public static class Routes
                             .WithDescription("Endpoints related to user management")
                             .WithOpenApi();
         
-        userGroup.MapPost("/create", CreateManagerController.Invoke)
+        var managerGroup = app.MapGroup("/api/managers")
+                            .WithTags("Managers")
+                            .WithDescription("Endpoints related to manager profiles")
+                            .WithOpenApi();
+        
+        managerGroup.MapPost("/create", CreateManagerController.Invoke)
             .WithName("CreateManager")
             .WithDescription("Creates a manager profile for a user (status Jobless)")
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .AddEndpointFilter<BodyValidatorFilter<CreateManagerBody>>()
+            .WithOpenApi();
+        
+        managerGroup.MapGet("/{managerId}/leagues", GetAllLeaguesController.Invoke)
+            .WithName("GetAllLeagues")
+            .WithDescription("Retrieves all leagues available for a manager")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
             .WithOpenApi();
         
         var matchGroup = app.MapGroup("/api/matches")
