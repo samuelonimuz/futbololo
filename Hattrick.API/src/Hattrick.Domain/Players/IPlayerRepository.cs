@@ -6,5 +6,5 @@ namespace Hattrick.Domain.Players;
 
 public interface IPlayerRepository : IRepository<Player, PlayerId>
 {
-    
+    public Task Update(Player entity);
 }

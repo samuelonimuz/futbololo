@@ -7,12 +7,11 @@ public class ClubData
     public required string Id { get; init; }
     public required string Name { get; init; }
     public required string ShieldUrl { get; init; }
-    public required string CountryId { get; init; }
     public required string LeagueId { get; init; }
     public required Tier Tier { get; init; }
-    public required string tShirtColor { get; init; }
+    public string tShirtColor { get; set; }
+    public string StadiumName { get; set; }
     public required int PlayerCount { get; init; }
-    public required string StadiumName { get; init; }
     public required bool IsBackgroundClub { get; init; }
-    public required List<PlayerData> Players { get; init; }
+    public List<PlayerData>? Players { get; init; }
 }

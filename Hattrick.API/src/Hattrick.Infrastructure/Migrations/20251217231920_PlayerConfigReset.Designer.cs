@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251217151437_DomainReset2")]
-    partial class DomainReset2
+    [Migration("20251217231920_PlayerConfigReset")]
+    partial class PlayerConfigReset
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -174,6 +174,15 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
+                    b.Property<int>("ContractDurationSeasons")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("ContractEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("ContractStart")
+                        .HasColumnType("date");
+
                     b.Property<string>("CurrentClubId")
                         .IsRequired()
                         .HasColumnType("text");
@@ -324,8 +333,8 @@ namespace Hattrick.Infrastructure.Migrations
 
                             b1.Property<string>("IsoCode")
                                 .IsRequired()
-                                .HasMaxLength(3)
-                                .HasColumnType("character varying(3)")
+                                .HasMaxLength(4)
+                                .HasColumnType("character varying(4)")
                                 .HasColumnName("CountryCode");
 
                             b1.Property<string>("Name")

@@ -2,6 +2,7 @@
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
@@ -31,7 +32,7 @@ public static class EntityFrameworkServices
     )
     {
         return services
-            .AddScoped<IFindPlayersByClubIdQuery, FindPlayersByClubIdQuery>();
+            .AddScoped<IFindClubWithPlayersByIdQuery, FindClubWithPlayersByIdQuery>();
     }
 
     private static IServiceCollection AddDatabaseContext(
@@ -40,20 +41,15 @@ public static class EntityFrameworkServices
     )
     {
         string provider = configuration.GetValue<string>("Database:Provider")!;
-        var connectionString = configuration["ConnectionStrings:Database:ConnectionString"];
-
-        Console.WriteLine($"🔧 Using database provider: {provider}");
-        Console.WriteLine($"🔧 Using connection string: {connectionString}");
-
-        services.AddDbContext<DomainContextPostgres>(options =>
-            options.UseNpgsql(connectionString));
-        services.AddDbContext<QueryContextPostgres>(options =>
-            options.UseNpgsql(connectionString));
-        
-        services.AddScoped<DomainContextBase>(sp =>
-            sp.GetRequiredService<DomainContextPostgres>());
-        services.AddScoped<QueryContextBase>(sp =>
-            sp.GetRequiredService<QueryContextPostgres>());
+        switch (provider)
+        {
+            case "postgres":
+                services.AddDbContext<DomainContextBase, DomainContextPostgres>();
+                services.AddDbContext<QueryContextBase, QueryContextPostgres>();
+                break;
+            default:
+                throw new NotSupportedException($"Database provider '{provider}' is not supported.");
+        }
 
         return services;
     }
@@ -63,7 +59,8 @@ public static class EntityFrameworkServices
         return services
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IManagerRepository, ManagerRepository>()
-            .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+            .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>()
+            .AddScoped<IPlayerRepository, PlayerRepository>();
     }
 
     public static WebApplication ApplyMigrations(this WebApplication app)
@@ -71,29 +68,9 @@ public static class EntityFrameworkServices
         using var scope = app.Services.CreateScope();
         var context =  scope.ServiceProvider.GetRequiredService<DomainContextBase>();
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<DomainContextBase>>();
-        var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
 
         logger.LogInformation("Dumping Countries and Leagues for debug...");
-        //
-        // var countries = context.Countries
-        //     .Select(c => new { c.Id, c.Name, c.IsoCode })
-        //     .ToList();
-        //
-        // foreach (var c in countries)
-        // {
-        //     logger.LogInformation($"Country: {c.Name} ({c.IsoCode}) -> Id = {c.Id}");
-        // }
-        //
-        // var leagues = context.Leagues
-        //     .Select(l => new { l.Id, l.Name, l.ShortName, l.CountryId })
-        //     .ToList();
-        //
-        // foreach (var l in leagues)
-        // {
-        //     logger.LogInformation($"League: {l.Name} ({l.ShortName}) -> Id = {l.Id}, CountryId = {l.CountryId}");
-        // }
-        //
-        var connectionString = config["ConnectionStrings:Database:ConnectionString"];
+       
         try
         {
             logger.LogInformation("Applying database migrations...");

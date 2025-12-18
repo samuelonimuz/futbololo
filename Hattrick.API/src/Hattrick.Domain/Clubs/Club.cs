@@ -6,6 +6,11 @@ namespace Hattrick.Domain.Clubs;
 
 public sealed class ClubId(string? id = "") : UuidEntityId(id)
 {
+    private ClubId() : this(default!)
+    {
+        
+    }
+    
     public static ClubId Create(string id = "") => new ClubId(id);
 }
 
@@ -35,7 +40,7 @@ public class Club : Entity<ClubId>
     {
         
     }
-    
+     // TODO: Add budget and budget management later
     public Club(ClubId id,
                 string name,
                 string shieldUrl,
@@ -64,9 +69,11 @@ public class Club : Entity<ClubId>
                               string tShirtColor,
                               string stadiumName,
                               bool isBackgroundClub,
-                              Lineup? currentLineup = null)
+                              Lineup? currentLineup = null,
+                              ClubId? clubId = null)
     {
-        Club newClub = new Club(ClubId.Create(),
+        ClubId id = clubId ?? new ClubId();
+        Club newClub = new Club(id,
                                     name,
                                     shieldUrl,
                                     leagueId,

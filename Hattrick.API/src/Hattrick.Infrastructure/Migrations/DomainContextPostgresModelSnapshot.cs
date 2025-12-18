@@ -171,6 +171,15 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
+                    b.Property<int>("ContractDurationSeasons")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("ContractEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("ContractStart")
+                        .HasColumnType("date");
+
                     b.Property<string>("CurrentClubId")
                         .IsRequired()
                         .HasColumnType("text");
@@ -321,8 +330,8 @@ namespace Hattrick.Infrastructure.Migrations
 
                             b1.Property<string>("IsoCode")
                                 .IsRequired()
-                                .HasMaxLength(3)
-                                .HasColumnType("character varying(3)")
+                                .HasMaxLength(4)
+                                .HasColumnType("character varying(4)")
                                 .HasColumnName("CountryCode");
 
                             b1.Property<string>("Name")
