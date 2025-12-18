@@ -273,6 +273,13 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         ShirtNumber = newShirtNumber;
     }
 
+    public void RenewContract(int additionalMonths)
+    {
+        if (ContractEnd is null)
+            throw new InvalidOperationException("Contract end date is not set.");
+        ContractEnd = ContractEnd.Value.AddMonths(additionalMonths);
+        ContractDurationSeasons = ContractEnd.Value.Year - ContractStart!.Value.Year;
+    }
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(FullName))
