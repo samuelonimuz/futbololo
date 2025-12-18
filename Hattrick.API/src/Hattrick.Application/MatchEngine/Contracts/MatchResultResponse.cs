@@ -38,6 +38,16 @@ public class MatchResultResponse
                 data["homeTeam"] = start.TeamLeft;
                 data["awayTeam"] = start.TeamRight;
                 break;
+            case YellowCardEvent yellow:
+                data["player"] =  yellow.Player;
+                data["Team"] = yellow.Team;
+                break;
+            case EndMatchEvent end:
+                data["homeScore"] = end.HomeScore;
+                data["awayScore"] = end.AwayScore;
+                data["ballPossessionHome"] = end.BallPossessionHome;
+                data["ballPossessionAway"] = end.BallPossessionAway;
+                break;
                 
             // Voeg andere event types toe
         }

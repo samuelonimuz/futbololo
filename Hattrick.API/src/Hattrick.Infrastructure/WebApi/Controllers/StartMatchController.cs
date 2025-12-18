@@ -61,7 +61,7 @@ public class StartMatchController
         Lineup lAway = CreateLinupFromRequest(body.ClubAway.Lineup);
         
         StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, live); // TODO: add lineups
-
+        
         MatchResultResponse response = await startMatch.Execute(input);
 
         return TypedResults.Ok(response);

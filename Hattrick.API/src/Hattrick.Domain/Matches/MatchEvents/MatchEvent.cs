@@ -22,7 +22,9 @@ public enum EventType
 {
     Goal,
     Minute,
-    StartMatch
+    StartMatch,
+    YellowCard,
+    EndMatch
 }
 
 public static class EventTypeExtentions
@@ -34,6 +36,8 @@ public static class EventTypeExtentions
             EventType.Goal => "Goal",
             EventType.Minute => "Minute",
             EventType.StartMatch => "StartMatch",
+            EventType.YellowCard => "YellowCard",
+            EventType.EndMatch => "EndMatch",
             _ => "Unknown"
         };
     }
