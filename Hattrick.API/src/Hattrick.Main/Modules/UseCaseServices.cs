@@ -17,6 +17,7 @@ public static class UseCaseServices
         return services
             .RegisterNewUser()
             .LoginUser()
+            .CreateManager()
             .StartMatch();
     }
     
@@ -74,5 +75,16 @@ public static class UseCaseServices
                 var logger = provider.GetRequiredService<ILogger<RequestNewRefreshToken>>();
                 return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
+    }
+    
+    public static IServiceCollection CreateManager(this IServiceCollection services)
+    {
+        return services.AddScoped<IUseCase<CreateManagerInput, Task<string>>>(provider =>
+        {
+            var repo = provider.GetRequiredService<IManagerRepository>();
+            var uow = provider.GetRequiredService<IUnitOfWork>();
+            var logger = provider.GetRequiredService<ILogger<CreateManager>>();
+            return new CreateManager(repo, uow, logger);
+        });
     }
 }

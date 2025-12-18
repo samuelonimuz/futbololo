@@ -62,6 +62,7 @@ public static class EntityFrameworkServices
     {
         return services
             .AddScoped<IUserRepository, UserRepository>()
+            .AddScoped<IManagerRepository, ManagerRepository>()
             .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
     }
 
