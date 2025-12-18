@@ -20,8 +20,9 @@ public class RenewPlayerContract(
 {
     public Task<RenewPlayerContractResponse> Execute(RenewPlayerContractRequest input, CancellationToken ct = default)
     {
-        var player = playerRepository.ById(PlayerId.Create(input.PlayerId))
+        var player = playerRepository.ById(PlayerId.Create(input.PlayerId)).Result.Value
             ?? throw new ArgumentException($"Player with id {input.PlayerId} not found.");
         player.RenewContract(input.NewContractLengthInMonths);
+        playerRepository.(player);
     }
 }
