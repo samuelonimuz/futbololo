@@ -13,9 +13,6 @@ public class PlayerStats
     public int Stamina { get; private set; }
     public int Goalkeeping { get; private set; }
     public int Mental { get; private set; }
-    
-    // Navigation property terug naar Player
-    public Player Player { get; private set; }
 
     public PlayerStats(
         int attacking,
