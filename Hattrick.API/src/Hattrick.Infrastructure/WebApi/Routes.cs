@@ -1,6 +1,7 @@
 ﻿using System.Net.Mime;
 using Hattrick.Application.Authentication;
 using Hattrick.Infrastructure.WebApi.Controllers;
+using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Infrastructure.WebApi.Shared.Validators;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -94,6 +95,14 @@ public static class Routes
             .WithName("GetAllLeagues")
             .WithDescription("Retrieves all leagues available for a manager")
             .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
+        managerGroup.MapGet("/{managerId}/leagues/{leagueId}/clubs", GetClubsByLeagueController.Invoke)
+            .WithName("GetClubsByLeague")
+            .WithDescription("Retrieves all clubs from a specific league for a manager")
+            .Produces<IReadOnlyList<ClubByLeagueResponse>>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status400BadRequest)
             .WithOpenApi();
         
         var matchGroup = app.MapGroup("/api/matches")
