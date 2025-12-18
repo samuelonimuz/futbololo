@@ -1,21 +1,35 @@
 ﻿using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Domain.Clubs;
+using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
-// public class FindStandingsByLeagueIdQuery(DomainContextBase context): IFindStandingsByLeagueIdQuery
-// {
-//     // public async Task<TableEntriesData?> Fetch(string leagueId)
-//     // {
-//     //     // return await context.Seasons
-//     //     //     .Where(s => s.LeagueId == leagueId) 
-//     //     //     .OrderByDescending(s => s.StartYear) // Usually you want the most recent season
-//     //     //     .Select(s => new TableEntriesData
-//     //     //     {
-//     //     //         // EF Core uses the conversion defined in SeasonConfiguration here
-//     //     //         Entries = s.TableEntries 
-//     //     //     })
-//     //     //     .FirstOrDefaultAsync();
-//     // }
-// }
+public class FindStandingsByLeagueIdQuery(DomainContextBase context): IFindStandingsByLeagueIdQuery
+{
+    public async Task<List<TableEntriesData>?> Fetch(string leagueId)
+    {
+        var leagueIdValue = new LeagueId(leagueId); 
+
+        var season = await context.Seasons
+            // 2. Compare the object directly; EF Core uses the ValueConverter defined in your configuration
+            .Where(s => s.LeagueId == leagueIdValue) 
+            .OrderByDescending(s => s.StartYear)
+            .FirstOrDefaultAsync();
+
+        if (season == null) return null;
+
+        return season.TableEntries.Select(e => new TableEntriesData{
+            ClubId = e.ClubId.Value,
+            Position = e.Position,
+            Won = e.Won,
+            Drawn = e.Drawn,
+            Lost = e.Lost,
+            GoalsFor = e.GoalsFor,
+            GoalsAgainst = e.GoalsAgainst,
+            Points = e.Points,
+        }).ToList();
+    }
+}

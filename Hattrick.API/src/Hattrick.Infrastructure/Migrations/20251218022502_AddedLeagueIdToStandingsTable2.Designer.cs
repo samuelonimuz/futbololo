@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251218021138_AddedLeagueIdToSeason")]
-    partial class AddedLeagueIdToSeason
+    [Migration("20251218022502_AddedLeagueIdToStandingsTable2")]
+    partial class AddedLeagueIdToStandingsTable2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

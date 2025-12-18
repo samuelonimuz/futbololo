@@ -16,16 +16,13 @@ public class FindStandingsByLeagueIdQuery(
     public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default)
     {
         var standings = await findStandingsByLeagueIdQuery.Fetch(input.LeagueId);
-        MapToFindStandingsByLeagueIdResult(standings);
-        return MapToFindStandingsByLeagueIdResult(standings);
-    }
-    private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(TableEntriesData? standings)
-    {
-        if (standings == null)
-        {
-            return new FindStandingsByLeagueIdResult(new List<TableEntriesData>());
-        }
 
-        return new FindStandingsByLeagueIdResult(new List<TableEntriesData> { standings });
+        return MapToFindStandingsByLeagueIdResult(standings!);
+    }
+    private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntriesData> standings)
+    {
+        return new FindStandingsByLeagueIdResult(
+            Standings: standings
+        );
     }
 }

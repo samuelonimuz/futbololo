@@ -3,5 +3,5 @@
 namespace Hattrick.Application.SquadDashboard.Contracts;
 
 public record FindStandingsByLeagueIdResult(
-    IList<TableEntriesData> Standings
+    List<TableEntriesData> Standings
     );

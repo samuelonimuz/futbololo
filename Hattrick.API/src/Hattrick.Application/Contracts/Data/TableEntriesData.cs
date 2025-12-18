@@ -2,16 +2,16 @@
 
 public class TableEntriesData
 {
-    public string ClubId { get; private set; }
+    public string ClubId { get; init; }
     
-    public int Position { get; private set; }
-    public int Won { get; private set; }
-    public int Drawn { get; private set; }
-    public int Lost { get; private set; }
-    public int GoalsFor { get; private set; }
-    public int GoalsAgainst { get; private set; }
-    public int Points { get; private set; }
-    public int PlayedGames { get; private set; }
-    public int GoalDifference { get; private set; }
+    public int Position { get; init; }
+    public int Won { get; init; }
+    public int Drawn { get; init; }
+    public int Lost { get; init; }
+    public int GoalsFor { get; init; }
+    public int GoalsAgainst { get; init; }
+    public int Points { get; init; }
+    public int PlayedGames => Won + Drawn + Lost;
+    public int GoalDifference => GoalsFor - GoalsAgainst;
 
 }

@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
@@ -38,7 +39,7 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
             .HasConversion(
                 entries => JsonSerializer.Serialize(entries.Select(e => new
                 {
-                    e.ClubId.Value,
+                    ClubId = new { e.ClubId.Value },
                     e.Position,
                     e.Won,
                     e.Drawn,
@@ -48,9 +49,9 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
                     e.Points
                 }), (JsonSerializerOptions?)null),
         
-                json => JsonSerializer.Deserialize<List<TableEntry>>(json, (JsonSerializerOptions?)null)!
-                            .Select(dto => TableEntry.Create(
-                                dto.ClubId,
+                json => (JsonSerializer.Deserialize<List<TableEntryRawDto>>(json, (JsonSerializerOptions?)null) ?? new List<TableEntryRawDto>())                            
+                    .Select(dto => TableEntry.Create(
+                                dto.ClubId.Value,                                
                                 dto.Position,
                                 dto.Won,
                                 dto.Drawn,
@@ -61,5 +62,22 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
                                 )).ToList()
                         )
             .IsRequired();
+    }
+    private class TableEntryRawDto
+    {
+        // These must match the keys in your JSON exactly (case-insensitive by default)
+        public ClubIdRawDto? ClubId { get; set; }
+        public int Position { get; set; }
+        public int Won { get; set; }
+        public int Drawn { get; set; }
+        public int Lost { get; set; }
+        public int GoalsFor { get; set; }
+        public int GoalsAgainst { get; set; }
+        public int Points { get; set; }
+    }
+
+    private class ClubIdRawDto
+    {
+        public string Value { get; set; } = string.Empty;
     }
 }

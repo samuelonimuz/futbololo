@@ -10,7 +10,9 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Application.Standings;
 using Hattrick.Domain.Players;
+using Hattrick.Infrastructure.WebApi.Controllers;
 
 namespace Hattrick.Main.Modules;
 
@@ -23,7 +25,8 @@ public static class UseCaseServices
             .AddLoginUser()
             .AddStartMatch()
             .AddFindClubById()
-            .AddRenewPlayerContract();
+            .AddRenewPlayerContract()
+            .AddFindStandingsByLeagueId();
     }
     
     public static IServiceCollection AddStartMatch(this IServiceCollection services)
@@ -101,6 +104,16 @@ public static class UseCaseServices
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<RenewPlayerContract>>();
             return new RenewPlayerContract(playerRepository,managerRepository, unitOfWork, logger);
+        });
+    }
+    public static IServiceCollection AddFindStandingsByLeagueId(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<FindStandingsByLeagueIdInput, Task<FindStandingsByLeagueIdResult>>>(provider =>
+        {
+            var standingsQuery = provider.GetRequiredService<IFindStandingsByLeagueIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindStandingsByLeagueIdQuery>>();
+            return new FindStandingsByLeagueIdQuery(standingsQuery, logger);
         });
     }
 }
