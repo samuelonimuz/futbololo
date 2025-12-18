@@ -1,5 +1,4 @@
 ﻿using System.Text.Json;
-using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +17,10 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
             .HasConversion(
                 id => id.Value, value => new SeasonId(value))
             .IsRequired();
-
+        builder.Property(s => s.LeagueId).IsRequired()
+            .HasConversion(
+                id => id.Value, value => new LeagueId(value));
+        
         builder.Property(s => s.StartYear).IsRequired();
         
         builder.Property(m => m.Fixtures)

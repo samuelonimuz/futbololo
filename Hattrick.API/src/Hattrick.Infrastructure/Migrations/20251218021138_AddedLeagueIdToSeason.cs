@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class PlayerConfigReset : Migration
+    public partial class AddedLeagueIdToSeason : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -93,6 +93,7 @@ namespace Hattrick.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
+                    LeagueId = table.Column<string>(type: "text", nullable: false),
                     StartYear = table.Column<int>(type: "integer", nullable: false),
                     Fixtures = table.Column<string>(type: "jsonb", nullable: false),
                     TableEntriesJson = table.Column<string>(type: "jsonb", nullable: false)
