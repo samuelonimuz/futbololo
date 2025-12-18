@@ -3,6 +3,7 @@ using Domaincrafters.Application;
 using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Matches;
+using Hattrick.Domain.Players;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -55,10 +56,57 @@ public class StartMatchController
         [FromQuery] bool live = true)
     {
         Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
-        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, live); // TODO: add lineups
+        
+        Lineup lHome = CreateLinupFromRequest(body.ClubHome.Lineup);
+        Lineup lAway = CreateLinupFromRequest(body.ClubAway.Lineup);
+        
+        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, live); // TODO: add lineups
 
         MatchResultResponse matchReport = await startMatch.Execute(input);
 
         return TypedResults.Ok(new MatchResultResponse(matchReport.Events));
+    }
+
+    private static Lineup CreateLinupFromRequest(StartMatchLineupBody lineupBody)
+    {
+        List<LineupPlayer> lineupPlayers = new();
+        foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup)
+        {
+            lineupPlayers.Add(MapToLineupPlayer(playerBody));
+            if (lineupPlayers.Count >= 11) break;
+        }
+        
+        
+        return Lineup.Create(
+            lineupBody.Name,
+            lineupBody.FotoUrl,
+            lineupPlayers
+        );
+    }
+
+    private static LineupPlayer MapToLineupPlayer(StartingLineupPlayerBody body)
+    {
+        return LineupPlayer.Create(
+            body.FullName,
+            Enum.Parse<PlayerPosition>(body.PositionOnPitch),
+            body.ShirtNumber,
+            MapToPlayerStats(body.Stats)
+        );
+    }
+    
+    private static PlayerStats MapToPlayerStats(PlayerStatsBody? data)
+    {
+        if  (data == null) throw new ArgumentException("No player stats found.");
+
+        return PlayerStats.Create(
+            data.Attacking,
+            data.Defending,
+            data.Passing,
+            data.Dribbling,
+            data.Pace,
+            data.Stamina,
+            data.Goalkeeping,
+            data.Mental
+        );
     }
 }

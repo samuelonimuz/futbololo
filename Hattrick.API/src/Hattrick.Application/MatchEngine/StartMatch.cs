@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
 
-public sealed record StartMatchInput(string ClubIdA, string ClubIdB, bool RealTime);
+public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup lineupHome, Lineup lineupAway, bool RealTime);
 
 public sealed class StartMatch(
     IFindClubWithPlayersByIdQuery query,
