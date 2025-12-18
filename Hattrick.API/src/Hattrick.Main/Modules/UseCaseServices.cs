@@ -9,6 +9,8 @@ using Hattrick.Application.Contracts;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
+using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Domain.Players;
 
 namespace Hattrick.Main.Modules;
 
@@ -86,6 +88,17 @@ public static class UseCaseServices
             var clubQuery = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
             var logger = provider.GetRequiredService<ILogger<FindClubById>>();
             return new FindClubById(clubQuery, logger);
+        });
+    }
+    public static IServiceCollection AddRenewPlayerContract(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<RenewPlayerContractInput, Task<RenewPlayerContractResult>>>(provider =>
+        {
+            var playerRepository = provider.GetRequiredService<IPlayerRepository>();
+            var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
+            var logger = provider.GetRequiredService<ILogger<RenewPlayerContract>>();
+            return new RenewPlayerContract(playerRepository, unitOfWork, logger);
         });
     }
 }

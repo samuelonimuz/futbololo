@@ -2,4 +2,6 @@
 
 namespace Hattrick.Application.SquadDashboard.Contracts;
 
-public record RenewPlayerContractResponse(PlayerData UpdatedPlayerData);
+public record RenewPlayerContractResult(
+    PlayerData Player
+    );
