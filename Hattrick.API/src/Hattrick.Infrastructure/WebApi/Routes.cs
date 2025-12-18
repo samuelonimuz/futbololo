@@ -66,6 +66,13 @@ public static class Routes
             .AddEndpointFilter<BodyValidatorFilter<FindClubByIdParameter>>()
             .WithOpenApi();
         
+        clubGroup.MapPatch("/{clubId}/players/{playerId}/renew-contract", RenewPlayerContractController.Invoke)
+            .WithName("RenewPlayerContract")
+            .WithDescription("Renews a player's contract for a specified duration")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<RenewPlayerContractRequest>>()
+            .WithOpenApi();
+        
         var userGroup = app.MapGroup("/api/users")
                             .WithTags("Users")
                             .WithDescription("Endpoints related to user management")

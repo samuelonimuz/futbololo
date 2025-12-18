@@ -4,6 +4,7 @@ using Domaincrafters.Application;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Shared;
+using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Domain.Authentication;
 using Microsoft.Extensions.Logging;
 
