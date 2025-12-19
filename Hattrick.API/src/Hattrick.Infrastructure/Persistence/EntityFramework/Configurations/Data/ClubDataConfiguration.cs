@@ -49,5 +49,17 @@ public sealed class ClubDataConfiguration : IEntityTypeConfiguration<ClubData>
             .WithOne(p => p.CurrentClub)  // Elke Player heeft één Club
             .HasForeignKey(p => p.CurrentClubId)
             .OnDelete(DeleteBehavior.Restrict);
+        
+        builder.Property(c => c.TransferBudget)
+            .HasColumnName("TransferBudget")
+            .IsRequired();
+
+        builder.Property(c => c.WageBudget)
+            .HasColumnName("WageBudget")
+            .IsRequired();
+
+        builder.Property(c => c.SeasonGoal)
+            .HasMaxLength(100)
+            .IsRequired();
     }
 }
