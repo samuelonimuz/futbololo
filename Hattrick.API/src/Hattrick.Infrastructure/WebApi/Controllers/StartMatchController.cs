@@ -3,15 +3,49 @@ using Domaincrafters.Application;
 using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Matches;
+using Hattrick.Domain.Players;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
-public sealed record StartMatchBody // TODO: fix alleen match id hier en zoek zo alles voor game engine
+public sealed record StartMatchBody
 {
-    [Required] public required string ClubIdA { get; init; }
-    [Required] public required string ClubIdB { get; init; }
+    [Required] public required StartMatchClubBody ClubHome { get; init; }
+    [Required] public required StartMatchClubBody ClubAway { get; init; }
+}
+
+public sealed record StartMatchClubBody
+{
+    [Required] public required string Id { get; init; }
+    [Required] public required StartMatchLineupBody Lineup { get; init; }
+}
+
+public sealed record StartMatchLineupBody
+{
+    [Required] public required string Name { get; init; }
+    [Required] public required string FotoUrl { get; init; }
+    [Required] public required List<StartingLineupPlayerBody> StartingLineup { get; init; }
+}
+
+public sealed record StartingLineupPlayerBody
+{
+    [Required] public required string FullName { get; init; }
+    [Required] public required string PositionOnPitch { get; init; }
+    [Required] public required int ShirtNumber { get; init; }
+    [Required] public required PlayerStatsBody Stats { get; init; }
+}
+
+public sealed record PlayerStatsBody
+{
+    [Required] public required int Attacking { get; init; }
+    [Required] public required int Defending { get; init; }
+    [Required] public required int Passing { get; init; }
+    [Required] public required int Dribbling { get; init; }
+    [Required] public required int Pace { get; init; }
+    [Required] public required int Stamina { get; init; }
+    [Required] public required int Goalkeeping { get; init; }
+    [Required] public required int Mental { get; init; }
 }
 
 public class StartMatchController
@@ -22,10 +56,57 @@ public class StartMatchController
         [FromQuery] bool live = true)
     {
         Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
-        StartMatchInput input = new StartMatchInput(body.ClubIdA, body.ClubIdB, live);
+        
+        Lineup lHome = CreateLinupFromRequest(body.ClubHome.Lineup);
+        Lineup lAway = CreateLinupFromRequest(body.ClubAway.Lineup);
+        
+        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, live); // TODO: add lineups
+        
+        MatchResultResponse response = await startMatch.Execute(input);
 
-        MatchResultResponse matchReport = await startMatch.Execute(input);
+        return TypedResults.Ok(response);
+    }
 
-        return TypedResults.Ok(new MatchResultResponse(matchReport.Events));
+    private static Lineup CreateLinupFromRequest(StartMatchLineupBody lineupBody)
+    {
+        List<LineupPlayer> lineupPlayers = new();
+        foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup)
+        {
+            lineupPlayers.Add(MapToLineupPlayer(playerBody));
+            if (lineupPlayers.Count >= 11) break;
+        }
+        
+        
+        return Lineup.Create(
+            lineupBody.Name,
+            lineupBody.FotoUrl,
+            lineupPlayers
+        );
+    }
+
+    private static LineupPlayer MapToLineupPlayer(StartingLineupPlayerBody body)
+    {
+        return LineupPlayer.Create(
+            body.FullName,
+            Enum.Parse<PlayerPosition>(body.PositionOnPitch),
+            body.ShirtNumber,
+            MapToPlayerStats(body.Stats)
+        );
+    }
+    
+    private static PlayerStats MapToPlayerStats(PlayerStatsBody? data)
+    {
+        if  (data == null) throw new ArgumentException("No player stats found.");
+
+        return PlayerStats.Create(
+            data.Attacking,
+            data.Defending,
+            data.Passing,
+            data.Dribbling,
+            data.Pace,
+            data.Stamina,
+            data.Goalkeeping,
+            data.Mental
+        );
     }
 }

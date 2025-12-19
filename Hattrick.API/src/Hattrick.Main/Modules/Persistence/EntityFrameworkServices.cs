@@ -44,7 +44,7 @@ public static class EntityFrameworkServices
         string provider = configuration.GetValue<string>("Database:Provider")!;
         switch (provider)
         {
-            case "postgres":
+            case "PostgreSQL":
                 services.AddDbContext<DomainContextBase, DomainContextPostgres>();
                 services.AddDbContext<QueryContextBase, QueryContextPostgres>();
                 break;
