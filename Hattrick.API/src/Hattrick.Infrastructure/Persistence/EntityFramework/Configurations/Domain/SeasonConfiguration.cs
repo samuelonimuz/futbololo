@@ -24,8 +24,9 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
         builder.Property(m => m.Fixtures)
             .HasColumnType("jsonb")
             .HasConversion(
-                v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
-                v => JsonSerializer.Deserialize<List<MatchId>>(v, (JsonSerializerOptions?)null) 
+                v => JsonSerializer.Serialize(v.Select(id => id.Value).ToList(), (JsonSerializerOptions?)null),
+                v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions?)null)!
+                         .Select(g => new MatchId(g)).ToList() 
                      ?? new List<MatchId>()
             );
         

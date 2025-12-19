@@ -18,48 +18,48 @@ public class LeaguesSeeder
         var leagues = new List<League>
         {
             League.Create(
-                "English League",
-                "ENG1",
+                "Kings & Queens Division",
+                "EN",
                 countryByName["England"],
                 DifficultyLevel.Hard,
                 LeagueType.League,
                 12, 2, 2
             ),
             League.Create(
-                "Spanish League",
-                "ESP1",
+                "Siesta Superliga",
+                "ES",
                 countryByName["Spain"],
                 DifficultyLevel.Hard,
                 LeagueType.League,
                 12, 2, 2
             ),
             League.Create(
-                "Italian League",
-                "ITA1",
+                "Pasta Power League",
+                "IT",
                 countryByName["Italy"],
                 DifficultyLevel.Medium,
                 LeagueType.League,
                 10, 1, 2
             ),
             League.Create(
-                "French League",
-                "FRA1",
+                "Croissant Championship",
+                "FR",
                 countryByName["France"],
                 DifficultyLevel.Medium,
                 LeagueType.League,
                 10, 1, 2
             ),
             League.Create(
-                "German League",
-                "GER1",
+                "Bratwurst Bundesliga",
+                "GE",
                 countryByName["Germany"],
                 DifficultyLevel.Medium,
                 LeagueType.League,
                 10, 1, 2
             ),
             League.Create(
-                "Belgian League",
-                "BEL1",
+                "Howest League",
+                "BE",
                 countryByName["Belgium"],
                 DifficultyLevel.Easy,
                 LeagueType.League,

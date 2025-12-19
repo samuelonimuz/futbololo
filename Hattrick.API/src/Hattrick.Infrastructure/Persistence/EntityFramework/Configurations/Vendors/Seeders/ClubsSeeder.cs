@@ -31,12 +31,12 @@ public static class ClubsSeeder
     
         var clubs = new List<Club>();
     
-        var england = leaguesByShort["ENG1"];
-        var spain   = leaguesByShort["ESP1"];
-        var italy   = leaguesByShort["ITA1"];
-        var germany = leaguesByShort["GER1"];
-        var france  = leaguesByShort["FRA1"];
-        var belgium = leaguesByShort["BEL1"];
+        var england = leaguesByShort["EN"];
+        var spain   = leaguesByShort["ES"];
+        var italy   = leaguesByShort["IT"];
+        var germany = leaguesByShort["GE"];
+        var france  = leaguesByShort["FR"];
+        var belgium = leaguesByShort["BE"];
     
         clubs.AddRange(CreateClubsForLeague(
             england, maxClubs: 12, ClubNamePools.EnglandClubNames));
@@ -81,10 +81,9 @@ public static class ClubsSeeder
             int colorIndex   = Math.Abs(HashCode.Combine(league.ShortName, i)) % ClubNamePools.ShirtColors.Length;
             string shirtColor = ClubNamePools.ShirtColors[colorIndex];
     
-            string shieldUrl   = $"shields/{league.ShortName.ToLowerInvariant()}_{i + 1}.svg";
+            string shieldUrl   = $"images/shields/{league.Country.Name}/{league.ShortName}{i + 1}.png";
             string stadiumName = $"{clubName} Stadium";
-
-
+            
             Club club = Club.Create(
                 name: clubName,
                 shieldUrl: shieldUrl,

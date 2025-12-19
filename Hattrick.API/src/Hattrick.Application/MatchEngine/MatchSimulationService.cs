@@ -30,21 +30,16 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
 
     public async Task<MatchResultResponse> SimulateMatchAsync(MatchId matchId, Club clubHome, Club clubAway, bool realTime = true)
     {
-        MatchResultResponse result = new MatchResultResponse();
-        
         if (realTime)
         {
             // Real-time simulatie met live events
             await SimulateRealTimeMatchAsync(matchId, clubHome, clubAway);
-        }
-        else
-        {
-            // Instant simulatie (voor testen/backend)
-            List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
-            // await _eventPublisher.PublishMatchEventsAsync(events);
-            result.Events = events;
+            return new MatchResultResponse();
         }
         
-        return result;  
+        List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
+        // await _eventPublisher.PublishMatchEventsAsync(events);
+        return new MatchResultResponse(events);
+        
     }
 }
