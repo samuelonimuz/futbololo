@@ -119,6 +119,7 @@ public class ClubNamePools
 
     public static readonly string[] BelgiumClubNames =
     [
+        "Howest FC",
         "Koninklijke SK Bruggen",
         "Antwerpen Rood-Zwart",
         "Union Oosthaven",
