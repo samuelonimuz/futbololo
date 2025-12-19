@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Clubs;
+﻿using Hattrick.Application.Services;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
@@ -18,7 +19,7 @@ public class SeasonSeeder
         foreach (var league in leagues)
         {
             // Create current season (2024-2025) for each league
-            var season = await CreateSeasonForLeague(db, league, currentYear, clubsByLeague);
+            var season = await CreateSeasonForLeagueAsync(db, league, currentYear, clubsByLeague);
             if (season != null)
             {
                 seasons.Add(season);
@@ -29,7 +30,7 @@ public class SeasonSeeder
         await db.SaveChangesAsync();
     }
     
-    private static async Task<Season?> CreateSeasonForLeague(
+    private static async Task<Season?> CreateSeasonForLeagueAsync(
         DomainContextBase db, 
         League league, 
         int startYear,
@@ -37,27 +38,32 @@ public class SeasonSeeder
     {
         // Get clubs for this league
         if (!clubsByLeague.TryGetValue(league.Id, out var clubs))
-            return await Task.FromResult<Season?>(null);
-        
+            return null;
+
         // Filter to only real clubs (not background clubs) up to MaxTeams
         var participatingClubs = clubs
             .Where(c => !c.IsBackgroundClub)
             .Take(league.MaxTeams)
             .ToList();
-        
+
         if (participatingClubs.Count == 0)
-            return await Task.FromResult<Season>(null!);
-        
+            return null;
+    
+        List<ClubId> participatingClubIds = participatingClubs.Select(c => c.Id).ToList();
+
         // Create empty fixtures list (will be populated later by fixture scheduling)
-        var fixtures = new List<MatchId>();
-        
+        var fixtures = FixtureSchedulingService.GenerateFixtures(participatingClubIds);
+    
+        // Add matches to their table
+        await db.Matches.AddRangeAsync(fixtures);
+
         // Create season
-        var season = Season.Create(league.Id, startYear, fixtures);
-        
+        var season = Season.Create(league.Id, startYear, fixtures.Select(m => m.Id).ToList());
+
         // Register clubs to create table entries
         var clubIds = participatingClubs.Select(c => c.Id).ToList();
         season.RegisterClubs(clubIds);
-        
-        return await Task.FromResult(season);
+
+        return season;
     }
 }
