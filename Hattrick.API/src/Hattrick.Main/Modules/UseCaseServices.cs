@@ -128,8 +128,8 @@ public static class UseCaseServices
             .AddScoped<IUseCaseCustom<FindStandingsByLeagueIdInput, Task<FindStandingsByLeagueIdResult>>>(provider =>
         {
             var standingsQuery = provider.GetRequiredService<IFindStandingsByLeagueIdQuery>();
-            var logger = provider.GetRequiredService<ILogger<FindStandingsByLeagueIdQuery>>();
-            return new FindStandingsByLeagueIdQuery(standingsQuery, logger);
+            var logger = provider.GetRequiredService<ILogger<FindStandingsByLeagueId>>();
+            return new FindStandingsByLeagueId(standingsQuery, logger);
         });
     }
 }
