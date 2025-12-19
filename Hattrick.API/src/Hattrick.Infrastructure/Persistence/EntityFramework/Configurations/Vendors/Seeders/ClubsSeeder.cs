@@ -8,7 +8,7 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Ven
 
 public static class ClubsSeeder
 {
-    private const int TotalClubsPerLeague = 15;
+    private const int TotalClubsPerLeague = 15; // should be dynamically reasigned based on max clubs per league
     
     private static readonly List<Tier> TierPattern =
     [

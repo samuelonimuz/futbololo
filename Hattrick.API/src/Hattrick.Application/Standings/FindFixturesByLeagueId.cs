@@ -1,15 +1,28 @@
-﻿using Hattrick.Application.Shared;
+﻿using Hattrick.Application.Contracts.Data;
+using Hattrick.Application.Contracts.Ports;
+using Hattrick.Application.Shared;
 using Hattrick.Application.Standings.Contracts;
+using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.Standings;
 
-public record FindFixturesByLeagueIdInput(string LeagueId);
+public record FindMatchesByLeagueIdInput(string LeagueId);
 
-public class FindFixturesByLeagueId(
-    ): IUseCaseCustom<FindFixturesByLeagueIdInput, Task<FindFixturesByLeagueIdResult>>
+public class FindMatchesByLeagueId(
+    IFindMatchesByLeagueIdQuery findMatchesByLeagueIdQuery,
+    ILogger<FindMatchesByLeagueId> logger
+    ): IUseCaseCustom<FindMatchesByLeagueIdInput, Task<FindFixturesByLeagueIdResult>>
 {
-    public Task<FindFixturesByLeagueIdResult> Execute(FindFixturesByLeagueIdInput input, CancellationToken ct = default)
+    public async Task<FindFixturesByLeagueIdResult> Execute(FindMatchesByLeagueIdInput input, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        var matches = await findMatchesByLeagueIdQuery.Fetch(input.LeagueId);
+        return MapToFindFixturesByLeagueIdResult(matches!);
+    }
+    private FindFixturesByLeagueIdResult MapToFindFixturesByLeagueIdResult(List<MatchData> matches)
+    {
+        return new FindFixturesByLeagueIdResult(
+            LeagueId: matches.First().LeagueId,
+            Fixtures: matches
+        );
     }
 }
