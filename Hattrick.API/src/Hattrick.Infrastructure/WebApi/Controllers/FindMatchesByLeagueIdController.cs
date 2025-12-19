@@ -39,7 +39,9 @@ public class FindMatchesByLeagueIdController
         return data.Fixtures.Select(match => new MatchResponse
         {
             Id = match.Id,
+            HomeClubId = match.HomeClubId,
             HomeClubName = match.HomeClubName,
+            AwayClubId = match.AwayClubId,
             AwayClubName = match.AwayClubName,
             HomeGoals = match.HomeGoals,
             AwayGoals = match.AwayGoals
