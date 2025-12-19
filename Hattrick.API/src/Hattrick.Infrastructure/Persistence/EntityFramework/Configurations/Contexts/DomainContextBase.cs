@@ -1,5 +1,6 @@
 ﻿using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
@@ -16,6 +17,7 @@ public abstract class DomainContextBase: DbContext
     public DbSet<Club> Clubs { get; set; }
     public DbSet<Player> Players { get; set; }
     public DbSet<Season> Seasons { get; set; }
+    public DbSet<Match> Matches { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -28,6 +30,7 @@ public abstract class DomainContextBase: DbContext
         modelBuilder.ApplyConfiguration(new ClubConfiguration());
         modelBuilder.ApplyConfiguration(new PlayerConfiguration());
         modelBuilder.ApplyConfiguration(new SeasonConfiguration());
+        modelBuilder.ApplyConfiguration(new MatchConfiguration());
         
         base.OnModelCreating(modelBuilder);
     }

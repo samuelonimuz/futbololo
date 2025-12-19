@@ -1,4 +1,5 @@
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 

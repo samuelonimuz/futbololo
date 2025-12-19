@@ -178,6 +178,48 @@ namespace Hattrick.Infrastructure.Migrations
                     b.ToTable("Clubs", (string)null);
                 });
 
+            modelBuilder.Entity("Hattrick.Domain.Matches.Match", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AwayClubId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("AwayGoals")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("HomeClubId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("HomeGoals")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<bool>("IsPlayed")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("RoundNumber")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AwayClubId");
+
+                    b.HasIndex("HomeClubId");
+
+                    b.HasIndex("IsPlayed");
+
+                    b.HasIndex("RoundNumber");
+
+                    b.ToTable("Matches", (string)null);
+                });
+
             modelBuilder.Entity("Hattrick.Domain.Players.Player", b =>
                 {
                     b.Property<string>("Id")
@@ -359,6 +401,21 @@ namespace Hattrick.Infrastructure.Migrations
                     b.HasOne("Hattrick.Domain.World.League", null)
                         .WithMany()
                         .HasForeignKey("LeagueId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Hattrick.Domain.Matches.Match", b =>
+                {
+                    b.HasOne("Hattrick.Domain.Clubs.Club", null)
+                        .WithMany()
+                        .HasForeignKey("AwayClubId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hattrick.Domain.Clubs.Club", null)
+                        .WithMany()
+                        .HasForeignKey("HomeClubId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
