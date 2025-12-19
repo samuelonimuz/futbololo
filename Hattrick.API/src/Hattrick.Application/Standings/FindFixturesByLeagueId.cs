@@ -18,10 +18,9 @@ public class FindMatchesByLeagueId(
         var matches = await findMatchesByLeagueIdQuery.Fetch(input.LeagueId);
         return MapToFindFixturesByLeagueIdResult(matches!);
     }
-    private FindFixturesByLeagueIdResult MapToFindFixturesByLeagueIdResult(List<MatchData> matches)
+    private static FindFixturesByLeagueIdResult MapToFindFixturesByLeagueIdResult(List<MatchData> matches)
     {
         return new FindFixturesByLeagueIdResult(
-            LeagueId: matches.First().LeagueId,
             Fixtures: matches
         );
     }

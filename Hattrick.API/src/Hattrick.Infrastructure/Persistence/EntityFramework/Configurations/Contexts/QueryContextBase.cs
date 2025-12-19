@@ -9,6 +9,8 @@ public abstract class QueryContextBase: DbContext
 {
     public DbSet<PlayerData> Players { get; set; } = null!;
     public DbSet<ClubData> Clubs { get; set; } = null!;
+    public DbSet<SeasonData> Seasons { get; set; } = null!;
+    public 
     
     protected QueryContextBase()
     {
@@ -19,6 +21,7 @@ public abstract class QueryContextBase: DbContext
     {
         modelBuilder.ApplyConfiguration(new PlayerDataConfiguration());
         modelBuilder.ApplyConfiguration(new ClubDataConfiguration());
+        modelBuilder.ApplyConfiguration(new SeasonDataConfiguration());
         base.OnModelCreating(modelBuilder);
     }
 }

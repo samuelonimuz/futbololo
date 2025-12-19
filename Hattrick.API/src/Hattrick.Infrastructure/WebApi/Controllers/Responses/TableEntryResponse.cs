@@ -2,7 +2,7 @@
 
 public class TableEntryResponse
 {
-    public string LeagueId { get; set; }
+    //public string LeagueId { get; set; }
     public string ClubId { get; set; }
     public int Position { get; set; }
     public int Won { get; set; }

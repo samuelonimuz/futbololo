@@ -2,4 +2,4 @@
 
 namespace Hattrick.Application.Standings.Contracts;
 
-public class FindFixturesByLeagueIdResult(string LeagueId, List<MatchData> Fixtures);
+public class FindFixturesByLeagueIdResult(List<MatchData> Fixtures);

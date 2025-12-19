@@ -23,7 +23,6 @@ public class FindStandingsByLeagueId(
     private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
     {
         return new FindStandingsByLeagueIdResult(
-            LeagueId: standings.First().LeagueId,
             Standings: standings
         );
     }

@@ -27,6 +27,11 @@ public class FindStandingsByLeagueIdController
         FindStandingsByLeagueIdInput input = new(parameter.LeagueId);
         FindStandingsByLeagueIdResult result = await findStandingsByLeagueId.Execute(input);
         
+        if (result?.Standings == null)
+        {
+            return TypedResults.Ok(new List<TableEntryResponse>());
+        }
+        
         foreach(var entry in result.Standings)
         {
             logger.LogInformation("{entry}", entry);
@@ -40,7 +45,6 @@ public class FindStandingsByLeagueIdController
     {
         return data.Standings.Select(entry => new TableEntryResponse
         {
-            LeagueId = data.LeagueId,
             ClubId = entry.ClubId,
             Position = entry.Position,
             Won = entry.Won,
