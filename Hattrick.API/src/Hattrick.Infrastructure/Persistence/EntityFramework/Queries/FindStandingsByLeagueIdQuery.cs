@@ -9,19 +9,20 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
 public class FindStandingsByLeagueIdQuery(DomainContextBase context): IFindStandingsByLeagueIdQuery
 {
-    public async Task<List<TableEntriesData>?> Fetch(string leagueId)
+    public async Task<List<TableEntryData>?> Fetch(string leagueId)
     {
         var leagueIdValue = new LeagueId(leagueId); 
 
         var season = await context.Seasons
             // 2. Compare the object directly; EF Core uses the ValueConverter defined in your configuration
-            .Where(s => s.LeagueId == leagueIdValue) 
+            .Where(s => s.LeagueId.Equals(leagueIdValue)) 
             .OrderByDescending(s => s.StartYear)
             .FirstOrDefaultAsync();
 
         if (season == null) return null;
 
-        return season.TableEntries.Select(e => new TableEntriesData{
+        return season.TableEntries.Select(e => new TableEntryData{
+            LeagueId = season.LeagueId.Value,
             ClubId = e.ClubId.Value,
             Position = e.Position,
             Won = e.Won,

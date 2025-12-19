@@ -2,6 +2,7 @@
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Application.Standings.Contracts;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.Standings;
@@ -19,9 +20,10 @@ public class FindStandingsByLeagueIdQuery(
 
         return MapToFindStandingsByLeagueIdResult(standings!);
     }
-    private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntriesData> standings)
+    private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
     {
         return new FindStandingsByLeagueIdResult(
+            LeagueId: standings.First().LeagueId,
             Standings: standings
         );
     }

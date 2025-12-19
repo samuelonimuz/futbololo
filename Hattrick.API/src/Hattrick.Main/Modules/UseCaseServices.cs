@@ -11,6 +11,7 @@ using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Application.Standings;
+using Hattrick.Application.Standings.Contracts;
 using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.WebApi.Controllers;
 
