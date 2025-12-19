@@ -2,7 +2,7 @@
 
 public class TableEntryData
 {
-    public string Id { get; init; }
+    public string ClubName { get; init; }
     public string ClubId { get; init; }
     
     public int Position { get; init; }

@@ -2,8 +2,9 @@
 
 public class TableEntryResponse
 {
-    //public string LeagueId { get; set; }
-    public string ClubId { get; set; }
+    //public string LeagueId { get; set;}
+    // public string ClubId { get; set; }
+    public string ClubName { get; set; }
     public int Position { get; set; }
     public int Won { get; set; }
     public int Drawn { get; set; }

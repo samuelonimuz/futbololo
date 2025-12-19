@@ -45,7 +45,7 @@ public class FindStandingsByLeagueIdController
     {
         return data.Standings.Select(entry => new TableEntryResponse
         {
-            ClubId = entry.ClubId,
+            ClubName = entry.ClubName,
             Position = entry.Position,
             Won = entry.Won,
             Drawn = entry.Drawn,

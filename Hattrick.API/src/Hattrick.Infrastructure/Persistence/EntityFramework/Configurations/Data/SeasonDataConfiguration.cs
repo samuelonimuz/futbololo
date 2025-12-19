@@ -21,7 +21,7 @@ public class SeasonDataConfiguration : IEntityTypeConfiguration<SeasonData>
             .HasColumnType("jsonb")
             .HasConversion(
                 v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
-                v => JsonSerializer.Deserialize<List<MatchId>>(v, JsonSerializerOptions.Default) ?? new List<MatchId>()
+                v => JsonSerializer.Deserialize<List<string>>(v, JsonSerializerOptions.Default)!.Select(id => new MatchId(id)).ToList() ?? new List<MatchId>()
             );
             
         builder.Property(s => s.TableEntries)
@@ -29,7 +29,17 @@ public class SeasonDataConfiguration : IEntityTypeConfiguration<SeasonData>
             .HasColumnType("jsonb")
             .HasConversion(
                 v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
-                v => JsonSerializer.Deserialize<List<TableEntryData>>(v, JsonSerializerOptions.Default) ?? new List<TableEntryData>()
+                v => JsonSerializer.Deserialize<List<TableEntryRawDto>>(v, JsonSerializerOptions.Default)!.Select(dto => new TableEntryData
+                {
+                    ClubId = dto.ClubId.Value,
+                    Position = dto.Position,
+                    Won = dto.Won,
+                    Drawn = dto.Drawn,
+                    Lost = dto.Lost,
+                    GoalsFor = dto.GoalsFor,
+                    GoalsAgainst = dto.GoalsAgainst,
+                    Points = dto.Points
+                }).ToList()
             );
     }
 }

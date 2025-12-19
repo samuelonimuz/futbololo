@@ -11,17 +11,20 @@ public class FindStandingsByLeagueIdQuery(QueryContextBase context): IFindStandi
 {
     public async Task<List<TableEntryData>?> Fetch(string leagueId)
     {
-        var matches = context.Matches.AsQueryable();
         var season = await context.Seasons
             .Where(s => s.LeagueId == leagueId)
             .OrderByDescending(s => s.StartYear)
             .FirstOrDefaultAsync();
-
-
+        
         if (season == null) return null;
-
+        
+        var clubsInLeague = await context.Clubs
+            .Where(c => c.LeagueId == leagueId)
+            .ToDictionaryAsync(c => c.Id, c => c.Name);
+        
         return season.TableEntries.Select(e => new TableEntryData{
             ClubId = e.ClubId,
+            ClubName = clubsInLeague.GetValueOrDefault(e.ClubId, "Unknown Club"),
             Position = e.Position,
             Won = e.Won,
             Drawn = e.Drawn,
