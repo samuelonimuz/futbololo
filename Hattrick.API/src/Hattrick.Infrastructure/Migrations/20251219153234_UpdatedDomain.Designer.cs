@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251219110054_AddedFixtures")]
-    partial class AddedFixtures
+    [Migration("20251219153234_UpdatedDomain")]
+    partial class UpdatedDomain
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -338,6 +338,10 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<string>("Fixtures")
                         .IsRequired()
                         .HasColumnType("jsonb");
+
+                    b.Property<string>("LeagueId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("StartYear")
                         .HasColumnType("integer");

@@ -14,3 +14,8 @@ public interface IFindClubWithPlayersByIdQuery
 {
     Task<ClubData?> Fetch(string clubId);
 }
+
+public interface IFindStandingsByLeagueIdQuery
+{
+    Task<List<TableEntryData>?> Fetch(string leagueId);
+}
