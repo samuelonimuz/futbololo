@@ -7,23 +7,24 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
-public class FindStandingsByLeagueIdQuery(DomainContextBase context): IFindStandingsByLeagueIdQuery
+public class FindStandingsByLeagueIdQuery(QueryContextBase context): IFindStandingsByLeagueIdQuery
 {
     public async Task<List<TableEntryData>?> Fetch(string leagueId)
     {
-        var leagueIdValue = new LeagueId(leagueId); 
-
         var season = await context.Seasons
-            // 2. Compare the object directly; EF Core uses the ValueConverter defined in your configuration
-            .Where(s => s.LeagueId.Equals(leagueIdValue)) 
+            .Where(s => s.LeagueId == leagueId)
             .OrderByDescending(s => s.StartYear)
             .FirstOrDefaultAsync();
-
+        
         if (season == null) return null;
-
+        
+        var clubsInLeague = await context.Clubs
+            .Where(c => c.LeagueId == leagueId)
+            .ToDictionaryAsync(c => c.Id, c => c.Name);
+        
         return season.TableEntries.Select(e => new TableEntryData{
-            LeagueId = season.LeagueId.Value,
-            ClubId = e.ClubId.Value,
+            ClubId = e.ClubId,
+            ClubName = clubsInLeague.GetValueOrDefault(e.ClubId, "Unknown Club"),
             Position = e.Position,
             Won = e.Won,
             Drawn = e.Drawn,

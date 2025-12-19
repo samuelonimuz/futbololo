@@ -25,13 +25,13 @@ public class FindStandingsByLeagueIdController
         )
     {
         FindStandingsByLeagueIdInput input = new(parameter.LeagueId);
-        FindStandingsByLeagueIdResult result = await findStandingsByLeagueId.Execute(input);
-        
-        foreach(var entry in result.Standings)
+        var result = await findStandingsByLeagueId.Execute(input);
+
+        if (result?.Standings == null)
         {
-            logger.LogInformation("{entry}", entry);
+            return TypedResults.Ok(new List<TableEntryResponse>());
         }
-        
+
         var response = MapToResponse(result);
         return TypedResults.Ok(response);
     }
@@ -40,8 +40,7 @@ public class FindStandingsByLeagueIdController
     {
         return data.Standings.Select(entry => new TableEntryResponse
         {
-            LeagueId = data.LeagueId,
-            ClubId = entry.ClubId,
+            ClubName = entry.ClubName,
             Position = entry.Position,
             Won = entry.Won,
             Drawn = entry.Drawn,

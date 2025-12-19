@@ -19,3 +19,7 @@ public interface IFindStandingsByLeagueIdQuery
 {
     Task<List<TableEntryData>?> Fetch(string leagueId);
 }
+public interface IFindMatchesByLeagueIdQuery
+{
+    Task<List<MatchData>?> Fetch(string leagueId);
+}

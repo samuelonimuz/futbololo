@@ -9,9 +9,9 @@ namespace Hattrick.Application.Standings;
 
 public record FindStandingsByLeagueIdInput(string LeagueId);
 
-public class FindStandingsByLeagueIdQuery(
+public class FindStandingsByLeagueId(
     IFindStandingsByLeagueIdQuery findStandingsByLeagueIdQuery,
-    ILogger<FindStandingsByLeagueIdQuery> logger
+    ILogger<FindStandingsByLeagueId> logger
     ) : IUseCaseCustom<FindStandingsByLeagueIdInput, Task<FindStandingsByLeagueIdResult>>
 {
     public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default)
@@ -23,7 +23,6 @@ public class FindStandingsByLeagueIdQuery(
     private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
     {
         return new FindStandingsByLeagueIdResult(
-            LeagueId: standings.First().LeagueId,
             Standings: standings
         );
     }

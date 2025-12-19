@@ -84,6 +84,13 @@ public static class Routes
             .AddEndpointFilter<BodyValidatorFilter<FindStandingsByLeagueIdParameter>>()
             .WithOpenApi();
         
+        seasonGroup.MapGet("/standings/{leagueId}/matches", FindMatchesByLeagueIdController.Invoke)
+            .WithName("GetMatchesByLeagueId")
+            .WithDescription("Retrieves matches for a given league ID")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<FindMatchesByLeagueIdParameter>>()
+            .WithOpenApi();
+        
         var userGroup = app.MapGroup("/api/users")
                             .WithTags("Users")
                             .WithDescription("Endpoints related to user management")

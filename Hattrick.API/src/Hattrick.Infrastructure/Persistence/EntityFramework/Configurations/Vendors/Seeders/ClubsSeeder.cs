@@ -8,7 +8,7 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Ven
 
 public static class ClubsSeeder
 {
-    private const int TotalClubsPerLeague = 15;
+    private const int TotalClubsPerLeague = 15; // should be dynamically reasigned based on max clubs per league
     
     private static readonly List<Tier> TierPattern =
     [
@@ -67,33 +67,51 @@ public static class ClubsSeeder
         int maxClubs,
         string[] namePool)
     {
+        string howestCustomTeam = "Howest FC";
         List<Club> clubs = new List<Club>();
     
         for (int i = 0; i < TotalClubsPerLeague; i++)
         {
-            bool isBackground = i >= maxClubs;
-            Tier tier          = TierPattern[i];
+            if(namePool[i] == "Howest FC")
+            {
+                string shieldUrl   = $"images/shields/{league.Country.Name}/{league.ShortName}100.png";
+                string clubName = howestCustomTeam;
+                Club club = Club.Create(
+                    name: clubName,
+                    shieldUrl: shieldUrl,
+                    leagueId: league.Id,
+                    tier: Tier.SS,
+                    tShirtColor: "#1f77b4",
+                    stadiumName: $"{clubName} Stadium",
+                    isBackgroundClub: false);
+                clubs.Add(club);
+            }
+            else
+            {
+                bool isBackground = i >= maxClubs;
+                Tier tier          = TierPattern[i];
+                
+                string clubName = namePool.Length >= TotalClubsPerLeague
+                    ? namePool[i]
+                    : namePool[i % namePool.Length];
     
-            string clubName = namePool.Length >= TotalClubsPerLeague
-                ? namePool[i]
-                : namePool[i % namePool.Length];
+                int colorIndex   = Math.Abs(HashCode.Combine(league.ShortName, i)) % ClubNamePools.ShirtColors.Length;
+                string shirtColor = ClubNamePools.ShirtColors[colorIndex];
     
-            int colorIndex   = Math.Abs(HashCode.Combine(league.ShortName, i)) % ClubNamePools.ShirtColors.Length;
-            string shirtColor = ClubNamePools.ShirtColors[colorIndex];
-    
-            string shieldUrl   = $"images/shields/{league.Country.Name}/{league.ShortName}{i + 1}.png";
-            string stadiumName = $"{clubName} Stadium";
+                string shieldUrl   = $"images/shields/{league.Country.Name}/{league.ShortName}{i + 1}.png";
+                string stadiumName = $"{clubName} Stadium";
             
-            Club club = Club.Create(
-                name: clubName,
-                shieldUrl: shieldUrl,
-                leagueId: league.Id,
-                tier: tier,
-                tShirtColor: shirtColor,
-                stadiumName: stadiumName,
-                isBackgroundClub: isBackground);
+                Club club = Club.Create(
+                    name: clubName,
+                    shieldUrl: shieldUrl,
+                    leagueId: league.Id,
+                    tier: tier,
+                    tShirtColor: shirtColor,
+                    stadiumName: stadiumName,
+                    isBackgroundClub: isBackground);
     
-            clubs.Add(club);
+                clubs.Add(club);
+            }
         }
     
         return clubs;
