@@ -16,12 +16,12 @@ public class FindMatchesByLeagueId(
     public async Task<FindFixturesByLeagueIdResult> Execute(FindMatchesByLeagueIdInput input, CancellationToken ct = default)
     {
         var matches = await findMatchesByLeagueIdQuery.Fetch(input.LeagueId);
-        return MapToFindFixturesByLeagueIdResult(matches!);
+        return MapToFindFixturesByLeagueIdResult(matches!);;
     }
     private static FindFixturesByLeagueIdResult MapToFindFixturesByLeagueIdResult(List<MatchData> matches)
     {
         return new FindFixturesByLeagueIdResult(
-            Fixtures: matches
+            fixtures: matches
         );
     }
 }

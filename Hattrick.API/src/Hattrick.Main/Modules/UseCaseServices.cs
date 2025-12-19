@@ -28,7 +28,8 @@ public static class UseCaseServices
             .AddCreateManager()
             .AddFindClubById()
             .AddRenewPlayerContract()
-            .AddFindStandingsByLeagueId();
+            .AddFindStandingsByLeagueId()
+            .AddFindMatchesByLeagueId();
     }
     
     public static IServiceCollection AddStartMatch(this IServiceCollection services)
@@ -130,6 +131,16 @@ public static class UseCaseServices
             var standingsQuery = provider.GetRequiredService<IFindStandingsByLeagueIdQuery>();
             var logger = provider.GetRequiredService<ILogger<FindStandingsByLeagueId>>();
             return new FindStandingsByLeagueId(standingsQuery, logger);
+        });
+    }
+    public static IServiceCollection AddFindMatchesByLeagueId(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<FindMatchesByLeagueIdInput, Task<FindFixturesByLeagueIdResult>>>(provider =>
+        {
+            var matchesQuery = provider.GetRequiredService<IFindMatchesByLeagueIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindMatchesByLeagueId>>();
+            return new FindMatchesByLeagueId(matchesQuery, logger);
         });
     }
 }

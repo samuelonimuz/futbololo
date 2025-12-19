@@ -22,6 +22,7 @@ public abstract class QueryContextBase: DbContext
         modelBuilder.ApplyConfiguration(new PlayerDataConfiguration());
         modelBuilder.ApplyConfiguration(new ClubDataConfiguration());
         modelBuilder.ApplyConfiguration(new SeasonDataConfiguration());
+        modelBuilder.ApplyConfiguration(new MatchDataConfiguration());
         base.OnModelCreating(modelBuilder);
     }
 }
