@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
-public class SignContractProposalControler
+public class SignContractProposalController
 {
     public static async Task<Results<Ok, NoContent, NotFound, BadRequest>> Invoke(
         [FromRoute] string managerId,

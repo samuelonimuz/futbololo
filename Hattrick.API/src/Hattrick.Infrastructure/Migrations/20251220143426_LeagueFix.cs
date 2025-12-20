@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class LeagueFix : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -20,9 +20,9 @@ namespace Hattrick.Infrastructure.Migrations
                     ShortName = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
                     CountryName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     CountryCode = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
-                    FlagUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    DifficultyLevel = table.Column<int>(type: "integer", nullable: false),
-                    Type = table.Column<int>(type: "integer", nullable: false),
+                    FlagUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: true),
+                    DifficultyLevel = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                    Type = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                     MaxTeams = table.Column<int>(type: "integer", nullable: false),
                     PromotionSlots = table.Column<int>(type: "integer", nullable: false),
                     RelegationSlots = table.Column<int>(type: "integer", nullable: false)
@@ -133,7 +133,9 @@ namespace Hattrick.Infrastructure.Migrations
                     tShirtColor = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                     PlayerCount = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
                     StadiumName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: false),
-                    IsBackgroundClub = table.Column<bool>(type: "boolean", nullable: false)
+                    IsBackgroundClub = table.Column<bool>(type: "boolean", nullable: false),
+                    TransferBudget = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    WageBudget = table.Column<decimal>(type: "numeric(18,2)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -169,6 +171,35 @@ namespace Hattrick.Infrastructure.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Matches",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "text", nullable: false),
+                    HomeClubId = table.Column<string>(type: "text", nullable: false),
+                    AwayClubId = table.Column<string>(type: "text", nullable: false),
+                    IsPlayed = table.Column<bool>(type: "boolean", nullable: false),
+                    HomeGoals = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
+                    AwayGoals = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
+                    RoundNumber = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Matches", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Matches_Clubs_AwayClubId",
+                        column: x => x.AwayClubId,
+                        principalTable: "Clubs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Matches_Clubs_HomeClubId",
+                        column: x => x.HomeClubId,
+                        principalTable: "Clubs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Clubs_LeagueId",
                 table: "Clubs",
@@ -179,6 +210,26 @@ namespace Hattrick.Infrastructure.Migrations
                 table: "Managers",
                 column: "UserId",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Matches_AwayClubId",
+                table: "Matches",
+                column: "AwayClubId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Matches_HomeClubId",
+                table: "Matches",
+                column: "HomeClubId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Matches_IsPlayed",
+                table: "Matches",
+                column: "IsPlayed");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Matches_RoundNumber",
+                table: "Matches",
+                column: "RoundNumber");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshTokens_Token",
@@ -208,10 +259,10 @@ namespace Hattrick.Infrastructure.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Clubs");
+                name: "Managers");
 
             migrationBuilder.DropTable(
-                name: "Managers");
+                name: "Matches");
 
             migrationBuilder.DropTable(
                 name: "Players");
@@ -223,10 +274,13 @@ namespace Hattrick.Infrastructure.Migrations
                 name: "Season");
 
             migrationBuilder.DropTable(
-                name: "Leagues");
+                name: "Clubs");
 
             migrationBuilder.DropTable(
                 name: "Users");
+
+            migrationBuilder.DropTable(
+                name: "Leagues");
         }
     }
 }

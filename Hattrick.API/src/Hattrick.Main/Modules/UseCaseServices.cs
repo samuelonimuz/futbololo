@@ -90,7 +90,7 @@ public static class UseCaseServices
     public static IServiceCollection AddCreateManager(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCase<CreateManagerInput, Task<string>>>(provider =>
+            .AddScoped<IUseCase<CreateManagerInput, Task<ManagerCreationResult>>>(provider =>
             {
                 var repo = provider.GetRequiredService<IManagerRepository>();
                 var uow = provider.GetRequiredService<IUnitOfWork>();

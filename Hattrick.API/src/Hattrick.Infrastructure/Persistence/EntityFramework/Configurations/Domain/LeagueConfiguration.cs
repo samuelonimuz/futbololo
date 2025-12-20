@@ -36,18 +36,12 @@ public class LeagueConfiguration : IEntityTypeConfiguration<League>
             .IsRequired();
 
         builder.Property(l => l.DifficultyLevel)
-            .HasConversion(
-                d => d.ToString(),
-                d => Enum.Parse<DifficultyLevel>(d)
-            )
+            .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
 
         builder.Property(l => l.Type)
-            .HasConversion(
-                t => t.ToString(),
-                t => Enum.Parse<LeagueType>(t)
-            )
+            .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
         

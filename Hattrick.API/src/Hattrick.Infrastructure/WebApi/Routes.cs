@@ -117,7 +117,7 @@ public static class Routes
             .Produces(StatusCodes.Status400BadRequest)
             .WithOpenApi();
         
-        managerGroup.MapPost("/{managerId}/contracts/{clubId}/sign", SignContractProposalControler.Invoke)
+        managerGroup.MapPost("/{managerId}/contracts/{clubId}/sign", SignContractProposalController.Invoke)
             .WithName("SignContract")
             .WithDescription("Signs a contract for a manager with a club (sets Manager.Status=Hired and fills LeagueId/ClubId)")
             .Produces(StatusCodes.Status204NoContent)

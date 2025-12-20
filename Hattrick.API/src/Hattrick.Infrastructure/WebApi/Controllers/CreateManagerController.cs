@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Domaincrafters.Application;
 using Hattrick.Application.Authentication;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -18,9 +19,9 @@ public sealed record CreateManagerBody
 
 public static class CreateManagerController
 {
-    public static async Task<Ok<string>> Invoke(
+    public static async Task<Ok<ManagerCreationResult>> Invoke(
         [FromBody] CreateManagerBody body,
-        [FromServices] IUseCase<CreateManagerInput, Task<string>> createManagerUseCase,
+        [FromServices] IUseCase<CreateManagerInput, Task<ManagerCreationResult>> createManagerUseCase,
         CancellationToken ct
     )
     {
