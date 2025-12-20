@@ -56,6 +56,8 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
                 value => new LeagueId(value))
             .IsRequired();
         
+        builder.Property(c => c.SeasonGoal);
+        
         builder.HasOne<League>()
             .WithMany()
             .HasForeignKey(c => c.LeagueId)
@@ -74,7 +76,7 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
                 .IsRequired();
         });
         
-        builder.Ignore(c => c.SeasonGoal);
+        
 
     }
 }

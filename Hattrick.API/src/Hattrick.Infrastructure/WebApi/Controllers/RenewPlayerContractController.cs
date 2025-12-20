@@ -36,15 +36,44 @@ public class RenewPlayerContractController
     private static RenewPlayerContractResponse BuildResponse(RenewPlayerContractResult result)
     {
         return new RenewPlayerContractResponse(
-            new PlayerResponse(result.Player.FullName,
-            result.Player.NaturalPosition.ToString(),
-            result.Player.Age,
-            result.Player.OverallRating,
-            result.Player.MarketValue,
-            result.Player.Stats.Attacking,
-            result.Player.Stats.Defending,
-            result.Player.ContractStart,
-            result.Player.ContractEnd
-        ));
+            new PlayerResponse(
+                Id: result.Player.Id,
+                FullName: result.Player.FullName,
+                FaceUrl: result.Player.FaceUrl,
+                DateOfBirth: result.Player.DateOfBirth,
+                Age: result.Player.Age,
+                TrainingLevel: result.Player.TrainingLevel,
+                Nationality: (result.Player.Nationality != null 
+                    ? new CountryResponse(
+                        Name: result.Player.Nationality.Name,
+                        IsoCode: result.Player.Nationality.IsoCode,
+                        FlagUrl: result.Player.Nationality.FlagUrl)
+                    : null)!,
+                HeightCm: result.Player.HeightCm,
+                WeightKg: result.Player.WeightKg,
+                PreferredFoot: result.Player.PreferredFoot.ToString(),
+                NaturalPosition: result.Player.NaturalPosition.ToString(),
+                SecondaryPosition: result.Player.SecondaryPosition?.ToString(),
+                CurrentClubId: result.Player.CurrentClubId ?? "",
+                OverallRating: result.Player.OverallRating,
+                ContractDurationSeasons: result.Player.ContractDurationSeasons,
+                ContractStart: result.Player.ContractStart,
+                ContractEnd: result.Player.ContractEnd,
+                IsOnTransferList: result.Player.IsOnTransferList,
+                MarketValue: result.Player.MarketValue,
+                ShirtNumber: result.Player.ShirtNumber,
+                Titles: result.Player.Titles ?? new List<string>(),
+                Stats: new PlayerStatsResponse(
+                    Attacking: result.Player.Stats!.Attacking,
+                    Defending: result.Player.Stats.Defending,
+                    Passing: result.Player.Stats.Passing,
+                    Dribbling: result.Player.Stats.Dribbling,
+                    Pace: result.Player.Stats.Pace,
+                    Stamina: result.Player.Stats.Stamina,
+                    Goalkeeping: result.Player.Stats.Goalkeeping,
+                    Mental: result.Player.Stats.Mental
+                )
+            )
+        );
     }
 }

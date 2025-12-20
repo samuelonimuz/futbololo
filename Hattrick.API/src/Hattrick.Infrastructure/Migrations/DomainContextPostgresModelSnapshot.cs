@@ -152,6 +152,10 @@ namespace Hattrick.Infrastructure.Migrations
                         .HasColumnType("integer")
                         .HasDefaultValue(0);
 
+                    b.Property<string>("SeasonGoal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("ShieldUrl")
                         .IsRequired()
                         .HasMaxLength(200)

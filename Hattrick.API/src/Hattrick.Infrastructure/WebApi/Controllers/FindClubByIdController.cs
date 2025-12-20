@@ -37,8 +37,18 @@ public class FindClubByIdController
         return new ClubResponse(
             club.Id,
             club.Name,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            false,
             players,
-            playerCount
+            0,
+            0,
+            null,
+            null
         );
     }
 
@@ -48,15 +58,43 @@ public class FindClubByIdController
         foreach (var player in playersData)
         {
             players.Add(new PlayerResponse(
-                player.FullName,
-                player.NaturalPosition.ToString(),
-                player.Age,
-                player.OverallRating,
-                player.MarketValue,
-                player.Stats.Attacking,
-                player.Stats.Defending,
-                player.ContractStart,
-                player.ContractEnd
+                Id: player.Id,
+                FullName: player.FullName,
+                FaceUrl: player.FaceUrl,
+                DateOfBirth: player.DateOfBirth,
+                Age: player.Age,
+                TrainingLevel: player.TrainingLevel,
+                Nationality: (player.Nationality != null 
+                    ? new CountryResponse(
+                        Name: player.Nationality.Name,
+                        IsoCode: player.Nationality.IsoCode,
+                        FlagUrl: player.Nationality.FlagUrl)
+                    : null)!, // of default CountryResponse als het required is
+                HeightCm: player.HeightCm,
+                WeightKg: player.WeightKg,
+                PreferredFoot: player.PreferredFoot.ToString(),
+                NaturalPosition: player.NaturalPosition.ToString(),
+                SecondaryPosition: player.SecondaryPosition?.ToString(),
+                CurrentClubId: player.CurrentClubId ?? "", // Mag niet null zijn
+                OverallRating: player.OverallRating,
+                ContractDurationSeasons: player.ContractDurationSeasons, // Deze miste je
+                ContractStart: player.ContractStart,
+                ContractEnd: player.ContractEnd,
+                IsOnTransferList: player.IsOnTransferList, // Deze miste je
+                MarketValue: player.MarketValue,
+                ShirtNumber: player.ShirtNumber, // Deze miste je
+                Titles: player.Titles ?? new List<string>(), // Deze miste je
+                Stats: (player.Stats != null 
+                    ? new PlayerStatsResponse(
+                        Attacking: player.Stats.Attacking,
+                        Defending: player.Stats.Defending,
+                        Passing: player.Stats.Passing,
+                        Dribbling: player.Stats.Dribbling,
+                        Pace: player.Stats.Pace,
+                        Stamina: player.Stats.Stamina,
+                        Goalkeeping: player.Stats.Goalkeeping,
+                        Mental: player.Stats.Mental)
+                    : null)!
             ));
         }
         return players;

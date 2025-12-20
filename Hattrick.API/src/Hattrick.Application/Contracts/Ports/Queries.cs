@@ -7,7 +7,12 @@ namespace Hattrick.Application.Contracts.Ports;
 
 public interface IFindPlayersByClubIdQuery
 {
-    // Task<IReadOnlyList<PlayerData>> Fetch(string clubId);
+    Task<IReadOnlyList<PlayerData>> Fetch(string clubId);
+}
+
+public interface IFindClubByIdQuery
+{
+    Task<ClubData?> Fetch(string clubId);
 }
 
 public interface IFindClubWithPlayersByIdQuery
