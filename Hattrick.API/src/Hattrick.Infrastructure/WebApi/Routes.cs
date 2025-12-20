@@ -63,7 +63,7 @@ public static class Routes
                             .WithDescription("Endpoints related to club management")
                             .WithOpenApi();
         
-        clubGroup.MapGet("/{managerId}", FindClubByManagerIdController.Invoke)
+        clubGroup.MapGet("/{managerId}/club", FindClubByManagerIdController.Invoke)
             .WithName("FindClubByManagerId")
             .WithDescription("Retrieves club information by its manager ID")
             .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
