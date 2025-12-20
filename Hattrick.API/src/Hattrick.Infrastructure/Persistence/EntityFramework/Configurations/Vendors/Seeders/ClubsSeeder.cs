@@ -84,6 +84,8 @@ public static class ClubsSeeder
             string shieldUrl   = $"images/shields/{league.Country.Name}/{league.ShortName}{i + 1}.png";
             string stadiumName = $"{clubName} Stadium";
             
+            var setupPolicy = new DefaultClubSetupPolicy();
+            
             Club club = Club.Create(
                 name: clubName,
                 shieldUrl: shieldUrl,
@@ -91,7 +93,8 @@ public static class ClubsSeeder
                 tier: tier,
                 tShirtColor: shirtColor,
                 stadiumName: stadiumName,
-                isBackgroundClub: isBackground);
+                isBackgroundClub: isBackground,
+                setupPolicy: setupPolicy);
     
             clubs.Add(club);
         }

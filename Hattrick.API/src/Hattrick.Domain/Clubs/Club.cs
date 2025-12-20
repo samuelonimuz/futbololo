@@ -35,6 +35,9 @@ public class Club : Entity<ClubId>
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
     public Lineup? CurrentLineup { get; private set; } = null;
+    
+    public ClubFinances Finances { get; private set; } = ClubFinances.Create(0m, 0m);
+    public string SeasonGoal { get; private set; } = string.Empty;
 
     private Club() : base(default!)
     {
@@ -62,29 +65,66 @@ public class Club : Entity<ClubId>
         CurrentLineup = currentLineup;
     }
 
-    public static Club Create(string name,
-                              string shieldUrl,
-                              LeagueId leagueId,
-                              Tier tier,
-                              string tShirtColor,
-                              string stadiumName,
-                              bool isBackgroundClub,
-                              Lineup? currentLineup = null,
-                              ClubId? clubId = null)
+    public static Club Create(
+        string name,
+        string shieldUrl,
+        LeagueId leagueId,
+        Tier tier,
+        string tShirtColor,
+        string stadiumName,
+        bool isBackgroundClub,
+        IClubSetupPolicy setupPolicy,
+        Lineup? currentLineup = null,
+        ClubId? clubId = null)
     {
-        ClubId id = clubId ?? new ClubId();
-        Club newClub = new Club(id,
-                                    name,
-                                    shieldUrl,
-                                    leagueId,
-                                    tier,
-                                    tShirtColor,
-                                    stadiumName,
-                                    isBackgroundClub,
-                                    currentLineup);
-        
+        if (setupPolicy is null) throw new ArgumentNullException(nameof(setupPolicy));
+
+        var id = clubId ?? new ClubId();
+        var finances = setupPolicy.GetInitialFinances(tier);
+        var goal = setupPolicy.GetSeasonGoal(tier);
+
+        var newClub = new Club(
+            id, name, shieldUrl, leagueId, tier, tShirtColor, stadiumName, isBackgroundClub, currentLineup
+        );
+
+        newClub.Finances = finances;
+        newClub.SeasonGoal = goal;
+
         newClub.ValidateState();
         return newClub;
+    }
+    
+    public static Club CreateForMatch(
+        string name,
+        string shieldUrl,
+        LeagueId leagueId,
+        Tier tier,
+        string tShirtColor,
+        string stadiumName,
+        bool isBackgroundClub,
+        Lineup? currentLineup,
+        ClubId clubId,
+        ClubFinances finances,
+        string seasonGoal
+    )
+    {
+        var club = new Club(
+            clubId,
+            name,
+            shieldUrl,
+            leagueId,
+            tier,
+            tShirtColor,
+            stadiumName,
+            isBackgroundClub,
+            currentLineup
+        );
+
+        club.Finances = finances;
+        club.SeasonGoal = seasonGoal;
+
+        club.ValidateState();
+        return club;
     }
     
     public void SetPlayerCount(int count)
@@ -93,6 +133,10 @@ public class Club : Entity<ClubId>
         PlayerCount = count;
     }
     
+    public void SetInitialFinances(ClubFinances finances)
+    {
+        Finances = finances ?? throw new ArgumentNullException(nameof(finances));
+    }
 
     public void AssignLineup(Lineup lineup)
     {

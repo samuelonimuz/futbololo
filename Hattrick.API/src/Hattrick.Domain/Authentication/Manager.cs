@@ -77,23 +77,18 @@ public class Manager : Entity<ManagerId>
         return manager;
     }
 
-    public void SelectLeague(LeagueId leagueId)
+    public void SignContract(LeagueId leagueId, ClubId clubId)
     {
         if (leagueId is null) throw new ArgumentNullException(nameof(leagueId));
-        if (CurrentClubId is not null)
-            throw new InvalidOperationException("Cannot change league after choosing a club.");
-
-        CurrentLeagueId = leagueId;
-    }
-
-    public void ChooseClub(ClubId clubId)
-    {
         if (clubId is null) throw new ArgumentNullException(nameof(clubId));
-        if (CurrentLeagueId is null)
-            throw new InvalidOperationException("You must select a league before choosing a club.");
 
+        if (Status == Status.Hired)
+            throw new InvalidOperationException("Manager is already hired.");
+        
         CurrentClubId = clubId;
-        // keep Jobless until contract is signed (or change here if you prefer)
+        CurrentLeagueId = leagueId;
+        Status = Status.Hired;
+        
     }
 
     public override void ValidateState()

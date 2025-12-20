@@ -60,6 +60,21 @@ public class ClubConfiguration : IEntityTypeConfiguration<Club>
             .WithMany()
             .HasForeignKey(c => c.LeagueId)
             .OnDelete(DeleteBehavior.Restrict);
+        
+        builder.OwnsOne(c => c.Finances, finances =>
+        {
+            finances.Property(f => f.TransferBudget)
+                .HasColumnName("TransferBudget")
+                .HasColumnType("numeric(18,2)")
+                .IsRequired();
+
+            finances.Property(f => f.WageBudget)
+                .HasColumnName("WageBudget")
+                .HasColumnType("numeric(18,2)")
+                .IsRequired();
+        });
+        
+        builder.Ignore(c => c.SeasonGoal);
 
     }
 }

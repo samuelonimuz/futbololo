@@ -24,3 +24,8 @@ public interface IFindClubsByLeagueIdQuery
 {
     Task<IReadOnlyList<ClubData>> Fetch(string leagueId, CancellationToken ct = default);
 }
+
+public interface IGetContractProposalQuery
+{
+    Task<ContractProposalData?> Fetch(string clubId, CancellationToken ct = default);
+}

@@ -11,6 +11,7 @@ using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Application.World;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
 
 namespace Hattrick.Main.Modules;
@@ -26,6 +27,7 @@ public static class UseCaseServices
             .AddCreateManager()
             .AddGetAllLeagues()
             .AddFindClubById()
+            .AddSignContractProposal()
             .AddRenewPlayerContract();
     }
     
@@ -130,6 +132,18 @@ public static class UseCaseServices
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<RenewPlayerContract>>();
             return new RenewPlayerContract(playerRepository,managerRepository, unitOfWork, logger);
+        });
+    }
+    
+    public static IServiceCollection AddSignContractProposal(this IServiceCollection services)
+    {
+        return services.AddScoped<IUseCase<SignContractProposalnput, Task>>(sp =>
+        {
+            var managerRepo = sp.GetRequiredService<IManagerRepository>();
+            var clubRepo = sp.GetRequiredService<IClubRepository>();
+            var uow = sp.GetRequiredService<IUnitOfWork>();
+            var logger = sp.GetRequiredService<ILogger<SignContract>>();
+            return new SignContract(managerRepo, clubRepo, uow, logger);
         });
     }
 }

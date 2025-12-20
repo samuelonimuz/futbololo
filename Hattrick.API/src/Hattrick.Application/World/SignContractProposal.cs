@@ -1,0 +1,52 @@
+﻿using Domaincrafters.Application;
+using Hattrick.Application.Contracts.Ports;
+using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Clubs;
+using Hattrick.Domain.World;
+using Microsoft.Extensions.Logging;
+
+namespace Hattrick.Application.World;
+
+public sealed record SignContractProposalnput(string ManagerId, string ClubId);
+
+public sealed class SignContract(
+    IManagerRepository managerRepository,
+    IClubRepository clubRepository,
+    IUnitOfWork uow,
+    ILogger<SignContract> logger
+) : IUseCase<SignContractProposalnput, Task>
+{
+    public async Task Execute(SignContractProposalnput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.ManagerId))
+            throw new ArgumentException("ManagerId is required.", nameof(input.ManagerId));
+
+        if (string.IsNullOrWhiteSpace(input.ClubId))
+            throw new ArgumentException("ClubId is required.", nameof(input.ClubId));
+
+        var managerId = ManagerId.Create(input.ManagerId);
+        var clubId = ClubId.Create(input.ClubId);
+
+        var managerOpt = await managerRepository.ById(managerId);
+        if (!managerOpt.HasValue)
+            throw new InvalidOperationException($"Manager not found: {input.ManagerId}");
+
+        var clubOpt = await clubRepository.ById(clubId);
+        if (!clubOpt.HasValue)
+            throw new InvalidOperationException($"Club not found: {input.ClubId}");
+
+        var manager = managerOpt.Value;
+        var club = clubOpt.Value;
+
+        manager.SignContract(club.LeagueId, club.Id);
+
+        await uow.Do();
+
+        logger.LogInformation(
+            "Contract signed. ManagerId={ManagerId}, ClubId={ClubId}, LeagueId={LeagueId}",
+            manager.Id.Value,
+            club.Id.Value,
+            club.LeagueId.Value
+        );
+    }
+}

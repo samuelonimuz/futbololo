@@ -50,16 +50,18 @@ public sealed class StartMatch(
 
     private Club MapToClub(ClubData clubData, Lineup lineup)
     {
-        return Club.Create(
-            clubData.Name,
-            clubData.ShieldUrl,
-            LeagueId.Create(clubData.LeagueId),
-            clubData.Tier,
-            clubData.tShirtColor,
-            clubData.StadiumName,
-            clubData.IsBackgroundClub,
-            lineup,
-            ClubId.Create(clubData.Id)
-            );
+        return Club.CreateForMatch(
+            name: clubData.Name,
+            shieldUrl: clubData.ShieldUrl,
+            leagueId: LeagueId.Create(clubData.LeagueId),
+            tier: clubData.Tier,
+            tShirtColor: clubData.tShirtColor,
+            stadiumName: clubData.StadiumName,
+            isBackgroundClub: clubData.IsBackgroundClub,
+            currentLineup: lineup,
+            clubId: ClubId.Create(clubData.Id),
+            finances: ClubFinances.Create(clubData.TransferBudget, clubData.WageBudget),
+            seasonGoal: clubData.SeasonGoal
+        );
     }
 }

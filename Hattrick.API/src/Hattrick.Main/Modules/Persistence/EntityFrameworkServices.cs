@@ -2,6 +2,7 @@
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
@@ -34,6 +35,7 @@ public static class EntityFrameworkServices
         return services
             .AddScoped<IFindClubWithPlayersByIdQuery, FindClubWithPlayersByIdQuery>()
             .AddScoped<IFindAllLeaguesQuery, FindAllLeaguesQuery>()
+            .AddScoped<IGetContractProposalQuery, GetContractProposalQuery>()
             .AddScoped<IFindClubsByLeagueIdQuery, FindClubsByLeagueIdQuery>();
 
     }
@@ -62,9 +64,11 @@ public static class EntityFrameworkServices
         return services
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IManagerRepository, ManagerRepository>()
-            
+            .AddScoped<IClubSetupPolicy, DefaultClubSetupPolicy>()
+            .AddScoped<IClubRepository, ClubRepository>()
             .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>()
             .AddScoped<IPlayerRepository, PlayerRepository>();
+        
     }
 
     public static WebApplication ApplyMigrations(this WebApplication app)
