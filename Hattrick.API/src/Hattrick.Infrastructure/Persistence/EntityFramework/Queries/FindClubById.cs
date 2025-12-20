@@ -11,6 +11,9 @@ public class FindClubById(
 {
     public async Task<ClubData?> Fetch(string clubId)
     {
-        return await context.Clubs.Where(c => c.Id == clubId).FirstOrDefaultAsync();
+        return await context.Clubs
+            .Where(c => c.Id == clubId)
+            .Include(c => c.Players)
+            .FirstOrDefaultAsync();
     }
 }
