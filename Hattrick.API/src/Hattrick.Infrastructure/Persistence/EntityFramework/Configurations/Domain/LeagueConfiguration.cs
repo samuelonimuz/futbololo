@@ -36,12 +36,14 @@ public class LeagueConfiguration : IEntityTypeConfiguration<League>
             .IsRequired();
 
         builder.Property(l => l.DifficultyLevel)
-            .IsRequired()
-            .HasConversion<int>();
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();
 
         builder.Property(l => l.Type)
-            .IsRequired()
-            .HasConversion<int>();
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();
         
         builder.OwnsOne(c => c.Country, country =>
         {
@@ -58,7 +60,7 @@ public class LeagueConfiguration : IEntityTypeConfiguration<League>
             country.Property(c => c.FlagUrl)
                 .HasColumnName("FlagUrl")
                 .HasMaxLength(200)
-                .IsRequired();
+                .IsRequired(false);
         });
     }
 }

@@ -83,7 +83,8 @@ public static class ClubsSeeder
                     tier: Tier.SS,
                     tShirtColor: "#1f77b4",
                     stadiumName: $"{clubName} Stadium",
-                    isBackgroundClub: false);
+                    isBackgroundClub: false,
+                    new DefaultClubSetupPolicy());
                 clubs.Add(club);
             }
             else
@@ -101,14 +102,17 @@ public static class ClubsSeeder
                 string shieldUrl   = $"images/shields/{league.Country.Name}/{league.ShortName}{i + 1}.png";
                 string stadiumName = $"{clubName} Stadium";
             
-                Club club = Club.Create(
-                    name: clubName,
-                    shieldUrl: shieldUrl,
-                    leagueId: league.Id,
-                    tier: tier,
-                    tShirtColor: shirtColor,
-                    stadiumName: stadiumName,
-                    isBackgroundClub: isBackground);
+            var setupPolicy = new DefaultClubSetupPolicy();
+            
+            Club club = Club.Create(
+                name: clubName,
+                shieldUrl: shieldUrl,
+                leagueId: league.Id,
+                tier: tier,
+                tShirtColor: shirtColor,
+                stadiumName: stadiumName,
+                isBackgroundClub: isBackground,
+                setupPolicy: setupPolicy);
     
                 clubs.Add(club);
             }

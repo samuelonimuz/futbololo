@@ -1,5 +1,6 @@
 ﻿using Aornis;
 using Domaincrafters.Application;
+using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Domain.Authentication;
 using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
@@ -18,9 +19,9 @@ public sealed class CreateManager(
     IManagerRepository managerRepository,
     IUnitOfWork uow,
     ILogger<CreateManager> logger
-) : IUseCase<CreateManagerInput, Task<string>>
+) : IUseCase<CreateManagerInput, Task<ManagerCreationResult>>
 {
-    public async Task<string> Execute(CreateManagerInput input)
+    public async Task<ManagerCreationResult> Execute(CreateManagerInput input)
     {
         if (string.IsNullOrWhiteSpace(input.UserId))
             throw new ArgumentException("UserId is required.", nameof(input.UserId));
@@ -45,7 +46,7 @@ public sealed class CreateManager(
                 existing.Value.Id.Value
             );
 
-            return existing.Value.Id.Value;
+            return new ManagerCreationResult(existing.Value.Id.Value);
         }
 
         // FlagUrl is derived inside Country.Create
@@ -67,6 +68,6 @@ public sealed class CreateManager(
             manager.Id.Value
         );
 
-        return manager.Id.Value;
+        return new ManagerCreationResult(manager.Id.Value);
     }
 }

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class UpdatedDomain : Migration
+    public partial class LeagueFix : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -20,9 +20,9 @@ namespace Hattrick.Infrastructure.Migrations
                     ShortName = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
                     CountryName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     CountryCode = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
-                    FlagUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    DifficultyLevel = table.Column<int>(type: "integer", nullable: false),
-                    Type = table.Column<int>(type: "integer", nullable: false),
+                    FlagUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: true),
+                    DifficultyLevel = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                    Type = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                     MaxTeams = table.Column<int>(type: "integer", nullable: false),
                     PromotionSlots = table.Column<int>(type: "integer", nullable: false),
                     RelegationSlots = table.Column<int>(type: "integer", nullable: false)
@@ -134,7 +134,9 @@ namespace Hattrick.Infrastructure.Migrations
                     tShirtColor = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                     PlayerCount = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
                     StadiumName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: false),
-                    IsBackgroundClub = table.Column<bool>(type: "boolean", nullable: false)
+                    IsBackgroundClub = table.Column<bool>(type: "boolean", nullable: false),
+                    TransferBudget = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    WageBudget = table.Column<decimal>(type: "numeric(18,2)", nullable: false)
                 },
                 constraints: table =>
                 {

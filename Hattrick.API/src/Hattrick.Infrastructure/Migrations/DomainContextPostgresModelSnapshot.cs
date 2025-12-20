@@ -297,8 +297,10 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
-                    b.Property<int>("DifficultyLevel")
-                        .HasColumnType("integer");
+                    b.Property<string>("DifficultyLevel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<int>("MaxTeams")
                         .HasColumnType("integer");
@@ -319,8 +321,10 @@ namespace Hattrick.Infrastructure.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("integer");
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.HasKey("Id");
 
@@ -406,6 +410,30 @@ namespace Hattrick.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("LeagueId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.OwnsOne("Hattrick.Domain.Clubs.ClubFinances", "Finances", b1 =>
+                        {
+                            b1.Property<string>("ClubId")
+                                .HasColumnType("text");
+
+                            b1.Property<decimal>("TransferBudget")
+                                .HasColumnType("numeric(18,2)")
+                                .HasColumnName("TransferBudget");
+
+                            b1.Property<decimal>("WageBudget")
+                                .HasColumnType("numeric(18,2)")
+                                .HasColumnName("WageBudget");
+
+                            b1.HasKey("ClubId");
+
+                            b1.ToTable("Clubs");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ClubId");
+                        });
+
+                    b.Navigation("Finances")
                         .IsRequired();
                 });
 
@@ -517,7 +545,6 @@ namespace Hattrick.Infrastructure.Migrations
                                 .HasColumnType("text");
 
                             b1.Property<string>("FlagUrl")
-                                .IsRequired()
                                 .HasMaxLength(200)
                                 .HasColumnType("character varying(200)")
                                 .HasColumnName("FlagUrl");

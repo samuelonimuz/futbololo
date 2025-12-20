@@ -10,6 +10,8 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Application.World;
+using Hattrick.Domain.Clubs;
 using Hattrick.Application.Standings;
 using Hattrick.Application.Standings.Contracts;
 using Hattrick.Domain.Players;
@@ -26,7 +28,10 @@ public static class UseCaseServices
             .AddLoginUser()
             .AddStartMatch()
             .AddCreateManager()
+            .AddGetAllLeagues()
             .AddFindClubById()
+            .AddSignContractProposal()
+            .AddRenewPlayerContract()
             .AddRenewPlayerContract()
             .AddFindStandingsByLeagueId()
             .AddFindMatchesByLeagueId();
@@ -91,13 +96,25 @@ public static class UseCaseServices
     public static IServiceCollection AddCreateManager(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCase<CreateManagerInput, Task<string>>>(provider =>
+            .AddScoped<IUseCase<CreateManagerInput, Task<ManagerCreationResult>>>(provider =>
             {
                 var repo = provider.GetRequiredService<IManagerRepository>();
                 var uow = provider.GetRequiredService<IUnitOfWork>();
                 var logger = provider.GetRequiredService<ILogger<CreateManager>>();
                 return new CreateManager(repo, uow, logger);
             });
+    }
+    
+    public static IServiceCollection AddGetAllLeagues(this IServiceCollection services)
+    {
+        return services.AddScoped<
+            IUseCase<GetAllLeaguesInput, Task<IReadOnlyList<LeagueData>>>>(provider =>
+        {
+            var query = provider.GetRequiredService<IFindAllLeaguesQuery>();
+            var managerRepo = provider.GetRequiredService<IManagerRepository>();
+            var logger = provider.GetRequiredService<ILogger<GetAllLeagues>>();
+            return new GetAllLeagues(query, managerRepo, logger);
+        });
     }
 
     
@@ -123,6 +140,19 @@ public static class UseCaseServices
             return new RenewPlayerContract(playerRepository,managerRepository, unitOfWork, logger);
         });
     }
+    
+    public static IServiceCollection AddSignContractProposal(this IServiceCollection services)
+    {
+        return services.AddScoped<IUseCase<SignContractProposalnput, Task>>(sp =>
+        {
+            var managerRepo = sp.GetRequiredService<IManagerRepository>();
+            var clubRepo = sp.GetRequiredService<IClubRepository>();
+            var uow = sp.GetRequiredService<IUnitOfWork>();
+            var logger = sp.GetRequiredService<ILogger<SignContract>>();
+            return new SignContract(managerRepo, clubRepo, uow, logger);
+        });
+    }
+    
     public static IServiceCollection AddFindStandingsByLeagueId(this IServiceCollection services)
     {
         return services

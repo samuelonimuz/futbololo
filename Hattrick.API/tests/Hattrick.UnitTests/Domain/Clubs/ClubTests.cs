@@ -8,27 +8,34 @@ namespace Hattrick.UnitTests.Domain.Clubs;
 
 public class ClubTests
 {
+    private sealed class TestClubSetupPolicy : IClubSetupPolicy
+    {
+        public ClubFinances GetInitialFinances(Tier tier) => ClubFinances.Create(0m, 0m);
+        public string GetSeasonGoal(Tier tier) => "Stay up";
+    }
+
+    private static readonly IClubSetupPolicy SetupPolicy = new TestClubSetupPolicy();
+
     private static Club CreateValidClub()
     {
         return Club.Create(
-            "Valid Club",
-            "url",
-            LeagueId.Create(),
-            Tier.A,
-            "Red",
-            "Stadium",
-            false
+            name: "Valid Club",
+            shieldUrl: "url",
+            leagueId: LeagueId.Create(),
+            tier: Tier.A,
+            tShirtColor: "Red",
+            stadiumName: "Stadium",
+            isBackgroundClub: false,
+            setupPolicy: SetupPolicy
         );
     }
 
-    
     [Fact]
     public void Create_WithValidData_ShouldCreateClub()
     {
         // Arrange
         string name = "FC Hattrick";
         string shieldUrl = "http://example.com/shield.png";
-        Country country = Country.Create("Belgium", "BE");
         LeagueId leagueId = LeagueId.Create();
         Tier tier = Tier.A;
         string tShirtColor = "Red";
@@ -37,13 +44,14 @@ public class ClubTests
 
         // Act
         Club club = Club.Create(
-            name,
-            shieldUrl,
-            leagueId,
-            tier,
-            tShirtColor,
-            stadiumName,
-            isBackgroundClub
+            name: name,
+            shieldUrl: shieldUrl,
+            leagueId: leagueId,
+            tier: tier,
+            tShirtColor: tShirtColor,
+            stadiumName: stadiumName,
+            isBackgroundClub: isBackgroundClub,
+            setupPolicy: SetupPolicy
         );
 
         // Assert
@@ -57,21 +65,27 @@ public class ClubTests
         Assert.Equal(isBackgroundClub, club.IsBackgroundClub);
         Assert.Null(club.CurrentLineup);
         Assert.Equal(0, club.PlayerCount);
+
+        // Optional: if you keep these on Club
+        Assert.NotNull(club.Finances);
+        Assert.Equal(0m, club.Finances.TransferBudget);
+        Assert.Equal(0m, club.Finances.WageBudget);
+        Assert.False(string.IsNullOrWhiteSpace(club.SeasonGoal));
     }
-    
+
     [Fact]
     public void Create_WithEmptyName_ShouldThrowArgumentException()
     {
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentException>(() =>
+        var ex = Assert.Throws<ArgumentException>(() =>
             Club.Create(
-                " ",
-                "url",
-                LeagueId.Create(),
-                Tier.B,
-                "Blue",
-                "Stadium",
-                false
+                name: " ",
+                shieldUrl: "url",
+                leagueId: LeagueId.Create(),
+                tier: Tier.B,
+                tShirtColor: "Blue",
+                stadiumName: "Stadium",
+                isBackgroundClub: false,
+                setupPolicy: SetupPolicy
             ));
 
         Assert.Contains("Club name cannot be empty or have white space.", ex.Message);
@@ -80,16 +94,16 @@ public class ClubTests
     [Fact]
     public void Create_WithEmptyShieldUrl_ShouldThrowArgumentException()
     {
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentException>(() =>
+        var ex = Assert.Throws<ArgumentException>(() =>
             Club.Create(
-                "Club",
-                "",
-                LeagueId.Create(),
-                Tier.B,
-                "Blue",
-                "Stadium",
-                false
+                name: "Club",
+                shieldUrl: "",
+                leagueId: LeagueId.Create(),
+                tier: Tier.B,
+                tShirtColor: "Blue",
+                stadiumName: "Stadium",
+                isBackgroundClub: false,
+                setupPolicy: SetupPolicy
             ));
 
         Assert.Contains("Shield URL cannot be empty or have white space.", ex.Message);
@@ -98,16 +112,16 @@ public class ClubTests
     [Fact]
     public void Create_WithEmptyStadiumName_ShouldThrowArgumentException()
     {
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentException>(() =>
+        var ex = Assert.Throws<ArgumentException>(() =>
             Club.Create(
-                "Club",
-                "url",
-                LeagueId.Create(),
-                Tier.C,
-                "Red",
-                " ",
-                false
+                name: "Club",
+                shieldUrl: "url",
+                leagueId: LeagueId.Create(),
+                tier: Tier.C,
+                tShirtColor: "Red",
+                stadiumName: " ",
+                isBackgroundClub: false,
+                setupPolicy: SetupPolicy
             ));
 
         Assert.Contains("Stadium name cannot be empty or have white space.", ex.Message);
@@ -116,73 +130,72 @@ public class ClubTests
     [Fact]
     public void Create_WithEmptyTShirtColor_ShouldThrowArgumentException()
     {
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentException>(() =>
+        var ex = Assert.Throws<ArgumentException>(() =>
             Club.Create(
-                "Club",
-                "url",
-                LeagueId.Create(),
-                Tier.C,
-                "",
-                "Stadium",
-                false
+                name: "Club",
+                shieldUrl: "url",
+                leagueId: LeagueId.Create(),
+                tier: Tier.C,
+                tShirtColor: "",
+                stadiumName: "Stadium",
+                isBackgroundClub: false,
+                setupPolicy: SetupPolicy
             ));
 
         Assert.Contains("T-Shirt color cannot be empty or have white space.", ex.Message);
     }
 
     [Fact]
-    public void Create_WithNullCountry_ShouldThrowArgumentNullException()
-    {
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentNullException>(() =>
-            Club.Create(
-                "Club",
-                "url",
-                null!,
-                Tier.B,
-                "Blue",
-                "Stadium",
-                false
-            ));
-
-        Assert.Contains("Country cannot be null.", ex.Message);
-    }
-
-    [Fact]
     public void Create_WithNullLeagueId_ShouldThrowArgumentNullException()
     {
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentNullException>(() =>
+        var ex = Assert.Throws<ArgumentNullException>(() =>
             Club.Create(
-                "Club",
-                "url",
-                null!,
-                Tier.B,
-                "Blue",
-                "Stadium",
-                false
+                name: "Club",
+                shieldUrl: "url",
+                leagueId: null!,
+                tier: Tier.B,
+                tShirtColor: "Blue",
+                stadiumName: "Stadium",
+                isBackgroundClub: false,
+                setupPolicy: SetupPolicy
             ));
 
         Assert.Contains("LeagueId cannot be null.", ex.Message);
     }
 
     [Fact]
+    public void Create_WithNullSetupPolicy_ShouldThrowArgumentNullException()
+    {
+        var ex = Assert.Throws<ArgumentNullException>(() =>
+            Club.Create(
+                name: "Club",
+                shieldUrl: "url",
+                leagueId: LeagueId.Create(),
+                tier: Tier.B,
+                tShirtColor: "Blue",
+                stadiumName: "Stadium",
+                isBackgroundClub: false,
+                setupPolicy: null!
+            ));
+
+        Assert.Contains("setupPolicy", ex.Message);
+    }
+
+    [Fact]
     public void Create_WithInvalidTier_ShouldThrowArgumentOutOfRangeException()
     {
-        // Arrange
         Tier invalidTier = (Tier)999;
 
-        // Act & Assert
-        Exception ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(() =>
             Club.Create(
-                "Club",
-                "url",
-                LeagueId.Create(),
-                invalidTier,
-                "Blue",
-                "Stadium",
-                false
+                name: "Club",
+                shieldUrl: "url",
+                leagueId: LeagueId.Create(),
+                tier: invalidTier,
+                tShirtColor: "Blue",
+                stadiumName: "Stadium",
+                isBackgroundClub: false,
+                setupPolicy: SetupPolicy
             ));
 
         Assert.Contains("Invalid tier value.", ex.Message);
@@ -195,11 +208,8 @@ public class ClubTests
         Club club = CreateValidClub();
 
         // Act
-        Exception ex = Assert.Throws<ArgumentOutOfRangeException>(() => 
-            club.SetPlayerCount(-5)
-        );
-        
-        
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(() => club.SetPlayerCount(-5));
+
         // Assert
         Assert.Contains("Player Count cannot be less than zero.", ex.Message);
         Assert.True(club.PlayerCount >= 0);

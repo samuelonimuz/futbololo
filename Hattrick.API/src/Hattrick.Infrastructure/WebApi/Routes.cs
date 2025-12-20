@@ -1,6 +1,7 @@
 ﻿using System.Net.Mime;
 using Hattrick.Application.Authentication;
 using Hattrick.Infrastructure.WebApi.Controllers;
+using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Infrastructure.WebApi.Shared.Validators;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -34,10 +35,6 @@ public static class Routes
                             .WithTags("Authentication")
                             .WithDescription("Endpoints related to authentication and authorization")
                             .WithOpenApi();
-        var clubGroup = app.MapGroup("/api/clubs")
-                            .WithTags("Clubs")
-                            .WithDescription("Endpoints related to club management")
-                            .WithOpenApi();
         
         authGroup.MapPost("/register", RegisterNewUserController.Invoke)
             .WithName("RegisterNewUser")
@@ -59,6 +56,19 @@ public static class Routes
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .WithOpenApi();
 
+        
+        
+        var clubGroup = app.MapGroup("/api/clubs")
+                            .WithTags("Clubs")
+                            .WithDescription("Endpoints related to club management")
+                            .WithOpenApi();
+        
+        clubGroup.MapGet("/{clubId}/contract-proposal", GetContractProposalController.Invoke)
+            .WithName("GetContractProposal")
+            .WithDescription("Retrieves a contract proposal for a specific club")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
         clubGroup.MapGet("/{clubId}", FindClubByIdController.Invoke)
             .WithName("GetClubById")
             .WithDescription("Retrieves club information by its ID")
@@ -96,11 +106,38 @@ public static class Routes
                             .WithDescription("Endpoints related to user management")
                             .WithOpenApi();
         
-        userGroup.MapPost("/create", CreateManagerController.Invoke)
+        var managerGroup = app.MapGroup("/api/managers")
+                            .WithTags("Managers")
+                            .WithDescription("Endpoints related to manager profiles")
+                            .WithOpenApi();
+        
+        managerGroup.MapPost("/create", CreateManagerController.Invoke)
             .WithName("CreateManager")
             .WithDescription("Creates a manager profile for a user (status Jobless)")
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .AddEndpointFilter<BodyValidatorFilter<CreateManagerBody>>()
+            .WithOpenApi();
+        
+        managerGroup.MapGet("/{managerId}/leagues", GetAllLeaguesController.Invoke)
+            .WithName("GetAllLeagues")
+            .WithDescription("Retrieves all leagues available for a manager")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
+        managerGroup.MapGet("/{managerId}/leagues/{leagueId}/clubs", GetClubsByLeagueController.Invoke)
+            .WithName("GetClubsByLeague")
+            .WithDescription("Retrieves all clubs from a specific league for a manager")
+            .Produces<IReadOnlyList<ClubByLeagueResponse>>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status400BadRequest)
+            .WithOpenApi();
+        
+        managerGroup.MapPost("/{managerId}/contracts/{clubId}/sign", SignContractProposalController.Invoke)
+            .WithName("SignContract")
+            .WithDescription("Signs a contract for a manager with a club (sets Manager.Status=Hired and fills LeagueId/ClubId)")
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound)
             .WithOpenApi();
         
         var matchGroup = app.MapGroup("/api/matches")
