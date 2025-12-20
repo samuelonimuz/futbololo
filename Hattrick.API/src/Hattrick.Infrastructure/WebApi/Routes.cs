@@ -76,15 +76,30 @@ public static class Routes
             .AddEndpointFilter<BodyValidatorFilter<FindClubByIdParameter>>()
             .WithOpenApi();
         
-        clubGroup.MapPatch("/{clubId}/players/{playerId}/renew-contract", RenewPlayerContractController.Invoke)
+        clubGroup.MapPatch("/players/{playerId}/renew-contract", RenewPlayerContractController.Invoke)
             .WithName("RenewPlayerContract")
             .WithDescription("Renews a player's contract for a specified duration")
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .AddEndpointFilter<BodyValidatorFilter<RenewPlayerContractRequest>>()
             .WithOpenApi();
         
-
-
+        var seasonGroup = app.MapGroup("/api/seasons")
+                            .WithTags("Season")
+                            .WithDescription("Endpoints related to season standings")
+                            .WithOpenApi();
+        seasonGroup.MapGet("/standings/{leagueId}", FindStandingsByLeagueIdController.Invoke)
+            .WithName("GetStandingsByLeagueId")
+            .WithDescription("Retrieves league standings for a given club ID")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<FindStandingsByLeagueIdParameter>>()
+            .WithOpenApi();
+        
+        seasonGroup.MapGet("/standings/{leagueId}/matches", FindMatchesByLeagueIdController.Invoke)
+            .WithName("GetMatchesByLeagueId")
+            .WithDescription("Retrieves matches for a given league ID")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<FindMatchesByLeagueIdParameter>>()
+            .WithOpenApi();
         
         var userGroup = app.MapGroup("/api/users")
                             .WithTags("Users")

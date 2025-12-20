@@ -340,6 +340,10 @@ namespace Hattrick.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("jsonb");
 
+                    b.Property<string>("LeagueId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("StartYear")
                         .HasColumnType("integer");
 

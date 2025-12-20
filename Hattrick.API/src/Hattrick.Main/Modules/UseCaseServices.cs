@@ -12,7 +12,10 @@ using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Application.World;
 using Hattrick.Domain.Clubs;
+using Hattrick.Application.Standings;
+using Hattrick.Application.Standings.Contracts;
 using Hattrick.Domain.Players;
+using Hattrick.Infrastructure.WebApi.Controllers;
 
 namespace Hattrick.Main.Modules;
 
@@ -28,7 +31,10 @@ public static class UseCaseServices
             .AddGetAllLeagues()
             .AddFindClubById()
             .AddSignContractProposal()
-            .AddRenewPlayerContract();
+            .AddRenewPlayerContract()
+            .AddRenewPlayerContract()
+            .AddFindStandingsByLeagueId()
+            .AddFindMatchesByLeagueId();
     }
     
     public static IServiceCollection AddStartMatch(this IServiceCollection services)
@@ -144,6 +150,27 @@ public static class UseCaseServices
             var uow = sp.GetRequiredService<IUnitOfWork>();
             var logger = sp.GetRequiredService<ILogger<SignContract>>();
             return new SignContract(managerRepo, clubRepo, uow, logger);
+        });
+    }
+    
+    public static IServiceCollection AddFindStandingsByLeagueId(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<FindStandingsByLeagueIdInput, Task<FindStandingsByLeagueIdResult>>>(provider =>
+        {
+            var standingsQuery = provider.GetRequiredService<IFindStandingsByLeagueIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindStandingsByLeagueId>>();
+            return new FindStandingsByLeagueId(standingsQuery, logger);
+        });
+    }
+    public static IServiceCollection AddFindMatchesByLeagueId(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<FindMatchesByLeagueIdInput, Task<FindFixturesByLeagueIdResult>>>(provider =>
+        {
+            var matchesQuery = provider.GetRequiredService<IFindMatchesByLeagueIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindMatchesByLeagueId>>();
+            return new FindMatchesByLeagueId(matchesQuery, logger);
         });
     }
 }

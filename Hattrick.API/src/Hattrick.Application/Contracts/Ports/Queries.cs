@@ -29,3 +29,11 @@ public interface IGetContractProposalQuery
 {
     Task<ContractProposalData?> Fetch(string clubId, CancellationToken ct = default);
 }
+public interface IFindStandingsByLeagueIdQuery
+{
+    Task<List<TableEntryData>?> Fetch(string leagueId);
+}
+public interface IFindMatchesByLeagueIdQuery
+{
+    Task<List<MatchData>?> Fetch(string leagueId);
+}

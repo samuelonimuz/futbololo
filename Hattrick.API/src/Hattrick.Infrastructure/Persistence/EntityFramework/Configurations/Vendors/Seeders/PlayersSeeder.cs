@@ -11,38 +11,74 @@ public static class PlayersSeeder
     private static readonly Random _random = new Random();
     
     public static async Task SeedPlayersForAllClubsAsync(
-        DomainContextBase db,
-        List<Country> countries,
-        List<Club> clubs,
-        int playersPerClub = 25)
+    DomainContextBase db,
+    List<Country> countries,
+    List<Club> clubs,
+    int playersPerClub = 25)
+{
+    if (await db.Players.AnyAsync())
+        return;
+
+    var players = new List<Player>();
+    var usedShirtNumbers = new Dictionary<ClubId, HashSet<int>>();
+
+    // Queue of specific names to use for the first few "filler" spots
+    var friendQueue = new Queue<string>(new[] 
+    { 
+        "Dimitri Casier", 
+        "Blomme Matthias", 
+        "Matthias de waele" 
+    });
+
+    foreach (var club in clubs)
     {
-        // Check if players already exist
-        if (await db.Players.AnyAsync())
-            return;
-
-        var players = new List<Player>();
+        usedShirtNumbers[club.Id] = new HashSet<int>();
         
-        // Track used shirt numbers per club
-        var usedShirtNumbers = new Dictionary<ClubId, HashSet<int>>();
-
-        foreach (var club in clubs)
+        if (club.Name == "Howest FC")
         {
-            usedShirtNumbers[club.Id] = new HashSet<int>();
+            // --- 1. Create the 3 Fixed Stars (Specific Positions) ---
+            players.Add(CreatePlayerForClub(club, PlayerPosition.RB, countries, usedShirtNumbers[club.Id], forcedName: "Robert Apostol"));
+            players.Add(CreatePlayerForClub(club, PlayerPosition.ST, countries, usedShirtNumbers[club.Id], forcedName: "Xander Detruyer"));
+            players.Add(CreatePlayerForClub(club, PlayerPosition.LW, countries, usedShirtNumbers[club.Id], forcedName: "Samuel Ojeda", forcedNumber: 10));
+
+            // --- 2. Fill the rest (Friends first, then Random) ---
             
-            // Create position distribution for squad
+            // Calculate remaining spots (e.g. 25 - 3 = 22)
+            var remainingCount = playersPerClub - 3;
+            
+            // Get positions for everyone else
+            var positionDistribution = GeneratePositionDistribution(remainingCount);
+
+            foreach (var position in positionDistribution)
+            {
+                string? nameToUse = null;
+
+                // If we still have friends in the queue, use one.
+                if (friendQueue.Count > 0)
+                {
+                    nameToUse = friendQueue.Dequeue();
+                }
+                // Else: nameToUse stays null, triggering standard random names.
+
+                var player = CreatePlayerForClub(club, position, countries, usedShirtNumbers[club.Id], forcedName: nameToUse);
+                players.Add(player);
+            }
+        }
+        else
+        {
+            // --- Standard Logic for other clubs ---
             var positionDistribution = GeneratePositionDistribution(playersPerClub);
-            
             foreach (var position in positionDistribution)
             {
                 var player = CreatePlayerForClub(club, position, countries, usedShirtNumbers[club.Id]);
                 players.Add(player);
             }
         }
-
-        await db.Players.AddRangeAsync(players);
-        await db.SaveChangesAsync();
     }
 
+    await db.Players.AddRangeAsync(players);
+    await db.SaveChangesAsync();
+}
     private static List<PlayerPosition> GeneratePositionDistribution(int totalPlayers)
     {
         var positions = new List<PlayerPosition>();
@@ -70,87 +106,103 @@ public static class PlayersSeeder
     }
 
     private static Player CreatePlayerForClub(
-        Club club,
-        PlayerPosition position,
-        List<Country> countries,
-        HashSet<int> usedShirtNumbers)
-    {
-        // Generate player name
-        string firstName = PlayerNamePools.FirstNames[_random.Next(PlayerNamePools.FirstNames.Length)];
-        string lastName = PlayerNamePools.LastNames[_random.Next(PlayerNamePools.LastNames.Length)];
-        string fullName = $"{firstName} {lastName}";
-        
-        // Random nationality (weighted towards club's league country if possible, otherwise random)
-        // Neem een willekeurig land
-        var countryTemplate = countries[_random.Next(countries.Count)];
+    Club club,
+    PlayerPosition position,
+    List<Country> countries,
+    HashSet<int> usedShirtNumbers,
+    string? forcedName = null,   // Optional: Force a specific name
+    int? forcedNumber = null)    // Optional: Force a specific shirt number
+{
+    string firstName;
+    string lastName;
+    Country nationality;
+    int overallRating;
     
-        // Maak een NIEUW Country object (value objects zijn immutable)
-        var nationality = Country.Create(countryTemplate.Name, countryTemplate.IsoCode);
+    // 1. Handle Name Generation
+    if (!string.IsNullOrEmpty(forcedName))
+    {
+        // Split the provided full name into First and Last
+        var nameParts = forcedName.Split(' ');
+        firstName = nameParts[0];
+        // Join the rest in case of "Matthias de waele" -> "de waele"
+        lastName = nameParts.Length > 1 ? string.Join(" ", nameParts.Skip(1)) : "";
         
-        // Generate physical attributes
-        int heightCm = position == PlayerPosition.GK 
-            ? _random.Next(185, 200)  // Goalkeepers are taller
-            : _random.Next(168, 195);
+        // Force Belgian nationality for Howest players
+        var belgium = countries.FirstOrDefault(c => c.IsoCode == "BE") ?? countries.First();
+        nationality = Country.Create(belgium.Name, belgium.IsoCode);
         
-        int weightKg = _random.Next(65, 90);
+        // Boost stats for Howest players
+        overallRating = _random.Next(80, 95); 
+    }
+    else
+    {
+        // Random Name
+        firstName = PlayerNamePools.FirstNames[_random.Next(PlayerNamePools.FirstNames.Length)];
+        lastName = PlayerNamePools.LastNames[_random.Next(PlayerNamePools.LastNames.Length)];
         
-        // Preferred foot
-        PreferredFoot preferredFoot = PlayerNamePools.FeetOptions[_random.Next(PlayerNamePools.FeetOptions.Length)];
-        
-        // Secondary position (30% chance)
-        PlayerPosition? secondaryPosition = _random.Next(100) < 30 
-            ? GetRelatedPosition(position) 
-            : null;
-        
-        // Age between 17 and 35 years old
-        int ageYears = _random.Next(17, 36);
-        DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now.AddYears(-ageYears));
-        
-        // Overall rating based on club tier
-        int overallRating = GenerateOverallRating(club.Tier, position);
-        
-        // Contract details
-        DateOnly contractStart = DateOnly.FromDateTime(DateTime.Now.AddYears(-_random.Next(0, 3)));
-        int contractDurationSeasons = _random.Next(1, 6);
-        DateOnly contractEnd = contractStart.AddYears(contractDurationSeasons);
-        
-        // Market value based on rating and age
-        decimal marketValue = CalculateMarketValue(overallRating, ageYears);
-        
-        // Shirt number (1-99, avoid duplicates)
-        int shirtNumber = GetUniqueShirtNumber(usedShirtNumbers, position);
-        
-        // Training level (1-10)
-        int trainingLevel = _random.Next(1, 11);
-        
-        // Face URL
-        string faceUrl = $"faces/player_{_random.Next(1, 1000)}.png";
-        
-        // 5% chance to be on transfer list
-        bool isOnTransferList = _random.Next(100) < 5;
-        
-        return Player.Create(
-            fullName: fullName,
-            faceUrl: faceUrl,
-            dateOfBirth: dateOfBirth,
-            nationality: nationality,
-            heightCm: heightCm,
-            weightKg: weightKg,
-            preferredFoot: preferredFoot,
-            naturalPosition: position,
-            secondaryPosition: secondaryPosition,
-            currentClubId: club.Id,
-            overallRating: overallRating,
-            contractDurationSeasons: contractDurationSeasons,
-            contractStart: contractStart,
-            contractEnd: contractEnd,
-            marketValue: marketValue,
-            shirtNumber: shirtNumber,
-            trainingLevel: trainingLevel,
-            isOnTransferList: isOnTransferList
-        );
+        // Random Nationality & Rating
+        var countryTemplate = countries[_random.Next(countries.Count)];
+        nationality = Country.Create(countryTemplate.Name, countryTemplate.IsoCode);
+        overallRating = GenerateOverallRating(club.Tier, position);
     }
 
+    string fullName = $"{firstName} {lastName}";
+
+    // 2. Handle Shirt Number
+    int shirtNumber;
+    if (forcedNumber.HasValue)
+    {
+        shirtNumber = forcedNumber.Value;
+        usedShirtNumbers.Add(shirtNumber); // Mark as taken
+    }
+    else
+    {
+        shirtNumber = GetUniqueShirtNumber(usedShirtNumbers, position);
+    }
+
+    // --- The rest acts as standard generation ---
+
+    int heightCm = position == PlayerPosition.GK ? _random.Next(185, 200) : _random.Next(168, 195);
+    int weightKg = _random.Next(65, 90);
+    PreferredFoot preferredFoot = PlayerNamePools.FeetOptions[_random.Next(PlayerNamePools.FeetOptions.Length)];
+    
+    PlayerPosition? secondaryPosition = _random.Next(100) < 30 ? GetRelatedPosition(position) : null;
+    
+    // Age
+    int ageYears = !string.IsNullOrEmpty(forcedName) ? _random.Next(18, 25) : _random.Next(17, 36);
+    DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now.AddYears(-ageYears));
+    
+    // Contract
+    DateOnly contractStart = DateOnly.FromDateTime(DateTime.Now.AddYears(-_random.Next(0, 3)));
+    int contractDurationSeasons = _random.Next(1, 6);
+    DateOnly contractEnd = contractStart.AddYears(contractDurationSeasons);
+    
+    decimal marketValue = CalculateMarketValue(overallRating, ageYears);
+    int trainingLevel = _random.Next(1, 11);
+    string faceUrl = $"faces/player_{_random.Next(1, 1000)}.png";
+    bool isOnTransferList = _random.Next(100) < 5;
+    
+    return Player.Create(
+        fullName: fullName,
+        faceUrl: faceUrl,
+        dateOfBirth: dateOfBirth,
+        nationality: nationality,
+        heightCm: heightCm,
+        weightKg: weightKg,
+        preferredFoot: preferredFoot,
+        naturalPosition: position,
+        secondaryPosition: secondaryPosition,
+        currentClubId: club.Id,
+        overallRating: overallRating,
+        contractDurationSeasons: contractDurationSeasons,
+        contractStart: contractStart,
+        contractEnd: contractEnd,
+        marketValue: marketValue,
+        shirtNumber: shirtNumber,
+        trainingLevel: trainingLevel,
+        isOnTransferList: isOnTransferList
+    );
+}
     private static int GenerateOverallRating(Tier tier, PlayerPosition position)
     {
         // Base rating ranges by tier

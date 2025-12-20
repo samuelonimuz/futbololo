@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Hattrick.Infrastructure.Migrations
 {
     [DbContext(typeof(DomainContextPostgres))]
-    [Migration("20251220143426_LeagueFix")]
+    [Migration("20251220150614_LeagueFix")]
     partial class LeagueFix
     {
         /// <inheritdoc />
@@ -342,6 +342,10 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<string>("Fixtures")
                         .IsRequired()
                         .HasColumnType("jsonb");
+
+                    b.Property<string>("LeagueId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("StartYear")
                         .HasColumnType("integer");

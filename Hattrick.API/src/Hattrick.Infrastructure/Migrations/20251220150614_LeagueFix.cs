@@ -98,6 +98,7 @@ namespace Hattrick.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
+                    LeagueId = table.Column<string>(type: "text", nullable: false),
                     StartYear = table.Column<int>(type: "integer", nullable: false),
                     Fixtures = table.Column<string>(type: "jsonb", nullable: false),
                     TableEntriesJson = table.Column<string>(type: "jsonb", nullable: false)
