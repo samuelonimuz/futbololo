@@ -5,6 +5,7 @@ using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Application.Shared;
 using Hattrick.Application.Authentication.ResultDTOs;
+using Hattrick.Application.Clubs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
@@ -24,6 +25,7 @@ public static class UseCaseServices
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
         return services
+            .AddFindClubByManagerId()
             .AddRegisterNewUser()
             .AddLoginUser()
             .AddStartMatch()
@@ -35,6 +37,17 @@ public static class UseCaseServices
             .AddRenewPlayerContract()
             .AddFindStandingsByLeagueId()
             .AddFindMatchesByLeagueId();
+    }
+
+    public static IServiceCollection AddFindClubByManagerId(this IServiceCollection services)
+    {
+        return services.AddScoped<IUseCase<FindClubByManagerIdInput, Task<ClubData>>>(provider =>
+        {
+            var managerRepo = provider.GetRequiredService<IManagerRepository>();
+            var query = provider.GetRequiredService<IFindClubByIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindClubByManagerId>>();
+            return new FindClubByManagerId(managerRepo, query, logger);
+        });
     }
     
     public static IServiceCollection AddStartMatch(this IServiceCollection services)
