@@ -1,6 +1,99 @@
-﻿namespace Hattrick.Infrastructure.WebApi.Controllers;
+﻿using Domaincrafters.Application;
+using Hattrick.Application.Clubs;
+using Hattrick.Application.Contracts.Data;
+using Hattrick.Infrastructure.WebApi.Controllers.Responses;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 
-public class FindClubByManagerIdController
+namespace Hattrick.Infrastructure.WebApi.Controllers;
+
+public static class FindClubByManagerIdController
 {
+    public static async Task<Results<Ok<ClubResponse>, NotFound>> Invoke(
+        [FromRoute] string managerId,
+        [FromServices] IUseCase<FindClubByManagerIdInput, Task<ClubData?>> useCase
+    )
+    {
+        FindClubByManagerIdInput input = new(managerId);
+        
+        ClubData? data = await useCase.Execute(input);
+        if (data == null) return TypedResults.NotFound();
+
+        return TypedResults.Ok(BuildResponse(data));
+    }
+
+    private static ClubResponse BuildResponse(ClubData data)
+    {
+        return MapFromClubData(data);
+    }
+
+    private static ClubResponse MapFromClubData(ClubData clubData)
+    {
+        return new ClubResponse(
+            Id: clubData.Id,
+            Name: clubData.Name,
+            ShieldUrl: clubData.ShieldUrl,
+            LeagueId: clubData.LeagueId,
+            Tier: clubData.Tier.ToString(),
+            TShirtColor: clubData.tShirtColor,
+            StadiumName: clubData.StadiumName,
+            PlayerCount: clubData.PlayerCount,
+            IsBackgroundClub: clubData.IsBackgroundClub,
+            Players: clubData.Players?.Select(MapPlayer).ToList(),
+            TransferBudget: clubData.TransferBudget,
+            WageBudget: clubData.WageBudget,
+            SeasonGoal: clubData.SeasonGoal,
+            Finances: new ClubFinancesResponse(
+                TransferBudget: clubData.TransferBudget,
+                WageBudget: clubData.WageBudget,
+                TotalBudget: clubData.TransferBudget + clubData.WageBudget
+            )
+        );
+    }
     
+    private static PlayerResponse MapPlayer(PlayerData playerData)
+    {
+        return new PlayerResponse(
+            Id: playerData.Id,
+            FullName: playerData.FullName,
+            FaceUrl: playerData.FaceUrl,
+            DateOfBirth: playerData.DateOfBirth,
+            Age: playerData.Age,
+            TrainingLevel: playerData.TrainingLevel,
+            Nationality: (playerData.Nationality != null 
+                ? new CountryResponse(
+                    Name: playerData.Nationality.Name,
+                    IsoCode: playerData.Nationality.IsoCode,
+                    FlagUrl: playerData.Nationality.FlagUrl)
+                : null)!,
+            HeightCm: playerData.HeightCm,
+            WeightKg: playerData.WeightKg,
+            PreferredFoot: playerData.PreferredFoot.ToString(),
+            NaturalPosition: playerData.NaturalPosition.ToString(),
+            SecondaryPosition: playerData.SecondaryPosition.HasValue 
+                ? playerData.SecondaryPosition.Value.ToString() 
+                : null,
+            CurrentClubId: playerData.CurrentClubId,
+            OverallRating: playerData.OverallRating,
+            ContractDurationSeasons: playerData.ContractDurationSeasons,
+            ContractStart: playerData.ContractStart,
+            ContractEnd: playerData.ContractEnd,
+            IsOnTransferList: playerData.IsOnTransferList,
+            MarketValue: playerData.MarketValue,
+            ShirtNumber: playerData.ShirtNumber,
+            Titles: playerData.Titles ?? new List<string>(),
+            Stats: (playerData.Stats != null 
+                ? new PlayerStatsResponse(
+                    Attacking: playerData.Stats.Attacking,
+                    Defending: playerData.Stats.Defending,
+                    Passing: playerData.Stats.Passing,
+                    Dribbling: playerData.Stats.Dribbling,
+                    Pace: playerData.Stats.Pace,
+                    Stamina: playerData.Stats.Stamina,
+                    Goalkeeping: playerData.Stats.Goalkeeping,
+                    Mental: playerData.Stats.Mental)
+                : null)!
+        );
+    }
 }

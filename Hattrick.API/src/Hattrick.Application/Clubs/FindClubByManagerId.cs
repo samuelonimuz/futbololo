@@ -14,9 +14,9 @@ public class FindClubByManagerId(
     IManagerRepository managerRepo,
     IFindClubByIdQuery query,
     ILogger logger
-): IUseCase<FindClubByManagerIdInput, Task<ClubData>>
+): IUseCase<FindClubByManagerIdInput, Task<ClubData?>>
 {
-    public async Task<ClubData> Execute(FindClubByManagerIdInput input)
+    public async Task<ClubData?> Execute(FindClubByManagerIdInput input)
     {
         logger.LogInformation($"FindClubByManagerId Usecase Invoked");
         try
