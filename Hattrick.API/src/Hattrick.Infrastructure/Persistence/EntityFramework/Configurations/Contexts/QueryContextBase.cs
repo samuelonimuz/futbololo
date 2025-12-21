@@ -1,4 +1,5 @@
 ﻿using Hattrick.Application.Contracts.Data;
+using Hattrick.Application.SquadDashboard;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Data;
 
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ public abstract class QueryContextBase: DbContext
     public DbSet<LeagueData> Leagues { get; set; } = null!;
     public DbSet<SeasonData> Seasons { get; set; } = null!;
     public DbSet<MatchData> Matches { get; set; } = null!;
+    public DbSet<ManagerData> Managers { get; set; } = null!;
     
     protected QueryContextBase()
     {
@@ -25,6 +27,7 @@ public abstract class QueryContextBase: DbContext
         modelBuilder.ApplyConfiguration(new LeagueDataConfiguration()); 
         modelBuilder.ApplyConfiguration(new SeasonDataConfiguration());
         modelBuilder.ApplyConfiguration(new MatchDataConfiguration());
+        modelBuilder.ApplyConfiguration(new ManagerDataConfiguration());
         base.OnModelCreating(modelBuilder);
     }
 }

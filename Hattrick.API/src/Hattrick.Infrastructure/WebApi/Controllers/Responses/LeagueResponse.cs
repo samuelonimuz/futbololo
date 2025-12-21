@@ -7,6 +7,7 @@ public record LeagueResponse
      string ShortName,
      string CountryName,
      string CountryCode,
+     string FlagUrl,
      string DifficultyLevel,
      string Type,
      int MaxTeams,

@@ -5,12 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
-public class FindLeagueByIdQuery(
+public class FindLeagueByManagerIdQuery(
     QueryContextBase context
-) : IFindLeagueByIdQuery
+) : IFindLeagueByManagerIdQuery
 {
-    public async Task<LeagueData?> Fetch(string leagueId)
+    public async Task<LeagueData?> Fetch(string managerId)
     {
+        string? leagueId = await context.Managers.Where(m => m.Id == managerId).Select(m => m.CurrentLeagueId).FirstOrDefaultAsync();
         return await context.Leagues.Where(league => league.Id == leagueId).FirstOrDefaultAsync();
     }
 }
