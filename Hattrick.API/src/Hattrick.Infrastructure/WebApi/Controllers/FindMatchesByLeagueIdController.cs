@@ -44,7 +44,9 @@ public class FindMatchesByLeagueIdController
             AwayClubId = match.AwayClubId,
             AwayClubName = match.AwayClubName,
             HomeGoals = match.HomeGoals,
-            AwayGoals = match.AwayGoals
+            AwayGoals = match.AwayGoals,
+            IsPlayed = match.IsPlayed,
+            RoundNumber =  match.RoundNumber
         }).ToList();
     }
 }
