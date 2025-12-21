@@ -37,17 +37,17 @@ public class FindClubByIdController
         return new ClubResponse(
             club.Id,
             club.Name,
-            null,
-            null,
-            null,
-            null,
-            null,
-            0,
-            false,
+            club.ShieldUrl,
+            club.LeagueId,
+            club.Tier.ToString(),
+            club.tShirtColor,
+            club.StadiumName,
+            playerCount,
+            club.IsBackgroundClub,
             players,
-            0,
-            0,
-            null,
+            club.TransferBudget,
+            club.WageBudget,
+            club.SeasonGoal,
             null
         );
     }
