@@ -107,11 +107,6 @@ public static class Routes
             .AddEndpointFilter<BodyValidatorFilter<FindMatchesByLeagueIdParameter>>()
             .WithOpenApi();
         
-        var userGroup = app.MapGroup("/api/users")
-                            .WithTags("Users")
-                            .WithDescription("Endpoints related to user management")
-                            .WithOpenApi();
-        
         var managerGroup = app.MapGroup("/api/managers")
                             .WithTags("Managers")
                             .WithDescription("Endpoints related to manager profiles")
@@ -127,6 +122,12 @@ public static class Routes
         managerGroup.MapGet("/{managerId}/leagues", GetAllLeaguesController.Invoke)
             .WithName("GetAllLeagues")
             .WithDescription("Retrieves all leagues available for a manager")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
+        managerGroup.MapGet("/{managerId}/league", FindLeagueByManagerIdController.Invoke)
+            .WithName("FindLeagueByManagerId")
+            .WithDescription("Retrieves the league of a manager by managerID")
             .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
             .WithOpenApi();
         

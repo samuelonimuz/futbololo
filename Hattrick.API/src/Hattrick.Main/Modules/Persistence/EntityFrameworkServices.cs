@@ -33,6 +33,7 @@ public static class EntityFrameworkServices
     )
     {
         return services
+            .AddScoped<IFindLeagueByManagerIdQuery, FindLeagueByManagerIdQuery>()
             .AddScoped<IFindClubByIdQuery, FindClubById>()
             .AddScoped<IFindClubWithPlayersByIdQuery, FindClubWithPlayersByIdQuery>()
             .AddScoped<IFindAllLeaguesQuery, FindAllLeaguesQuery>()

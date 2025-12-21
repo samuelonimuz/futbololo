@@ -35,6 +35,7 @@ public static class GetAllLeaguesController
                 l.ShortName,
                 l.CountryName,
                 l.CountryCode,
+                l.FlagUrl,
                 l.DifficultyLevel,
                 l.Type,
                 l.MaxTeams,

@@ -25,6 +25,7 @@ public static class UseCaseServices
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
         return services
+            .AddFindLeagueByManagerId()
             .AddFindClubByManagerId()
             .AddRegisterNewUser()
             .AddLoginUser()
@@ -37,6 +38,16 @@ public static class UseCaseServices
             .AddRenewPlayerContract()
             .AddFindStandingsByLeagueId()
             .AddFindMatchesByLeagueId();
+    }
+
+    public static IServiceCollection AddFindLeagueByManagerId(this IServiceCollection services)
+    {
+        return services.AddScoped<IUseCase<AddFindLeagueByManagerIdInput, Task<LeagueData>>>(provider =>
+        {
+            var query = provider.GetRequiredService<IFindLeagueByManagerIdQuery>();
+            var logger = provider.GetRequiredService<ILogger<FindLeagueByManagerId>>();
+            return new FindLeagueByManagerId(query, logger);
+        });
     }
 
     public static IServiceCollection AddFindClubByManagerId(this IServiceCollection services)
