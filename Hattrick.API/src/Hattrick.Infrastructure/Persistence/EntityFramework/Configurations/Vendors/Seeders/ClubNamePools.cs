@@ -134,7 +134,6 @@ public class ClubNamePools
         "Leuven United",
         "Charleroi Zuidpark",
         "Waasland Rovers",
-        "KV Meulegem"
     ];
 
     public static readonly string[] GenericClubNames =
