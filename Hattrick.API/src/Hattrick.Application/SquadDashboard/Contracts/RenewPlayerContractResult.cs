@@ -3,5 +3,6 @@
 namespace Hattrick.Application.SquadDashboard.Contracts;
 
 public record RenewPlayerContractResult(
-    PlayerData Player
+    PlayerData Player,
+    decimal NewWageBudget
     );
