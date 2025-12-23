@@ -10,21 +10,21 @@ namespace Hattrick.Infrastructure.WebApi.Controllers;
 
 public record RenewPlayerContractRequest(
     string ManagerId,
-    string PlayerId,
     int NewContractDurationInMonths
     );
 
 public class RenewPlayerContractController
 {
-    public static async Task<Ok<RenewPlayerContractResponse>> Invoke(
+    public static async Task<Ok<PlayerResponse>> Invoke(
         [FromBody] RenewPlayerContractRequest body,
+        [FromRoute] string playerId,
         [FromServices] IUseCaseCustom<RenewPlayerContractInput, Task<RenewPlayerContractResult>> renewPlayerContractUseCase,
         CancellationToken ct
         )
     {
         var input = new RenewPlayerContractInput(
             body.ManagerId,
-            body.PlayerId,
+            playerId,
             body.NewContractDurationInMonths
             );
         
@@ -33,10 +33,9 @@ public class RenewPlayerContractController
         return TypedResults.Ok(BuildResponse(response));
     }
     
-    private static RenewPlayerContractResponse BuildResponse(RenewPlayerContractResult result)
+    private static PlayerResponse BuildResponse(RenewPlayerContractResult result)
     {
-        return new RenewPlayerContractResponse(
-            new PlayerResponse(
+            return new PlayerResponse(
                 Id: result.Player.Id,
                 FullName: result.Player.FullName,
                 FaceUrl: result.Player.FaceUrl,
@@ -73,7 +72,6 @@ public class RenewPlayerContractController
                     Goalkeeping: result.Player.Stats.Goalkeeping,
                     Mental: result.Player.Stats.Mental
                 )
-            )
         );
     }
 }

@@ -19,6 +19,7 @@ public record RenewPlayerContractInput(
 public class RenewPlayerContract(
     IPlayerRepository playerRepository,
     IManagerRepository managerRepository,
+    
     IUnitOfWork unitOfWork,
     ILogger<RenewPlayerContract> logger
 ) : IUseCaseCustom<RenewPlayerContractInput, Task<RenewPlayerContractResult>>
