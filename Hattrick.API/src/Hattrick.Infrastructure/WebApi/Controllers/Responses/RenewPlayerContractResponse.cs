@@ -1,3 +1,3 @@
 ﻿namespace Hattrick.Infrastructure.WebApi.Controllers.Responses;
 
-public record RenewPlayerContractResponse(PlayerResponse Player);
+public record RenewPlayerContractResponse(decimal NewWageBudget, PlayerResponse Player);

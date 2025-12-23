@@ -5,12 +5,12 @@ using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
 public record RenewPlayerContractRequest(
     string ManagerId,
-    string PlayerId,
     int NewContractDurationInMonths
     );
 
@@ -18,16 +18,20 @@ public class RenewPlayerContractController
 {
     public static async Task<Ok<RenewPlayerContractResponse>> Invoke(
         [FromBody] RenewPlayerContractRequest body,
+        [FromRoute] string playerId,
         [FromServices] IUseCaseCustom<RenewPlayerContractInput, Task<RenewPlayerContractResult>> renewPlayerContractUseCase,
+        [FromServices] ILogger<RenewPlayerContractController> logger,
         CancellationToken ct
         )
     {
         var input = new RenewPlayerContractInput(
             body.ManagerId,
-            body.PlayerId,
+            playerId,
             body.NewContractDurationInMonths
             );
         
+        logger.LogInformation("Received request to renew player contract for PlayerId: {PlayerId} by ManagerId: {ManagerId}",
+            input.PlayerId, input.ManagerId);
         var response = await renewPlayerContractUseCase.Execute(input);
         
         return TypedResults.Ok(BuildResponse(response));
@@ -35,7 +39,7 @@ public class RenewPlayerContractController
     
     private static RenewPlayerContractResponse BuildResponse(RenewPlayerContractResult result)
     {
-        return new RenewPlayerContractResponse(
+        return new RenewPlayerContractResponse(result.NewWageBudget,
             new PlayerResponse(
                 Id: result.Player.Id,
                 FullName: result.Player.FullName,
