@@ -132,7 +132,6 @@ public class ClubNamePools
         "Beerschot Blauwwit",
         "Oostende Zeehaven",
         "Leuven United",
-        "Charleroi Zuidpark",
         "Waasland Rovers",
     ];
 
