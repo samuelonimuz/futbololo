@@ -4,7 +4,11 @@ public sealed class ClubFinances
 {
     public decimal TransferBudget { get; private set; }
     public decimal WageBudget { get; private set; } // optional now, useful later
-
+    public void ModifyWageBudget(decimal amount)
+    {
+        if (WageBudget + amount < 0) throw new InvalidOperationException("Not enough wage budget.");
+        WageBudget += amount;
+    }
     private ClubFinances()
     {
         TransferBudget = 0;
