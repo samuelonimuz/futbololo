@@ -1,38 +1,65 @@
-﻿namespace Hattrick.Domain.Clubs;
+﻿using Hattrick.Domain.Finances;
+
+namespace Hattrick.Domain.Clubs;
 
 public sealed class ClubFinances
 {
-    public decimal TransferBudget { get; private set; }
-    public decimal WageBudget { get; private set; } // optional now, useful later
+    public Money Balance { get; private set; } 
+    public Money TransferBudget { get; private set; } 
+    public Money WageBudget { get; private set; }  
 
-    private ClubFinances()
+    private ClubFinances() { }
+
+    private ClubFinances(Money balance, Money transferBudget, Money wageBudget)
     {
-        TransferBudget = 0;
-        WageBudget = 0;
-    }
+        if (balance.Amount < 0) throw new ArgumentOutOfRangeException(nameof(balance));
+        if (transferBudget.Amount < 0) throw new ArgumentOutOfRangeException(nameof(transferBudget));
+        if (wageBudget.Amount < 0) throw new ArgumentOutOfRangeException(nameof(wageBudget));
 
-    private ClubFinances(decimal transferBudget, decimal wageBudget)
-    {
-        if (transferBudget < 0) throw new ArgumentOutOfRangeException(nameof(transferBudget));
-        if (wageBudget < 0) throw new ArgumentOutOfRangeException(nameof(wageBudget));
+        if (balance.Currency != transferBudget.Currency || balance.Currency != wageBudget.Currency)
+            throw new InvalidOperationException("Currency mismatch.");
 
+        Balance = balance;
         TransferBudget = transferBudget;
         WageBudget = wageBudget;
     }
 
-    public static ClubFinances Create(decimal transferBudget, decimal wageBudget = 0)
-        => new ClubFinances(transferBudget, wageBudget);
+    public static ClubFinances Create(decimal initialBalance, decimal transferBudget, decimal wageBudget, string currency = "EUR")
+        => new(
+            new Money(initialBalance, currency),
+            new Money(transferBudget, currency),
+            new Money(wageBudget, currency)
+        );
 
-    public void SpendTransfer(decimal amount)
+
+    public void AddBalance(Money amount)
     {
-        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-        if (TransferBudget < amount) throw new InvalidOperationException("Not enough transfer budget.");
-        TransferBudget -= amount;
+        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        Balance = Balance + amount;
     }
 
-    public void AddTransferIncome(decimal amount)
+    public void SpendBalance(Money amount)
     {
-        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-        TransferBudget += amount;
+        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        if (Balance.Amount < amount.Amount) throw new InvalidOperationException("Not enough balance.");
+        Balance = Balance - amount;
+    }
+
+    public void SpendTransfer(Money amount)
+    {
+        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        if (TransferBudget.Amount < amount.Amount) throw new InvalidOperationException("Not enough transfer budget.");
+        if (Balance.Amount < amount.Amount) throw new InvalidOperationException("Not enough balance.");
+
+        TransferBudget = TransferBudget - amount;
+        Balance = Balance - amount;
+    }
+
+    public void AddTransferIncome(Money amount)
+    {
+        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        Balance = Balance + amount;
+
+        TransferBudget = TransferBudget + amount;
     }
 }

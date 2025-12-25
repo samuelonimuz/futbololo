@@ -167,7 +167,7 @@ public static class UseCaseServices
     
     public static IServiceCollection AddSignContractProposal(this IServiceCollection services)
     {
-        return services.AddScoped<IUseCase<SignContractProposalnput, Task>>(sp =>
+        return services.AddScoped<IUseCase<SignContractProposalInput, Task>>(sp =>
         {
             var managerRepo = sp.GetRequiredService<IManagerRepository>();
             var clubRepo = sp.GetRequiredService<IClubRepository>();

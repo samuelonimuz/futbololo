@@ -14,7 +14,9 @@ public class ClubData
     public required int PlayerCount { get; init; }
     public required bool IsBackgroundClub { get; init; }
     public List<PlayerData>? Players { get; init; }
+    public decimal Balance { get; init; }
     public decimal TransferBudget { get; init; }
     public decimal WageBudget { get; init; }
+    public required string Currency { get; init; } 
     public string SeasonGoal { get; init; } = string.Empty;
 }

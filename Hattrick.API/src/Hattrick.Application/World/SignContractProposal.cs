@@ -7,16 +7,16 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.World;
 
-public sealed record SignContractProposalnput(string ManagerId, string ClubId);
+public sealed record SignContractProposalInput(string ManagerId, string ClubId);
 
 public sealed class SignContract(
     IManagerRepository managerRepository,
     IClubRepository clubRepository,
     IUnitOfWork uow,
     ILogger<SignContract> logger
-) : IUseCase<SignContractProposalnput, Task>
+) : IUseCase<SignContractProposalInput, Task>
 {
-    public async Task Execute(SignContractProposalnput input)
+    public async Task Execute(SignContractProposalInput input)
     {
         if (string.IsNullOrWhiteSpace(input.ManagerId))
             throw new ArgumentException("ManagerId is required.", nameof(input.ManagerId));
