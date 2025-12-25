@@ -272,7 +272,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         ContractEnd = newContractEnd;
         ShirtNumber = newShirtNumber;
     }
-
+    
     public void RenewContract(int additionalMonths)
     {
         if (ContractEnd is null)
@@ -280,6 +280,14 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         ContractEnd = ContractEnd.Value.AddMonths(additionalMonths);
         ContractDurationSeasons = (ContractEnd.Value.Year - ContractStart!.Value.Year) + 
                                   (ContractEnd.Value.Month > ContractStart.Value.Month ? 0 : -1);
+    }
+    public decimal CalculateContractRenewalCost(int additionalMonths)
+    {
+        decimal baseWage = MarketValue * 0.02m / 12;
+        decimal ratingMultiplier = 1 + (OverallRating / 100m); // higher rating increases cost
+        // decimal trainingMultiplier = 1 + (TrainingLevel / 10m); // higher training level increases cost
+        decimal monthlyWage = baseWage * ratingMultiplier;
+        return monthlyWage * additionalMonths;
     }
     public override void ValidateState()
     {
