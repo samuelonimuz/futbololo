@@ -16,7 +16,6 @@ public record Money(decimal Amount, string Currency = "EUR")
         return new Money(a.Amount - b.Amount, a.Currency);
     }
 
-    // ✅ ADD THESE:
     public static Money operator *(Money m, decimal factor)
         => new Money(m.Amount * factor, m.Currency);
 
