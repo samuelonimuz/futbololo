@@ -3,6 +3,7 @@ using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
@@ -65,6 +66,7 @@ public static class EntityFrameworkServices
     private static IServiceCollection AddRepositories(this IServiceCollection services)
     {
         return services
+            .AddScoped<IMatchRepository, MatchRepository>()
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IManagerRepository, ManagerRepository>()
             .AddScoped<IClubSetupPolicy, DefaultClubSetupPolicy>()

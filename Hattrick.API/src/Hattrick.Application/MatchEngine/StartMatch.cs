@@ -1,4 +1,5 @@
-﻿using Domaincrafters.Application;
+﻿using Aornis;
+using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
@@ -13,6 +14,7 @@ namespace Hattrick.Application.MatchEngine;
 public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? LineupHome, Lineup? LineupAway, string MatchId, bool RealTime);
 
 public sealed class StartMatch(
+    IMatchRepository matchRepository,
     IFindClubWithPlayersByIdQuery query,
     IMatchSimulationService matchSimulationService,
     ILogger<StartMatch> logger
@@ -25,6 +27,9 @@ public sealed class StartMatch(
         { 
             // TODO: dont forget to update match in database
             MatchId matchId = MatchId.Create(input.MatchId);
+
+            Match match = (await matchRepository.ById(matchId)).Value;
+            if (match == null) throw new ArgumentException($"Match not found ({matchId})");
             
             ClubData clubHomeData = await query.Fetch(input.ClubIdA) ?? throw new ArgumentException($"Club with id {input.ClubIdA} not found.");
             ClubData clubAwayData = await query.Fetch(input.ClubIdB) ?? throw new ArgumentException($"Club with id {input.ClubIdB} not found.");
@@ -38,6 +43,12 @@ public sealed class StartMatch(
             MatchResultResponse resultEvents = await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
             
             logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {(input.RealTime ? "NYI for real time" : resultEvents.Events.Count)}");
+
+            
+            
+            match.Played();
+            
+            
             
             return resultEvents;
         }
