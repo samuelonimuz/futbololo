@@ -73,7 +73,7 @@ public class StartMatchController
     {
         if (lineupBody == null) return null;
         List<LineupPlayer> lineupPlayers = new();
-        foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup)
+        foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup!)
         {
             lineupPlayers.Add(MapToLineupPlayer(playerBody));
             if (lineupPlayers.Count >= 11) break;

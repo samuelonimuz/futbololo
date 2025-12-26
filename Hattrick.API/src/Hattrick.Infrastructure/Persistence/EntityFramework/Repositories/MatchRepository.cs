@@ -26,4 +26,9 @@ public class MatchRepository(DomainContextBase context) : IMatchRepository
         context.Remove(entity);
         return Task.CompletedTask;
     }
+
+    public async Task<Optional<List<Match>>> AllMatchesByRoundNumber(int roundNumber, MatchId excludeId)
+    {
+        return await context.Matches.Where(m => m.RoundNumber == roundNumber && m.Id != excludeId).ToListAsync();
+    }
 }

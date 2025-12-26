@@ -1,4 +1,5 @@
-﻿using Domaincrafters.Application;
+﻿using Aornis;
+using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
@@ -24,32 +25,16 @@ public sealed class StartMatch(
     {
         logger.LogInformation("StartMatch Use Case Invoked");
         try
-        { 
-            MatchId matchId = MatchId.Create(input.MatchId);
+        {
+            MatchId matchIdLive = MatchId.Create(input.MatchId);
 
-            Match? match = (await matchRepository.ById(matchId)).HasValue ? (await matchRepository.ById(matchId)).Value : null;
-            if (match == null || match.IsPlayed) throw new ArgumentException($"Match not found ({matchId}) or match is already played!");
-            
-            ClubData clubHomeData = await query.Fetch(input.ClubIdA) ?? throw new ArgumentException($"Club with id {input.ClubIdA} not found.");
-            ClubData clubAwayData = await query.Fetch(input.ClubIdB) ?? throw new ArgumentException($"Club with id {input.ClubIdB} not found.");
-            
-            Club clubHome = MapToClub(clubHomeData, input.LineupHome);
-            Club clubAway = MapToClub(clubAwayData, input.LineupAway);
-            
-            logger.LogInformation($"Match ({matchId}) starting: {clubHome.Name} -vs- {clubAway.Name}");
+            MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
 
-            MatchResultResponse resultEvents = await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
+            Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
+            if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
+            await SimulateOtherMatches(otherMatches.Value);
             
-            logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {(input.RealTime ? "NYI for real time" : resultEvents.Events.Count)}");
-
-            MatchEventDto endData = resultEvents.Events.Last();
-
-            match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
-            
-            await matchRepository.Save(match);
-            await uow.Do();
-            
-            return resultEvents;
+            return liveMatchResults;
         }
         catch (Exception e)
         {
@@ -58,6 +43,62 @@ public sealed class StartMatch(
         }
         
     }
+
+    private async Task SimulateOtherMatches(List<Match> otherMatchesValue)
+    {
+        List<MatchResultResponse> results = new();
+        foreach (Match match in otherMatchesValue)
+        {
+            if (match == null || match.IsPlayed) throw new ArgumentException($"Match is already played!");
+            
+            ClubData clubHomeData = await query.Fetch(match.HomeClubId.Value) ?? throw new ArgumentException($"Club with id {match.HomeClubId.Value} not found.");
+            ClubData clubAwayData = await query.Fetch(match.AwayClubId.Value) ?? throw new ArgumentException($"Club with id {match.AwayClubId.Value} not found.");
+            
+            Club clubHome = MapToClub(clubHomeData, null);
+            Club clubAway = MapToClub(clubAwayData, null);
+            
+            logger.LogInformation($"Match ({match.Id.Value}) starting: {clubHome.Name} -vs- {clubAway.Name}");
+            
+            MatchResultResponse result =
+                await matchSimulationService.SimulateMatchAsync(match.Id, clubHome, clubAway, false);
+            result.RoundNumber = match.RoundNumber;
+            MatchEventDto endData = result.Events.Last();
+            
+            match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
+        
+            await matchRepository.Save(match);
+            await uow.Do();
+            
+            results.Add(result);
+        }
+    }
+
+    private async Task<MatchResultResponse> SimulateLiveMatch(StartMatchInput input, MatchId matchId)
+    {
+        Match? match = (await matchRepository.ById(matchId)).HasValue ? (await matchRepository.ById(matchId)).Value : null;
+        if (match == null || match.IsPlayed) throw new ArgumentException($"Match not found ({matchId}) or match is already played!");
+            
+        ClubData clubHomeData = await query.Fetch(input.ClubIdA) ?? throw new ArgumentException($"Club with id {input.ClubIdA} not found.");
+        ClubData clubAwayData = await query.Fetch(input.ClubIdB) ?? throw new ArgumentException($"Club with id {input.ClubIdB} not found.");
+            
+        Club clubHome = MapToClub(clubHomeData, input.LineupHome);
+        Club clubAway = MapToClub(clubAwayData, input.LineupAway);
+            
+        logger.LogInformation($"Match ({matchId}) starting: {clubHome.Name} -vs- {clubAway.Name}");
+
+        MatchResultResponse result =
+            await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway);
+        result.RoundNumber = match.RoundNumber;
+        
+        MatchEventDto endData = result.Events.Last();
+        match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
+        
+        await matchRepository.Save(match);
+        await uow.Do();
+
+        return result;
+    }
+    
 
     private Club MapToClub(ClubData clubData, Lineup? lineup)
     {
