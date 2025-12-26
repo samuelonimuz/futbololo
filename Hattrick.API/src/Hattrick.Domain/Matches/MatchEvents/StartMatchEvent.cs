@@ -2,22 +2,22 @@
 
 public class StartMatchEvent : MatchEvent
 {
-    public string TeamLeft { get; set; }
-    public string TeamRight { get; set; }
+    public string TeamHome { get; set; }
+    public string TeamAway { get; set; }
     
-    private StartMatchEvent(MatchId matchId, int minute, string teamLeft, string teamRight) : base(matchId, minute, EventType.StartMatch)
+    private StartMatchEvent(MatchId matchId, int minute, string teamHome, string teamAway) : base(matchId, minute, EventType.StartMatch)
     {
-        TeamLeft = teamLeft;
-        TeamRight = teamRight;
+        TeamHome = teamHome;
+        TeamAway = teamAway;
     }
 
-    public static StartMatchEvent Create(MatchId matchId, int minute, string teamLeft, string teamRight)
+    public static StartMatchEvent Create(MatchId matchId, int minute, string teamHome, string teamAway)
     {
         return new StartMatchEvent(
             matchId,
             minute,
-            teamLeft,
-            teamRight
+            teamHome,
+            teamAway
         );
     }
 }
