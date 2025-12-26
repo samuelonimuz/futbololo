@@ -30,7 +30,7 @@ public class SignalRMatchEventPublisher(IHubContext<MatchHub, IMatchHubClient> h
                     minuteEv.Minute);
                 break;
             case StartMatchEvent startEv:
-                await hubContext.Clients.All.StartMatchEvent(startEv.TeamLeft, startEv.TeamRight);
+                await hubContext.Clients.All.StartMatchEvent(startEv.TeamHome, startEv.TeamAway);
                 break;
             case YellowCardEvent yellowCardEv:
                 await hubContext.Clients.All.YellowCardEvent(yellowCardEv.Team, yellowCardEv.Player, yellowCardEv.Minute);
