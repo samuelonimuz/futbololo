@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
 
-public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? lineupHome, Lineup? lineupAway, bool RealTime);
+public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? LineupHome, Lineup? LineupAway, string MatchId, bool RealTime);
 
 public sealed class StartMatch(
     IFindClubWithPlayersByIdQuery query,
@@ -23,17 +23,18 @@ public sealed class StartMatch(
         logger.LogInformation("StartMatch Use Case Invoked");
         try
         { 
-            // TODO: add match logic
-            MatchId matchId = MatchId.Create();
+            // TODO: dont forget to update match in database
+            MatchId matchId = MatchId.Create(input.MatchId);
             
             ClubData clubHomeData = await query.Fetch(input.ClubIdA) ?? throw new ArgumentException($"Club with id {input.ClubIdA} not found.");
             ClubData clubAwayData = await query.Fetch(input.ClubIdB) ?? throw new ArgumentException($"Club with id {input.ClubIdB} not found.");
             
-            Club clubHome = MapToClub(clubHomeData, input.lineupHome);
-            Club clubAway = MapToClub(clubAwayData, input.lineupAway);
+            Club clubHome = MapToClub(clubHomeData, input.LineupHome);
+            Club clubAway = MapToClub(clubAwayData, input.LineupAway);
             
             logger.LogInformation($"Match ({matchId}) starting: {clubHome.Name} -vs- {clubAway.Name}");
-            
+
+            // TODO: make sure match can only start if not yet played
             MatchResultResponse resultEvents = await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
             
             logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {(input.RealTime ? "NYI for real time" : resultEvents.Events.Count)}");

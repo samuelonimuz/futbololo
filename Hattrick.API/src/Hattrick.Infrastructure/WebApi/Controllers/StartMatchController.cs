@@ -62,7 +62,7 @@ public class StartMatchController
         Lineup? lHome = body.ClubHome.Lineup.StartingLineup != null ? CreateLinupFromRequest(body.ClubHome.Lineup) : null;
         Lineup? lAway = body.ClubAway.Lineup.StartingLineup != null ? CreateLinupFromRequest(body.ClubAway.Lineup) : null;
         
-        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, live); // TODO: add lineups
+        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, body.MatchId, live); // TODO: add lineups
         
         MatchResultResponse response = await startMatch.Execute(input);
 
