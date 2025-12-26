@@ -17,4 +17,5 @@ public class ClubData
     public decimal TransferBudget { get; init; }
     public decimal WageBudget { get; init; }
     public string SeasonGoal { get; init; } = string.Empty;
+    // TODO lineup???
 }

@@ -10,7 +10,7 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
 {
     private readonly Domain.MatchEngine.MatchEngine _matchEngine = new(new MatchSimulationConfig());
 
-    private async Task SimulateRealTimeMatchAsync(MatchId matchId, Club clubHome, Club clubAway)
+    private async Task<MatchResultResponse> SimulateRealTimeMatchAsync(MatchId matchId, Club clubHome, Club clubAway)
     {
         var events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
         
@@ -26,6 +26,8 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
             
             await Task.Delay(100); // .1 seconde per minute
         }
+
+        return new MatchResultResponse(events);
     }
 
     public async Task<MatchResultResponse> SimulateMatchAsync(MatchId matchId, Club clubHome, Club clubAway, bool realTime = true)
@@ -33,8 +35,8 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
         if (realTime)
         {
             // Real-time simulatie met live events
-            await SimulateRealTimeMatchAsync(matchId, clubHome, clubAway);
-            return new MatchResultResponse();
+            MatchResultResponse result = await SimulateRealTimeMatchAsync(matchId, clubHome, clubAway);
+            return result;
         }
         
         List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
