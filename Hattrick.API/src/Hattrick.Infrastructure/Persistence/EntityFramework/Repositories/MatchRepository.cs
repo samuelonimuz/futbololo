@@ -17,9 +17,8 @@ public class MatchRepository(DomainContextBase context) : IMatchRepository
     public async Task Save(Match entity)
     {
         bool exists = await context.Matches.AnyAsync(m => m.Id == entity.Id);
-        if (exists) 
-            throw new InvalidOperationException($"Manager with ID {entity.Id} already exists.");
-        context.Matches.Add(entity);
+        if (!exists) await  context.Matches.AddAsync(entity);
+        else context.Matches.Update(entity);
     }
 
     public Task Remove(Match entity)

@@ -68,10 +68,11 @@ public static class UseCaseServices
             .AddScoped<IUseCase<StartMatchInput, Task<MatchResultResponse>>>(provider =>
         {
             var repo =  provider.GetRequiredService<IMatchRepository>();
+            var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var playerQuery = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
             var logger = provider.GetRequiredService<ILogger<StartMatch>>();
             var matchSimulationService = provider.GetRequiredService<IMatchSimulationService>();
-            return new StartMatch(repo, playerQuery, matchSimulationService, logger);
+            return new StartMatch(repo, unitOfWork, playerQuery, matchSimulationService, logger);
         })
             .AddRequestNewRefreshToken();
     }

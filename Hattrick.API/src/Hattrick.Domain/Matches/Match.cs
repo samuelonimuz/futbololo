@@ -53,8 +53,10 @@ public class Match : Entity<MatchId>
         if (AwayGoals < 0) throw new ArgumentOutOfRangeException(nameof(AwayGoals));
     }
 
-    public void Played()
+    public void UpdateAfterPlayed(int homeScore, int awayScore)
     {
         IsPlayed = true;
+        HomeGoals = homeScore;
+        AwayGoals = awayScore;
     }
 }

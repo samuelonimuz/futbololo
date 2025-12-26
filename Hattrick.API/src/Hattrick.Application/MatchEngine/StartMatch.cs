@@ -5,6 +5,7 @@ using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
+using Hattrick.Domain.Matches.MatchEvents;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
@@ -15,6 +16,7 @@ public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? Lin
 
 public sealed class StartMatch(
     IMatchRepository matchRepository,
+    IUnitOfWork uow,
     IFindClubWithPlayersByIdQuery query,
     IMatchSimulationService matchSimulationService,
     ILogger<StartMatch> logger
@@ -28,8 +30,8 @@ public sealed class StartMatch(
             // TODO: dont forget to update match in database
             MatchId matchId = MatchId.Create(input.MatchId);
 
-            Match match = (await matchRepository.ById(matchId)).Value;
-            if (match == null) throw new ArgumentException($"Match not found ({matchId})");
+            Match? match = (await matchRepository.ById(matchId)).HasValue ? (await matchRepository.ById(matchId)).Value : null;
+            if (match == null || match.IsPlayed) throw new ArgumentException($"Match not found ({matchId}) or match is already played!");
             
             ClubData clubHomeData = await query.Fetch(input.ClubIdA) ?? throw new ArgumentException($"Club with id {input.ClubIdA} not found.");
             ClubData clubAwayData = await query.Fetch(input.ClubIdB) ?? throw new ArgumentException($"Club with id {input.ClubIdB} not found.");
@@ -44,11 +46,12 @@ public sealed class StartMatch(
             
             logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {(input.RealTime ? "NYI for real time" : resultEvents.Events.Count)}");
 
+            MatchEventDto endData = resultEvents.Events.Last();
+
+            match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
             
-            
-            match.Played();
-            
-            
+            await matchRepository.Save(match);
+            await uow.Do();
             
             return resultEvents;
         }
