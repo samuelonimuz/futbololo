@@ -35,8 +35,8 @@ public class MatchResultResponse
                 break;
                 
             case StartMatchEvent start:
-                data["homeTeam"] = start.TeamLeft;
-                data["awayTeam"] = start.TeamRight;
+                data["homeTeam"] = start.TeamHome;
+                data["awayTeam"] = start.TeamAway;
                 break;
             case YellowCardEvent yellow:
                 data["player"] =  yellow.Player;

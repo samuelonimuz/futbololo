@@ -15,6 +15,7 @@ using Hattrick.Application.World;
 using Hattrick.Domain.Clubs;
 using Hattrick.Application.Standings;
 using Hattrick.Application.Standings.Contracts;
+using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.WebApi.Controllers;
 
@@ -66,10 +67,12 @@ public static class UseCaseServices
         return services
             .AddScoped<IUseCase<StartMatchInput, Task<MatchResultResponse>>>(provider =>
         {
+            var repo =  provider.GetRequiredService<IMatchRepository>();
+            var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var playerQuery = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
             var logger = provider.GetRequiredService<ILogger<StartMatch>>();
             var matchSimulationService = provider.GetRequiredService<IMatchSimulationService>();
-            return new StartMatch(playerQuery, matchSimulationService, logger);
+            return new StartMatch(repo, unitOfWork, playerQuery, matchSimulationService, logger);
         })
             .AddRequestNewRefreshToken();
     }
