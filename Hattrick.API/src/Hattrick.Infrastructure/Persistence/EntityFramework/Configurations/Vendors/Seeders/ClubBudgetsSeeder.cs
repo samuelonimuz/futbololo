@@ -10,7 +10,10 @@ public static class ClubBudgetsSeeder
     {
         // Only clubs that still have default budgets
         var clubs = await db.Clubs
-            .Where(c => c.Finances.TransferBudget == 0m && c.Finances.WageBudget == 0m)
+            .Where(c =>
+                c.Finances.Balance.Amount == 0m &&
+                c.Finances.TransferBudget.Amount == 0m &&
+                c.Finances.WageBudget.Amount == 0m)
             .ToListAsync();
 
         if (!clubs.Any())

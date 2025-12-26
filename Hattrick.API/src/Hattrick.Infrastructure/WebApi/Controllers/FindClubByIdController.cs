@@ -81,7 +81,7 @@ public class FindClubByIdController
                 ContractStart: player.ContractStart,
                 ContractEnd: player.ContractEnd,
                 IsOnTransferList: player.IsOnTransferList, // Deze miste je
-                MarketValue: player.MarketValue,
+                MarketValue: player.MarketValue.Amount,
                 ShirtNumber: player.ShirtNumber, // Deze miste je
                 Titles: player.Titles ?? new List<string>(), // Deze miste je
                 Stats: (player.Stats != null 

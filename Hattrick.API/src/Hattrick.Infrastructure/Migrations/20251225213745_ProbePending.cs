@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class LeagueFix : Migration
+    public partial class ProbePending : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -135,8 +135,13 @@ namespace Hattrick.Infrastructure.Migrations
                     PlayerCount = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
                     StadiumName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: false),
                     IsBackgroundClub = table.Column<bool>(type: "boolean", nullable: false),
-                    TransferBudget = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
-                    WageBudget = table.Column<decimal>(type: "numeric(18,2)", nullable: false)
+                    BalanceAmount = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    BalanceCurrency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
+                    TransferBudgetAmount = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    TransferBudgetCurrency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
+                    WageBudgetAmount = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    WageBudgetCurrency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
+                    SeasonGoal = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
                 },
                 constraints: table =>
                 {
