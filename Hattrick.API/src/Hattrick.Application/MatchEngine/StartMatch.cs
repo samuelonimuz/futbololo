@@ -1,11 +1,9 @@
-﻿using Aornis;
-using Domaincrafters.Application;
+﻿using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
-using Hattrick.Domain.Matches.MatchEvents;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
@@ -40,7 +38,6 @@ public sealed class StartMatch(
             
             logger.LogInformation($"Match ({matchId}) starting: {clubHome.Name} -vs- {clubAway.Name}");
 
-            // TODO: make sure match can only start if not yet played
             MatchResultResponse resultEvents = await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
             
             logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {(input.RealTime ? "NYI for real time" : resultEvents.Events.Count)}");
