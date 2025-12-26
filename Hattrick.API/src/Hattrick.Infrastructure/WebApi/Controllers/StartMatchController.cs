@@ -13,6 +13,8 @@ public sealed record StartMatchBody
 {
     [Required] public required StartMatchClubBody ClubHome { get; init; }
     [Required] public required StartMatchClubBody ClubAway { get; init; }
+    [Required] public required string MatchId { get; init; }
+    
 }
 
 public sealed record StartMatchClubBody
@@ -25,7 +27,7 @@ public sealed record StartMatchLineupBody
 {
     [Required] public required string Name { get; init; }
     [Required] public required string FotoUrl { get; init; }
-    [Required] public required List<StartingLineupPlayerBody> StartingLineup { get; init; }
+    [Required] public required List<StartingLineupPlayerBody>? StartingLineup { get; init; }
 }
 
 public sealed record StartingLineupPlayerBody
@@ -56,9 +58,9 @@ public class StartMatchController
         [FromQuery] bool live = true)
     {
         Console.WriteLine($"[DEBUG] StartMatchController invoked, live: {live}");
-        
-        Lineup lHome = CreateLinupFromRequest(body.ClubHome.Lineup);
-        Lineup lAway = CreateLinupFromRequest(body.ClubAway.Lineup);
+
+        Lineup? lHome = body.ClubHome.Lineup.StartingLineup != null ? CreateLinupFromRequest(body.ClubHome.Lineup) : null;
+        Lineup? lAway = body.ClubAway.Lineup.StartingLineup != null ? CreateLinupFromRequest(body.ClubAway.Lineup) : null;
         
         StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, live); // TODO: add lineups
         
@@ -67,8 +69,9 @@ public class StartMatchController
         return TypedResults.Ok(response);
     }
 
-    private static Lineup CreateLinupFromRequest(StartMatchLineupBody lineupBody)
+    private static Lineup? CreateLinupFromRequest(StartMatchLineupBody? lineupBody)
     {
+        if (lineupBody == null) return null;
         List<LineupPlayer> lineupPlayers = new();
         foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup)
         {

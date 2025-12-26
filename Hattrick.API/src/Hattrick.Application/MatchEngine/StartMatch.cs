@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
 
-public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup lineupHome, Lineup lineupAway, bool RealTime);
+public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? lineupHome, Lineup? lineupAway, bool RealTime);
 
 public sealed class StartMatch(
     IFindClubWithPlayersByIdQuery query,
@@ -48,8 +48,9 @@ public sealed class StartMatch(
         
     }
 
-    private Club MapToClub(ClubData clubData, Lineup lineup)
+    private Club MapToClub(ClubData clubData, Lineup? lineup)
     {
+        lineup ??= GenerateLinup(clubData);
         return Club.CreateForMatch(
             name: clubData.Name,
             shieldUrl: clubData.ShieldUrl,
@@ -63,5 +64,36 @@ public sealed class StartMatch(
             finances: ClubFinances.Create(clubData.TransferBudget, clubData.WageBudget),
             seasonGoal: clubData.SeasonGoal
         );
+    }
+
+    private Lineup GenerateLinup(ClubData clubData)
+    {
+        List<LineupPlayer> players = new();
+        for (int i = 0; i < 11; i++)
+        {
+            PlayerData playerData = clubData.Players![i];
+            PlayerStatsData statsData = playerData.Stats!;
+            LineupPlayer p = LineupPlayer.Create(
+                playerData.FullName,
+                playerData.NaturalPosition,
+                playerData.ShirtNumber,
+                PlayerStats.Create(
+                    statsData.Attacking,
+                    statsData.Defending,
+                    statsData.Passing,
+                    statsData.Dribbling,
+                    statsData.Pace,
+                    statsData.Stamina,
+                    statsData.Goalkeeping,
+                    statsData.Mental
+                    )
+            );
+            players.Add(p);
+        }
+
+        return Lineup.Create(
+            clubData.Name,
+            clubData.ShieldUrl,
+            players);
     }
 }
