@@ -17,7 +17,7 @@ public class MatchRepository(DomainContextBase context) : IMatchRepository
     public async Task Save(Match entity)
     {
         bool exists = await context.Matches.AnyAsync(m => m.Id == entity.Id);
-        if (!exists) await  context.Matches.AddAsync(entity);
+        if (!exists) await context.Matches.AddAsync(entity);
         else context.Matches.Update(entity);
     }
 

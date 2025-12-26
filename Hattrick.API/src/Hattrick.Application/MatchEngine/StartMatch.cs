@@ -33,6 +33,8 @@ public sealed class StartMatch(
             Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
             if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
             await SimulateOtherMatches(otherMatches.Value);
+
+            await uow.Do();
             
             return liveMatchResults;
         }
@@ -46,7 +48,6 @@ public sealed class StartMatch(
 
     private async Task SimulateOtherMatches(List<Match> otherMatchesValue)
     {
-        List<MatchResultResponse> results = new();
         foreach (Match match in otherMatchesValue)
         {
             if (match == null || match.IsPlayed) throw new ArgumentException($"Match is already played!");
@@ -67,9 +68,6 @@ public sealed class StartMatch(
             match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
         
             await matchRepository.Save(match);
-            await uow.Do();
-            
-            results.Add(result);
         }
     }
 
@@ -94,7 +92,6 @@ public sealed class StartMatch(
         match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
         
         await matchRepository.Save(match);
-        await uow.Do();
 
         return result;
     }

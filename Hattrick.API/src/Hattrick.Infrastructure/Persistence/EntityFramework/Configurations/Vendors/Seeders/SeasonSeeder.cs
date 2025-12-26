@@ -1,8 +1,8 @@
 ﻿using Hattrick.Application.Services;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 
@@ -10,6 +10,8 @@ public class SeasonSeeder
 {
     public static async Task SeedSeasonsAsync(DomainContextBase db, List<League> leagues, List<Club> allClubs)
     {
+        if (await db.Seasons.AnyAsync())
+            return;
         var seasons = new List<Season>();
         int currentYear = DateTime.Now.Year;
         
