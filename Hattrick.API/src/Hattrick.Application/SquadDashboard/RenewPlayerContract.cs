@@ -39,7 +39,7 @@ public class RenewPlayerContract(
 
         var renewalCost = player.CalculateContractRenewalCost(input.NewContractLengthInMonths);
 
-        var cost = new Money(renewalCost, club.Finances.WageBudget.Currency);
+        var cost = new Money(renewalCost.Amount, club.Finances.WageBudget.Currency);
 
         CheckBudget(club.Finances.WageBudget, cost);
 

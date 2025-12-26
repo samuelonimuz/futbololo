@@ -1,5 +1,6 @@
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Finances;
 using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Players;
@@ -51,7 +52,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     public int OverallRating { get; private set; } // TODO make calculated property from stats
     public int? ContractDurationSeasons { get; private set; }
     public bool IsOnTransferList { get; private set; }
-    public decimal MarketValue { get; private set; }
+    public Money MarketValue { get; private set; } = Money.Zero();
     public int ShirtNumber { get; private set; }
     public DateOnly? ContractStart { get; private set; }
     public DateOnly? ContractEnd { get; private set; }
@@ -80,7 +81,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
                   DateOnly contractStart,
                   DateOnly contractEnd,
                   bool isOnTransferList,
-                  decimal marketValue,
+                  Money marketValue,
                   int shirtNumber,
                   List<string> titles,
                   PlayerStats stats,
@@ -120,43 +121,40 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         PlayerPosition naturalPosition,
         PlayerPosition? secondaryPosition,
         ClubId currentClubId,
-        int overallRating,
+        Tier clubTier,
         int contractDurationSeasons,
         DateOnly contractStart,
         DateOnly contractEnd,
-        decimal marketValue,
         int shirtNumber,
+        IPlayerValuationPolicy valuationPolicy,
         int trainingLevel = 1,
-        bool isOnTransferList = false)
+        bool isOnTransferList = false,
+        PlayerId? forcedId = null,
+        PlayerStats? forcedStats = null)
     {
-        var playerId = PlayerId.Create();
-        
-        Random rng = new Random();
-        
-        int attacking = rng.Next(40, 99);      // 40-90
-        int defending = rng.Next(40, 99);      // 40-90
-        int passing = rng.Next(40, 99);        // 40-90
-        int dribbling = rng.Next(40, 99);      // 40-90
-        int pace = rng.Next(40, 99);           // 40-90
-        int stamina = rng.Next(40, 99);        // 40-90
-        int goalkeeping = rng.Next(40, 99);    // 40-90
-        int mental = rng.Next(40, 99);
+        if (valuationPolicy is null) throw new ArgumentNullException(nameof(valuationPolicy));
 
-        // Stats aanmaken MET PlayerId
-        PlayerStats stats = PlayerStats.Create(
-            attacking: attacking,
-            defending: defending,
-            passing: passing,
-            dribbling: dribbling,
-            pace: pace,
-            stamina: stamina,
-            goalkeeping: goalkeeping,
-            mental: mental
+        var playerId = forcedId ?? PlayerId.Create();
+        var rng = new Random();
+
+        var stats = forcedStats ?? PlayerStats.Create(
+            attacking: rng.Next(40, 99),
+            defending: rng.Next(40, 99),
+            passing: rng.Next(40, 99),
+            dribbling: rng.Next(40, 99),
+            pace: rng.Next(40, 99),
+            stamina: rng.Next(40, 99),
+            goalkeeping: rng.Next(40, 99),
+            mental: rng.Next(40, 99)
         );
 
-        PlayerStatus status = PlayerStatus.CreateFresh(playerId);
+        int overall = CalculateOverall(stats);
+        int age = CalculateAge(dateOfBirth, DateOnly.FromDateTime(DateTime.UtcNow));
+        Money marketValue = valuationPolicy.CalculateMarketValue(naturalPosition, age, stats, clubTier);
 
-        Player player = new Player(
+        var status = PlayerStatus.CreateFresh(playerId);
+
+        var player = new Player(
             id: playerId,
             fullName: fullName,
             faceUrl: faceUrl,
@@ -169,20 +167,22 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
             naturalPosition: naturalPosition,
             secondaryPosition: secondaryPosition,
             currentClubId: currentClubId,
-            overallRating: overallRating,
+            overallRating: overall,
             contractDurationSeasons: contractDurationSeasons,
             contractStart: contractStart,
             contractEnd: contractEnd,
             isOnTransferList: isOnTransferList,
             marketValue: marketValue,
             shirtNumber: shirtNumber,
-            titles: new List<string>(),  
+            titles: new List<string>(),
             stats: stats,
             status: status
         );
+
         player.ValidateState();
         return player;
     }
+
     
     public static Player CreateWithStats(
         PlayerId playerId,
@@ -200,7 +200,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         int contractDurationSeasons,
         DateOnly contractStart,
         DateOnly contractEnd,
-        decimal marketValue,
+        Money marketValue,
         int shirtNumber,
         PlayerStats stats,  // Stats als parameter!
         int trainingLevel = 1,
@@ -248,13 +248,26 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         TrainingLevel++;
     }
 
-    public void UpdateMarketValue(decimal newValue)
+    public void UpdateMarketValue(Money newValue)
     {
-        if (newValue < 0)
-            throw new ArgumentOutOfRangeException(nameof(newValue), "Market value cannot be negative.");
-
+        if (newValue.Amount < 0) throw new ArgumentOutOfRangeException(nameof(newValue));
         MarketValue = newValue;
     }
+
+    
+    
+    private static int CalculateAge(DateOnly dob, DateOnly today)
+    {
+        int age = today.Year - dob.Year;
+        if (today.Month < dob.Month || (today.Month == dob.Month && today.Day < dob.Day))
+            age--;
+        return age;
+    }
+    
+    private static int CalculateOverall(PlayerStats s)
+        => (int)Math.Round(
+            (s.Attacking + s.Defending + s.Passing + s.Dribbling + s.Pace + s.Stamina + s.Goalkeeping + s.Mental) / 8m
+        );
     
     public void AssignStats(PlayerStats stats)
     {
@@ -281,14 +294,22 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         ContractDurationSeasons = (ContractEnd.Value.Year - ContractStart!.Value.Year) + 
                                   (ContractEnd.Value.Month > ContractStart.Value.Month ? 0 : -1);
     }
-    public decimal CalculateContractRenewalCost(int additionalMonths)
+    
+    
+    public Money CalculateContractRenewalCost(int additionalMonths)
     {
-        decimal baseWage = MarketValue * 0.02m / 12;
-        decimal ratingMultiplier = 1 + (OverallRating / 100m); // higher rating increases cost
-        // decimal trainingMultiplier = 1 + (TrainingLevel / 10m); // higher training level increases cost
-        decimal monthlyWage = baseWage * ratingMultiplier;
-        return monthlyWage * additionalMonths;
+        var baseMonthly =
+            MarketValue.Amount * 0.02m / 12m;
+
+        var ratingMultiplier = 1m + (OverallRating / 100m);
+
+        var total =
+            baseMonthly * ratingMultiplier * additionalMonths;
+
+        return new Money(decimal.Round(total, 2), MarketValue.Currency);
     }
+    
+    
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(FullName))

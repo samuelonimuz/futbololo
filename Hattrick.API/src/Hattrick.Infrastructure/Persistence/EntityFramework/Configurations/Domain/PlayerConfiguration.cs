@@ -72,7 +72,20 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.ContractStart).IsRequired();
         builder.Property(p => p.ContractEnd).IsRequired();
         builder.Property(p => p.IsOnTransferList).IsRequired();
-        builder.Property(p => p.MarketValue).HasColumnType("numeric(18,2)").IsRequired();
+        
+        builder.OwnsOne(p => p.MarketValue, mv =>
+        {
+            mv.Property(x => x.Amount)
+                .HasColumnName("MarketValueAmount")
+                .HasColumnType("numeric(18,2)")
+                .IsRequired();
+
+            mv.Property(x => x.Currency)
+                .HasColumnName("MarketValueCurrency")
+                .HasMaxLength(3)
+                .IsRequired();
+        });
+        
         builder.Property(p => p.ShirtNumber).IsRequired();
         builder.Property(m => m.Titles)
             .HasColumnType("jsonb")

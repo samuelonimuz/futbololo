@@ -262,9 +262,6 @@ namespace Hattrick.Infrastructure.Migrations
                     b.Property<bool>("IsOnTransferList")
                         .HasColumnType("boolean");
 
-                    b.Property<decimal>("MarketValue")
-                        .HasColumnType("numeric(18,2)");
-
                     b.Property<string>("NaturalPosition")
                         .IsRequired()
                         .HasColumnType("text");
@@ -529,6 +526,29 @@ namespace Hattrick.Infrastructure.Migrations
 
             modelBuilder.Entity("Hattrick.Domain.Players.Player", b =>
                 {
+                    b.OwnsOne("Hattrick.Domain.Finances.Money", "MarketValue", b1 =>
+                        {
+                            b1.Property<string>("PlayerId")
+                                .HasColumnType("text");
+
+                            b1.Property<decimal>("Amount")
+                                .HasColumnType("numeric(18,2)")
+                                .HasColumnName("MarketValueAmount");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("MarketValueCurrency");
+
+                            b1.HasKey("PlayerId");
+
+                            b1.ToTable("Players");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PlayerId");
+                        });
+
                     b.OwnsOne("Hattrick.Domain.World.Country", "Nationality", b1 =>
                         {
                             b1.Property<string>("PlayerId")
@@ -604,6 +624,9 @@ namespace Hattrick.Infrastructure.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("PlayerId");
                         });
+
+                    b.Navigation("MarketValue")
+                        .IsRequired();
 
                     b.Navigation("Nationality")
                         .IsRequired();
