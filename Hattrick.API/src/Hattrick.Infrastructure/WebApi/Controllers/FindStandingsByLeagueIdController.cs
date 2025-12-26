@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Hattrick.Application.Contracts.Data;
-using Hattrick.Application.Shared;
-using Hattrick.Application.SquadDashboard.Contracts;
+﻿using Hattrick.Application.Shared;
 using Hattrick.Application.Standings;
 using Hattrick.Application.Standings.Contracts;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
@@ -12,19 +9,17 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 
-public record FindStandingsByLeagueIdParameter(
-    [property: FromRoute(Name = "leagueId"), Required] string LeagueId
-);
 
 public class FindStandingsByLeagueIdController
 {
     public static async Task<Results<Ok<List<TableEntryResponse>>, BadRequest<string>>> Invoke(
-        [AsParameters] FindStandingsByLeagueIdParameter parameter,
+        [FromRoute] string leagueId,
+        [FromRoute] int year,
         [FromServices] IUseCaseCustom<FindStandingsByLeagueIdInput, Task<FindStandingsByLeagueIdResult>> findStandingsByLeagueId,
         [FromServices] ILogger<FindStandingsByLeagueIdController> logger
         )
     {
-        FindStandingsByLeagueIdInput input = new(parameter.LeagueId);
+        FindStandingsByLeagueIdInput input = new(leagueId, year);
         var result = await findStandingsByLeagueId.Execute(input);
 
         if (result?.Standings == null)

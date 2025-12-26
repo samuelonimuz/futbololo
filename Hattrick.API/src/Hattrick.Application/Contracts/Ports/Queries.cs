@@ -41,7 +41,7 @@ public interface IGetContractProposalQuery
 }
 public interface IFindStandingsByLeagueIdQuery
 {
-    Task<List<TableEntryData>?> Fetch(string leagueId);
+    Task<List<TableEntryData>?> Fetch(string leagueId, int year);
 }
 public interface IFindMatchesByLeagueIdQuery
 {

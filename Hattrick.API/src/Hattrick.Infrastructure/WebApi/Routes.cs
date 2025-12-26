@@ -93,11 +93,10 @@ public static class Routes
                             .WithTags("Season")
                             .WithDescription("Endpoints related to season standings")
                             .WithOpenApi();
-        seasonGroup.MapGet("/standings/{leagueId}", FindStandingsByLeagueIdController.Invoke)
+        seasonGroup.MapGet("{year}/standings/{leagueId}", FindStandingsByLeagueIdController.Invoke)
             .WithName("GetStandingsByLeagueId")
             .WithDescription("Retrieves league standings for a given club ID")
             .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
-            .AddEndpointFilter<BodyValidatorFilter<FindStandingsByLeagueIdParameter>>()
             .WithOpenApi();
         
         seasonGroup.MapGet("/standings/{leagueId}/matches", FindMatchesByLeagueIdController.Invoke)

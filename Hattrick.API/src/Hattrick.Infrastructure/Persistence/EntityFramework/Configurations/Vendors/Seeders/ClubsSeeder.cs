@@ -70,7 +70,7 @@ public static class ClubsSeeder
         string howestCustomTeam = "Howest FC";
         List<Club> clubs = new List<Club>();
     
-        for (int i = 0; i < TotalClubsPerLeague; i++)
+        for (int i = 0; i < TotalClubsPerLeague-1; i++)
         {
             if(namePool[i] == "Howest FC")
             {
