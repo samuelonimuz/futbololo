@@ -36,7 +36,7 @@ public sealed class StartMatch(
             
             MatchResultResponse resultEvents = await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
             
-            logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {resultEvents.Events.Count}");
+            logger.LogInformation($"Match simulated successfully between {clubHome.Name} and {clubAway.Name} events: {(input.RealTime ? "NYI for real time" : resultEvents.Events.Count)}");
             
             return resultEvents;
         }
