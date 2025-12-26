@@ -27,7 +27,6 @@ public sealed class StartMatch(
         logger.LogInformation("StartMatch Use Case Invoked");
         try
         { 
-            // TODO: dont forget to update match in database
             MatchId matchId = MatchId.Create(input.MatchId);
 
             Match? match = (await matchRepository.ById(matchId)).HasValue ? (await matchRepository.ById(matchId)).Value : null;
