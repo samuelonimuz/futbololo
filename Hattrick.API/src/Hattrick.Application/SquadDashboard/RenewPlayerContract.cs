@@ -143,7 +143,8 @@ public class RenewPlayerContract(
             ContractStart = (DateOnly)player.ContractStart,
             ContractEnd = (DateOnly)player.ContractEnd,
             IsOnTransferList = player.IsOnTransferList,
-            MarketValue = player.MarketValue,
+            MarketValueAmount =  player.MarketValue.Amount,
+            MarketValueCurrency = player.MarketValue.Currency,  
             ShirtNumber = player.ShirtNumber,
             Titles = player.Titles,
             Stats = BuildPlayerStats(player)

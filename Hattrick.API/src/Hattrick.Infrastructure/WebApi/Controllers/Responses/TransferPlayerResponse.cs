@@ -1,0 +1,15 @@
+﻿using Hattrick.Domain.Players;
+
+namespace Hattrick.Infrastructure.WebApi.Controllers.Responses;
+
+public sealed record TransferPlayerResponse(
+    string Id,
+    string FullName,
+    string FaceUrl,
+    string Position,
+    int Age,
+    int OverallRating,
+    string CurrentClubId,
+    decimal MarketValueAmount,
+    string MarketValueCurrency
+);

@@ -64,7 +64,7 @@ public class RenewPlayerContractController
                 ContractStart: result.Player.ContractStart,
                 ContractEnd: result.Player.ContractEnd,
                 IsOnTransferList: result.Player.IsOnTransferList,
-                MarketValue: result.Player.MarketValue.Amount,
+                MarketValue: result.Player.MarketValueAmount,
                 ShirtNumber: result.Player.ShirtNumber,
                 Titles: result.Player.Titles ?? new List<string>(),
                 Stats: new PlayerStatsResponse(

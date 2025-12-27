@@ -80,7 +80,7 @@ public static class FindClubByManagerIdController
             ContractStart: playerData.ContractStart,
             ContractEnd: playerData.ContractEnd,
             IsOnTransferList: playerData.IsOnTransferList,
-            MarketValue: playerData.MarketValue.Amount,
+            MarketValue: playerData.MarketValueAmount,
             ShirtNumber: playerData.ShirtNumber,
             Titles: playerData.Titles ?? new List<string>(),
             Stats: (playerData.Stats != null 
