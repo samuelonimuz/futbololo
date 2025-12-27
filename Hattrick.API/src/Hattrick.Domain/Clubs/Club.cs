@@ -175,7 +175,7 @@ public class Club : Entity<ClubId>
     {
         if (fee.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(fee));
 
-        Finances.AddTransferIncome(fee);
+        Finances.ReceiveTransfer(fee);
         RecordTransaction(new FinanceTransaction(occurredAtUtc, FinanceCategory.PlayerSale, fee, description, referenceId));
     }
 

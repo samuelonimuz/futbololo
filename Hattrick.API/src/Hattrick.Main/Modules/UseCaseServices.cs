@@ -40,6 +40,7 @@ public static class UseCaseServices
             .AddFindStandingsByLeagueId()
             .AddFindPlayerById()
             .AddGetTransferList()
+            .AddTransfers()
             .AddFindMatchesByLeagueId();
     }
 
@@ -224,5 +225,26 @@ public static class UseCaseServices
                 return new FindPlayerById(query, logger);
             });
 
+    }
+    
+    
+    public static IServiceCollection AddTransfers(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<SellPlayerInput, Task>>(sp =>
+                new SellPlayer(
+                    sp.GetRequiredService<IManagerRepository>(),
+                    sp.GetRequiredService<IPlayerRepository>(),
+                    sp.GetRequiredService<IUnitOfWork>(),
+                    sp.GetRequiredService<ILogger<SellPlayer>>()
+                ))
+            .AddScoped<IUseCaseCustom<BuyPlayerInput, Task<BuyPlayerResult>>>(sp =>
+                new BuyPlayer(
+                    sp.GetRequiredService<IManagerRepository>(),
+                    sp.GetRequiredService<IPlayerRepository>(),
+                    sp.GetRequiredService<IClubRepository>(),
+                    sp.GetRequiredService<IUnitOfWork>(),
+                    sp.GetRequiredService<ILogger<BuyPlayer>>()
+                ));
     }
 }

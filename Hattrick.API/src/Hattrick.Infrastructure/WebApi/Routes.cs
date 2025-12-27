@@ -113,6 +113,20 @@ public static class Routes
             .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
             .WithOpenApi();
         
+        transferGroup.MapPost("/managers/{managerId}/players/{playerId}/sell", SellPlayerController.Invoke)
+            .WithName("SellPlayer")
+            .WithDescription("Lists a player for transfer from the manager's club")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+            
+
+        transferGroup.MapPost("/managers/{managerId}/players/{playerId}/buy", BuyPlayerController.Invoke)
+            .WithName("BuyPlayer")
+            .WithDescription("Buys a player from the transfer list for the manager's club")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<BuyPlayerBody>>()
+            .WithOpenApi();
+        
         var seasonGroup = app.MapGroup("/api/seasons")
                             .WithTags("Season")
                             .WithDescription("Endpoints related to season standings")
