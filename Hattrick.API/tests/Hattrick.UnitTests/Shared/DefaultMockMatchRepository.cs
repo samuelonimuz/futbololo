@@ -44,4 +44,9 @@ public class DefaultMockMatchRepository : IMatchRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task<Optional<List<Match>>> AllMatchesByRoundNumber(int roundNumber, MatchId excludeId)
+    {
+        throw new NotImplementedException();
+    }
 }

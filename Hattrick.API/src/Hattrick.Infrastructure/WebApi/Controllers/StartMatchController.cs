@@ -62,7 +62,7 @@ public class StartMatchController
         Lineup? lHome = body.ClubHome.Lineup.StartingLineup != null ? CreateLinupFromRequest(body.ClubHome.Lineup) : null;
         Lineup? lAway = body.ClubAway.Lineup.StartingLineup != null ? CreateLinupFromRequest(body.ClubAway.Lineup) : null;
         
-        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, body.MatchId, live); // TODO: add lineups
+        StartMatchInput input = new StartMatchInput(body.ClubHome.Id, body.ClubAway.Id, lHome, lAway, body.MatchId, live);
         
         MatchResultResponse response = await startMatch.Execute(input);
 
@@ -73,7 +73,7 @@ public class StartMatchController
     {
         if (lineupBody == null) return null;
         List<LineupPlayer> lineupPlayers = new();
-        foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup)
+        foreach (StartingLineupPlayerBody playerBody in lineupBody.StartingLineup!)
         {
             lineupPlayers.Add(MapToLineupPlayer(playerBody));
             if (lineupPlayers.Count >= 11) break;

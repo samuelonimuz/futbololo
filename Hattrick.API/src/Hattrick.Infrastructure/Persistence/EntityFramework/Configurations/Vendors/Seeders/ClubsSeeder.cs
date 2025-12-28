@@ -1,5 +1,4 @@
-﻿using Hattrick.Domain.Authentication;
-using Hattrick.Domain.Clubs;
+﻿using Hattrick.Domain.Clubs;
 using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
@@ -67,6 +66,10 @@ public static class ClubsSeeder
         int maxClubs,
         string[] namePool)
     {
+        string howestCustomTeam = "Howest FC";
+        List<Club> clubs = new List<Club>();
+    
+        
         if (namePool is null || namePool.Length == 0)
             throw new InvalidOperationException($"Name pool is empty for league {league.ShortName}");
 
@@ -74,9 +77,7 @@ public static class ClubsSeeder
             throw new InvalidOperationException(
                 $"TierPattern has {TierPattern.Count} items but TotalClubsPerLeague is {TotalClubsPerLeague}");
 
-        var clubs = new List<Club>();
-
-        for (int i = 0; i < TotalClubsPerLeague; i++)
+        for (int i = 0; i < maxClubs; i++)
         {
             string clubName = namePool.Length >= TotalClubsPerLeague
                 ? namePool[i]
