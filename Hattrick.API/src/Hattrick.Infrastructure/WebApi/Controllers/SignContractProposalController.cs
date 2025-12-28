@@ -11,7 +11,7 @@ public class SignContractProposalController
     public static async Task<Results<Ok, NoContent, NotFound, BadRequest>> Invoke(
         [FromRoute] string managerId,
         [FromRoute] string clubId,
-        [FromServices] IUseCase<SignContractProposalnput, Task> signContractUseCase,
+        [FromServices] IUseCase<SignContractProposalInput, Task> signContractUseCase,
         CancellationToken ct
     )
     {
@@ -20,7 +20,7 @@ public class SignContractProposalController
 
         try
         {
-            await signContractUseCase.Execute(new SignContractProposalnput(managerId, clubId));
+            await signContractUseCase.Execute(new SignContractProposalInput(managerId, clubId));
             return TypedResults.NoContent();
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase))

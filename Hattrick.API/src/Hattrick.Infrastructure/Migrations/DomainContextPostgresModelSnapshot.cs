@@ -154,7 +154,8 @@ namespace Hattrick.Infrastructure.Migrations
 
                     b.Property<string>("SeasonGoal")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("ShieldUrl")
                         .IsRequired()
@@ -260,9 +261,6 @@ namespace Hattrick.Infrastructure.Migrations
 
                     b.Property<bool>("IsOnTransferList")
                         .HasColumnType("boolean");
-
-                    b.Property<decimal>("MarketValue")
-                        .HasColumnType("numeric(18,2)");
 
                     b.Property<string>("NaturalPosition")
                         .IsRequired()
@@ -421,20 +419,90 @@ namespace Hattrick.Infrastructure.Migrations
                             b1.Property<string>("ClubId")
                                 .HasColumnType("text");
 
-                            b1.Property<decimal>("TransferBudget")
-                                .HasColumnType("numeric(18,2)")
-                                .HasColumnName("TransferBudget");
-
-                            b1.Property<decimal>("WageBudget")
-                                .HasColumnType("numeric(18,2)")
-                                .HasColumnName("WageBudget");
-
                             b1.HasKey("ClubId");
 
                             b1.ToTable("Clubs");
 
                             b1.WithOwner()
                                 .HasForeignKey("ClubId");
+
+                            b1.OwnsOne("Hattrick.Domain.Finances.Money", "Balance", b2 =>
+                                {
+                                    b2.Property<string>("ClubFinancesClubId")
+                                        .HasColumnType("text");
+
+                                    b2.Property<decimal>("Amount")
+                                        .HasColumnType("numeric(18,2)")
+                                        .HasColumnName("BalanceAmount");
+
+                                    b2.Property<string>("Currency")
+                                        .IsRequired()
+                                        .HasMaxLength(3)
+                                        .HasColumnType("character varying(3)")
+                                        .HasColumnName("BalanceCurrency");
+
+                                    b2.HasKey("ClubFinancesClubId");
+
+                                    b2.ToTable("Clubs");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("ClubFinancesClubId");
+                                });
+
+                            b1.OwnsOne("Hattrick.Domain.Finances.Money", "TransferBudget", b2 =>
+                                {
+                                    b2.Property<string>("ClubFinancesClubId")
+                                        .HasColumnType("text");
+
+                                    b2.Property<decimal>("Amount")
+                                        .HasColumnType("numeric(18,2)")
+                                        .HasColumnName("TransferBudgetAmount");
+
+                                    b2.Property<string>("Currency")
+                                        .IsRequired()
+                                        .HasMaxLength(3)
+                                        .HasColumnType("character varying(3)")
+                                        .HasColumnName("TransferBudgetCurrency");
+
+                                    b2.HasKey("ClubFinancesClubId");
+
+                                    b2.ToTable("Clubs");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("ClubFinancesClubId");
+                                });
+
+                            b1.OwnsOne("Hattrick.Domain.Finances.Money", "WageBudget", b2 =>
+                                {
+                                    b2.Property<string>("ClubFinancesClubId")
+                                        .HasColumnType("text");
+
+                                    b2.Property<decimal>("Amount")
+                                        .HasColumnType("numeric(18,2)")
+                                        .HasColumnName("WageBudgetAmount");
+
+                                    b2.Property<string>("Currency")
+                                        .IsRequired()
+                                        .HasMaxLength(3)
+                                        .HasColumnType("character varying(3)")
+                                        .HasColumnName("WageBudgetCurrency");
+
+                                    b2.HasKey("ClubFinancesClubId");
+
+                                    b2.ToTable("Clubs");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("ClubFinancesClubId");
+                                });
+
+                            b1.Navigation("Balance")
+                                .IsRequired();
+
+                            b1.Navigation("TransferBudget")
+                                .IsRequired();
+
+                            b1.Navigation("WageBudget")
+                                .IsRequired();
                         });
 
                     b.Navigation("Finances")
@@ -458,6 +526,29 @@ namespace Hattrick.Infrastructure.Migrations
 
             modelBuilder.Entity("Hattrick.Domain.Players.Player", b =>
                 {
+                    b.OwnsOne("Hattrick.Domain.Finances.Money", "MarketValue", b1 =>
+                        {
+                            b1.Property<string>("PlayerId")
+                                .HasColumnType("text");
+
+                            b1.Property<decimal>("Amount")
+                                .HasColumnType("numeric(18,2)")
+                                .HasColumnName("MarketValueAmount");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("MarketValueCurrency");
+
+                            b1.HasKey("PlayerId");
+
+                            b1.ToTable("Players");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PlayerId");
+                        });
+
                     b.OwnsOne("Hattrick.Domain.World.Country", "Nationality", b1 =>
                         {
                             b1.Property<string>("PlayerId")
@@ -533,6 +624,9 @@ namespace Hattrick.Infrastructure.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("PlayerId");
                         });
+
+                    b.Navigation("MarketValue")
+                        .IsRequired();
 
                     b.Navigation("Nationality")
                         .IsRequired();

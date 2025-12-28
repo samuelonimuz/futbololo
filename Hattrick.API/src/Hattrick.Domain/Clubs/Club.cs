@@ -1,4 +1,5 @@
 using Domaincrafters.Domain;
+using Hattrick.Domain.Finances;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.World;
 
@@ -36,8 +37,11 @@ public class Club : Entity<ClubId>
     public bool IsBackgroundClub { get; private set; }
     public Lineup? CurrentLineup { get; private set; } = null;
     
-    public ClubFinances Finances { get; private set; } = ClubFinances.Create(0m, 0m);
+    public ClubFinances Finances { get; private set; } = ClubFinances.Create(0m, 0m, 0m);
     public string SeasonGoal { get; private set; } = string.Empty;
+    
+    private readonly List<FinanceTransaction> _transactions = new();
+    public IReadOnlyList<FinanceTransaction> Transactions => _transactions;
 
     private Club() : base(default!)
     {
@@ -79,19 +83,24 @@ public class Club : Entity<ClubId>
     {
         if (setupPolicy is null) throw new ArgumentNullException(nameof(setupPolicy));
 
-        var id = clubId ?? new ClubId();
+        var id = clubId ?? ClubId.Create();
         var finances = setupPolicy.GetInitialFinances(tier);
         var goal = setupPolicy.GetSeasonGoal(tier);
 
-        var newClub = new Club(
-            id, name, shieldUrl, leagueId, tier, tShirtColor, stadiumName, isBackgroundClub, currentLineup
-        );
+        var club = new Club(
+            id, name, shieldUrl, leagueId, tier, tShirtColor, stadiumName, isBackgroundClub, currentLineup);
 
-        newClub.Finances = finances;
-        newClub.SeasonGoal = goal;
+        club.Finances = finances;
+        club.SeasonGoal = goal;
 
-        newClub.ValidateState();
-        return newClub;
+        club.RecordTransaction(new FinanceTransaction(
+            DateTime.UtcNow,
+            FinanceCategory.InitialBalance,
+            finances.Balance,
+            "Initial club balance"));
+
+        club.ValidateState();
+        return club;
     }
     
     public static Club CreateForMatch(
@@ -137,6 +146,44 @@ public class Club : Entity<ClubId>
     {
         Finances = finances ?? throw new ArgumentNullException(nameof(finances));
     }
+    
+    public void ReceiveIncome(DateTime occurredAtUtc, FinanceCategory category, Money amount, string description, string? referenceId = null)
+    {
+        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+
+        Finances.AddBalance(amount);
+        RecordTransaction(new FinanceTransaction(occurredAtUtc, category, amount, description, referenceId));
+    }
+
+    public void SpendExpense(DateTime occurredAtUtc, FinanceCategory category, Money amount, string description, string? referenceId = null)
+    {
+        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+
+        Finances.SpendBalance(amount);
+        RecordTransaction(new FinanceTransaction(occurredAtUtc, category, new Money(-amount.Amount, amount.Currency), description, referenceId));
+    }
+
+    public void SpendTransfer(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
+    {
+        if (fee.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(fee));
+
+        Finances.SpendTransfer(fee);
+        RecordTransaction(new FinanceTransaction(occurredAtUtc, FinanceCategory.PlayerPurchase, new Money(-fee.Amount, fee.Currency), description, referenceId));
+    }
+
+    public void ReceiveTransferIncome(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
+    {
+        if (fee.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(fee));
+
+        Finances.AddTransferIncome(fee);
+        RecordTransaction(new FinanceTransaction(occurredAtUtc, FinanceCategory.PlayerSale, fee, description, referenceId));
+    }
+
+    private void RecordTransaction(FinanceTransaction tx)
+    {
+        _transactions.Add(tx);
+    }
+
 
     public void AssignLineup(Lineup lineup)
     {

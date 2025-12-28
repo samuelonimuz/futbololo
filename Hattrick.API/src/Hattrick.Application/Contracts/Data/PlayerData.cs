@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Players;
+﻿using Hattrick.Domain.Finances;
+using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 
 namespace Hattrick.Application.Contracts.Data;
@@ -22,7 +23,7 @@ public sealed record PlayerData
      public required DateOnly ContractStart { get; init; }
      public required DateOnly ContractEnd { get; init; }
     public required bool IsOnTransferList { get; init; }
-    public required decimal MarketValue { get; init; }
+    public required Money MarketValue { get; init; }
     public required int ShirtNumber { get; init; }
     public required List<string> Titles { get; init; }
     public required PlayerStatsData? Stats { get; init; }

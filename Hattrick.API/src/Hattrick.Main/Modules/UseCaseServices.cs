@@ -162,15 +162,16 @@ public static class UseCaseServices
         {
             var playerRepository = provider.GetRequiredService<IPlayerRepository>();
             var managerRepository = provider.GetRequiredService<IManagerRepository>();
+            var clubRepository = provider.GetRequiredService<IClubRepository>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
             var logger = provider.GetRequiredService<ILogger<RenewPlayerContract>>();
-            return new RenewPlayerContract(playerRepository,managerRepository, unitOfWork, logger);
+            return new RenewPlayerContract(playerRepository,managerRepository, clubRepository, unitOfWork, logger);
         });
     }
     
     public static IServiceCollection AddSignContractProposal(this IServiceCollection services)
     {
-        return services.AddScoped<IUseCase<SignContractProposalnput, Task>>(sp =>
+        return services.AddScoped<IUseCase<SignContractProposalInput, Task>>(sp =>
         {
             var managerRepo = sp.GetRequiredService<IManagerRepository>();
             var clubRepo = sp.GetRequiredService<IClubRepository>();

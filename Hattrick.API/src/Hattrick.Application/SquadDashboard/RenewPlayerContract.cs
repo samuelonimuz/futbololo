@@ -4,6 +4,8 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
 using Microsoft.Extensions.Logging;
 
@@ -19,30 +21,79 @@ public record RenewPlayerContractInput(
 public class RenewPlayerContract(
     IPlayerRepository playerRepository,
     IManagerRepository managerRepository,
+    IClubRepository clubRepository,
     IUnitOfWork unitOfWork,
     ILogger<RenewPlayerContract> logger
 ) : IUseCaseCustom<RenewPlayerContractInput, Task<RenewPlayerContractResult>>
 {
     public async Task<RenewPlayerContractResult> Execute(RenewPlayerContractInput input, CancellationToken ct = default)
     {
-        var playerResult = await playerRepository.ById(PlayerId.Create(input.PlayerId));
-        var managerResult = await managerRepository.ById(ManagerId.Create(input.ManagerId));
-        
-        CheckPlayerExists(playerResult);
-        CheckManagerExists(managerResult);
-        
-        CheckManagerPermission(managerResult.Value, playerResult.Value);
-        
-        var player = playerResult.Value;
-        
+        logger.LogInformation("Searching player with ID: {PlayerId} to renew contract", input.PlayerId);
+
+        var player = await GetPlayerById(input.PlayerId);
+        var manager = await GetManagerById(input.ManagerId);
+
+        CheckManagerPermission(manager, player);
+
+        var club = await GetClubById(manager.CurrentClubId?.Value);
+
+        var renewalCost = player.CalculateContractRenewalCost(input.NewContractLengthInMonths);
+
+        var cost = new Money(renewalCost.Amount, club.Finances.WageBudget.Currency);
+
+        CheckBudget(club.Finances.WageBudget, cost);
+
         player.RenewContract(input.NewContractLengthInMonths);
+
+        club.Finances.SpendWage(cost);
+
         await playerRepository.Update(player);
+        await clubRepository.Update(club);
+
         await unitOfWork.Do();
-        
-        logger.LogInformation($"Player contract renewed for player ID: {input.PlayerId}, extended with: {input.NewContractLengthInMonths} months");
-        
-        return new RenewPlayerContractResult(BuildPlayer(player));
+
+        logger.LogInformation("Player contract renewed. PlayerId={PlayerId}, Months={Months}", input.PlayerId, input.NewContractLengthInMonths);
+
+        return new RenewPlayerContractResult(BuildPlayer(player), club.Finances.WageBudget.Amount);
     }
+    private async Task<Club> GetClubById(string? clubId)
+    {
+        var clubResult = await clubRepository.ById(ClubId.Create(clubId!));
+        await unitOfWork.Do();
+        CheckClubExists(clubResult);
+        return clubResult.Value;
+    }
+    private async Task<Player> GetPlayerById(string playerId)
+    {
+        var playerResult = await playerRepository.ById(PlayerId.Create(playerId));
+        await unitOfWork.Do();
+        CheckPlayerExists(playerResult);
+        return playerResult.Value;
+    }
+    private async Task<Manager> GetManagerById(string managerId)
+    {
+        var managerResult = await managerRepository.ById(ManagerId.Create(managerId));
+        await unitOfWork.Do();
+        CheckManagerExists(managerResult);
+        return managerResult.Value;
+    }
+    private void CheckClubExists(Optional<Club> clubResult)
+    {
+        if (!clubResult.HasValue)
+        {
+            throw new ArgumentException("Club with give ID not found");
+        }
+    }
+
+    private void CheckBudget(Money wageBudget, Money renewalCost)
+    {
+        if (renewalCost.Currency != wageBudget.Currency)
+            throw new InvalidOperationException("Currency mismatch.");
+
+        if (renewalCost.Amount > wageBudget.Amount)
+            throw new InvalidOperationException("Insufficient wage budget to renew the player's contract.");
+    }
+
     private void CheckManagerPermission(Manager manager, Player player)
     {
         if (manager.CurrentClubId != player.CurrentClubId)
@@ -54,7 +105,7 @@ public class RenewPlayerContract(
     {
         if (!managerResult.HasValue)
         {
-            throw new ArgumentException($"Manager with give ID not found");
+            throw new ArgumentException("Manager with give ID not found");
         }
     }
 
@@ -62,7 +113,7 @@ public class RenewPlayerContract(
     {
         if (!playerResult.HasValue)
         {
-            throw new ArgumentException($"Player with give ID not found");
+            throw new ArgumentException("Player with give ID not found");
         }
     }
 

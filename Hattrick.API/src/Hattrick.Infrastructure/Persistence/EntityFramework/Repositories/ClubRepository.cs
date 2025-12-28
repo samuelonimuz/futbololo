@@ -20,6 +20,16 @@ public class ClubRepository(DomainContextBase context) : IClubRepository
         context.Remove(entity);
         return Task.CompletedTask;
     }
+    
+    public async Task Update(Club entity)
+    {
+        bool exists = await context.Clubs.AnyAsync(m => m.Id == entity.Id);
+        if(!exists)
+        {
+            throw new InvalidOperationException($"Club with ID {entity.Id} does not exist.");
+        }
+        context.Clubs.Update(entity);
+    }
 
     public async Task Save(Club entity)
     {

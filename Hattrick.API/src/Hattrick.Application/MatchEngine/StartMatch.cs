@@ -110,7 +110,7 @@ public sealed class StartMatch(
             isBackgroundClub: clubData.IsBackgroundClub,
             currentLineup: lineup,
             clubId: ClubId.Create(clubData.Id),
-            finances: ClubFinances.Create(clubData.TransferBudget, clubData.WageBudget),
+            finances: ClubFinances.Create(clubData.Balance, clubData.TransferBudget, clubData.WageBudget),
             seasonGoal: clubData.SeasonGoal
         );
     }

@@ -1,5 +1,7 @@
 ﻿using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 
 namespace Hattrick.UnitTests.Domain.Players;
 
@@ -12,7 +14,7 @@ public class PlayerTests
         DateOnly? contractStart = null,
         DateOnly? contractEnd = null,
         bool isOnTransferList = false,
-        decimal marketValue = 1_000_000m)
+        Money? marketValue = null)
     {
         var id = PlayerId.Create(Guid.NewGuid().ToString());
         var clubId = ClubId.Create(Guid.NewGuid().ToString());
@@ -31,12 +33,14 @@ public class PlayerTests
             mental: 60
         );
 
+        var nationality = Country.Create("Belgium", "BE");
+
         return Player.CreateWithStats(
             playerId: id,
             fullName: "John Doe",
             faceUrl: "https://example.com/face.png",
             dateOfBirth: new DateOnly(2002, 3, 10),
-            nationality: null!, // not validated in ValidateState()
+            nationality: nationality,
             heightCm: 180,
             weightKg: 75,
             preferredFoot: PreferredFoot.Right,
@@ -47,7 +51,7 @@ public class PlayerTests
             contractDurationSeasons: 2,
             contractStart: start,
             contractEnd: end,
-            marketValue: marketValue,
+            marketValue: marketValue ?? new Money(1_000_000m, "EUR"),
             shirtNumber: shirtNumber,
             stats: stats,
             trainingLevel: trainingLevel,
@@ -69,6 +73,9 @@ public class PlayerTests
         Assert.NotNull(player.Status);
         Assert.True(player.Status.IsAvailable);
         Assert.False(player.Status.IsInjured);
+
+        Assert.NotNull(player.Nationality);
+        Assert.Equal("BE", player.Nationality.IsoCode);
     }
 
     [Theory]
@@ -80,6 +87,7 @@ public class PlayerTests
         var clubId = ClubId.Create(Guid.NewGuid().ToString());
 
         var stats = PlayerStats.Create(50, 50, 50, 50, 50, 50, 50, 50);
+        var nationality = Country.Create("Belgium", "BE");
 
         Assert.Throws<ArgumentException>(() =>
             Player.CreateWithStats(
@@ -87,7 +95,7 @@ public class PlayerTests
                 fullName: name,
                 faceUrl: "x",
                 dateOfBirth: new DateOnly(2000, 1, 1),
-                nationality: null!,
+                nationality: nationality,
                 heightCm: null,
                 weightKg: null,
                 preferredFoot: PreferredFoot.Right,
@@ -98,7 +106,7 @@ public class PlayerTests
                 contractDurationSeasons: 1,
                 contractStart: new DateOnly(2025, 1, 1),
                 contractEnd: new DateOnly(2026, 1, 1),
-                marketValue: 1000m,
+                marketValue: new Money(1000m, "EUR"),
                 shirtNumber: 10,
                 stats: stats
             )
@@ -169,7 +177,9 @@ public class PlayerTests
     {
         var player = CreateValidPlayer();
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => player.UpdateMarketValue(-1m));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            player.UpdateMarketValue(new Money(-1m, "EUR"))
+        );
     }
 
     [Fact]
@@ -177,9 +187,10 @@ public class PlayerTests
     {
         var player = CreateValidPlayer();
 
-        player.UpdateMarketValue(2_500_000m);
+        player.UpdateMarketValue(new Money(2_500_000m, "EUR"));
 
-        Assert.Equal(2_500_000m, player.MarketValue);
+        Assert.Equal(2_500_000m, player.MarketValue.Amount);
+        Assert.Equal("EUR", player.MarketValue.Currency);
     }
 
     [Fact]
