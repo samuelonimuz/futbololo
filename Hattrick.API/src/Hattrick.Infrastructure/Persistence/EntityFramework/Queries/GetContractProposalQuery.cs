@@ -26,8 +26,11 @@ public sealed class GetContractProposalQuery(
                 c.StadiumName,
                 c.ShieldUrl,
                 c.Tier,
+                c.Balance,
                 c.TransferBudget,
-                c.WageBudget
+                c.WageBudget,
+                c.Currency
+                
             })
             .FirstOrDefaultAsync(ct);
 
@@ -42,6 +45,8 @@ public sealed class GetContractProposalQuery(
             StadiumName = club.StadiumName,
             ShieldUrl = club.ShieldUrl,
             Tier = club.Tier,
+            Balance = club.Balance,
+            Currency = club.Currency,
             TransferBudget = club.TransferBudget,
             WageBudget = club.WageBudget,
             SeasonGoal = goalPolicy.GetSeasonGoal(club.Tier)

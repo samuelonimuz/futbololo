@@ -5,6 +5,7 @@ using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
 using Microsoft.Extensions.Logging;
 
@@ -28,30 +29,33 @@ public class RenewPlayerContract(
     public async Task<RenewPlayerContractResult> Execute(RenewPlayerContractInput input, CancellationToken ct = default)
     {
         logger.LogInformation("Searching player with ID: {PlayerId} to renew contract", input.PlayerId);
+
         var player = await GetPlayerById(input.PlayerId);
         var manager = await GetManagerById(input.ManagerId);
-        
+
         CheckManagerPermission(manager, player);
-        
+
         var club = await GetClubById(manager.CurrentClubId?.Value);
-        
-        decimal wageBudget = club.Finances.WageBudget;
-        decimal renewalCost = player.CalculateContractRenewalCost(input.NewContractLengthInMonths);
 
-        CheckBudget(wageBudget, renewalCost);
-        
+        var renewalCost = player.CalculateContractRenewalCost(input.NewContractLengthInMonths);
+
+        var cost = new Money(renewalCost.Amount, club.Finances.WageBudget.Currency);
+
+        CheckBudget(club.Finances.WageBudget, cost);
+
         player.RenewContract(input.NewContractLengthInMonths);
-        club.Finances.ModifyWageBudget(-renewalCost);
-        await playerRepository.Update(player);
-        
-        await clubRepository.Update(club);
-        await unitOfWork.Do();
-        
-        logger.LogInformation($"Player contract renewed for player ID: {input.PlayerId}, extended with: {input.NewContractLengthInMonths} months");
-        
-        return new RenewPlayerContractResult(BuildPlayer(player), club.Finances.WageBudget);
-    }
 
+        club.Finances.SpendWage(cost);
+
+        await playerRepository.Update(player);
+        await clubRepository.Update(club);
+
+        await unitOfWork.Do();
+
+        logger.LogInformation("Player contract renewed. PlayerId={PlayerId}, Months={Months}", input.PlayerId, input.NewContractLengthInMonths);
+
+        return new RenewPlayerContractResult(BuildPlayer(player), club.Finances.WageBudget.Amount);
+    }
     private async Task<Club> GetClubById(string? clubId)
     {
         var clubResult = await clubRepository.ById(ClubId.Create(clubId!));
@@ -81,12 +85,13 @@ public class RenewPlayerContract(
         }
     }
 
-    private void CheckBudget(decimal wageBudget,decimal  renewalCost)
+    private void CheckBudget(Money wageBudget, Money renewalCost)
     {
-        if (renewalCost > wageBudget)
-        {
+        if (renewalCost.Currency != wageBudget.Currency)
+            throw new InvalidOperationException("Currency mismatch.");
+
+        if (renewalCost.Amount > wageBudget.Amount)
             throw new InvalidOperationException("Insufficient wage budget to renew the player's contract.");
-        }
     }
 
     private void CheckManagerPermission(Manager manager, Player player)
@@ -138,7 +143,8 @@ public class RenewPlayerContract(
             ContractStart = (DateOnly)player.ContractStart,
             ContractEnd = (DateOnly)player.ContractEnd,
             IsOnTransferList = player.IsOnTransferList,
-            MarketValue = player.MarketValue,
+            MarketValueAmount =  player.MarketValue.Amount,
+            MarketValueCurrency = player.MarketValue.Currency,  
             ShirtNumber = player.ShirtNumber,
             Titles = player.Titles,
             Stats = BuildPlayerStats(player)

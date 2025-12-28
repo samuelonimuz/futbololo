@@ -47,3 +47,15 @@ public interface IFindMatchesByLeagueIdQuery
 {
     Task<List<MatchData>?> Fetch(string leagueId);
 }
+
+// Player 
+
+public interface IFindPlayerByIdQuery
+{
+    Task<PlayerData?> Fetch(string playerId , CancellationToken ct = default);
+}
+
+public interface IGetTransferListQuery 
+{
+    Task<IReadOnlyList<PlayerData>> Fetch(CancellationToken ct = default);
+}

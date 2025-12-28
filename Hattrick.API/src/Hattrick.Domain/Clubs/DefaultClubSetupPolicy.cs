@@ -15,12 +15,12 @@ public sealed class DefaultClubSetupPolicy : IClubSetupPolicy
 
     public ClubFinances GetInitialFinances(Tier tier) => tier switch
     {
-        Tier.SS => ClubFinances.Create(25_000_000m, 2_000_000m),
-        Tier.S  => ClubFinances.Create(15_000_000m, 1_500_000m),
-        Tier.A  => ClubFinances.Create(8_000_000m, 1_000_000m),
-        Tier.B  => ClubFinances.Create(4_000_000m, 700_000m),
-        Tier.C  => ClubFinances.Create(1_500_000m, 450_000m),
-        Tier.D  => ClubFinances.Create(500_000m, 250_000m),
-        _       => ClubFinances.Create(0m, 0m)
+        Tier.SS => ClubFinances.Create(initialBalance: 40_000_000m, transferBudget: 25_000_000m, wageBudget: 2_000_000m),
+        Tier.S  => ClubFinances.Create(initialBalance: 25_000_000m, transferBudget: 15_000_000m, wageBudget: 1_500_000m),
+        Tier.A  => ClubFinances.Create(initialBalance: 12_000_000m, transferBudget:  8_000_000m, wageBudget: 1_000_000m),
+        Tier.B  => ClubFinances.Create(initialBalance:  6_000_000m, transferBudget:  4_000_000m, wageBudget:   700_000m),
+        Tier.C  => ClubFinances.Create(initialBalance:  2_500_000m, transferBudget:  1_500_000m, wageBudget:   450_000m),
+        Tier.D  => ClubFinances.Create(initialBalance:  1_000_000m, transferBudget:    500_000m, wageBudget:   250_000m),
+        _       => ClubFinances.Create(0m, 0m, 0m)
     };
 }

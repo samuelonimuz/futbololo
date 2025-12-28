@@ -1,5 +1,6 @@
 ﻿using System.Net.Mime;
 using Hattrick.Application.Authentication;
+using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 using Hattrick.Infrastructure.WebApi.Controllers;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Hattrick.Infrastructure.WebApi.Shared.Validators;
@@ -87,6 +88,43 @@ public static class Routes
             .WithDescription("Renews a player's contract for a specified duration")
             .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
             .AddEndpointFilter<BodyValidatorFilter<RenewPlayerContractRequest>>()
+            .WithOpenApi();
+        
+        var playersGroup = app.MapGroup("/api/players")
+                            .WithTags("Players")
+                            .WithDescription("Endpoints related to player management")
+                            .WithOpenApi();
+        
+        playersGroup.MapGet("/{playerId}", FindPlayerByIdController.Invoke)
+            .WithName("GetPlayerById")
+            .WithDescription("Retrieves player information by its ID")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
+        
+        var transferGroup = app.MapGroup("/api/transfers")
+                            .WithTags("Transfers")
+                            .WithDescription("Endpoints related to player transfers")
+                            .WithOpenApi();
+        
+        transferGroup.MapGet("/players", GetTransferListController.Invoke)
+            .WithName("GetTransferList")
+            .WithDescription("Retrieves the transfer list for a specific club")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+        
+        transferGroup.MapPost("/managers/{managerId}/players/{playerId}/sell", SellPlayerController.Invoke)
+            .WithName("SellPlayer")
+            .WithDescription("Lists a player for transfer from the manager's club")
+            .WithMetadata(new ProducesAttribute(MediaTypeNames.Application.Json))
+            .WithOpenApi();
+            
+
+        transferGroup.MapPost("/managers/{managerId}/players/{playerId}/buy", BuyPlayerController.Invoke)
+            .WithName("BuyPlayer")
+            .WithDescription("Buys a player from the transfer list for the manager's club")
+            .WithMetadata(new ConsumesAttribute(MediaTypeNames.Application.Json))
+            .AddEndpointFilter<BodyValidatorFilter<BuyPlayerBody>>()
             .WithOpenApi();
         
         var seasonGroup = app.MapGroup("/api/seasons")

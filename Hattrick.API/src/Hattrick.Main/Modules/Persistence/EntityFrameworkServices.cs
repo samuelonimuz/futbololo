@@ -41,6 +41,8 @@ public static class EntityFrameworkServices
             .AddScoped<IGetContractProposalQuery, GetContractProposalQuery>()
             .AddScoped<IFindClubsByLeagueIdQuery, FindClubsByLeagueIdQuery>()
             .AddScoped<IFindStandingsByLeagueIdQuery, FindStandingsByLeagueIdQuery>()
+            .AddScoped<IGetTransferListQuery, GetTransferListQuery>()
+            .AddScoped<IFindPlayerByIdQuery, FindPlayerByIdQuery>()
             .AddScoped<IFindMatchesByLeagueIdQuery, FindMatchesByLeagueIdQuery>();
     }
 
