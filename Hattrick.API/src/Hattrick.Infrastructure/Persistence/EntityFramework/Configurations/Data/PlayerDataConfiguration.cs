@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using Hattrick.Application.Contracts.Data;
+using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
@@ -81,10 +82,16 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         builder.Property(p => p.IsOnTransferList)
             .IsRequired();
             
-        builder.Property(p => p.MarketValue)
+        builder.Property(p => p.MarketValueAmount)
+            .HasColumnName("MarketValueAmount")
             .HasColumnType("numeric(18,2)")
             .IsRequired();
-            
+
+        builder.Property(p => p.MarketValueCurrency)
+            .HasColumnName("MarketValueCurrency")
+            .HasMaxLength(3)
+            .IsRequired();
+        
         builder.Property(p => p.ShirtNumber)
             .IsRequired();
             

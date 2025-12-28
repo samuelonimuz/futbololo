@@ -214,7 +214,7 @@ public class PlayerTests
         var newStart = new DateOnly(2026, 7, 1);
         var newEnd = new DateOnly(2029, 6, 30);
 
-        player.ChangeClub(newClub, newStart, newEnd, newShirtNumber: 7);
+        player.TransferTo(newClub, newStart, newEnd, newShirtNumber: 7);
 
         Assert.Equal(newClub, player.CurrentClubId);
         Assert.Equal(newStart, player.ContractStart);

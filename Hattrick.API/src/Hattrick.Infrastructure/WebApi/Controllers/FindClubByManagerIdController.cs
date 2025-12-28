@@ -47,7 +47,8 @@ public static class FindClubByManagerIdController
             Finances: new ClubFinancesResponse(
                 TransferBudget: clubData.TransferBudget,
                 WageBudget: clubData.WageBudget,
-                TotalBudget: clubData.TransferBudget + clubData.WageBudget
+                Balance: clubData.Balance,
+                Currency: clubData.Currency
             )
         );
     }
@@ -80,7 +81,7 @@ public static class FindClubByManagerIdController
             ContractStart: playerData.ContractStart,
             ContractEnd: playerData.ContractEnd,
             IsOnTransferList: playerData.IsOnTransferList,
-            MarketValue: playerData.MarketValue.Amount,
+            MarketValue: playerData.MarketValueAmount,
             ShirtNumber: playerData.ShirtNumber,
             Titles: playerData.Titles ?? new List<string>(),
             Stats: (playerData.Stats != null 
