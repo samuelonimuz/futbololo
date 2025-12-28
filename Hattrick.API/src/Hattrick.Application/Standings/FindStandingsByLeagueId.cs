@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.Standings;
 
-public record FindStandingsByLeagueIdInput(string LeagueId);
+public record FindStandingsByLeagueIdInput(string LeagueId, int Year);
 
 public class FindStandingsByLeagueId(
     IFindStandingsByLeagueIdQuery findStandingsByLeagueIdQuery,
@@ -16,7 +16,7 @@ public class FindStandingsByLeagueId(
 {
     public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default)
     {
-        var standings = await findStandingsByLeagueIdQuery.Fetch(input.LeagueId);
+        var standings = await findStandingsByLeagueIdQuery.Fetch(input.LeagueId, input.Year);
 
         return MapToFindStandingsByLeagueIdResult(standings!);
     }

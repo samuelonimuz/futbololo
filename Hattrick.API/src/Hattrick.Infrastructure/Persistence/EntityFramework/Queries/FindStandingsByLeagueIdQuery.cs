@@ -9,10 +9,12 @@ namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
 public class FindStandingsByLeagueIdQuery(QueryContextBase context): IFindStandingsByLeagueIdQuery
 {
-    public async Task<List<TableEntryData>?> Fetch(string leagueId)
+
+    public async Task<List<TableEntryData>?> Fetch(string leagueId, int year)
     {
         var season = await context.Seasons
             .Where(s => s.LeagueId == leagueId)
+            .Where(s => s.StartYear == year)
             .OrderByDescending(s => s.StartYear)
             .FirstOrDefaultAsync();
         
