@@ -77,8 +77,6 @@ public static class ClubsSeeder
             throw new InvalidOperationException(
                 $"TierPattern has {TierPattern.Count} items but TotalClubsPerLeague is {TotalClubsPerLeague}");
 
-        var clubs = new List<Club>();
-
         for (int i = 0; i < maxClubs; i++)
         {
             string clubName = namePool.Length >= TotalClubsPerLeague
