@@ -1,6 +1,8 @@
 ﻿namespace Hattrick.Infrastructure.WebApi.Controllers.Responses;
 
-public record ClubFinancesResponse(
+public sealed record ClubFinancesResponse(
+    decimal Balance,
     decimal TransferBudget,
     decimal WageBudget,
-    decimal TotalBudget);
+    string Currency
+);

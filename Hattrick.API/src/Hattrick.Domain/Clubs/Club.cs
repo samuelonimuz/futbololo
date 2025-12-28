@@ -155,35 +155,51 @@ public class Club : Entity<ClubId>
         RecordTransaction(new FinanceTransaction(occurredAtUtc, category, amount, description, referenceId));
     }
 
-    public void SpendExpense(DateTime occurredAtUtc, FinanceCategory category, Money amount, string description, string? referenceId = null)
+    public FinanceTransaction SpendWage(DateTime occurredAtUtc, Money amount, string description, string? referenceId = null)
     {
-        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-
-        Finances.SpendBalance(amount);
-        RecordTransaction(new FinanceTransaction(occurredAtUtc, category, new Money(-amount.Amount, amount.Currency), description, referenceId));
+        Finances.SpendWage(amount);
+        return RecordTransaction(new FinanceTransaction(
+            occurredAtUtc,
+            FinanceCategory.ContractRenewal,
+            new Money(-amount.Amount),
+            description,
+            referenceId
+        ));
     }
 
-    public void SpendTransfer(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
+    public FinanceTransaction SpendTransfer(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
     {
         if (fee.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(fee));
 
         Finances.SpendTransfer(fee);
-        RecordTransaction(new FinanceTransaction(occurredAtUtc, FinanceCategory.PlayerPurchase, new Money(-fee.Amount, fee.Currency), description, referenceId));
+        return RecordTransaction(new FinanceTransaction(
+            occurredAtUtc,
+            FinanceCategory.PlayerPurchase,
+            new Money(-fee.Amount),
+            description,
+            referenceId
+        ));
     }
-
-    public void ReceiveTransferIncome(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
+    
+    public FinanceTransaction ReceiveTransferIncome(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
     {
         if (fee.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(fee));
 
         Finances.ReceiveTransfer(fee);
-        RecordTransaction(new FinanceTransaction(occurredAtUtc, FinanceCategory.PlayerSale, fee, description, referenceId));
+        return RecordTransaction(new FinanceTransaction(
+            occurredAtUtc,
+            FinanceCategory.PlayerSale,
+            fee,
+            description,
+            referenceId
+        ));
     }
 
-    private void RecordTransaction(FinanceTransaction tx)
+    private FinanceTransaction RecordTransaction(FinanceTransaction tx)
     {
         _transactions.Add(tx);
+        return tx;
     }
-
 
     public void AssignLineup(Lineup lineup)
     {

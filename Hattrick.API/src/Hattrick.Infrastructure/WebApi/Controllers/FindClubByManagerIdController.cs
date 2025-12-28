@@ -47,7 +47,8 @@ public static class FindClubByManagerIdController
             Finances: new ClubFinancesResponse(
                 TransferBudget: clubData.TransferBudget,
                 WageBudget: clubData.WageBudget,
-                TotalBudget: clubData.TransferBudget + clubData.WageBudget
+                Balance: clubData.Balance,
+                Currency: clubData.Currency
             )
         );
     }
