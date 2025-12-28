@@ -14,8 +14,6 @@ public static class WorldSeeder
         
         List<Club> clubs = await ClubsSeeder.SeedClubsAsync(db, leagues);
         
-        await ClubBudgetsSeeder.BackfillBudgetsAsync(db); 
-        
         
         await PlayersSeeder.SeedPlayersForAllClubsAsync(db, countries, clubs, playersPerClub: 25);
         await SeasonSeeder.SeedSeasonsAsync(db, leagues, clubs);
