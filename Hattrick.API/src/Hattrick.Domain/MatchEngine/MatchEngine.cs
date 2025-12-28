@@ -99,7 +99,7 @@ public class MatchEngine
         // Einde wedstrijd
         double homePossessionProcent = Math.Round((double)homePossession / _config.DurationMinutes * 100, 2);
         double awayPossessionProcent = Math.Round((double)awayPossession / _config.DurationMinutes * 100, 2);
-        events.Add(EndMatchEvent.Create(matchId, _config.DurationMinutes, homeScore, awayScore, homePossessionProcent, awayPossessionProcent)); // TODO add ball possession stat
+        events.Add(EndMatchEvent.Create(matchId, _config.DurationMinutes - 1, homeScore, awayScore, homePossessionProcent, awayPossessionProcent));
         
         return events;
     }

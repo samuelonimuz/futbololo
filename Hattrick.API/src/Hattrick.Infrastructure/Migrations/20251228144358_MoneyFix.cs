@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class ProbePending : Migration
+    public partial class MoneyFix : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -74,7 +74,8 @@ namespace Hattrick.Infrastructure.Migrations
                     OverallRating = table.Column<int>(type: "integer", nullable: false),
                     ContractDurationSeasons = table.Column<int>(type: "integer", nullable: false),
                     IsOnTransferList = table.Column<bool>(type: "boolean", nullable: false),
-                    MarketValue = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    MarketValueAmount = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    MarketValueCurrency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
                     ShirtNumber = table.Column<int>(type: "integer", nullable: false),
                     ContractStart = table.Column<DateOnly>(type: "date", nullable: false),
                     ContractEnd = table.Column<DateOnly>(type: "date", nullable: false),
