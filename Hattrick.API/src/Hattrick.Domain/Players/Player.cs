@@ -274,16 +274,25 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         Stats = stats;
         // PlayerStatsId = stats.Id;
     }
+    
+    
+    public bool HasActiveContract(DateOnly todayUtc)
+        => ContractStart is not null
+           && ContractEnd is not null
+           && ContractStart.Value <= todayUtc
+           && ContractEnd.Value >= todayUtc;
 
     public void PutOnTransferList() => IsOnTransferList = true;
+    
     public void RemoveFromTransferList() => IsOnTransferList = false;
 
-    public void ChangeClub(ClubId newClubId, DateOnly newContractStart, DateOnly newContractEnd, int newShirtNumber)
+    public void TransferTo(ClubId newClubId, DateOnly newContractStart, DateOnly newContractEnd, int newShirtNumber)
     {
         CurrentClubId = newClubId;
         ContractStart = newContractStart;
         ContractEnd = newContractEnd;
         ShirtNumber = newShirtNumber;
+        IsOnTransferList = false;
     }
     
     public void RenewContract(int additionalMonths)
@@ -308,6 +317,8 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
 
         return new Money(decimal.Round(total, 2), MarketValue.Currency);
     }
+    
+    
     
     
     public override void ValidateState()

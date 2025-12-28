@@ -90,6 +90,12 @@ public class Manager : Entity<ManagerId>
         Status = Status.Hired;
         
     }
+    
+    public void EnsureHired()
+    {
+        if (Status != Status.Hired) throw new InvalidOperationException("Manager is not hired.");
+        if (CurrentClubId is null) throw new InvalidOperationException("Manager has no current club.");
+    }
 
     public override void ValidateState()
     {

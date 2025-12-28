@@ -17,7 +17,7 @@ using Hattrick.Application.Standings;
 using Hattrick.Application.Standings.Contracts;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Infrastructure.WebApi.Controllers;
+using GetTransferListInput = Hattrick.Application.SquadDashboard.GetTransferListInput;
 
 namespace Hattrick.Main.Modules;
 
@@ -38,6 +38,9 @@ public static class UseCaseServices
             .AddRenewPlayerContract()
             .AddRenewPlayerContract()
             .AddFindStandingsByLeagueId()
+            .AddFindPlayerById()
+            .AddGetTransferList()
+            .AddTransfers()
             .AddFindMatchesByLeagueId();
     }
 
@@ -200,5 +203,48 @@ public static class UseCaseServices
             var logger = provider.GetRequiredService<ILogger<FindMatchesByLeagueId>>();
             return new FindMatchesByLeagueId(matchesQuery, logger);
         });
+    }
+    
+    public static IServiceCollection AddGetTransferList(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCase<GetTransferListInput, Task<IReadOnlyList<PlayerData>>>>(provider =>
+            {
+                var query = provider.GetRequiredService<IGetTransferListQuery>();
+                return new GetTransferList(query);
+            });
+    }
+
+    public static IServiceCollection AddFindPlayerById(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCase<FindPlayerByIdInput, Task<PlayerData>>>(provider =>
+            {
+                var query = provider.GetRequiredService<IFindPlayerByIdQuery>();
+                var logger = provider.GetRequiredService<ILogger<FindPlayerById>>();
+                return new FindPlayerById(query, logger);
+            });
+
+    }
+    
+    
+    public static IServiceCollection AddTransfers(this IServiceCollection services)
+    {
+        return services
+            .AddScoped<IUseCaseCustom<SellPlayerInput, Task>>(sp =>
+                new SellPlayer(
+                    sp.GetRequiredService<IManagerRepository>(),
+                    sp.GetRequiredService<IPlayerRepository>(),
+                    sp.GetRequiredService<IUnitOfWork>(),
+                    sp.GetRequiredService<ILogger<SellPlayer>>()
+                ))
+            .AddScoped<IUseCaseCustom<BuyPlayerInput, Task<BuyPlayerResult>>>(sp =>
+                new BuyPlayer(
+                    sp.GetRequiredService<IManagerRepository>(),
+                    sp.GetRequiredService<IPlayerRepository>(),
+                    sp.GetRequiredService<IClubRepository>(),
+                    sp.GetRequiredService<IUnitOfWork>(),
+                    sp.GetRequiredService<ILogger<BuyPlayer>>()
+                ));
     }
 }

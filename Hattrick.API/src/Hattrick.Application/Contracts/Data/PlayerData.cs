@@ -23,7 +23,8 @@ public sealed record PlayerData
      public required DateOnly ContractStart { get; init; }
      public required DateOnly ContractEnd { get; init; }
     public required bool IsOnTransferList { get; init; }
-    public required Money MarketValue { get; init; }
+    public required decimal MarketValueAmount { get; init; }
+    public required string MarketValueCurrency { get; init; }
     public required int ShirtNumber { get; init; }
     public required List<string> Titles { get; init; }
     public required PlayerStatsData? Stats { get; init; }

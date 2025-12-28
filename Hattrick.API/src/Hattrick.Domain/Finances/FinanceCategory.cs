@@ -7,5 +7,6 @@ public enum FinanceCategory
     PlayerSale,
     PlayerPurchase,
     Wages,
-    InitialBalance
+    InitialBalance,
+    ContractRenewal
 }
