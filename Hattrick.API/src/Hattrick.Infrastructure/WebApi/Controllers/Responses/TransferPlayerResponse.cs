@@ -10,6 +10,7 @@ public sealed record TransferPlayerResponse(
     int Age,
     int OverallRating,
     string CurrentClubId,
+    string CurrentClubName,
     decimal MarketValueAmount,
     string MarketValueCurrency
 );

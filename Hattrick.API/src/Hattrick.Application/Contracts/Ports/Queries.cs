@@ -1,7 +1,9 @@
-﻿using Hattrick.Application.Contracts.Data;
+﻿using System.ComponentModel;
+using Hattrick.Application.Contracts.Data;
 
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Players;
 
 namespace Hattrick.Application.Contracts.Ports;
 
@@ -55,7 +57,14 @@ public interface IFindPlayerByIdQuery
     Task<PlayerData?> Fetch(string playerId , CancellationToken ct = default);
 }
 
-public interface IGetTransferListQuery 
+public interface IGetTransferListQuery
 {
-    Task<IReadOnlyList<PlayerData>> Fetch(CancellationToken ct = default);
+    Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)> Fetch(
+        int page,
+        int pageSize,
+        PlayerPosition? position,
+        TransferSortField sortBy,
+        Sorting  direction,
+        CancellationToken ct = default
+    );
 }
