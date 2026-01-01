@@ -172,7 +172,7 @@ public static class PlayersSeeder
         var contractEnd = contractStart.AddYears(contractDurationSeasons);
 
         int trainingLevel = _random.Next(1, 11);
-        string faceUrl = $"faces/player_{_random.Next(1, 1000)}.png";
+        string faceUrl = $"images/faces/player_{_random.Next(1, 1000)}.png";
         bool isOnTransferList = _random.Next(100) < 5;
 
         // IMPORTANT: MarketValue + Overall are computed INSIDE Player.Create now.
