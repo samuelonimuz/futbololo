@@ -11,7 +11,7 @@ namespace Hattrick.Application.SquadDashboard;
 public sealed record BuyPlayerInput(
     string BuyerManagerId,
     string PlayerId,
-    int ContractMonths,
+    int ContractSeasons,
     int NewShirtNumber,
     string Currency = "EUR"
 );
@@ -22,8 +22,8 @@ public sealed record BuyPlayerResult(
     string ToClubId,
     decimal FeeAmount,
     string FeeCurrency,
-    decimal BuyerTransferBudgetAfter,
-    decimal SellerTransferBudgetAfter
+    decimal BuyerTransferBudgetBefore,
+    decimal BuyerTransferBudgetAfter
 );
 
 public sealed class BuyPlayer(
@@ -38,7 +38,7 @@ public sealed class BuyPlayer(
     {
         if (string.IsNullOrWhiteSpace(input.BuyerManagerId)) throw new ArgumentException("BuyerManagerId is required.");
         if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
-        if (input.ContractMonths <= 0) throw new ArgumentOutOfRangeException(nameof(input.ContractMonths));
+        if (input.ContractSeasons <= 0) throw new ArgumentOutOfRangeException(nameof(input.ContractSeasons));
         if (input.NewShirtNumber is < 1 or > 99) throw new ArgumentOutOfRangeException(nameof(input.NewShirtNumber));
 
         var managerOpt = await managerRepository.ById(ManagerId.Create(input.BuyerManagerId));
@@ -74,7 +74,7 @@ public sealed class BuyPlayer(
         sellerClub.ReceiveTransferIncome(DateTime.UtcNow, fee, $"Sold player {player.FullName}", referenceId: player.Id.Value);
 
         var start = DateOnly.FromDateTime(DateTime.UtcNow);
-        var end = start.AddMonths(input.ContractMonths);
+        var end = start.AddMonths(input.ContractSeasons);
 
         var fromClubId = sellerClub.Id.Value;
         player.TransferTo(buyerClub.Id, start, end, input.NewShirtNumber);
@@ -92,7 +92,6 @@ public sealed class BuyPlayer(
             FeeAmount: fee.Amount,
             FeeCurrency: fee.Currency,
             BuyerTransferBudgetAfter: buyerClub.Finances.TransferBudget.Amount,
-            SellerTransferBudgetAfter: sellerClub.Finances.TransferBudget.Amount
-        );
+            BuyerTransferBudgetBefore: buyerClub.Finances.TransferBudget.Amount);
     }
 }
