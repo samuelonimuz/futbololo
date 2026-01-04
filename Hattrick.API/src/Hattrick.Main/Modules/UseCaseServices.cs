@@ -208,13 +208,13 @@ public static class UseCaseServices
     public static IServiceCollection AddGetTransferList(this IServiceCollection services)
     {
         return services
-            .AddScoped<IUseCase<GetTransferListInput, Task<IReadOnlyList<PlayerData>>>>(provider =>
+            .AddScoped<IUseCase<GetTransferListInput, Task<GetTransferListResult>>>(provider =>
             {
                 var query = provider.GetRequiredService<IGetTransferListQuery>();
                 return new GetTransferList(query);
             });
     }
-
+    
     public static IServiceCollection AddFindPlayerById(this IServiceCollection services)
     {
         return services

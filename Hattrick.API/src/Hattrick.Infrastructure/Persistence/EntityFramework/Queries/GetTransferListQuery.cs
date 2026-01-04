@@ -1,48 +1,77 @@
 ﻿using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
-using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Microsoft.EntityFrameworkCore;
+using TransferSortField = Hattrick.Application.Contracts.Ports.TransferSortField;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 
 public sealed class GetTransferListQuery(
-    QueryContextBase ctx
-) : IGetTransferListQuery
+    QueryContextBase context) : IGetTransferListQuery
 {
-    public async Task<IReadOnlyList<PlayerData>> Fetch( CancellationToken ct = default)
+public async Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)> Fetch(
+    int page,
+    int pageSize,
+    PlayerPosition? position,
+    TransferSortField sortBy,
+    Sorting direction,
+    CancellationToken ct
+)
     {
-        return await ctx.Players
-            .AsNoTracking()
-            .Where(p => p.IsOnTransferList == true)
-            .Select(p => new PlayerData
-            {
-                Id = p.Id,
-                FullName = p.FullName,
-                FaceUrl = p.FaceUrl,
-                NaturalPosition = p.NaturalPosition,
-                OverallRating = p.OverallRating,
-                CurrentClubId = p.CurrentClubId,
-                DateOfBirth = p.DateOfBirth,
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+        if (pageSize > 50) pageSize = 50;
 
+        var query =
+            from p in context.Players.AsNoTracking()
+            join c in context.Clubs.AsNoTracking()
+                on p.CurrentClubId equals c.Id
+            where p.IsOnTransferList
+            select new { p, c };
 
-                TrainingLevel = p.TrainingLevel,
-                Nationality = p.Nationality,
-                HeightCm = p.HeightCm,
-                WeightKg = p.WeightKg,
-                PreferredFoot = p.PreferredFoot,
-                SecondaryPosition = p.SecondaryPosition,
-                ContractDurationSeasons = p.ContractDurationSeasons,
-                ContractStart = p.ContractStart,
-                ContractEnd = p.ContractEnd,
-                IsOnTransferList = p.IsOnTransferList,
-                MarketValueAmount = p.MarketValueAmount,
-                MarketValueCurrency = p.MarketValueCurrency,
-                ShirtNumber = p.ShirtNumber,
-                Titles = p.Titles,
-                Stats = p.Stats,
-                CurrentClub = null
-            })
+        if (position.HasValue)
+            query = query.Where(x => x.p.NaturalPosition == position.Value);
+
+        query = (sortBy, direction) switch
+        {
+            (TransferSortField.PlayerName, Sorting.Asc)  => query.OrderBy(x => x.p.FullName),
+            (TransferSortField.PlayerName, Sorting.Desc) => query.OrderByDescending(x => x.p.FullName),
+
+            (TransferSortField.ClubName, Sorting.Asc)    => query.OrderBy(x => x.c.Name),
+            (TransferSortField.ClubName, Sorting.Desc)   => query.OrderByDescending(x => x.c.Name),
+
+            (TransferSortField.MarketValue, Sorting.Asc) => query.OrderBy(x => x.p.MarketValueAmount),
+            (TransferSortField.MarketValue, Sorting.Desc)=> query.OrderByDescending(x => x.p.MarketValueAmount),
+
+            // Age: older first = smaller DateOfBirth
+            (TransferSortField.Age, Sorting.Asc)         => query.OrderBy(x => x.p.DateOfBirth),
+            // younger first = bigger DateOfBirth
+            (TransferSortField.Age, Sorting.Desc)        => query.OrderByDescending(x => x.p.DateOfBirth),
+
+            _ => query.OrderByDescending(x => x.p.MarketValueAmount)
+        };
+
+        var total = await query.CountAsync(ct);
+
+        var items = await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(x => new TransferListPlayerData(
+                x.p.Id,
+                x.p.FullName,
+                x.p.FaceUrl,
+                x.p.NaturalPosition,
+                x.p.DateOfBirth,
+                x.p.OverallRating,
+                x.p.CurrentClubId,
+                x.c.Name,
+                x.p.MarketValueAmount,
+                x.p.MarketValueCurrency
+            ))
             .ToListAsync(ct);
+
+        return (items, total);
     }
+
 }
