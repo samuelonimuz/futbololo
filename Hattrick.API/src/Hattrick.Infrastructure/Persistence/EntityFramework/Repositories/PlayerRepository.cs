@@ -38,9 +38,18 @@ public class PlayerRepository(DomainContextBase context) : IPlayerRepository
         context.Players.Update(entity);
     }
 
+
+
     public Task Remove(Player entity)
     {
         throw new NotImplementedException();
+    }
+    
+    public Task<bool> IsShirtNumberTaken(ClubId clubId, int shirtNumber)
+    {
+        return context.Players
+            .AsNoTracking()
+            .AnyAsync(p => p.CurrentClubId == clubId && p.ShirtNumber == shirtNumber);
     }
 
 }

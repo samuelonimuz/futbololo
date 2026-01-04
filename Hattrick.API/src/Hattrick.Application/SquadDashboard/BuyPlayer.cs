@@ -34,7 +34,7 @@ public sealed class BuyPlayer(
     ILogger<BuyPlayer> logger
 ) : IUseCaseCustom<BuyPlayerInput, Task<BuyPlayerResult>>
 {
-    public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationToken ct = default)
+public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(input.BuyerManagerId)) throw new ArgumentException("BuyerManagerId is required.");
         if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
@@ -62,26 +62,33 @@ public sealed class BuyPlayer(
         if (sellerClubId == buyerClub.Id)
             throw new InvalidOperationException("Cannot buy player from your own club.");
 
-        var sellerClubOpt = await clubRepository.ById(sellerClubId);
-        if (!sellerClubOpt.HasValue) throw new InvalidOperationException($"Seller club not found: {sellerClubId.Value}");
-        var sellerClub = sellerClubOpt.Value;
-
         var fee = player.MarketValue.Currency == input.Currency
             ? player.MarketValue
-            : new Money(player.MarketValue.Amount, input.Currency); 
-        
+            : new Money(player.MarketValue.Amount, input.Currency);
+
+        // ✅ shirt number check BEFORE doing money + transfer
+        var isTaken = await playerRepository.IsShirtNumberTaken(buyerClub.Id, input.NewShirtNumber);
+        if (isTaken)
+            throw new InvalidOperationException($"Shirt number {input.NewShirtNumber} is already taken in club {buyerClub.Name}.");
+
+        // ✅ snapshot BEFORE
+        var buyerBefore = buyerClub.Finances.TransferBudget.Amount;
+
+        // ✅ spend
         buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.FullName}", referenceId: player.Id.Value);
-        sellerClub.ReceiveTransferIncome(DateTime.UtcNow, fee, $"Sold player {player.FullName}", referenceId: player.Id.Value);
+
+        // ✅ snapshot AFTER
+        var buyerAfter = buyerClub.Finances.TransferBudget.Amount;
 
         var start = DateOnly.FromDateTime(DateTime.UtcNow);
-        var end = start.AddMonths(input.ContractSeasons);
+        var end = start.AddMonths(input.ContractSeasons); // keep as-is for now
 
-        var fromClubId = sellerClub.Id.Value;
+        var fromClubId = sellerClubId.Value;
+
         player.TransferTo(buyerClub.Id, start, end, input.NewShirtNumber);
 
         await playerRepository.Update(player);
         await clubRepository.Update(buyerClub);
-        await clubRepository.Update(sellerClub);
 
         await uow.Do();
 
@@ -91,7 +98,8 @@ public sealed class BuyPlayer(
             ToClubId: buyerClub.Id.Value,
             FeeAmount: fee.Amount,
             FeeCurrency: fee.Currency,
-            BuyerTransferBudgetAfter: buyerClub.Finances.TransferBudget.Amount,
-            BuyerTransferBudgetBefore: buyerClub.Finances.TransferBudget.Amount);
+            BuyerTransferBudgetBefore: buyerBefore,
+            BuyerTransferBudgetAfter: buyerAfter
+        );
     }
 }

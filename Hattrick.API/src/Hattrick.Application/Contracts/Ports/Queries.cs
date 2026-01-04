@@ -68,3 +68,8 @@ public interface IGetTransferListQuery
         CancellationToken ct = default
     );
 }
+
+public interface IIsShirtNumberTakenQuery
+{
+    Task<bool> Fetch(string clubId, int shirtNumber, CancellationToken ct = default);
+}

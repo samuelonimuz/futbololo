@@ -4,12 +4,7 @@ public sealed record TransferDealResponse(
     TransferPlayerResponse Player,
     TransferClubInfoResponse FromClub,
     TransferClubInfoResponse ToClub,
-    int ContractMonths,
-    TransferBudgetChangeResponse BuyerBudget
+    int ContractSeasons
+
 );
 
-public sealed record TransferBudgetChangeResponse(
-    decimal Before,
-    decimal After,
-    string Currency
-);

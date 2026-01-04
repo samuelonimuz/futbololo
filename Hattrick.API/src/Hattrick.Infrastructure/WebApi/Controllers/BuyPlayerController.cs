@@ -18,30 +18,40 @@ public sealed record BuyPlayerBody
 
 public static class BuyPlayerController
 {
-    public static async Task<Results<Ok<TransferDealResponse>, BadRequest, NotFound>> Invoke(
-        [FromRoute] string managerId,
+    public static async Task<Results<Ok<TransferDealResponse>, BadRequest<string>, NotFound<string>>> Invoke(        [FromRoute] string managerId,
         [FromRoute] string playerId,
-        [FromBody] BuyPlayerBody body,
+        [FromBody] BuyPlayerBody? body,
         [FromServices] IUseCaseCustom<BuyPlayerInput, Task<BuyPlayerResult>> buyPlayerUseCase,
         [FromServices] IFindPlayerByIdQuery findPlayerByIdQuery,
         [FromServices] IFindClubByIdQuery findClubByIdQuery,
         CancellationToken ct
     )
     {
-        if (string.IsNullOrWhiteSpace(managerId) || string.IsNullOrWhiteSpace(playerId))
-            return TypedResults.BadRequest();
+        {
+            if (string.IsNullOrWhiteSpace(managerId))
+                return TypedResults.BadRequest("managerId is required.");
 
-        if (body.ContractDuration <= 0 || body.NewShirtNumber is < 1 or > 99)
-            return TypedResults.BadRequest();
+            if (string.IsNullOrWhiteSpace(playerId))
+                return TypedResults.BadRequest("playerId is required.");
+
+            if (body is null)
+                return TypedResults.BadRequest("Request body is required.");
+
+            if (body.ContractDuration <= 0)
+                return TypedResults.BadRequest("contractDuration must be >= 1.");
+
+            if (body.NewShirtNumber is < 1 or > 99)
+                return TypedResults.BadRequest("newShirtNumber must be between 1 and 99.");
+        }
 
         try
         {
             // Snapshot BEFORE (so we can return before/after budgets)
             var playerBefore = await findPlayerByIdQuery.Fetch(playerId);
-            if (playerBefore is null) return TypedResults.NotFound();
+            if (playerBefore is null) return TypedResults.NotFound("Player not found.");
 
             var fromClubBefore = await findClubByIdQuery.Fetch(playerBefore.CurrentClubId);
-            if (fromClubBefore is null) return TypedResults.NotFound();
+            if (fromClubBefore is null) return TypedResults.NotFound("From club not found.");
 
             // Execute buy use case (this does the actual transfer + budgets update)
             var result = await buyPlayerUseCase.Execute(
@@ -56,13 +66,13 @@ public static class BuyPlayerController
 
             // Snapshot AFTER
             var playerAfter = await findPlayerByIdQuery.Fetch(playerId);
-            if (playerAfter is null) return TypedResults.NotFound();
+            if (playerAfter is null) return TypedResults.NotFound("Player not found after transfer.");
 
             var toClubAfter = await findClubByIdQuery.Fetch(result.ToClubId);
-            if (toClubAfter is null) return TypedResults.NotFound();
+            if (toClubAfter is null) return TypedResults.NotFound("To club not found.");
 
             var fromClubAfter = await findClubByIdQuery.Fetch(result.FromClubId);
-            if (fromClubAfter is null) return TypedResults.NotFound();
+            if (fromClubAfter is null) return TypedResults.NotFound("  From club not found after transfer.");
 
             // Build response objects
             var playerResponse = new TransferPlayerResponse(
@@ -90,36 +100,23 @@ public static class BuyPlayerController
                 ShieldUrl: toClubAfter.ShieldUrl
             );
 
-            // Budgets
-            var buyerBudgetResponse = new TransferBudgetChangeResponse(
-                Before: toClubAfter.TransferBudget,                // after snapshot only has "after"
-                After: result.BuyerTransferBudgetAfter,
-                Currency: result.FeeCurrency
-            );
-
-
 
             var dealResponse = new TransferDealResponse(
                 Player: playerResponse,
                 FromClub: fromClubResponse,
                 ToClub: toClubResponse,
-                ContractMonths: body.ContractDuration,
-                BuyerBudget: buyerBudgetResponse
+                ContractSeasons: body.ContractDuration
             );
 
             return TypedResults.Ok(dealResponse);
         }
-        catch (InvalidOperationException ex) when (ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase))
+        catch (InvalidOperationException ex)
         {
-            return TypedResults.NotFound();
+            return TypedResults.BadRequest(ex.Message);
         }
-        catch (ArgumentException)
+        catch (ArgumentException ex)
         {
-            return TypedResults.BadRequest();
-        }
-        catch
-        {
-            return TypedResults.BadRequest();
+            return TypedResults.BadRequest(ex.Message);
         }
     }
 
