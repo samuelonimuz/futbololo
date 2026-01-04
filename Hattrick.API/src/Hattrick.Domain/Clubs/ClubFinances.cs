@@ -24,6 +24,7 @@ public sealed class ClubFinances
         WageBudget = wageBudget;
     }
 
+    
     public static ClubFinances Create(decimal initialBalance, decimal transferBudget, decimal wageBudget, string currency = "EUR")
         => new(
             new Money(initialBalance, currency),
