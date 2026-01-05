@@ -15,6 +15,7 @@ public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? Lin
 
 public sealed class StartMatch(
     IMatchRepository matchRepository,
+    ISeasonRepository seasonRepository,
     IUnitOfWork uow,
     IFindClubWithPlayersByIdQuery query,
     IMatchSimulationService matchSimulationService,
@@ -29,11 +30,11 @@ public sealed class StartMatch(
             MatchId matchIdLive = MatchId.Create(input.MatchId);
 
             MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
-
+            
             Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
             if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
             await SimulateOtherMatches(otherMatches.Value);
-
+            await UpdateStandings(otherMatches);
             await uow.Do();
             
             return liveMatchResults;
@@ -45,7 +46,16 @@ public sealed class StartMatch(
         }
         
     }
+    // not allowed according to DDD rules, but making a domain event at the moment will take too long
+    // not allow because there is more than one transaction in one usecase
+    public async Task UpdateStandings(Optional<List<Match>> playedMatches)
+    {
+        var HomeClub = await query.Fetch(playedMatches.Value[0].HomeClubId.Value);
 
+        var seasonDetails = await seasonRepository.ByLeagueId(LeagueId.Create(HomeClub.LeagueId));
+
+
+    }
     private async Task SimulateOtherMatches(List<Match> otherMatchesValue)
     {
         foreach (Match match in otherMatchesValue)

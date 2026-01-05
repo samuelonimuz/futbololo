@@ -5,6 +5,7 @@ using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
+using Hattrick.Domain.World;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
@@ -74,8 +75,9 @@ public static class EntityFrameworkServices
             .AddScoped<IClubSetupPolicy, DefaultClubSetupPolicy>()
             .AddScoped<IClubRepository, ClubRepository>()
             .AddScoped<IRefreshTokenRepository, RefreshTokenRepository>()
-            .AddScoped<IPlayerRepository, PlayerRepository>();
-        
+            .AddScoped<IPlayerRepository, PlayerRepository>()
+            .AddScoped<ISeasonRepository, SeasonRepository>();
+
     }
 
     public static WebApplication ApplyMigrations(this WebApplication app)
