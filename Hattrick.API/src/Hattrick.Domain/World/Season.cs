@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Aornis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
@@ -72,11 +73,30 @@ public class Season: Entity<SeasonId>
         SortTable();
     }
 
+    public void ProcessLegResults(Optional<List<Match>> playedMatches)
+    {
+        if (!playedMatches.HasValue)
+        {
+            throw new ArgumentException("Provided with an empty list of matches");
+        }
+        else
+        {
+            foreach (var match in playedMatches.Value)
+            {
+                ProcessMatchResult(match.HomeClubId, match.AwayClubId, match.HomeGoals, match.AwayGoals);
+            }
+        }
+    }
+
     public void RegisterClubs(IEnumerable<ClubId> clubIds)
     {
         foreach (var clubId in clubIds)
         {
-            _tableEntries.Add(TableEntry.Create(clubId));
+            // Only add club if it doesn't already exist in the table
+            if (_tableEntries.All(te => te.ClubId != clubId))
+            {
+                _tableEntries.Add(TableEntry.Create(clubId));
+            }
         }
         SortTable();
     }

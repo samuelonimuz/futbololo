@@ -10,7 +10,7 @@ public class SeasonRepository(DomainContextBase context) : ISeasonRepository
 {
     public Task<Optional<Season>> ByLeagueId(LeagueId id)
     {
-        return context.Seasons.FirstOrDefaultAsync(s => s.Id == id).ContinueWith(t => Optional.Of(t.Result));
+        return context.Seasons.FirstOrDefaultAsync(s => s.LeagueId == id).ContinueWith(t => Optional.Of(t.Result));
     }
 
     public async Task Save(Season entity)
