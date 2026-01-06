@@ -22,11 +22,11 @@ public class FindStandingsByLeagueIdQuery(QueryContextBase context): IFindStandi
         
         var clubsInLeague = await context.Clubs
             .Where(c => c.LeagueId == leagueId)
-            .ToDictionaryAsync(c => c.Id, c => c.Name);
+            .ToDictionaryAsync(c => ClubId.Create(c.Id), c => c.Name);
         
         return season.TableEntries.Select(e => new TableEntryData{
             ClubId = e.ClubId,
-            ClubName = clubsInLeague.GetValueOrDefault(e.ClubId, "Unknown Club"),
+            ClubName = clubsInLeague.GetValueOrDefault<ClubId, string>(ClubId.Create(e.ClubId), "Unknown Club"),
             Position = e.Position,
             Won = e.Won,
             Drawn = e.Drawn,

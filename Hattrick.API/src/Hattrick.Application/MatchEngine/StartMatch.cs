@@ -1,4 +1,5 @@
 ﻿using Aornis;
+using System.Linq;
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
@@ -15,6 +16,7 @@ public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? Lin
 
 public sealed class StartMatch(
     IMatchRepository matchRepository,
+    ISeasonRepository seasonRepository,
     IUnitOfWork uow,
     IFindClubWithPlayersByIdQuery query,
     IMatchSimulationService matchSimulationService,
@@ -29,11 +31,12 @@ public sealed class StartMatch(
             MatchId matchIdLive = MatchId.Create(input.MatchId);
 
             MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
-
+            
             Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
             if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
+            logger.LogInformation($"{otherMatches.Value.Count} have been played this leg");
             await SimulateOtherMatches(otherMatches.Value);
-
+            await UpdateStandings(otherMatches, liveMatchResults);
             await uow.Do();
             
             return liveMatchResults;
@@ -45,7 +48,66 @@ public sealed class StartMatch(
         }
         
     }
+    
+    // not allowed according to DDD rules, but making a domain event at the moment will take too long
+    // not allow because there is more than one transaction in one usecase
+    private async Task UpdateStandings(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
+    {
+        var matchesByLeague = GroupMatchesByLeague(playedMatches, ownMatchResult).Result;
 
+        foreach (var leagueGroup in matchesByLeague)
+        {
+            var leagueMatches = leagueGroup.Value;
+            
+            await ProcessLeagueStandings(leagueMatches);
+        }
+    }
+
+    private async Task ProcessLeagueStandings(List<Match> leagueMatches)
+    {
+        var firstMatchInLeague = leagueMatches.First();
+        var clubData = await query.Fetch(firstMatchInLeague.HomeClubId.Value);
+        var seasonDetails = await seasonRepository.ByLeagueId(LeagueId.Create(clubData.LeagueId));
+        
+        if (!seasonDetails.HasValue)
+        {
+            logger.LogWarning($"No season found for league {clubData.LeagueId}");
+            return;
+        }
+        
+        var clubIdsFromMatches = leagueMatches
+            .SelectMany(m => new ClubId[] { m.HomeClubId, m.AwayClubId })
+            .Distinct();
+        
+        seasonDetails.Value.RegisterClubs(clubIdsFromMatches);
+        seasonDetails.Value.ProcessLegResults(leagueMatches);
+        
+        await seasonRepository.Update(seasonDetails.Value);
+    }
+
+    private async Task<Dictionary<string, List<Match>>> GroupMatchesByLeague(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
+    {
+        var matchesByLeague = new Dictionary<string, List<Match>>();
+        
+        var allMatches = new List<Match>(playedMatches.Value);
+        var ownMatchId = ownMatchResult.Events.First().MatchId;
+        var ownMatch = (await matchRepository.ById(MatchId.Create(ownMatchId))).Value;
+        allMatches.Add(ownMatch);
+        
+        foreach (var match in allMatches)
+        {
+            var homeClub = await query.Fetch(match.HomeClubId.Value);
+            var leagueId = homeClub.LeagueId;
+            
+            if (!matchesByLeague.ContainsKey(leagueId))
+            {
+                matchesByLeague[leagueId] = new List<Match>();
+            }
+            matchesByLeague[leagueId].Add(match);
+        }
+
+        return matchesByLeague;
+    }
     private async Task SimulateOtherMatches(List<Match> otherMatchesValue)
     {
         foreach (Match match in otherMatchesValue)
