@@ -13,4 +13,5 @@ public class MatchSimulationConfig
     public int MaxGoalsPerTeam { get; init; } = 7;
 
     public double RandomVariance { get; init; } = 1.0;
+    
 }

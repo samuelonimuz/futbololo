@@ -20,6 +20,7 @@ public class MatchEngine
     
     public List<MatchEvent> SimulateMatch(MatchId matchId, Club clubHome, Club clubAway)
     {
+        double randomProbabilityFactor = (0.8 + (Random.NextDouble() * 0.4));
         var events = new List<MatchEvent>();
         events.Add(StartMatchEvent.Create(matchId, 0, clubHome.Name, clubAway.Name));
         
@@ -32,9 +33,6 @@ public class MatchEngine
         // Bereken team ratings
         var homeTeamStats = CalculateTeamStats(clubHome.CurrentLineup!);
         var awayTeamStats = CalculateTeamStats(clubAway.CurrentLineup!);
-        
-        // Bepaal basiskans op goal per 'tijdseenheid'
-        double baseGoalChance = 0.025; // 2.5% kans per interval TODO: zet in config
         
         // Simuleer de wedstrijd in intervallen (bijv. 90 intervallen voor 90 minuten)
         for (int minute = 1; minute <= _config.DurationMinutes; minute++)
@@ -55,10 +53,11 @@ public class MatchEngine
             );
             
             // Voeg random factor toe (±20%)
-            goalProbability *= (0.8 + (Random.NextDouble() * 0.4));
+            goalProbability *= randomProbabilityFactor;
             
             // Check of er een goal valt
-            if (Random.NextDouble() < goalProbability)
+            double randomChance = Random.NextDouble();
+            if (randomChance < goalProbability)
             {
                 // Bepaal welke speler scoort
                 var scoringTeam = isHomeChance ? clubHome : clubAway;
@@ -66,8 +65,7 @@ public class MatchEngine
                 var scorer = SelectScorer(scoringTeam.CurrentLineup!);
                 
                 // Update score
-                if (isHomeChance) homeScore++;
-                else awayScore++;
+                _ = isHomeChance ? homeScore++ : awayScore++;
                 
                 events.Add(GoalEvent.Create(
                     matchId,
@@ -90,7 +88,7 @@ public class MatchEngine
             }
             
             // Kleine kans op andere events (corners, gele kaarten, etc.)
-            if (Random.NextDouble() < 0.03) // 3% kans per interval
+            if (randomChance < 0.03) // 3% kans per interval
             {
                 events.Add(GenerateRandomEvent(matchId, minute, clubHome, clubAway)); // TODO if more events are added add them
             }
@@ -282,7 +280,7 @@ public class MatchEngine
 
     private double CalculateScoringWeight(LineupPlayer player)
     {
-        double weight = 0;
+        double weight;
         
         // Basis gewicht op positie
         switch (player.PositionOnPitch)
