@@ -17,6 +17,7 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         builder.Property(p => p.Id).IsRequired().ValueGeneratedNever();
         builder.Property(p => p.CurrentClubId).IsRequired();
             
+        // Map PlayerInformation properties to correct column names
         builder.Property(p => p.FullName)
             .IsRequired()
             .HasMaxLength(120);
@@ -28,9 +29,22 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
         builder.Property(p => p.DateOfBirth)
             .IsRequired();
             
-        builder.Property(p => p.TrainingLevel)
+        builder.Property(p => p.HeightCm);
+        builder.Property(p => p.WeightKg);
+        
+        builder.Property(p => p.PreferredFoot)
+            .HasConversion<string>()
             .IsRequired();
             
+        builder.Property(p => p.NaturalPosition)
+            .HasConversion<string>()
+            .IsRequired();
+            
+        builder.Property(p => p.SecondaryPosition)
+            .HasConversion<string?>()
+            .IsRequired(false);
+            
+        // Map Nationality as owned entity
         builder.OwnsOne(p => p.Nationality, country =>
         {
             country.Property(c => c.IsoCode).HasColumnName("CountryCode");
@@ -50,25 +64,8 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
             stats.Property(s => s.Mental).HasColumnName("Stats_Mental").IsRequired();
         });
             
-        builder.Property(p => p.CurrentClubId).IsRequired();
-            
-        builder.Property(p => p.HeightCm);
-        builder.Property(p => p.WeightKg);
-        
-        builder.Property(p => p.PreferredFoot)
-            .HasConversion<string>()
-            .IsRequired();
-            
-        builder.Property(p => p.NaturalPosition)
-            .HasConversion<string>()
-            .IsRequired();
-            
-        builder.Property(p => p.SecondaryPosition)
-            .HasConversion<string?>()
-            .IsRequired(false);
-            
-        builder.Property(p => p.OverallRating)
-            .IsRequired();
+        builder.Property(p => p.TrainingLevel).IsRequired();
+        builder.Property(p => p.OverallRating).IsRequired();
             
         builder.Property(p => p.ContractDurationSeasons)
             .IsRequired();

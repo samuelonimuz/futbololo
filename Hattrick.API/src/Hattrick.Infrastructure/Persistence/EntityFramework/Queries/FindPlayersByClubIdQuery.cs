@@ -13,7 +13,6 @@ public sealed class FindClubWithPlayersByIdQuery(
     public async Task<ClubData?> Fetch(string clubId)
     {
         return await context.Clubs
-            .Include(c => c.Players)
             .FirstOrDefaultAsync(c => c.Id == clubId);
     }
 }

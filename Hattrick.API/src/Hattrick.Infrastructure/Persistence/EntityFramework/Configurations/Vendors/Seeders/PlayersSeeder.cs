@@ -175,9 +175,8 @@ public static class PlayersSeeder
         string faceUrl = $"images/faces/player_{_random.Next(1, 1000)}.png";
         bool isOnTransferList = _random.Next(100) < 5;
 
-        // IMPORTANT: MarketValue + Overall are computed INSIDE Player.Create now.
-        // If you pass forcedStats, you “lock” the quality for the star players.
-        return Player.Create(
+        // Create PlayerInformation first
+        var playerInformation = PlayerInformation.Create(
             fullName: fullName,
             faceUrl: faceUrl,
             dateOfBirth: dateOfBirth,
@@ -186,7 +185,13 @@ public static class PlayersSeeder
             weightKg: weightKg,
             preferredFoot: preferredFoot,
             naturalPosition: position,
-            secondaryPosition: secondaryPosition,
+            secondaryPosition: secondaryPosition
+        );
+
+        // IMPORTANT: MarketValue + Overall are computed INSIDE Player.Create now.
+        // If you pass forcedStats, you "lock" quality for star players.
+        return Player.Create(
+            information: playerInformation,
             currentClubId: club.Id,
             clubTier: club.Tier,
             contractDurationSeasons: contractDurationSeasons,
