@@ -40,7 +40,7 @@ public class MatchEngine
             events.Add(MinuteEvent.Create(matchId, minute));
             
             // Bepaal welke team een kans krijgt
-            var chanceTeam = DetermineChanceTeam(homeTeamStats, awayTeamStats, minute);
+            var chanceTeam = DetermineTeamChance(homeTeamStats, awayTeamStats, minute);
             bool isHomeChance = chanceTeam == TeamType.Home;
             
             _ = isHomeChance ? homePossession++ : awayPossession++;
@@ -56,6 +56,24 @@ public class MatchEngine
             goalProbability *= randomProbabilityFactor;
             
             // Check of er een goal valt
+            var randomChance = CheckIfGoalsIsScored(goalProbability, isHomeChance, minute);
+
+            // Kleine kans op andere events (corners, gele kaarten, etc.)
+            if (randomChance < 0.03) // 3% kans per interval
+            {
+                events.Add(GenerateRandomEvent(matchId, minute, clubHome, clubAway)); // TODO if more events are added add them
+            }
+        }
+        
+        // Einde wedstrijd
+        double homePossessionProcent = Math.Round((double)homePossession / _config.DurationMinutes * 100, 2);
+        double awayPossessionProcent = Math.Round((double)awayPossession / _config.DurationMinutes * 100, 2);
+        events.Add(EndMatchEvent.Create(matchId, _config.DurationMinutes - 1, homeScore, awayScore, homePossessionProcent, awayPossessionProcent));
+        
+        return events;
+
+        double CheckIfGoalsIsScored(double goalProbability, bool isHomeChance, int minute)
+        {
             double randomChance = Random.NextDouble();
             if (randomChance < goalProbability)
             {
@@ -75,31 +93,25 @@ public class MatchEngine
                 ));
                 
                 // Momentum effect: team dat scoort krijgt tijdelijk boost
-                if (isHomeChance)
-                {
-                    homeTeamStats.MomentumBoost = Math.Min(homeTeamStats.MomentumBoost + 0.1, 0.3);
-                    awayTeamStats.MomentumBoost = Math.Max(awayTeamStats.MomentumBoost - 0.05, -0.2);
-                }
-                else
-                {
-                    awayTeamStats.MomentumBoost = Math.Min(awayTeamStats.MomentumBoost + 0.1, 0.3);
-                    homeTeamStats.MomentumBoost = Math.Max(homeTeamStats.MomentumBoost - 0.05, -0.2);
-                }
+                ApplyTeamBoostAfterGoal(isHomeChance);
             }
-            
-            // Kleine kans op andere events (corners, gele kaarten, etc.)
-            if (randomChance < 0.03) // 3% kans per interval
+
+            return randomChance;
+        }
+
+        void ApplyTeamBoostAfterGoal(bool isHomeChance)
+        {
+            if (isHomeChance)
             {
-                events.Add(GenerateRandomEvent(matchId, minute, clubHome, clubAway)); // TODO if more events are added add them
+                homeTeamStats.MomentumBoost = Math.Min(homeTeamStats.MomentumBoost + 0.1, 0.3);
+                awayTeamStats.MomentumBoost = Math.Max(awayTeamStats.MomentumBoost - 0.05, -0.2);
+            }
+            else
+            {
+                awayTeamStats.MomentumBoost = Math.Min(awayTeamStats.MomentumBoost + 0.1, 0.3);
+                homeTeamStats.MomentumBoost = Math.Max(homeTeamStats.MomentumBoost - 0.05, -0.2);
             }
         }
-        
-        // Einde wedstrijd
-        double homePossessionProcent = Math.Round((double)homePossession / _config.DurationMinutes * 100, 2);
-        double awayPossessionProcent = Math.Round((double)awayPossession / _config.DurationMinutes * 100, 2);
-        events.Add(EndMatchEvent.Create(matchId, _config.DurationMinutes - 1, homeScore, awayScore, homePossessionProcent, awayPossessionProcent));
-        
-        return events;
     }
 
     private MatchEvent GenerateRandomEvent(MatchId matchId, int minute, Club clubHome, Club clubAway)
@@ -148,30 +160,47 @@ public class MatchEngine
     
     private double CalculateFormationBonus(Lineup lineup)
     {
-        // Controleer of opstelling logisch is
+        var positionCounts = GetPositionCounts(lineup);
+        double bonus = 1.0;
+        
+        bonus *= GetPositionPenalty(positionCounts);
+        bonus *= GetFormationBonus(positionCounts);
+        
+        return bonus;
+    }
+    
+    private (int Goalkeepers, int Defenders, int Midfielders, int Attackers) GetPositionCounts(Lineup lineup)
+    {
         int goalkeeperCount = lineup.StartingLineup.Count(p => p.PositionOnPitch == PlayerPosition.GK);
         int defenderCount = lineup.StartingLineup.Count(p => IsDefender(p.PositionOnPitch));
         int midfielderCount = lineup.StartingLineup.Count(p => IsMidfielder(p.PositionOnPitch));
         int attackerCount = lineup.StartingLineup.Count(p => IsAttacker(p.PositionOnPitch));
+        
+        return (goalkeeperCount, defenderCount, midfielderCount, attackerCount);
+    }
     
-        double bonus = 1.0;
-    
+    private double GetPositionPenalty((int Goalkeepers, int Defenders, int Midfielders, int Attackers) counts)
+    {
+        double penalty = 1.0;
+        
         // Te weinig/middel spelers geeft penalty
-        if (goalkeeperCount != 1) bonus *= 0.8; // Geen of te veel keepers
-        if (defenderCount < 3) bonus *= 0.9;    // Te weinig verdedigers
-        if (defenderCount > 5) bonus *= 0.95;   // Te veel verdedigers
-        if (midfielderCount < 2) bonus *= 0.85; // Te weinig middenvelders
-        if (attackerCount < 1) bonus *= 0.8;    // Geen aanvallers
+        if (counts.Goalkeepers != 1) penalty *= 0.8; // Geen of te veel keepers
+        if (counts.Defenders < 3) penalty *= 0.9;    // Te weinig verdedigers
+        if (counts.Defenders > 5) penalty *= 0.95;   // Te veel verdedigers
+        if (counts.Midfielders < 2) penalty *= 0.85; // Te weinig middenvelders
+        if (counts.Attackers < 1) penalty *= 0.8;    // Geen aanvallers
+        
+        return penalty;
+    }
     
+    private double GetFormationBonus((int Goalkeepers, int Defenders, int Midfielders, int Attackers) counts)
+    {
         // Goede balans geeft bonus
-        if (defenderCount >= 3 && defenderCount <= 5 && 
-            midfielderCount >= 3 && midfielderCount <= 5 &&
-            attackerCount >= 1 && attackerCount <= 3)
-        {
-            bonus *= 1.1;
-        }
-    
-        return bonus;
+        bool hasBalancedFormation = counts.Defenders is >= 3 and <= 5 && 
+                                    counts.Midfielders is >= 3 and <= 5 &&
+                                    counts.Attackers is >= 1 and <= 3;
+        
+        return hasBalancedFormation ? 1.1 : 1.0;
     }
     
     private double CalculateWeightedAverage(IEnumerable<double> primaryValues, IEnumerable<double> secondaryValues, double[] weights)
@@ -192,23 +221,17 @@ public class MatchEngine
 
     private bool IsDefender(PlayerPosition position)
     {
-        return position == PlayerPosition.CB || position == PlayerPosition.LB || 
-               position == PlayerPosition.RB || position == PlayerPosition.LWB || 
-               position == PlayerPosition.RWB;
+        return position is PlayerPosition.CB or PlayerPosition.LB or PlayerPosition.RB or PlayerPosition.LWB or PlayerPosition.RWB;
     }
 
     private bool IsMidfielder(PlayerPosition position)
     {
-        return position == PlayerPosition.CDM || position == PlayerPosition.CM || 
-               position == PlayerPosition.CAM || position == PlayerPosition.LM || 
-               position == PlayerPosition.RM;
+        return position is PlayerPosition.CDM or PlayerPosition.CM or PlayerPosition.CAM or PlayerPosition.LM or PlayerPosition.RM;
     }
 
     private bool IsAttacker(PlayerPosition position)
     {
-        return position == PlayerPosition.LW || position == PlayerPosition.RW || 
-               position == PlayerPosition.CF || position == PlayerPosition.ST || 
-               position == PlayerPosition.LF || position == PlayerPosition.RF;
+        return position is PlayerPosition.LW or PlayerPosition.RW or PlayerPosition.CF or PlayerPosition.ST or PlayerPosition.LF or PlayerPosition.RF;
     }
     
     private double CalculateGoalProbability(TeamStats attackingTeam, TeamStats defendingTeam, int minute)
@@ -333,7 +356,7 @@ public class MatchEngine
 
     private enum TeamType { Home, Away }
 
-    private TeamType DetermineChanceTeam(TeamStats home, TeamStats away, int minute)
+    private TeamType DetermineTeamChance(TeamStats home, TeamStats away, int minute)
     {
         // Bepaal wie de kans krijgt op basis van middenveld controle
         double homeControl = home.MidfieldRating * (home.IsHomeTeam ? 1.1 : 1.0);
