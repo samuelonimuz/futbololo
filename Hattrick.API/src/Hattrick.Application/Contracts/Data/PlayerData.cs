@@ -7,16 +7,8 @@ namespace Hattrick.Application.Contracts.Data;
 public sealed record PlayerData
 {
     public required string Id { get; init; }
-    public required string FullName { get; init; }
-    public required string FaceUrl { get; init; }
-    public required DateOnly DateOfBirth { get; init; }
+    public required PlayerInformationData Information { get; init; }
     public required int TrainingLevel { get; init; }
-    public required CountryData? Nationality { get; init; }
-    public required int HeightCm { get; init; }
-    public required int WeightKg { get; init; }
-    public required PreferredFoot PreferredFoot { get; init; }
-    public required PlayerPosition NaturalPosition { get; init; }
-    public required PlayerPosition? SecondaryPosition { get; init; }
     public required string CurrentClubId { get; init; }
     public required int OverallRating { get; init; }
      public required int ContractDurationSeasons { get; init; }
@@ -37,8 +29,8 @@ public sealed record PlayerData
         get
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            var age = today.Year - DateOfBirth.Year;
-            if (DateOfBirth > today.AddYears(-age)) age--;
+            var age = today.Year - Information.DateOfBirth.Year;
+            if (Information.DateOfBirth > today.AddYears(-age)) age--;
             return age;
         }
     }

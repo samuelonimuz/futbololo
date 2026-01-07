@@ -57,23 +57,23 @@ public static class FindClubByManagerIdController
     {
         return new PlayerResponse(
             Id: playerData.Id,
-            FullName: playerData.FullName,
-            FaceUrl: playerData.FaceUrl,
-            DateOfBirth: playerData.DateOfBirth,
+            FullName: playerData.Information.FullName,
+            FaceUrl: playerData.Information.FaceUrl,
+            DateOfBirth: playerData.Information.DateOfBirth,
             Age: playerData.Age,
             TrainingLevel: playerData.TrainingLevel,
-            Nationality: (playerData.Nationality != null 
+            Nationality: (playerData.Information.Nationality != null 
                 ? new CountryResponse(
-                    Name: playerData.Nationality.Name,
-                    IsoCode: playerData.Nationality.IsoCode,
-                    FlagUrl: playerData.Nationality.FlagUrl)
+                    Name: playerData.Information.Nationality.Name,
+                    IsoCode: playerData.Information.Nationality.IsoCode,
+                    FlagUrl: playerData.Information.Nationality.FlagUrl)
                 : null)!,
-            HeightCm: playerData.HeightCm,
-            WeightKg: playerData.WeightKg,
-            PreferredFoot: playerData.PreferredFoot.ToString(),
-            NaturalPosition: playerData.NaturalPosition.ToString(),
-            SecondaryPosition: playerData.SecondaryPosition.HasValue 
-                ? playerData.SecondaryPosition.Value.ToString() 
+            HeightCm: playerData.Information.HeightCm,
+            WeightKg: playerData.Information.WeightKg,
+            PreferredFoot: playerData.Information.PreferredFoot.ToString(),
+            NaturalPosition: playerData.Information.NaturalPosition.ToString(),
+            SecondaryPosition: playerData.Information.SecondaryPosition.HasValue 
+                ? playerData.Information.SecondaryPosition.Value.ToString() 
                 : null,
             CurrentClubId: playerData.CurrentClubId,
             OverallRating: playerData.OverallRating,

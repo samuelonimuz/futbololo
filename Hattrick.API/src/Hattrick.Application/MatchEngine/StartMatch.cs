@@ -185,8 +185,8 @@ public sealed class StartMatch(
             PlayerData playerData = clubData.Players![i];
             PlayerStatsData statsData = playerData.Stats!;
             LineupPlayer p = LineupPlayer.Create(
-                playerData.FullName,
-                playerData.NaturalPosition,
+                playerData.Information.FullName,
+                playerData.Information.NaturalPosition,
                 playerData.ShirtNumber,
                 PlayerStats.Create(
                     statsData.Attacking,
