@@ -8,21 +8,34 @@ public class FixtureSchedulingService
 {
     public static List<Match> GenerateFixtures(List<ClubId> clubIds)
     {
-        List<Match> matches = new();
-        int numberOfClubs = clubIds.Count;
+        int n = clubIds.Count;
+        if (n % 2 != 0)
+            throw new ArgumentException("Aantal clubs moet even zijn");
 
-        for (int i = 0; i < numberOfClubs; i++)
+        List<Match> matches = new();
+        List<ClubId> teams = new(clubIds);
+
+        int roundsPerLeg = n - 1;
+        int matchesPerRound = n / 2;
+
+        for (int round = 0; round < roundsPerLeg; round++)
         {
-            for (int j = 0; j < numberOfClubs; j++)
+            for (int match = 0; match < matchesPerRound; match++)
             {
-                if (i != j)
-                {
-                    ClubId homeClubId = clubIds[i];
-                    ClubId awayClubId = clubIds[j];
-                    Match match = Match.Create(homeClubId, awayClubId, roundNumber: i + 1);
-                    matches.Add(match);
-                }
+                int homeIndex = match;
+                int awayIndex = n - 1 - match;
+
+                ClubId home = teams[homeIndex];
+                ClubId away = teams[awayIndex];
+
+                matches.Add(Match.Create(home, away, round + 1));
+
+                matches.Add(Match.Create(away, home, round + 1 + roundsPerLeg));
             }
+
+            var last = teams[^1];
+            teams.RemoveAt(n - 1);
+            teams.Insert(1, last);
         }
 
         return matches;
