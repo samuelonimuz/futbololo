@@ -66,22 +66,19 @@ public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationTok
             ? player.MarketValue
             : new Money(player.MarketValue.Amount, input.Currency);
 
-        // ✅ shirt number check BEFORE doing money + transfer
         var isTaken = await playerRepository.IsShirtNumberTaken(buyerClub.Id, input.NewShirtNumber);
         if (isTaken)
             throw new InvalidOperationException($"Shirt number {input.NewShirtNumber} is already taken in club {buyerClub.Name}.");
 
-        // ✅ snapshot BEFORE
         var buyerBefore = buyerClub.Finances.TransferBudget.Amount;
 
-        // ✅ spend
+        
         buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.FullName}", referenceId: player.Id.Value);
 
-        // ✅ snapshot AFTER
         var buyerAfter = buyerClub.Finances.TransferBudget.Amount;
 
         var start = DateOnly.FromDateTime(DateTime.UtcNow);
-        var end = start.AddMonths(input.ContractSeasons); // keep as-is for now
+        var end = start.AddMonths(input.ContractSeasons);
 
         var fromClubId = sellerClubId.Value;
 

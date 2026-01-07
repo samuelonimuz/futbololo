@@ -38,13 +38,7 @@ public sealed class ClubFinances
         if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
         Balance = Balance + amount;
     }
-
-    public void SpendBalance(Money amount)
-    {
-        if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-        if (Balance.Amount < amount.Amount) throw new InvalidOperationException("Not enough balance.");
-        Balance = Balance - amount;
-    }
+    
 
     public void SpendTransfer(Money amount)
     {
@@ -53,6 +47,7 @@ public sealed class ClubFinances
         if (amount.Amount > TransferBudget.Amount) throw new InvalidOperationException("Insufficient transfer budget.");
 
         TransferBudget = new Money(TransferBudget.Amount - amount.Amount, TransferBudget.Currency);
+        Balance = new Money(Balance.Amount - amount.Amount, Balance.Currency);
     }
     
     public void SpendWage(Money amount)
@@ -81,5 +76,6 @@ public sealed class ClubFinances
         if (amount.Currency != TransferBudget.Currency) throw new InvalidOperationException("Currency mismatch.");
 
         TransferBudget = new Money(TransferBudget.Amount + amount.Amount, TransferBudget.Currency);
+        Balance = new Money(Balance.Amount + amount.Amount, Balance.Currency);
     }
 }
