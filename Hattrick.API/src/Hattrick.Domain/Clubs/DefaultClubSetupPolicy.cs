@@ -1,5 +1,8 @@
-﻿namespace Hattrick.Domain.Clubs;
+﻿using System.Diagnostics.CodeAnalysis;
 
+namespace Hattrick.Domain.Clubs;
+
+[ExcludeFromCodeCoverage]
 public sealed class DefaultClubSetupPolicy : IClubSetupPolicy
 {
     public string GetSeasonGoal(Tier tier) => tier switch

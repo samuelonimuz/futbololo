@@ -1,13 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 
 namespace Hattrick.Domain.World;
 
 public sealed class LeagueId(string? id = "") : UuidEntityId(id)
 {
-    private LeagueId() : this(default!)
-    {
-    }
-
     public static LeagueId Create(string id = "") => new LeagueId(id);
 }
 
@@ -39,6 +36,7 @@ public class League : Entity<LeagueId>
 
     public int RelegationSlots { get; private set; }
 
+    [ExcludeFromCodeCoverage]
     private League() : base(default!)
     {
     }

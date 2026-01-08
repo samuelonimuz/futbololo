@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Hattrick.Domain.World;
 
 public class Country
@@ -6,6 +8,7 @@ public class Country
     public string IsoCode { get; private set; }
     public string? FlagUrl { get; private set; }
 
+    [ExcludeFromCodeCoverage]
     private Country()
     {
         Name = string.Empty;

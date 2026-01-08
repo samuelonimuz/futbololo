@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Clubs;
+﻿using System.Diagnostics.CodeAnalysis;
+using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.World;
 

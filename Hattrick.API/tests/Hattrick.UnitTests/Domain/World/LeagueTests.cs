@@ -173,4 +173,75 @@ public class LeagueTests
 
         Assert.Equal("MaxTeams", ex.ParamName);
     }
+
+    // --- LeagueId Tests ---
+
+    [Fact]
+    public void LeagueId_Create_WithValidId_ReturnsLeagueId()
+    {
+        // Arrange
+        var testId = Guid.NewGuid().ToString();
+
+        // Act
+        var leagueId = LeagueId.Create(testId);
+
+        // Assert
+        Assert.NotNull(leagueId);
+        Assert.Equal(testId, leagueId.Value);
+    }
+
+    [Fact]
+    public void LeagueId_Create_WithEmptyString_ReturnsLeagueId()
+    {
+        // Arrange & Act
+        var leagueId = LeagueId.Create("");
+
+        // Assert
+        Assert.NotNull(leagueId);
+    }
+
+    [Fact]
+    public void LeagueId_Create_WithoutParameters_GeneratesNewId()
+    {
+        // Arrange & Act
+        var leagueId = LeagueId.Create();
+
+        // Assert
+        Assert.NotNull(leagueId);
+        Assert.NotEqual("", leagueId.Value);
+    }
+
+    [Fact]
+    public void LeagueId_MultipleCreates_GenerateDifferentIds()
+    {
+        // Arrange & Act
+        var leagueId1 = LeagueId.Create();
+        var leagueId2 = LeagueId.Create();
+
+        // Assert
+        Assert.NotEqual(leagueId1.Value, leagueId2.Value);
+    }
+
+    [Fact]
+    public void League_HasCorrectLeagueId_AfterCreation()
+    {
+        // Arrange
+        var league = League.Create("Test League", "TL", _validCountry, DifficultyLevel.Medium, LeagueType.League, 20, 2, 2);
+
+        // Act & Assert
+        Assert.NotNull(league.Id);
+        Assert.NotEqual("", league.Id.Value);
+    }
+
+    [Fact]
+    public void League_DifferentInstances_HaveDifferentIds()
+    {
+        // Arrange & Act
+        var league1 = League.Create("League 1", "L1", _validCountry, DifficultyLevel.Easy, LeagueType.League, 18, 1, 1);
+        var league2 = League.Create("League 2", "L2", _validCountry, DifficultyLevel.Hard, LeagueType.Cup, 16, 2, 2);
+
+        // Assert
+        Assert.NotEqual(league1.Id, league2.Id);
+        Assert.NotEqual(league1.Id.Value, league2.Id.Value);
+    }
 }

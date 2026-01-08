@@ -34,14 +34,9 @@ public class Season: Entity<SeasonId>
         _fixtures = fixtures;
     }
     
-    public static Season Create(LeagueId leagueId, int startYear, List<MatchId> fixtures)
+    public static Season Create(LeagueId leagueId, int startYear, List<MatchId> fixtures, SeasonId? seasonId = null)
     {
-        Season season = new Season(SeasonId.Create(), leagueId, startYear, fixtures);
-        season.ValidateState();
-        return season;
-    }
-    public static Season Create(SeasonId seasonId, LeagueId leagueId, int startYear, List<MatchId> fixtures)
-    {
+        seasonId ??= SeasonId.Create();
         Season season = new Season(seasonId, leagueId, startYear, fixtures);
         season.ValidateState();
         return season;
