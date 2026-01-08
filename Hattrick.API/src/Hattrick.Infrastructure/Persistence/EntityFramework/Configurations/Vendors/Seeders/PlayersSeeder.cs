@@ -85,6 +85,27 @@ public static class PlayersSeeder
 
         await db.Players.AddRangeAsync(players);
         await db.SaveChangesAsync();
+
+        // Update player count for each club
+        await UpdateClubPlayerCounts(db, clubs);
+    }
+
+    private static async Task UpdateClubPlayerCounts(DomainContextBase db, List<Club> clubs)
+    {
+        // Get player counts grouped by club
+        var playerCounts = await db.Players
+            .GroupBy(p => p.CurrentClubId)
+            .Select(g => new { ClubId = g.Key, Count = g.Count() })
+            .ToListAsync();
+
+        // Update each club's player count
+        foreach (var club in clubs)
+        {
+            var count = playerCounts.FirstOrDefault(pc => pc.ClubId == club.Id)?.Count ?? 0;
+            club.SetPlayerCount(count);
+        }
+
+        await db.SaveChangesAsync();
     }
 
     private static List<PlayerPosition> GeneratePositionDistribution(int totalPlayers)
@@ -175,9 +196,8 @@ public static class PlayersSeeder
         string faceUrl = $"images/faces/player_{_random.Next(1, 1000)}.png";
         bool isOnTransferList = _random.Next(100) < 5;
 
-        // IMPORTANT: MarketValue + Overall are computed INSIDE Player.Create now.
-        // If you pass forcedStats, you “lock” the quality for the star players.
-        return Player.Create(
+        // Create PlayerInformation first
+        var playerInformation = PlayerInformation.Create(
             fullName: fullName,
             faceUrl: faceUrl,
             dateOfBirth: dateOfBirth,
@@ -186,7 +206,13 @@ public static class PlayersSeeder
             weightKg: weightKg,
             preferredFoot: preferredFoot,
             naturalPosition: position,
-            secondaryPosition: secondaryPosition,
+            secondaryPosition: secondaryPosition
+        );
+
+        // IMPORTANT: MarketValue + Overall are computed INSIDE Player.Create now.
+        // If you pass forcedStats, you "lock" quality for star players.
+        return Player.Create(
+            information: playerInformation,
             currentClubId: club.Id,
             clubTier: club.Tier,
             contractDurationSeasons: contractDurationSeasons,

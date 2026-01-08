@@ -60,7 +60,7 @@ public static class UseCaseServices
         return services.AddScoped<IUseCase<FindClubByManagerIdInput, Task<ClubData>>>(provider =>
         {
             var managerRepo = provider.GetRequiredService<IManagerRepository>();
-            var query = provider.GetRequiredService<IFindClubByIdQuery>();
+            var query = provider.GetRequiredService<IFindClubWithPlayersByIdQuery>();
             var logger = provider.GetRequiredService<ILogger<FindClubByManagerId>>();
             return new FindClubByManagerId(managerRepo, query, logger);
         });

@@ -31,12 +31,12 @@ public async Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)>
             select new { p, c };
 
         if (position.HasValue)
-            query = query.Where(x => x.p.NaturalPosition == position.Value);
+            query = query.Where(x => x.p.Information.NaturalPosition == position.Value);
 
         query = (sortBy, direction) switch
         {
-            (TransferSortField.PlayerName, Sorting.Asc)  => query.OrderBy(x => x.p.FullName),
-            (TransferSortField.PlayerName, Sorting.Desc) => query.OrderByDescending(x => x.p.FullName),
+            (TransferSortField.PlayerName, Sorting.Asc)  => query.OrderBy(x => x.p.Information.FullName),
+            (TransferSortField.PlayerName, Sorting.Desc) => query.OrderByDescending(x => x.p.Information.FullName),
 
             (TransferSortField.ClubName, Sorting.Asc)    => query.OrderBy(x => x.c.Name),
             (TransferSortField.ClubName, Sorting.Desc)   => query.OrderByDescending(x => x.c.Name),
@@ -45,9 +45,9 @@ public async Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)>
             (TransferSortField.MarketValue, Sorting.Desc)=> query.OrderByDescending(x => x.p.MarketValueAmount),
 
             // Age: older first = smaller DateOfBirth
-            (TransferSortField.Age, Sorting.Asc)         => query.OrderBy(x => x.p.DateOfBirth),
+            (TransferSortField.Age, Sorting.Asc)         => query.OrderBy(x => x.p.Information.DateOfBirth),
             // younger first = bigger DateOfBirth
-            (TransferSortField.Age, Sorting.Desc)        => query.OrderByDescending(x => x.p.DateOfBirth),
+            (TransferSortField.Age, Sorting.Desc)        => query.OrderByDescending(x => x.p.Information.DateOfBirth),
 
             _ => query.OrderByDescending(x => x.p.MarketValueAmount)
         };
@@ -59,10 +59,10 @@ public async Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)>
             .Take(pageSize)
             .Select(x => new TransferListPlayerData(
                 x.p.Id,
-                x.p.FullName,
-                x.p.FaceUrl,
-                x.p.NaturalPosition,
-                x.p.DateOfBirth,
+                x.p.Information.FullName,
+                x.p.Information.FaceUrl,
+                x.p.Information.NaturalPosition,
+                x.p.Information.DateOfBirth,
                 x.p.OverallRating,
                 x.p.CurrentClubId,
                 x.c.Name,

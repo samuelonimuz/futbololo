@@ -35,8 +35,7 @@ public class PlayerTests
 
         var nationality = Country.Create("Belgium", "BE");
 
-        return Player.CreateWithStats(
-            playerId: id,
+        var playerInformation = PlayerInformation.Create(
             fullName: "John Doe",
             faceUrl: "https://example.com/face.png",
             dateOfBirth: new DateOnly(2002, 3, 10),
@@ -45,7 +44,12 @@ public class PlayerTests
             weightKg: 75,
             preferredFoot: PreferredFoot.Right,
             naturalPosition: PlayerPosition.CM,
-            secondaryPosition: PlayerPosition.CAM,
+            secondaryPosition: PlayerPosition.CAM
+        );
+
+        return Player.CreateWithStats(
+            playerId: id,
+            information: playerInformation,
             currentClubId: clubId,
             overallRating: overallRating,
             contractDurationSeasons: 2,
@@ -65,8 +69,8 @@ public class PlayerTests
         var player = CreateValidPlayer();
 
         Assert.NotNull(player.Id);
-        Assert.Equal("John Doe", player.FullName);
-        Assert.Equal(PlayerPosition.CM, player.NaturalPosition);
+        Assert.Equal("John Doe", player.Information.FullName);
+        Assert.Equal(PlayerPosition.CM, player.Information.NaturalPosition);
         Assert.Equal(1, player.TrainingLevel);
         Assert.False(player.IsOnTransferList);
         Assert.NotNull(player.Stats);
@@ -74,8 +78,8 @@ public class PlayerTests
         Assert.True(player.Status.IsAvailable);
         Assert.False(player.Status.IsInjured);
 
-        Assert.NotNull(player.Nationality);
-        Assert.Equal("BE", player.Nationality.IsoCode);
+        Assert.NotNull(player.Information.Nationality);
+        Assert.Equal("BE", player.Information.Nationality.IsoCode);
     }
 
     [Theory]
@@ -89,18 +93,22 @@ public class PlayerTests
         var stats = PlayerStats.Create(50, 50, 50, 50, 50, 50, 50, 50);
         var nationality = Country.Create("Belgium", "BE");
 
+        var playerInformation = PlayerInformation.Create(
+            fullName: name,
+            faceUrl: "x",
+            dateOfBirth: new DateOnly(2000, 1, 1),
+            nationality: nationality,
+            heightCm: null,
+            weightKg: null,
+            preferredFoot: PreferredFoot.Right,
+            naturalPosition: PlayerPosition.CM,
+            secondaryPosition: null
+        );
+
         Assert.Throws<ArgumentException>(() =>
             Player.CreateWithStats(
                 playerId: id,
-                fullName: name,
-                faceUrl: "x",
-                dateOfBirth: new DateOnly(2000, 1, 1),
-                nationality: nationality,
-                heightCm: null,
-                weightKg: null,
-                preferredFoot: PreferredFoot.Right,
-                naturalPosition: PlayerPosition.CM,
-                secondaryPosition: null,
+                information: playerInformation,
                 currentClubId: clubId,
                 overallRating: 50,
                 contractDurationSeasons: 1,
@@ -232,5 +240,110 @@ public class PlayerTests
 
         Assert.Equal(80, player.Stats.Attacking);
         Assert.Equal(20, player.Stats.Goalkeeping);
+    }
+
+    [Fact]
+    public void Player_InformationComposition_WorksCorrectly()
+    {
+        var player = CreateValidPlayer();
+
+        // Test that Information is properly composed
+        Assert.NotNull(player.Information);
+        Assert.Equal("John Doe", player.Information.FullName);
+        Assert.Equal("https://example.com/face.png", player.Information.FaceUrl);
+        Assert.Equal(new DateOnly(2002, 3, 10), player.Information.DateOfBirth);
+        Assert.Equal(PlayerPosition.CM, player.Information.NaturalPosition);
+        Assert.Equal(PlayerPosition.CAM, player.Information.SecondaryPosition);
+        Assert.Equal(180, player.Information.HeightCm);
+        Assert.Equal(75, player.Information.WeightKg);
+        Assert.Equal(PreferredFoot.Right, player.Information.PreferredFoot);
+        Assert.NotNull(player.Information.Nationality);
+        Assert.Equal("BE", player.Information.Nationality.IsoCode);
+    }
+
+    [Fact]
+    public void Create_WithPlayerInformation_SetsAllProperties()
+    {
+        var id = PlayerId.Create(Guid.NewGuid().ToString());
+        var clubId = ClubId.Create(Guid.NewGuid().ToString());
+        var nationality = Country.Create("Belgium", "BE");
+        var valuationPolicy = new DefaultPlayerValuationPolicy();
+
+        var playerInformation = PlayerInformation.Create(
+            fullName: "Test Player",
+            faceUrl: "https://test.com/face.png",
+            dateOfBirth: new DateOnly(1995, 5, 15),
+            nationality: nationality,
+            heightCm: 185,
+            weightKg: 80,
+            preferredFoot: PreferredFoot.Left,
+            naturalPosition: PlayerPosition.ST,
+            secondaryPosition: PlayerPosition.CF
+        );
+
+        var player = Player.Create(
+            information: playerInformation,
+            currentClubId: clubId,
+            clubTier: Tier.SS,
+
+            contractDurationSeasons: 3,
+            contractStart: new DateOnly(2024, 1, 1),
+            contractEnd: new DateOnly(2027, 1, 1),
+            shirtNumber: 9,
+            valuationPolicy: valuationPolicy,
+            trainingLevel: 5,
+            isOnTransferList: false
+        );
+
+        Assert.Equal(id, player.Id);
+        Assert.Equal(playerInformation, player.Information);
+        Assert.Equal(clubId, player.CurrentClubId);
+        Assert.Equal(5, player.TrainingLevel);
+        Assert.Equal(9, player.ShirtNumber);
+        Assert.False(player.IsOnTransferList);
+        Assert.NotNull(player.Stats);
+        Assert.NotNull(player.Status);
+    }
+
+    [Fact]
+    public void ValidateState_CallsInformationValidation()
+    {
+        var nationality = Country.Create("Belgium", "BE");
+        var invalidPlayerInformation = PlayerInformation.Create(
+            fullName: "Valid Name",
+            faceUrl: "https://example.com/face.png",
+            dateOfBirth: new DateOnly(2002, 3, 10),
+            nationality: nationality,
+            heightCm: 180,
+            weightKg: 75,
+            preferredFoot: PreferredFoot.Right,
+            naturalPosition: PlayerPosition.CM,
+            secondaryPosition: null
+        );
+
+        // Create a player with invalid training level to trigger validation
+        var id = PlayerId.Create(Guid.NewGuid().ToString());
+        var clubId = ClubId.Create(Guid.NewGuid().ToString());
+        var stats = PlayerStats.Create(50, 50, 50, 50, 50, 50, 50, 50);
+
+        var player = new Player(
+            id: id,
+            information: invalidPlayerInformation,
+            trainingLevel: 0, // Invalid - should be 1-10
+            currentClubId: clubId,
+            overallRating: 50,
+            contractDurationSeasons: 1,
+            contractStart: new DateOnly(2025, 1, 1),
+            contractEnd: new DateOnly(2026, 1, 1),
+            isOnTransferList: false,
+            marketValue: new Money(1000m, "EUR"),
+            shirtNumber: 10,
+            titles: new List<string>(),
+            stats: stats,
+            status: PlayerStatus.CreateFresh(id)
+        );
+
+        // Should throw due to invalid training level
+        Assert.Throws<ArgumentOutOfRangeException>(() => player.ValidateState());
     }
 }

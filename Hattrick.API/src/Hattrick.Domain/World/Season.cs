@@ -92,7 +92,6 @@ public class Season: Entity<SeasonId>
     {
         foreach (var clubId in clubIds)
         {
-            // Only add club if it doesn't already exist in the table
             if (_tableEntries.All(te => te.ClubId != clubId))
             {
                 _tableEntries.Add(TableEntry.Create(clubId));

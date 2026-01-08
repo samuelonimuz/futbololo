@@ -97,7 +97,7 @@ public static class ClubsSeeder
                     isBackgroundClub: false,
                     setupPolicy: new DefaultClubSetupPolicy()
                 );
-
+                
                 clubs.Add(club);
                 continue;
             }

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hattrick.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class UpdatedDomain : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -58,18 +58,18 @@ namespace Hattrick.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
-                    FullName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: false),
-                    FaceUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
-                    TrainingLevel = table.Column<int>(type: "integer", nullable: false),
+                    Information_FullName = table.Column<string>(type: "character varying(120)", maxLength: 120, nullable: false),
+                    Information_FaceUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    Information_DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     CountryName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     CountryCode = table.Column<string>(type: "character varying(4)", maxLength: 4, nullable: false),
                     FlagUrl = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    HeightCm = table.Column<int>(type: "integer", nullable: true),
-                    WeightKg = table.Column<int>(type: "integer", nullable: true),
-                    PreferredFoot = table.Column<string>(type: "text", nullable: false),
-                    NaturalPosition = table.Column<string>(type: "text", nullable: false),
-                    SecondaryPosition = table.Column<string>(type: "text", nullable: true),
+                    Information_HeightCm = table.Column<int>(type: "integer", nullable: true),
+                    Information_WeightKg = table.Column<int>(type: "integer", nullable: true),
+                    Information_PreferredFoot = table.Column<string>(type: "text", nullable: false),
+                    Information_NaturalPosition = table.Column<string>(type: "text", nullable: false),
+                    Information_SecondaryPosition = table.Column<string>(type: "text", nullable: true),
+                    TrainingLevel = table.Column<int>(type: "integer", nullable: false),
                     CurrentClubId = table.Column<string>(type: "text", nullable: false),
                     OverallRating = table.Column<int>(type: "integer", nullable: false),
                     ContractDurationSeasons = table.Column<int>(type: "integer", nullable: false),
