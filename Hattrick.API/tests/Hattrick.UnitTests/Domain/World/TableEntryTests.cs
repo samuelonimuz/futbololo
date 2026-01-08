@@ -213,4 +213,37 @@ public class TableEntryTests
         var tableEntry = TableEntry.Create(ClubId.Create());
         Assert.Throws<ArgumentOutOfRangeException>(() => tableEntry.UpdatePosition(-1));
     }
+
+    [Fact]
+    public void Create_WithStringClubId_SetsProperties()
+    {
+        // Arrange
+        string clubId = ClubId.Create().Value;
+
+        // Act
+        var tableEntry = TableEntry.Create(clubId, position: 2, won: 1, drawn: 1, lost: 0, goalsFor: 5, goalsAgainst: 3, points: 4);
+
+        // Assert
+        Assert.Equal(clubId, tableEntry.ClubId.Value);
+        Assert.Equal(2, tableEntry.Position);
+        Assert.Equal(1, tableEntry.Won);
+        Assert.Equal(1, tableEntry.Drawn);
+        Assert.Equal(0, tableEntry.Lost);
+        Assert.Equal(5, tableEntry.GoalsFor);
+        Assert.Equal(3, tableEntry.GoalsAgainst);
+        Assert.Equal(4, tableEntry.Points);
+        Assert.Equal(2, tableEntry.GoalDifference);
+        Assert.Equal(2, tableEntry.PlayedGames);
+    }
+
+    [Fact]
+    public void Create_WithNullStringClubId_ThrowsArgumentNullException()
+    {
+        // Arrange
+        string? clubId = null;
+
+        // Act & Assert
+        var ex = Assert.Throws<ArgumentNullException>(() => TableEntry.Create(clubId!));
+        Assert.Equal("clubId", ex.ParamName);
+    }
 }

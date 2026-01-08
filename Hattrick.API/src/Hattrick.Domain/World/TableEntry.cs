@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Clubs;
+﻿using System.Diagnostics.CodeAnalysis;
+using Hattrick.Domain.Clubs;
 
 namespace Hattrick.Domain.World;
 
@@ -27,7 +28,10 @@ public class TableEntry
         GoalsAgainst = goalsAgainst;
         Points = points;
     }
+    
+    [ExcludeFromCodeCoverage]
     public TableEntry() { }
+    
     public static TableEntry Create(ClubId clubId, int position = 0, int won = 0,  int drawn = 0, int lost = 0, int goalsFor = 0, int goalsAgainst = 0, int points = 0)
     {
         if(clubId is null) throw new ArgumentNullException(nameof(clubId));
