@@ -85,6 +85,27 @@ public static class PlayersSeeder
 
         await db.Players.AddRangeAsync(players);
         await db.SaveChangesAsync();
+
+        // Update player count for each club
+        await UpdateClubPlayerCounts(db, clubs);
+    }
+
+    private static async Task UpdateClubPlayerCounts(DomainContextBase db, List<Club> clubs)
+    {
+        // Get player counts grouped by club
+        var playerCounts = await db.Players
+            .GroupBy(p => p.CurrentClubId)
+            .Select(g => new { ClubId = g.Key, Count = g.Count() })
+            .ToListAsync();
+
+        // Update each club's player count
+        foreach (var club in clubs)
+        {
+            var count = playerCounts.FirstOrDefault(pc => pc.ClubId == club.Id)?.Count ?? 0;
+            club.SetPlayerCount(count);
+        }
+
+        await db.SaveChangesAsync();
     }
 
     private static List<PlayerPosition> GeneratePositionDistribution(int totalPlayers)
