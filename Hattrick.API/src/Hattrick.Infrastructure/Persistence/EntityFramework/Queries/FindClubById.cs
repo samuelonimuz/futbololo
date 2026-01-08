@@ -13,7 +13,6 @@ public class FindClubById(
     {
         return await context.Clubs
             .Where(c => c.Id == clubId)
-            .Include(c => c.Players)
             .FirstOrDefaultAsync();
     }
 }

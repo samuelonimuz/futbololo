@@ -51,7 +51,7 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
                 }), (JsonSerializerOptions?)null),
         
                 json => (JsonSerializer.Deserialize<List<TableEntryRawDto>>(json, (JsonSerializerOptions?)null) ?? new List<TableEntryRawDto>())                            
-                    .Select(dto => TableEntry.Create(
+                    .Select(dto => TableEntry.CreateFull(
                                 dto.ClubId.Value,                                
                                 dto.Position,
                                 dto.Won,

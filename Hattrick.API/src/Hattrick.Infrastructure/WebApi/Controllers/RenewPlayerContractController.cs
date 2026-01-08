@@ -42,22 +42,22 @@ public class RenewPlayerContractController
         return new RenewPlayerContractResponse(result.NewWageBudget,
             new PlayerResponse(
                 Id: result.Player.Id,
-                FullName: result.Player.FullName,
-                FaceUrl: result.Player.FaceUrl,
-                DateOfBirth: result.Player.DateOfBirth,
+                FullName: result.Player.Information.FullName,
+                FaceUrl: result.Player.Information.FaceUrl,
+                DateOfBirth: result.Player.Information.DateOfBirth,
                 Age: result.Player.Age,
                 TrainingLevel: result.Player.TrainingLevel,
-                Nationality: (result.Player.Nationality != null 
+                Nationality: (result.Player.Information.Nationality != null 
                     ? new CountryResponse(
-                        Name: result.Player.Nationality.Name,
-                        IsoCode: result.Player.Nationality.IsoCode,
-                        FlagUrl: result.Player.Nationality.FlagUrl)
+                        Name: result.Player.Information.Nationality.Name,
+                        IsoCode: result.Player.Information.Nationality.IsoCode,
+                        FlagUrl: result.Player.Information.Nationality.FlagUrl)
                     : null)!,
-                HeightCm: result.Player.HeightCm,
-                WeightKg: result.Player.WeightKg,
-                PreferredFoot: result.Player.PreferredFoot.ToString(),
-                NaturalPosition: result.Player.NaturalPosition.ToString(),
-                SecondaryPosition: result.Player.SecondaryPosition?.ToString(),
+                HeightCm: result.Player.Information.HeightCm,
+                WeightKg: result.Player.Information.WeightKg,
+                PreferredFoot: result.Player.Information.PreferredFoot.ToString(),
+                NaturalPosition: result.Player.Information.NaturalPosition.ToString(),
+                SecondaryPosition: result.Player.Information.SecondaryPosition?.ToString(),
                 CurrentClubId: result.Player.CurrentClubId ?? "",
                 OverallRating: result.Player.OverallRating,
                 ContractDurationSeasons: result.Player.ContractDurationSeasons,

@@ -77,11 +77,11 @@ public static class BuyPlayerController
             // Build response objects
             var playerResponse = new TransferPlayerResponse(
                 Id: playerAfter.Id,
-                FullName: playerAfter.FullName,
-                Age: CalculateAge(playerAfter.DateOfBirth),
-                Position: playerAfter.NaturalPosition.ToString(),
+                FullName: playerAfter.Information.FullName,
+                Age: CalculateAge(playerAfter.Information.DateOfBirth),
+                Position: playerAfter.Information.NaturalPosition.ToString(),
                 OverallRating: playerAfter.OverallRating,
-                FaceUrl: playerAfter.FaceUrl,
+                FaceUrl: playerAfter.Information.FaceUrl,
                 CurrentClubId: toClubAfter.Id,
                 CurrentClubName: toClubAfter.Name,
                 MarketValueAmount: playerAfter.MarketValueAmount,

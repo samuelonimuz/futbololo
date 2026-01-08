@@ -75,7 +75,7 @@ public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationTok
         var buyerBefore = buyerClub.Finances.TransferBudget.Amount;
 
         // ✅ spend
-        buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.FullName}", referenceId: player.Id.Value);
+        buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.Information.FullName}", referenceId: player.Id.Value);
 
         // ✅ snapshot AFTER
         var buyerAfter = buyerClub.Finances.TransferBudget.Amount;

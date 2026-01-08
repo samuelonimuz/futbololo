@@ -10,7 +10,7 @@ public class LineupPlayer
     /// Position key "GK", "RB", "CB-L", "ST-C"
     public PlayerPosition PositionOnPitch { get; private set; }
 
-    public PlayerStats Stats { get; private set; } = default!;
+    public PlayerStats Stats { get; private set; }
     // TODO add status later
     public int ShirtNumber { get; private set; }
 
