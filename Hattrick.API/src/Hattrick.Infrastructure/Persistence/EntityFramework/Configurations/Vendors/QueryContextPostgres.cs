@@ -4,7 +4,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 
-public class QueryContextPostgres(IConfiguration configuration): QueryContextBase
+public class QueryContextPostgres(IConfiguration _configuration): QueryContextBase
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -13,8 +13,10 @@ public class QueryContextPostgres(IConfiguration configuration): QueryContextBas
 
     private string BuildConnectionString()
     {
-        string connectionString = configuration.GetValue<string>("Database:ConnectionString")!;
-
-        return connectionString;
+        string connectionString = _configuration.GetValue<string>("Database:ConnectionString")!;     
+        string username = _configuration.GetValue<string>("Database:Username")!;
+        string password = _configuration.GetValue<string>("Database:Password")!;
+        Console.WriteLine($"\n \n \n \n [DEBUG] Using PostgreSQL Connection String: {connectionString.Replace("{username}", username).Replace("{password}", password)}, u:{username} pw:{password} \n \n \n \n ");
+        return connectionString.Replace("{username}", username).Replace("{password}", password);
     }
 }

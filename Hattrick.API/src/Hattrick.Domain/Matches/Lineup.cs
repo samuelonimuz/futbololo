@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 
@@ -18,6 +19,8 @@ public enum LineupName
 
 public static class LineupNameExtensions
 {
+    // Isn't used
+    [ExcludeFromCodeCoverage]
     public static string ToCode(this LineupName name) => name switch
     {
         LineupName._4_3_3   => "4-3-3",
@@ -45,6 +48,7 @@ public class Lineup
     public IReadOnlyCollection<LineupPlayer> StartingLineup => _startingLineup.AsReadOnly();
     // public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
 
+    [ExcludeFromCodeCoverage]
     private Lineup()
     {
     }

@@ -12,7 +12,7 @@ public sealed record FindClubByManagerIdInput(string ManagerId);
 
 public class FindClubByManagerId(
     IManagerRepository managerRepo,
-    IFindClubByIdQuery query,
+    IFindClubWithPlayersByIdQuery query,
     ILogger logger
 ): IUseCase<FindClubByManagerIdInput, Task<ClubData?>>
 {

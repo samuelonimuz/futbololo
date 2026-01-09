@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.Finances;
+﻿using System.Diagnostics.CodeAnalysis;
+using Hattrick.Domain.Finances;
 
 namespace Hattrick.Domain.Clubs;
 
@@ -8,6 +9,7 @@ public sealed class ClubFinances
     public Money TransferBudget { get; private set; } 
     public Money WageBudget { get; private set; }  
 
+    [ExcludeFromCodeCoverage]
     private ClubFinances() { }
 
     private ClubFinances(Money balance, Money transferBudget, Money wageBudget)

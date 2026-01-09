@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Finances;
 using Hattrick.Domain.Matches;
@@ -7,6 +8,7 @@ namespace Hattrick.Domain.Clubs;
 
 public sealed class ClubId(string? id = "") : UuidEntityId(id)
 {
+    [ExcludeFromCodeCoverage]
     private ClubId() : this(default!)
     {
         
@@ -43,6 +45,7 @@ public class Club : Entity<ClubId>
     private readonly List<FinanceTransaction> _transactions = new();
     public IReadOnlyList<FinanceTransaction> Transactions => _transactions;
 
+    [ExcludeFromCodeCoverage]
     private Club() : base(default!)
     {
         

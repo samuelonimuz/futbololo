@@ -59,22 +59,22 @@ public class FindClubByIdController
         {
             players.Add(new PlayerResponse(
                 Id: player.Id,
-                FullName: player.FullName,
-                FaceUrl: player.FaceUrl,
-                DateOfBirth: player.DateOfBirth,
+                FullName: player.Information.FullName,
+                FaceUrl: player.Information.FaceUrl,
+                DateOfBirth: player.Information.DateOfBirth,
                 Age: player.Age,
                 TrainingLevel: player.TrainingLevel,
-                Nationality: (player.Nationality != null 
+                Nationality: (player.Information.Nationality != null 
                     ? new CountryResponse(
-                        Name: player.Nationality.Name,
-                        IsoCode: player.Nationality.IsoCode,
-                        FlagUrl: player.Nationality.FlagUrl)
+                        Name: player.Information.Nationality.Name,
+                        IsoCode: player.Information.Nationality.IsoCode,
+                        FlagUrl: player.Information.Nationality.FlagUrl)
                     : null)!, // of default CountryResponse als het required is
-                HeightCm: player.HeightCm,
-                WeightKg: player.WeightKg,
-                PreferredFoot: player.PreferredFoot.ToString(),
-                NaturalPosition: player.NaturalPosition.ToString(),
-                SecondaryPosition: player.SecondaryPosition?.ToString(),
+                HeightCm: player.Information.HeightCm,
+                WeightKg: player.Information.WeightKg,
+                PreferredFoot: player.Information.PreferredFoot.ToString(),
+                NaturalPosition: player.Information.NaturalPosition.ToString(),
+                SecondaryPosition: player.Information.SecondaryPosition?.ToString(),
                 CurrentClubId: player.CurrentClubId ?? "", // Mag niet null zijn
                 OverallRating: player.OverallRating,
                 ContractDurationSeasons: player.ContractDurationSeasons, // Deze miste je

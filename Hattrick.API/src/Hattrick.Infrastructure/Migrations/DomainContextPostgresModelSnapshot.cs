@@ -243,38 +243,11 @@ namespace Hattrick.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateOnly>("DateOfBirth")
-                        .HasColumnType("date");
-
-                    b.Property<string>("FaceUrl")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
-
-                    b.Property<int?>("HeightCm")
-                        .HasColumnType("integer");
-
                     b.Property<bool>("IsOnTransferList")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("NaturalPosition")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<int>("OverallRating")
                         .HasColumnType("integer");
-
-                    b.Property<string>("PreferredFoot")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SecondaryPosition")
-                        .HasColumnType("text");
 
                     b.Property<int>("ShirtNumber")
                         .HasColumnType("integer");
@@ -284,9 +257,6 @@ namespace Hattrick.Infrastructure.Migrations
                         .HasColumnType("jsonb");
 
                     b.Property<int>("TrainingLevel")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("WeightKg")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -549,28 +519,40 @@ namespace Hattrick.Infrastructure.Migrations
                                 .HasForeignKey("PlayerId");
                         });
 
-                    b.OwnsOne("Hattrick.Domain.World.Country", "Nationality", b1 =>
+                    b.OwnsOne("Hattrick.Domain.Players.PlayerInformation", "Information", b1 =>
                         {
                             b1.Property<string>("PlayerId")
                                 .HasColumnType("text");
 
-                            b1.Property<string>("FlagUrl")
+                            b1.Property<DateOnly>("DateOfBirth")
+                                .HasColumnType("date");
+
+                            b1.Property<string>("FaceUrl")
                                 .IsRequired()
                                 .HasMaxLength(200)
-                                .HasColumnType("character varying(200)")
-                                .HasColumnName("FlagUrl");
+                                .HasColumnType("character varying(200)");
 
-                            b1.Property<string>("IsoCode")
+                            b1.Property<string>("FullName")
                                 .IsRequired()
-                                .HasMaxLength(4)
-                                .HasColumnType("character varying(4)")
-                                .HasColumnName("CountryCode");
+                                .HasMaxLength(120)
+                                .HasColumnType("character varying(120)");
 
-                            b1.Property<string>("Name")
+                            b1.Property<int?>("HeightCm")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("NaturalPosition")
                                 .IsRequired()
-                                .HasMaxLength(100)
-                                .HasColumnType("character varying(100)")
-                                .HasColumnName("CountryName");
+                                .HasColumnType("text");
+
+                            b1.Property<string>("PreferredFoot")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.Property<string>("SecondaryPosition")
+                                .HasColumnType("text");
+
+                            b1.Property<int?>("WeightKg")
+                                .HasColumnType("integer");
 
                             b1.HasKey("PlayerId");
 
@@ -578,6 +560,40 @@ namespace Hattrick.Infrastructure.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("PlayerId");
+
+                            b1.OwnsOne("Hattrick.Domain.World.Country", "Nationality", b2 =>
+                                {
+                                    b2.Property<string>("PlayerInformationPlayerId")
+                                        .HasColumnType("text");
+
+                                    b2.Property<string>("FlagUrl")
+                                        .IsRequired()
+                                        .HasMaxLength(200)
+                                        .HasColumnType("character varying(200)")
+                                        .HasColumnName("FlagUrl");
+
+                                    b2.Property<string>("IsoCode")
+                                        .IsRequired()
+                                        .HasMaxLength(4)
+                                        .HasColumnType("character varying(4)")
+                                        .HasColumnName("CountryCode");
+
+                                    b2.Property<string>("Name")
+                                        .IsRequired()
+                                        .HasMaxLength(100)
+                                        .HasColumnType("character varying(100)")
+                                        .HasColumnName("CountryName");
+
+                                    b2.HasKey("PlayerInformationPlayerId");
+
+                                    b2.ToTable("Players");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("PlayerInformationPlayerId");
+                                });
+
+                            b1.Navigation("Nationality")
+                                .IsRequired();
                         });
 
                     b.OwnsOne("Hattrick.Domain.Players.PlayerStats", "Stats", b1 =>
@@ -625,10 +641,10 @@ namespace Hattrick.Infrastructure.Migrations
                                 .HasForeignKey("PlayerId");
                         });
 
-                    b.Navigation("MarketValue")
+                    b.Navigation("Information")
                         .IsRequired();
 
-                    b.Navigation("Nationality")
+                    b.Navigation("MarketValue")
                         .IsRequired();
 
                     b.Navigation("Stats")

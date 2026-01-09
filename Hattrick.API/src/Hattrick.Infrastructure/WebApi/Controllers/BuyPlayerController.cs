@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard;
@@ -12,46 +11,14 @@ namespace Hattrick.Infrastructure.WebApi.Controllers;
 
 public sealed record BuyPlayerBody
 {
-    [Required] public required int ContractDuration { get; init; } // seasons for now
+    [Required] public required int ContractDuration { get; init; }
     [Required] public required int NewShirtNumber { get; init; }
 }
 
+
 public static class BuyPlayerController
 {
-    
-    private static BadRequest<ProblemDetails> Bad(string detail)
-        => TypedResults.BadRequest(new ProblemDetails
-        {
-            Title = "Bad Request",
-            Detail = detail,
-            Status = StatusCodes.Status400BadRequest
-        });
-
-    private static NotFound<ProblemDetails> NotFoundP(string detail)
-        => TypedResults.NotFound(new ProblemDetails
-        {
-            Title = "Not Found",
-            Detail = detail,
-            Status = StatusCodes.Status404NotFound
-        });
-
-    private static Conflict<ProblemDetails> ConflictP(string detail)
-        => TypedResults.Conflict(new ProblemDetails
-        {
-            Title = "Conflict",
-            Detail = detail,
-            Status = StatusCodes.Status409Conflict
-        });
-
-    
-    
-    public static async Task<Results<
-        Ok<TransferDealResponse>,
-        BadRequest<ProblemDetails>,
-        NotFound<ProblemDetails>,
-        Conflict<ProblemDetails>
-    >> Invoke(
-        [FromRoute] string managerId,
+    public static async Task<Results<Ok<TransferDealResponse>, BadRequest<string>, NotFound<string>>> Invoke(        [FromRoute] string managerId,
         [FromRoute] string playerId,
         [FromBody] BuyPlayerBody? body,
         [FromServices] IUseCaseCustom<BuyPlayerInput, Task<BuyPlayerResult>> buyPlayerUseCase,
@@ -60,93 +27,96 @@ public static class BuyPlayerController
         CancellationToken ct
     )
     {
+        {
+            if (string.IsNullOrWhiteSpace(managerId))
+                return TypedResults.BadRequest("managerId is required.");
+
+            if (string.IsNullOrWhiteSpace(playerId))
+                return TypedResults.BadRequest("playerId is required.");
+
+            if (body is null)
+                return TypedResults.BadRequest("Request body is required.");
+
+            if (body.ContractDuration <= 0)
+                return TypedResults.BadRequest("contractDuration must be >= 1.");
+
+            if (body.NewShirtNumber is < 1 or > 99)
+                return TypedResults.BadRequest("newShirtNumber must be between 1 and 99.");
+        }
 
         try
         {
+            // Snapshot BEFORE (so we can return before/after budgets)
             var playerBefore = await findPlayerByIdQuery.Fetch(playerId);
-            if (playerBefore is null)
-                return TypedResults.NotFound(new ProblemDetails()
-                {
-                    Title = "Player not found.",
-                    Status = StatusCodes.Status404NotFound
-                });
+            if (playerBefore is null) return TypedResults.NotFound("Player not found.");
 
-            var fromClub = await findClubByIdQuery.Fetch(playerBefore.CurrentClubId);
-            if (fromClub is null)
-                return TypedResults.NotFound(new ProblemDetails()
-                {
-                    Title = "From club not found.",
-                    Status = StatusCodes.Status404NotFound
-                });
+            var fromClubBefore = await findClubByIdQuery.Fetch(playerBefore.CurrentClubId);
+            if (fromClubBefore is null) return TypedResults.NotFound("From club not found.");
 
-            // Execute use case (does transfer + validations)
+            // Execute buy use case (this does the actual transfer + budgets update)
             var result = await buyPlayerUseCase.Execute(
                 new BuyPlayerInput(
                     BuyerManagerId: managerId,
                     PlayerId: playerId,
                     ContractSeasons: body.ContractDuration,
                     NewShirtNumber: body.NewShirtNumber
-                ),
+                    ),
                 ct
             );
 
+            // Snapshot AFTER
             var playerAfter = await findPlayerByIdQuery.Fetch(playerId);
-            if (playerAfter is null)
-                return Bad("Player not found after purchase.");
+            if (playerAfter is null) return TypedResults.NotFound("Player not found after transfer.");
 
-            var toClub = await findClubByIdQuery.Fetch(result.ToClubId);
-            if (toClub is null)
-                return Bad("To club not found after purchase.");
-            
-            
+            var toClubAfter = await findClubByIdQuery.Fetch(result.ToClubId);
+            if (toClubAfter is null) return TypedResults.NotFound("To club not found.");
+
+            var fromClubAfter = await findClubByIdQuery.Fetch(result.FromClubId);
+            if (fromClubAfter is null) return TypedResults.NotFound("  From club not found after transfer.");
+
+            // Build response objects
             var playerResponse = new TransferPlayerResponse(
                 Id: playerAfter.Id,
-                FullName: playerAfter.FullName,
-                FaceUrl: playerAfter.FaceUrl,
-                NaturalPosition: playerAfter.NaturalPosition.ToString(),
-                Age: CalculateAge(playerAfter.DateOfBirth),
+                FullName: playerAfter.Information.FullName,
+                Age: CalculateAge(playerAfter.Information.DateOfBirth),
+                NaturalPosition: playerAfter.Information.NaturalPosition.ToString(),
                 OverallRating: playerAfter.OverallRating,
-                CurrentClubId: toClub.Id,
-                CurrentClubName: toClub.Name,
+                FaceUrl: playerAfter.Information.FaceUrl,
+                CurrentClubId: toClubAfter.Id,
+                CurrentClubName: toClubAfter.Name,
                 MarketValueAmount: playerAfter.MarketValueAmount,
-                MarketValueCurrency: playerAfter.MarketValueCurrency
+                MarketValueCurrency: playerAfter.MarketValueCurrency   
             );
 
             var fromClubResponse = new TransferClubInfoResponse(
-                ClubId: fromClub.Id,
-                ClubName: fromClub.Name,
-                ShieldUrl: fromClub.ShieldUrl
+                ClubId: fromClubAfter.Id,
+                ClubName: fromClubAfter.Name,
+                ShieldUrl: fromClubAfter.ShieldUrl
             );
 
             var toClubResponse = new TransferClubInfoResponse(
-                ClubId: toClub.Id,
-                ClubName: toClub.Name,
-                ShieldUrl: toClub.ShieldUrl
+                ClubId: toClubAfter.Id,
+                ClubName: toClubAfter.Name,
+                ShieldUrl: toClubAfter.ShieldUrl
             );
 
-            var deal = new TransferDealResponse(
+
+            var dealResponse = new TransferDealResponse(
                 Player: playerResponse,
                 FromClub: fromClubResponse,
                 ToClub: toClubResponse,
                 ContractSeasons: body.ContractDuration
             );
 
-            return TypedResults.Ok(deal);
+            return TypedResults.Ok(dealResponse);
         }
         catch (InvalidOperationException ex)
         {
-            if (ex.Message.Contains("Shirt number", StringComparison.OrdinalIgnoreCase) &&
-                ex.Message.Contains("already taken", StringComparison.OrdinalIgnoreCase))
-                return ConflictP(ex.Message);
-
-            if (ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase))
-                return NotFoundP(ex.Message);
-
-            return Bad(ex.Message);
+            return TypedResults.BadRequest(ex.Message);
         }
         catch (ArgumentException ex)
         {
-            return Bad(ex.Message);
+            return TypedResults.BadRequest(ex.Message);
         }
     }
 

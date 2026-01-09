@@ -42,7 +42,6 @@ public class User : Entity<UserId>
     {
 		EnsureValidUsername();
 		EnsureEmailNotNull();
-		// Email validates itself on creation
     }
 
     private void EnsureEmailNotNull()

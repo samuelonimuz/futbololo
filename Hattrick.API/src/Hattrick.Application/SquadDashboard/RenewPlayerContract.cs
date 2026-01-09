@@ -120,23 +120,15 @@ public class RenewPlayerContract(
     private PlayerData BuildPlayer(Player player)
     {
         CountryData? country = new CountryData();
-        country.Name = player.Nationality.Name;
-        country.IsoCode = player.Nationality.IsoCode;
-        country.FlagUrl = player.Nationality.FlagUrl;
-
-        return new PlayerData
+        country.Name = player.Information.Nationality.Name;
+        country.IsoCode = player.Information.Nationality.IsoCode;
+        country.FlagUrl = player.Information.Nationality.FlagUrl;
+        
+    return new PlayerData
         {
             Id = player.Id.Value,
-            FullName = player.FullName,
-            FaceUrl = player.FaceUrl,
-            DateOfBirth = player.DateOfBirth,
+            Information = BuildPlayerInformation(player),
             TrainingLevel = player.TrainingLevel,
-            Nationality = country,
-            HeightCm = (int)player.HeightCm,
-            WeightKg = (int)player.WeightKg,
-            PreferredFoot = player.PreferredFoot,
-            NaturalPosition = player.NaturalPosition,
-            SecondaryPosition = player.SecondaryPosition,
             CurrentClubId = player.CurrentClubId?.Value,
             OverallRating = player.OverallRating,
             ContractDurationSeasons = (int)player.ContractDurationSeasons,
@@ -151,6 +143,26 @@ public class RenewPlayerContract(
         };
     }
 
+    private PlayerInformationData BuildPlayerInformation(Player player)
+    {
+        CountryData? country = new CountryData();
+        country.Name = player.Information.Nationality.Name;
+        country.IsoCode = player.Information.Nationality.IsoCode;
+        country.FlagUrl = player.Information.Nationality.FlagUrl;
+
+        return new PlayerInformationData
+        {
+            FullName = player.Information.FullName,
+            FaceUrl = player.Information.FaceUrl,
+            DateOfBirth = player.Information.DateOfBirth,
+            Nationality = country,
+            HeightCm = (int)player.Information.HeightCm,
+            WeightKg = (int)player.Information.WeightKg,
+            NaturalPosition = player.Information.NaturalPosition,
+            SecondaryPosition = player.Information.SecondaryPosition,
+            PreferredFoot = player.Information.PreferredFoot,
+        };
+    }
     private PlayerStatsData BuildPlayerStats(Player player)
     {
         return new PlayerStatsData

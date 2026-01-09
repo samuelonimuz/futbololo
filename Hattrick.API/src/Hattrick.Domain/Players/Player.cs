@@ -35,19 +35,11 @@ public enum TrainingFocus
     Recovery
 }
 
-public class Player : Entity<PlayerId> // TODO create PlayerInformation
+public class Player : Entity<PlayerId>
 {
     public const int MaxTrainingLevel = 10;
-    public string FullName { get; private set; } = default!;
-    public string FaceUrl { get; private set; } = default!;
-    public DateOnly DateOfBirth { get; private set; }
+    public PlayerInformation Information { get; private set; } = default!;
     public int TrainingLevel { get; private set; }
-    public Country Nationality { get; private set; }
-    public int? HeightCm { get; private set; }
-    public int? WeightKg { get; private set; }
-    public PreferredFoot PreferredFoot { get; private set; }
-    public PlayerPosition NaturalPosition { get; private set; }
-    public PlayerPosition? SecondaryPosition { get; private set; }
     public ClubId CurrentClubId { get; private set; }
     public int OverallRating { get; private set; } // TODO make calculated property from stats
     public int? ContractDurationSeasons { get; private set; }
@@ -65,16 +57,8 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     }
     
     public Player(PlayerId id,
-                  string fullName,
-                  string faceUrl,
-                  DateOnly dateOfBirth,
+                  PlayerInformation information,
                   int trainingLevel,
-                  Country nationality,
-                  int? heightCm,
-                  int? weightKg,
-                  PreferredFoot preferredFoot,
-                  PlayerPosition naturalPosition,
-                  PlayerPosition? secondaryPosition,
                   ClubId currentClubId,
                   int overallRating,
                   int contractDurationSeasons,
@@ -87,16 +71,8 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
                   PlayerStats stats,
                   PlayerStatus status): base(id)
     {
-        FullName = fullName;
-        FaceUrl = faceUrl;
-        DateOfBirth = dateOfBirth;
+        Information = information;
         TrainingLevel = trainingLevel;
-        Nationality = nationality;
-        HeightCm = heightCm;
-        WeightKg = weightKg;
-        PreferredFoot = preferredFoot;
-        NaturalPosition = naturalPosition;
-        SecondaryPosition = secondaryPosition;
         CurrentClubId = currentClubId;
         OverallRating = overallRating;
         ContractDurationSeasons = contractDurationSeasons;
@@ -111,15 +87,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     }
 
     public static Player Create(
-        string fullName,
-        string faceUrl,
-        DateOnly dateOfBirth,
-        Country nationality,
-        int? heightCm,
-        int? weightKg,
-        PreferredFoot preferredFoot,
-        PlayerPosition naturalPosition,
-        PlayerPosition? secondaryPosition,
+        PlayerInformation information,
         ClubId currentClubId,
         Tier clubTier,
         int contractDurationSeasons,
@@ -136,7 +104,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
 
         var playerId = forcedId ?? PlayerId.Create();
         var rng = new Random();
-
+        
         var stats = forcedStats ?? PlayerStats.Create(
             attacking: rng.Next(40, 99),
             defending: rng.Next(40, 99),
@@ -149,23 +117,15 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         );
 
         int overall = CalculateOverall(stats);
-        int age = CalculateAge(dateOfBirth, DateOnly.FromDateTime(DateTime.UtcNow));
-        Money marketValue = valuationPolicy.CalculateMarketValue(naturalPosition, age, stats, clubTier);
+        int age = CalculateAge(information.DateOfBirth, DateOnly.FromDateTime(DateTime.UtcNow));
+        Money marketValue = valuationPolicy.CalculateMarketValue(information.NaturalPosition, age, stats, clubTier);
 
         var status = PlayerStatus.CreateFresh(playerId);
 
         var player = new Player(
             id: playerId,
-            fullName: fullName,
-            faceUrl: faceUrl,
-            dateOfBirth: dateOfBirth,
+            information: information,
             trainingLevel: trainingLevel,
-            nationality: nationality,
-            heightCm: heightCm,
-            weightKg: weightKg,
-            preferredFoot: preferredFoot,
-            naturalPosition: naturalPosition,
-            secondaryPosition: secondaryPosition,
             currentClubId: currentClubId,
             overallRating: overall,
             contractDurationSeasons: contractDurationSeasons,
@@ -186,15 +146,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     
     public static Player CreateWithStats(
         PlayerId playerId,
-        string fullName,
-        string faceUrl,
-        DateOnly dateOfBirth,
-        Country nationality,
-        int? heightCm,
-        int? weightKg,
-        PreferredFoot preferredFoot,
-        PlayerPosition naturalPosition,
-        PlayerPosition? secondaryPosition,
+        PlayerInformation information,
         ClubId currentClubId,
         int overallRating,
         int contractDurationSeasons,
@@ -202,7 +154,7 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         DateOnly contractEnd,
         Money marketValue,
         int shirtNumber,
-        PlayerStats stats,  // Stats als parameter!
+        PlayerStats stats,
         int trainingLevel = 1,
         bool isOnTransferList = false)
     {
@@ -210,16 +162,8 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
         
         var player = new Player(
             id: playerId,
-            fullName: fullName,
-            faceUrl: faceUrl,
-            dateOfBirth: dateOfBirth,
+            information: information,
             trainingLevel: trainingLevel,
-            nationality: nationality,
-            heightCm: heightCm,
-            weightKg: weightKg,
-            preferredFoot: preferredFoot,
-            naturalPosition: naturalPosition,
-            secondaryPosition: secondaryPosition,
             currentClubId: currentClubId,
             overallRating: overallRating,
             contractDurationSeasons: contractDurationSeasons,
@@ -323,8 +267,11 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
     
     public override void ValidateState()
     {
-        if (string.IsNullOrWhiteSpace(FullName))
-            throw new ArgumentException("Full name cannot be empty.", nameof(FullName));
+        if (Information == null)
+            throw new ArgumentNullException(nameof(Information), "Player information is required.");
+
+        // Validate the player information
+        Information.ValidateState();
 
         if (CurrentClubId is null)
             throw new ArgumentNullException(nameof(CurrentClubId), "Current club is required.");
@@ -340,7 +287,5 @@ public class Player : Entity<PlayerId> // TODO create PlayerInformation
 
         if (ShirtNumber is < 1 or > 99)
             throw new ArgumentOutOfRangeException(nameof(ShirtNumber), "ShirtNumber must be 1–99.");
-        
-        if (Nationality == null) throw new ArgumentNullException(nameof(Nationality), "Nationality cannot be null.");
     }
 }

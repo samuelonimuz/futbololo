@@ -19,27 +19,49 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
                 value => new PlayerId(value))
             .ValueGeneratedNever();
 
-        builder.Property(p => p.FullName).IsRequired().HasMaxLength(120);
-        builder.Property(p => p.FaceUrl).IsRequired().HasMaxLength(200);
-        builder.Property(p => p.DateOfBirth).IsRequired();
         builder.Property(p => p.TrainingLevel).IsRequired();
         
-        builder.OwnsOne(c => c.Nationality, country =>
+        builder.OwnsOne(p => p.Information, info =>
         {
-            country.Property(c => c.IsoCode)
-                .HasColumnName("CountryCode")
-                .HasMaxLength(4)
-                .IsRequired();
-
-            country.Property(c => c.Name)
-                .HasColumnName("CountryName")
-                .HasMaxLength(100)
-                .IsRequired();
+            info.Property(i => i.FullName).IsRequired().HasMaxLength(120);
+            info.Property(i => i.FaceUrl).IsRequired().HasMaxLength(200);
+            info.Property(i => i.DateOfBirth).IsRequired();
+            info.Property(i => i.HeightCm);
+            info.Property(i => i.WeightKg);
             
-            country.Property(c => c.FlagUrl)
-                .HasColumnName("FlagUrl")
-                .HasMaxLength(200)
-                .IsRequired();
+            info.Property(i => i.PreferredFoot)
+                .HasConversion(
+                    v => v.ToString(),
+                    v => Enum.Parse<PreferredFoot>(v));
+
+            info.Property(i => i.NaturalPosition)
+                .HasConversion(
+                    v => v.ToString(),
+                    v => Enum.Parse<PlayerPosition>(v));
+
+            info.Property(i => i.SecondaryPosition)
+                .HasConversion(
+                    v => v.HasValue ? v.Value.ToString() : null,
+                    v => string.IsNullOrWhiteSpace(v) ? null : Enum.Parse<PlayerPosition>(v))
+                .IsRequired(false);
+
+            info.OwnsOne(i => i.Nationality, country =>
+            {
+                country.Property(c => c.IsoCode)
+                    .HasColumnName("CountryCode")
+                    .HasMaxLength(4)
+                    .IsRequired();
+
+                country.Property(c => c.Name)
+                    .HasColumnName("CountryName")
+                    .HasMaxLength(100)
+                    .IsRequired();
+                
+                country.Property(c => c.FlagUrl)
+                    .HasColumnName("FlagUrl")
+                    .HasMaxLength(200)
+                    .IsRequired();
+            });
         });
 
         builder.Property(p => p.CurrentClubId)
@@ -47,25 +69,6 @@ public sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
                 id => id.Value,
                 value => new ClubId(value))
             .IsRequired();
-
-        builder.Property(p => p.HeightCm);
-        builder.Property(p => p.WeightKg);
-
-        builder.Property(p => p.PreferredFoot)
-            .HasConversion(
-                v => v.ToString(),
-                v => Enum.Parse<PreferredFoot>(v));
-
-        builder.Property(p => p.NaturalPosition)
-            .HasConversion(
-                v => v.ToString(),
-                v => Enum.Parse<PlayerPosition>(v));
-
-        builder.Property(p => p.SecondaryPosition)
-            .HasConversion(
-                v => v.HasValue ? v.Value.ToString() : null,
-                v => string.IsNullOrWhiteSpace(v) ? null : Enum.Parse<PlayerPosition>(v))
-            .IsRequired(false);
         
         builder.Property(p => p.OverallRating).IsRequired();
         builder.Property(p => p.ContractDurationSeasons).IsRequired();
