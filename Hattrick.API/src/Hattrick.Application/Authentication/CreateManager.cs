@@ -26,6 +26,9 @@ public sealed class CreateManager(
         if (string.IsNullOrWhiteSpace(input.UserId))
             throw new ArgumentException("UserId is required.", nameof(input.UserId));
 
+        if (!Guid.TryParse(input.UserId, out _))
+            throw new ArgumentException("UserId must be a valid GUID.", nameof(input.UserId));
+        
         if (string.IsNullOrWhiteSpace(input.DisplayName))
             throw new ArgumentException("DisplayName is required.", nameof(input.DisplayName));
 

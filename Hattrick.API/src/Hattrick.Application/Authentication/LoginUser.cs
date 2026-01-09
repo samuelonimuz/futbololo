@@ -23,14 +23,15 @@ public class LoginUser(
 	public async Task<AuthenticationResult> Execute(LoginUserInput input, CancellationToken ct)
 	{
 		try {
-			var user = await userRepository.ByEmail(input.Email);
+			var userResult = await userRepository.ByEmail(input.Email);
 
-			if (user is null)
+			if (!userResult.HasValue)
 			{
 				logger.LogWarning($"Login failed: User not found with given email {input.Email}");
 				throw new AuthenticationException("Invalid Credentials");
 			}
 
+			var user = userResult.Value;
 			bool isPasswordValid = passwordHashingService.Verify(user.PasswordHash, input.Password);
 			if (!isPasswordValid)
 			{

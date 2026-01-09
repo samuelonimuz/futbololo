@@ -63,6 +63,9 @@ public class Manager : Entity<ManagerId>
         string? profilePictureUrl = null
     )
     {
+        if (userId is null)
+            throw new ArgumentNullException(nameof(userId));
+
         var manager = new Manager(
             ManagerId.Create(),
             userId,

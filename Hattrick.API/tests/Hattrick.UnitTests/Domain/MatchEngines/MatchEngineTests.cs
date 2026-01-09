@@ -68,6 +68,75 @@ public class MatchEngineTests
     {
         return new MatchSimulationConfig { DurationMinutes = durationMinutes };
     }
+
+    // MatchSimulationConfig Tests
+    [Fact]
+    public void MatchSimulationConfig_DefaultValues_ShouldBeCorrect()
+    {
+        // Arrange & Act
+        var config = new MatchSimulationConfig();
+
+        // Assert
+        Assert.Equal(90, config.DurationMinutes);
+        Assert.Equal(0.08, config.AttackChancePerMinute);
+        Assert.Equal(0.03, config.MinGoalChance);
+        Assert.Equal(0.15, config.MaxGoalChance);
+        Assert.Equal(6000.0, config.StrengthNormalization);
+        Assert.Equal(7, config.MaxGoalsPerTeam);
+        Assert.Equal(1.0, config.RandomVariance);
+    }
+
+    [Fact]
+    public void MatchSimulationConfig_CustomValues_ShouldBeSetCorrectly()
+    {
+        // Arrange & Act
+        var config = new MatchSimulationConfig
+        {
+            DurationMinutes = 120,
+            AttackChancePerMinute = 0.1,
+            MinGoalChance = 0.05,
+            MaxGoalChance = 0.2,
+            StrengthNormalization = 5000.0,
+            MaxGoalsPerTeam = 10,
+            RandomVariance = 1.5
+        };
+
+        // Assert
+        Assert.Equal(120, config.DurationMinutes);
+        Assert.Equal(0.1, config.AttackChancePerMinute);
+        Assert.Equal(0.05, config.MinGoalChance);
+        Assert.Equal(0.2, config.MaxGoalChance);
+        Assert.Equal(5000.0, config.StrengthNormalization);
+        Assert.Equal(10, config.MaxGoalsPerTeam);
+        Assert.Equal(1.5, config.RandomVariance);
+    }
+
+    [Fact]
+    public void MatchSimulationConfig_WithZeroDuration_ShouldBeAllowed()
+    {
+        // Arrange & Act
+        var config = new MatchSimulationConfig { DurationMinutes = 0 };
+
+        // Assert
+        Assert.Equal(0, config.DurationMinutes);
+    }
+
+    [Fact]
+    public void MatchSimulationConfig_WithNegativeValues_ShouldBeAllowed()
+    {
+        // Arrange & Act
+        var config = new MatchSimulationConfig 
+        { 
+            DurationMinutes = -10,
+            AttackChancePerMinute = -0.1,
+            MinGoalChance = -0.05
+        };
+
+        // Assert - Config doesn't validate, so negative values are allowed
+        Assert.Equal(-10, config.DurationMinutes);
+        Assert.Equal(-0.1, config.AttackChancePerMinute);
+        Assert.Equal(-0.05, config.MinGoalChance);
+    }
     
     [Fact]
     public void Constructor_WithValidConfig_InitializesCorrectly()
@@ -571,5 +640,348 @@ public class MatchEngineTests
         });
         
         Assert.Contains("11", ex.Message);
+    }
+
+    // Additional tests for better coverage
+    [Fact]
+    public void SimulateMatch_WithZeroDuration_ShouldCompleteSuccessfully()
+    {
+        // Arrange
+        var config = CreateDefaultConfig(0);
+        var engine = new MatchEngine(config);
+        var homeClub = CreateValidClub("Home");
+        var awayClub = CreateValidClub("Away");
+        var matchId = MatchId.Create(Guid.NewGuid().ToString());
+    
+        // Act
+        var result = engine.SimulateMatch(matchId, homeClub, awayClub);
+    
+        // Assert
+        Assert.NotNull(result);
+        var minuteEvents = result.OfType<MinuteEvent>();
+        Assert.Equal(0, minuteEvents.Count());
+        
+        // Should still have start and end events
+        Assert.Contains(result, e => e is StartMatchEvent);
+        Assert.Contains(result, e => e is EndMatchEvent);
+    }
+
+    [Fact]
+    public void SimulateMatch_WithVeryShortDuration_ShouldCompleteSuccessfully()
+    {
+        // Arrange
+        var config = CreateDefaultConfig(1);
+        var engine = new MatchEngine(config);
+        var homeClub = CreateValidClub("Home");
+        var awayClub = CreateValidClub("Away");
+        var matchId = MatchId.Create(Guid.NewGuid().ToString());
+    
+        // Act
+        var result = engine.SimulateMatch(matchId, homeClub, awayClub);
+    
+        // Assert
+        Assert.NotNull(result);
+        var minuteEvents = result.OfType<MinuteEvent>();
+        Assert.Equal(1, minuteEvents.Count());
+    }
+
+    [Fact]
+    public void SimulateMatch_YellowCardEventPlayerNamesAreNotEmpty()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+    
+        bool foundYellowCard = false;
+        for (int attempt = 0; attempt < 50 && !foundYellowCard; attempt++)
+        {
+            var homeClub = CreateValidClub("Home");
+            var awayClub = CreateValidClub("Away");
+            var matchId = MatchId.Create(Guid.NewGuid().ToString());
+    
+            // Act
+            var result = engine.SimulateMatch(matchId, homeClub, awayClub);
+    
+            // Assert
+            var yellowCards = result.OfType<YellowCardEvent>().ToList();
+            if (yellowCards.Any())
+            {
+                foundYellowCard = true;
+                foreach (var card in yellowCards)
+                {
+                    Assert.NotNull(card);
+                    Assert.NotNull(card.Player);
+                    Assert.NotEmpty(card.Player);
+                    Assert.NotNull(card.Team);
+                    Assert.NotEmpty(card.Team);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void SimulateMatch_EndEventMinuteShouldBeCorrect()
+    {
+        // Arrange
+        var config = CreateDefaultConfig(90);
+        var engine = new MatchEngine(config);
+        var homeClub = CreateValidClub("Home");
+        var awayClub = CreateValidClub("Away");
+        var matchId = MatchId.Create(Guid.NewGuid().ToString());
+    
+        // Act
+        var result = engine.SimulateMatch(matchId, homeClub, awayClub);
+    
+        // Assert
+        var endEvent = result.Last() as EndMatchEvent;
+        Assert.NotNull(endEvent);
+        Assert.Equal(89, endEvent.Minute); // DurationMinutes - 1
+    }
+
+    [Fact]
+    public void SimulateMatch_WithNullLineups_ShouldThrowException()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        var homeClub = CreateValidClub("Home");
+        var awayClub = CreateValidClub("Away");
+        var matchId = MatchId.Create(Guid.NewGuid().ToString());
+        
+        // Manually set lineup to null to test error handling
+        homeClub.GetType().GetProperty("CurrentLineup")?.SetValue(homeClub, null);
+    
+        // Act & Assert
+        Assert.Throws<NullReferenceException>(() =>
+        {
+            engine.SimulateMatch(matchId, homeClub, awayClub);
+        });
+    }
+
+    [Fact]
+    public void SimulateMatch_WithOneMinuteDuration_ShouldHaveCorrectEventCount()
+    {
+        // Arrange
+        var config = CreateDefaultConfig(1);
+        var engine = new MatchEngine(config);
+        var homeClub = CreateValidClub("Home");
+        var awayClub = CreateValidClub("Away");
+        var matchId = MatchId.Create(Guid.NewGuid().ToString());
+    
+        // Act
+        var result = engine.SimulateMatch(matchId, homeClub, awayClub);
+    
+        // Assert
+        Assert.NotNull(result);
+        var startEvents = result.OfType<StartMatchEvent>().Count();
+        var minuteEvents = result.OfType<MinuteEvent>().Count();
+        var endEvents = result.OfType<EndMatchEvent>().Count();
+        
+        Assert.Equal(1, startEvents);
+        Assert.Equal(1, minuteEvents);
+        Assert.Equal(1, endEvents);
+    }
+
+    // Tests for private methods using reflection
+    [Fact]
+    public void PrivateMethod_CalculateTeamStats_ShouldReturnValidStats()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        var lineup = CreateValidLineup();
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("CalculateTeamStats", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        var result = method?.Invoke(engine, new object[] { lineup });
+        
+        // Assert
+        Assert.NotNull(result);
+        
+        // Use reflection to access TeamStats properties with null checks
+        var statsType = result.GetType();
+        var attackRatingProperty = statsType.GetProperty("AttackRating");
+        var defenseRatingProperty = statsType.GetProperty("DefenseRating");
+        var midfieldRatingProperty = statsType.GetProperty("MidfieldRating");
+        var teamChemistryProperty = statsType.GetProperty("TeamChemistry");
+        var momentumBoostProperty = statsType.GetProperty("MomentumBoost");
+        var isHomeTeamProperty = statsType.GetProperty("IsHomeTeam");
+        
+        Assert.NotNull(attackRatingProperty);
+        Assert.NotNull(defenseRatingProperty);
+        Assert.NotNull(midfieldRatingProperty);
+        Assert.NotNull(teamChemistryProperty);
+        Assert.NotNull(momentumBoostProperty);
+        Assert.NotNull(isHomeTeamProperty);
+        
+        var attackRating = (double)attackRatingProperty.GetValue(result)!;
+        var defenseRating = (double)defenseRatingProperty.GetValue(result)!;
+        var midfieldRating = (double)midfieldRatingProperty.GetValue(result)!;
+        var teamChemistry = (double)teamChemistryProperty.GetValue(result)!;
+        var momentumBoost = (double)momentumBoostProperty.GetValue(result)!;
+        var isHomeTeam = (bool)isHomeTeamProperty.GetValue(result)!;
+        
+        Assert.True(attackRating > 0);
+        Assert.True(defenseRating > 0);
+        Assert.True(midfieldRating > 0);
+        Assert.True(teamChemistry > 0);
+        Assert.Equal(0.0, momentumBoost);
+        Assert.False(isHomeTeam);
+    }
+
+    [Fact]
+    public void PrivateMethod_IsDefender_ShouldIdentifyDefenderPositions()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("IsDefender", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        // Assert
+        Assert.True((bool)method!.Invoke(engine, new object[] { PlayerPosition.CB }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LB }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RB }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LWB }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RWB }));
+        
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.GK }));
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CM }));
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.ST }));
+    }
+
+    [Fact]
+    public void PrivateMethod_IsMidfielder_ShouldIdentifyMidfielderPositions()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("IsMidfielder", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        // Assert
+        Assert.True((bool)method!.Invoke(engine, new object[] { PlayerPosition.CDM }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.CM }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.CAM }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LM }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RM }));
+        
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.GK }));
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CB }));
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.ST }));
+    }
+
+    [Fact]
+    public void PrivateMethod_IsAttacker_ShouldIdentifyAttackerPositions()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("IsAttacker", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        // Assert
+        Assert.True((bool)method!.Invoke(engine, new object[] { PlayerPosition.LW }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RW }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.CF }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.ST }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LF }));
+        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RF }));
+        
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.GK }));
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CB }));
+        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CM }));
+    }
+
+    [Fact]
+    public void PrivateMethod_GetMinuteFactor_ShouldReturnCorrectFactors()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("GetMinuteFactor", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        // Assert
+        Assert.Equal(0.9, (double)method!.Invoke(engine, new object[] { 10 }));  // <= 15
+        Assert.Equal(1.0, (double)method.Invoke(engine, new object[] { 25 }));  // <= 30
+        Assert.Equal(1.1, (double)method.Invoke(engine, new object[] { 40 }));  // <= 45
+        Assert.Equal(0.95, (double)method.Invoke(engine, new object[] { 55 })); // <= 60
+        Assert.Equal(1.0, (double)method.Invoke(engine, new object[] { 70 }));  // <= 75
+        Assert.Equal(1.3, (double)method.Invoke(engine, new object[] { 85 }));  // > 75
+    }
+
+    [Fact]
+    public void PrivateMethod_CalculateScoringWeight_ShouldReturnValidWeights()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        var striker = CreateLineupPlayer("ST", PlayerPosition.ST, 11, 90, 20, 70, 85, 90, 50, 50);
+        var defender = CreateLineupPlayer("CB", PlayerPosition.CB, 4, 30, 90, 40, 60, 70, 50, 50);
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("CalculateScoringWeight", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        // Assert
+        var strikerWeight = (double)method!.Invoke(engine, new object[] { striker });
+        var defenderWeight = (double)method.Invoke(engine, new object[] { defender });
+        
+        Assert.True(strikerWeight > defenderWeight);
+        Assert.True(strikerWeight > 2.0); // Base weight for ST is 2.0
+        Assert.True(defenderWeight < 0.5); // Base weight for defenders is 0.1
+    }
+
+    [Fact]
+    public void PrivateMethod_SelectScorer_ShouldReturnValidPlayer()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        var lineup = CreateValidLineup();
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("SelectScorer", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        var result = method?.Invoke(engine, new object[] { lineup });
+        
+        // Assert
+        Assert.NotNull(result);
+        var scorer = (LineupPlayer)result!;
+        Assert.NotNull(scorer);
+        Assert.Contains(scorer, lineup.StartingLineup);
+    }
+
+    [Fact]
+    public void PrivateMethod_DetermineGoalType_ShouldReturnValidType()
+    {
+        // Arrange
+        var config = CreateDefaultConfig();
+        var engine = new MatchEngine(config);
+        
+        // Act - Use reflection to call private method
+        var method = typeof(MatchEngine).GetMethod("DetermineGoalType", 
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        
+        var result = method?.Invoke(engine, null);
+        
+        // Assert
+        Assert.NotNull(result);
+        var goalType = (string)result!;
+        Assert.NotNull(goalType);
+        Assert.True(goalType == "Open Play" || goalType == "Counter Attack" || 
+                 goalType == "Set Piece" || goalType == "Penalty");
     }
 }
