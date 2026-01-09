@@ -8,7 +8,7 @@ on:
 
 jobs:
   testing:
-    name: Testing
+    name: Testing (QA)
     runs-on: ubuntu-latest
 
     steps:
@@ -20,14 +20,21 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Restore dependencies
-        run: dotnet restore
+      - name: Show .NET SDK info
+        run: dotnet --info
+
+      # Optional sanity restore for Main (your "restore happens in Main")
+      - name: Restore dependencies (Main)
+        run: dotnet restore Hattrick.API/src/Hattrick.Main/Hattrick.Main.csproj
+
+      - name: Restore dependencies (UnitTests)
+        run: dotnet restore tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj
 
       - name: Run unit tests
         run: dotnet test tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj --no-restore --verbosity normal
 
   coverage:
-    name: Code Coverage
+    name: Code Coverage (>= 95%)
     runs-on: ubuntu-latest
 
     steps:
@@ -39,20 +46,26 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Restore dependencies
-        run: dotnet restore
+      - name: Show .NET SDK info
+        run: dotnet --info
+
+      - name: Restore dependencies (Main)
+        run: dotnet restore Hattrick.API/src/Hattrick.Main/Hattrick.Main.csproj
+
+      - name: Restore dependencies (UnitTests)
+        run: dotnet restore tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj
 
       - name: Install ReportGenerator
         run: dotnet tool install -g dotnet-reportgenerator-globaltool
 
       - name: Run tests with coverage
-        run: dotnet test tests/UnitTests/UnitTests.csproj --no-restore --collect:"XPlat Code Coverage" --results-directory ./coverage
+        run: dotnet test tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj --no-restore --collect:"XPlat Code Coverage" --results-directory ./coverage
 
       - name: Generate coverage report (HTML)
         id: coverage_report
         run: reportgenerator -reports:./coverage/**/coverage.cobertura.xml -targetdir:./coverage/report -reporttypes:Html
 
-      - name: Check coverage threshold
+      - name: Check coverage threshold (95%)
         run: |
           sudo apt-get update
           sudo apt-get install -y bc
