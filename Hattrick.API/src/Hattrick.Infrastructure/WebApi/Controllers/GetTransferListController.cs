@@ -29,7 +29,7 @@ public static class GetTransferListController
             Id: p.Id,
             FullName: p.FullName,
             FaceUrl: p.FaceUrl,
-            Position: p.NaturalPosition.ToString(),
+            NaturalPosition: p.NaturalPosition.ToString(),
             Age: CalculateAge(p.DateOfBirth),
             OverallRating: p.OverallRating,
             CurrentClubId: p.CurrentClubId,
