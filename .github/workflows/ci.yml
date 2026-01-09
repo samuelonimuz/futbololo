@@ -1,0 +1,76 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  testing:
+    name: Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Run unit tests
+        run: dotnet test tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj --no-restore --verbosity normal
+
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Install ReportGenerator
+        run: dotnet tool install -g dotnet-reportgenerator-globaltool
+
+      - name: Run tests with coverage
+        run: dotnet test tests/UnitTests/UnitTests.csproj --no-restore --collect:"XPlat Code Coverage" --results-directory ./coverage
+
+      - name: Generate coverage report (HTML)
+        id: coverage_report
+        run: reportgenerator -reports:./coverage/**/coverage.cobertura.xml -targetdir:./coverage/report -reporttypes:Html
+
+      - name: Check coverage threshold
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc
+
+          COVERAGE_RATE=$(grep -o 'line-rate="[0-9.]*"' ./coverage/**/coverage.cobertura.xml | head -1 | grep -o '[0-9.]*')
+          COVERAGE=$(echo "$COVERAGE_RATE * 100" | bc)
+          echo "Code coverage: $COVERAGE%"
+
+          if (( $(echo "$COVERAGE < 95" | bc -l) )); then
+            echo "Code coverage is below 95%."
+            exit 1
+          fi
+        shell: bash
+
+      - name: Upload coverage report artifact
+        if: ${{ steps.coverage_report.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: ./coverage/report
+          if-no-files-found: error
