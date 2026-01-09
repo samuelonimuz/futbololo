@@ -20,18 +20,30 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Show .NET SDK info
-        run: dotnet --info
+      - name: Show repo structure (debug)
+        run: |
+          pwd
+          ls -la
+          echo "---- csproj files ----"
+          find . -maxdepth 5 -type f -name "*.csproj" -print
 
-      # Optional sanity restore for Main (your "restore happens in Main")
-      - name: Restore dependencies (Main)
-        run: dotnet restore Hattrick.API/src/Hattrick.Main/Hattrick.Main.csproj
+      - name: Locate UnitTests project
+        id: locate_tests
+        shell: bash
+        run: |
+          TEST_CSPROJ=$(find . -type f -name "Hattrick.UnitTests.csproj" | head -n 1)
+          if [ -z "$TEST_CSPROJ" ]; then
+            echo "❌ Could not find Hattrick.UnitTests.csproj"
+            exit 1
+          fi
+          echo "✅ Found test project at: $TEST_CSPROJ"
+          echo "path=$TEST_CSPROJ" >> "$GITHUB_OUTPUT"
 
-      - name: Restore dependencies (UnitTests)
-        run: dotnet restore tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj
+      - name: Restore dependencies (UnitTests only)
+        run: dotnet restore "${{ steps.locate_tests.outputs.path }}"
 
       - name: Run unit tests
-        run: dotnet test tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj --no-restore --verbosity normal
+        run: dotnet test "${{ steps.locate_tests.outputs.path }}" --no-restore --verbosity normal
 
   coverage:
     name: Code Coverage (>= 95%)
@@ -46,39 +58,51 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Show .NET SDK info
-        run: dotnet --info
+      - name: Locate UnitTests project
+        id: locate_tests
+        shell: bash
+        run: |
+          TEST_CSPROJ=$(find . -type f -name "Hattrick.UnitTests.csproj" | head -n 1)
+          if [ -z "$TEST_CSPROJ" ]; then
+            echo "❌ Could not find Hattrick.UnitTests.csproj"
+            exit 1
+          fi
+          echo "✅ Found test project at: $TEST_CSPROJ"
+          echo "path=$TEST_CSPROJ" >> "$GITHUB_OUTPUT"
 
-      - name: Restore dependencies (Main)
-        run: dotnet restore Hattrick.API/src/Hattrick.Main/Hattrick.Main.csproj
-
-      - name: Restore dependencies (UnitTests)
-        run: dotnet restore tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj
+      - name: Restore dependencies (UnitTests only)
+        run: dotnet restore "${{ steps.locate_tests.outputs.path }}"
 
       - name: Install ReportGenerator
         run: dotnet tool install -g dotnet-reportgenerator-globaltool
 
       - name: Run tests with coverage
-        run: dotnet test tests/Hattrick.UnitTests/Hattrick.UnitTests.csproj --no-restore --collect:"XPlat Code Coverage" --results-directory ./coverage
+        run: dotnet test "${{ steps.locate_tests.outputs.path }}" --no-restore --collect:"XPlat Code Coverage" --results-directory ./coverage
 
       - name: Generate coverage report (HTML)
         id: coverage_report
         run: reportgenerator -reports:./coverage/**/coverage.cobertura.xml -targetdir:./coverage/report -reporttypes:Html
 
       - name: Check coverage threshold (95%)
+        shell: bash
         run: |
           sudo apt-get update
           sudo apt-get install -y bc
 
-          COVERAGE_RATE=$(grep -o 'line-rate="[0-9.]*"' ./coverage/**/coverage.cobertura.xml | head -1 | grep -o '[0-9.]*')
+          XML=$(find ./coverage -type f -name "coverage.cobertura.xml" | head -n 1)
+          if [ -z "$XML" ]; then
+            echo "❌ coverage.cobertura.xml not found"
+            exit 1
+          fi
+
+          COVERAGE_RATE=$(grep -o 'line-rate="[0-9.]*"' "$XML" | head -1 | grep -o '[0-9.]*')
           COVERAGE=$(echo "$COVERAGE_RATE * 100" | bc)
           echo "Code coverage: $COVERAGE%"
 
           if (( $(echo "$COVERAGE < 95" | bc -l) )); then
-            echo "Code coverage is below 95%."
+            echo "❌ Code coverage is below 95%."
             exit 1
           fi
-        shell: bash
 
       - name: Upload coverage report artifact
         if: ${{ steps.coverage_report.outcome == 'success' }}
@@ -87,3 +111,5 @@ jobs:
           name: coverage-report
           path: ./coverage/report
           if-no-files-found: error
+
+          
