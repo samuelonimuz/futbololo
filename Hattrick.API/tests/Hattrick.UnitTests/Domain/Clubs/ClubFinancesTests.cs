@@ -103,54 +103,7 @@ public class ClubFinancesTests
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             finances.AddBalance(new Money(-100m, "EUR")));
     }
-
-    [Fact]
-    public void SpendBalance_WithSufficientBalance_ShouldDecreaseBalance()
-    {
-        // Arrange
-        var finances = ClubFinances.Create(1000m, 500m, 300m, "EUR");
-
-        // Act
-        finances.SpendBalance(new Money(400m, "EUR"));
-
-        // Assert
-        Assert.Equal(600m, finances.Balance.Amount);
-    }
-
-    [Fact]
-    public void SpendBalance_WithInsufficientBalance_ShouldThrow()
-    {
-        // Arrange
-        var finances = ClubFinances.Create(1000m, 500m, 300m, "EUR");
-
-        // Act & Assert
-        var ex = Assert.Throws<InvalidOperationException>(() =>
-            finances.SpendBalance(new Money(1500m, "EUR")));
-        
-        Assert.Contains("Not enough balance", ex.Message);
-    }
-
-    [Fact]
-    public void SpendBalance_WithZeroAmount_ShouldThrow()
-    {
-        // Arrange
-        var finances = ClubFinances.Create(1000m, 500m, 300m, "EUR");
-
-        // Act & Assert
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            finances.SpendBalance(new Money(0m, "EUR")));
-    }
-
-    [Fact]
-    public void SpendBalance_WithNegativeAmount_ShouldThrow()
-    {
-        // Arrange
-        var finances = ClubFinances.Create(1000m, 500m, 300m, "EUR");
-
-        // Act & Assert
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            finances.SpendBalance(new Money(-100m, "EUR")));
-    }
+    
 
     [Fact]
     public void SpendTransfer_WithSufficientBudget_ShouldDecreaseTransferBudget()

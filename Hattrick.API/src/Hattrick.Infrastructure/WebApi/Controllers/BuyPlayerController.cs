@@ -79,7 +79,7 @@ public static class BuyPlayerController
                 Id: playerAfter.Id,
                 FullName: playerAfter.Information.FullName,
                 Age: CalculateAge(playerAfter.Information.DateOfBirth),
-                Position: playerAfter.Information.NaturalPosition.ToString(),
+                NaturalPosition: playerAfter.Information.NaturalPosition.ToString(),
                 OverallRating: playerAfter.OverallRating,
                 FaceUrl: playerAfter.Information.FaceUrl,
                 CurrentClubId: toClubAfter.Id,
