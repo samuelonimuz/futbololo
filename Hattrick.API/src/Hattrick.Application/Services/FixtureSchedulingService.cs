@@ -1,43 +1,92 @@
 ﻿using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
+using Hattrick.Domain.Services;
 using Hattrick.Domain.World;
 
 namespace Hattrick.Application.Services;
 
-public class FixtureSchedulingService
+using Hattrick.Domain.Matches;
+using Hattrick.Domain.Clubs;
+
+public class FixtureSchedulingService : IFixtureSchedulingService
 {
     public static List<Match> GenerateFixtures(List<ClubId> clubIds)
     {
-        int n = clubIds.Count;
-        if (n % 2 != 0)
-            throw new ArgumentException("Aantal clubs moet even zijn");
+        ValidateClubCount(clubIds);
 
-        List<Match> matches = new();
-        List<ClubId> teams = new(clubIds);
+        var matches = new List<Match>();
+        // mutable copy of the list to handle rotation
+        var rotatingClubs = new List<ClubId>(clubIds);
 
-        int roundsPerLeg = n - 1;
-        int matchesPerRound = n / 2;
+        int roundsInSingleLeg = clubIds.Count - 1;
+        int matchesPerRound = clubIds.Count / 2;
 
-        for (int round = 0; round < roundsPerLeg; round++)
+        for (int roundIndex = 0; roundIndex < roundsInSingleLeg; roundIndex++)
         {
-            for (int match = 0; match < matchesPerRound; match++)
-            {
-                int homeIndex = match;
-                int awayIndex = n - 1 - match;
+            var matchesInRound = CreateMatchesForRound(roundIndex, matchesPerRound, rotatingClubs, roundsInSingleLeg);
+            matches.AddRange(matchesInRound);
 
-                ClubId home = teams[homeIndex];
-                ClubId away = teams[awayIndex];
-
-                matches.Add(Match.Create(home, away, round + 1));
-
-                matches.Add(Match.Create(away, home, round + 1 + roundsPerLeg));
-            }
-
-            var last = teams[^1];
-            teams.RemoveAt(n - 1);
-            teams.Insert(1, last);
+            RotateClubs(rotatingClubs);
         }
 
         return matches;
+    }
+
+    private static void ValidateClubCount(List<ClubId> clubs)
+    {
+        if (clubs.Count % 2 != 0)
+            throw new ArgumentException("League generation requires an even number of clubs.");
+    }
+
+    private static List<Match> CreateMatchesForRound(int roundIndex, int matchesPerRound, List<ClubId> currentOrder, int roundsInSingleLeg)
+    {
+        var roundMatches = new List<Match>();
+
+        for (int matchIndex = 0; matchIndex < matchesPerRound; matchIndex++)
+        {
+            // Identify the two teams playing each other
+            var (teamA, teamB) = GetPairing(matchIndex, currentOrder);
+
+            // Decide who plays Home to ensure balance
+            var (home, away) = DetermineHomeAndAway(teamA, teamB, roundIndex, matchIndex);
+
+            // First Leg match
+            int matchDayFirstLeg = roundIndex + 1;
+            roundMatches.Add(Match.Create(home, away, matchDayFirstLeg));
+
+            // Second Leg match (Mirror the first leg)
+            int matchDaySecondLeg = matchDayFirstLeg + roundsInSingleLeg;
+            roundMatches.Add(Match.Create(away, home, matchDaySecondLeg));
+        }
+
+        return roundMatches;
+    }
+
+    private static (ClubId TeamA, ClubId TeamB) GetPairing(int matchIndex, List<ClubId> currentOrder)
+    {
+        // Top of the list vs Bottom of the list
+        int indexA = matchIndex;
+        int indexB = currentOrder.Count - 1 - matchIndex;
+        
+        return (currentOrder[indexA], currentOrder[indexB]);
+    }
+
+    // logic to prevent teams from playing too many consecutive Home or Away games.
+    // alternates between home and away for each team on each leg
+    private static (ClubId Home, ClubId Away) DetermineHomeAndAway(ClubId teamA, ClubId teamB, int roundIndex, int matchIndex)
+    {
+        if (matchIndex == 0)
+        {
+            return roundIndex % 2 == 0 ? (teamA, teamB) : (teamB, teamA);
+        }
+
+        return (roundIndex + matchIndex) % 2 == 0 ? (teamA, teamB) : (teamB, teamA);
+    }
+
+    private static void RotateClubs(List<ClubId> clubs)
+    {
+        var lastTeam = clubs[^1];
+        clubs.RemoveAt(clubs.Count - 1);
+        clubs.Insert(1, lastTeam);
     }
 }
