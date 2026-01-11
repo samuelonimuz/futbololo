@@ -53,9 +53,9 @@ public class RefreshTokenRepository(DomainContextBase context): IRefreshTokenRep
         context.RefreshTokens.Add(entity);
     }
    
-    public Task Update(RefreshToken entity)
+    public Task Update(RefreshToken refreshToken)
     {
-        context.RefreshTokens.Update(entity);
+        context.RefreshTokens.Update(refreshToken);
     
         return Task.CompletedTask;
     }

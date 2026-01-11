@@ -1,5 +1,6 @@
 ﻿using Aornis;
 using System.Linq;
+using System.Text;
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
@@ -34,7 +35,9 @@ public sealed class StartMatch(
             
             Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
             if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
-            logger.LogInformation($"{otherMatches.Value.Count} have been played this leg");
+            logger.LogInformation(new StringBuilder().Append(otherMatches.Value.Count)
+                .Append(" have been played this leg")
+                .ToString());
             await SimulateOtherMatches(otherMatches.Value);
             await UpdateStandings(otherMatches, liveMatchResults);
             await uow.Do();
@@ -71,7 +74,9 @@ public sealed class StartMatch(
         
         if (!seasonDetails.HasValue)
         {
-            logger.LogWarning($"No season found for league {clubData.LeagueId}");
+            logger.LogWarning(new StringBuilder().Append("No season found for league ")
+                .Append(clubData.LeagueId)
+                .ToString());
             return;
         }
         
@@ -120,7 +125,13 @@ public sealed class StartMatch(
             Club clubHome = MapToClub(clubHomeData, null);
             Club clubAway = MapToClub(clubAwayData, null);
             
-            logger.LogInformation($"Match ({match.Id.Value}) starting: {clubHome.Name} -vs- {clubAway.Name}");
+            logger.LogInformation(new StringBuilder().Append("Match (")
+                .Append(match.Id.Value)
+                .Append(") starting: ")
+                .Append(clubHome.Name)
+                .Append(" -vs- ")
+                .Append(clubAway.Name)
+                .ToString());
             
             MatchResultResponse result =
                 await matchSimulationService.SimulateMatchAsync(match.Id, clubHome, clubAway, false);
@@ -144,7 +155,13 @@ public sealed class StartMatch(
         Club clubHome = MapToClub(clubHomeData, input.LineupHome);
         Club clubAway = MapToClub(clubAwayData, input.LineupAway);
             
-        logger.LogInformation($"Match ({matchId}) starting: {clubHome.Name} -vs- {clubAway.Name}");
+        logger.LogInformation(new StringBuilder().Append("Match (")
+            .Append(match.Id.Value)
+            .Append(") starting: ")
+            .Append(clubHome.Name)
+            .Append(" -vs- ")
+            .Append(clubAway.Name)
+            .ToString());
 
         MatchResultResponse result =
             await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway);

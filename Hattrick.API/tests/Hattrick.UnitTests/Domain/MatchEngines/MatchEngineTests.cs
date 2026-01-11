@@ -443,10 +443,6 @@ public class MatchEngineTests
         var matchId2 = MatchId.Create(Guid.NewGuid().ToString());
         var result2 = engine.SimulateMatch(matchId2, homeClub2, awayClub2);
     
-        // Assert - results should be different (very high probability)
-        // We check if goal events are different or number of events
-        var goals1 = result1.OfType<GoalEvent>().Count();
-        var goals2 = result2.OfType<GoalEvent>().Count();
     
         // With 2 runs, probability of getting different results is very high
         // (unless both have 0 goals, which is still a valid difference in behavior)
@@ -557,8 +553,6 @@ public class MatchEngineTests
     public void SimulateMatch_WithEmptyLineup_ShouldHandleGracefully_OR_ThrowException()
     {
         // Arrange
-        var config = CreateDefaultConfig();
-        var engine = new MatchEngine(config);
         
         // This should ideally be caught at Lineup.Create validation level
         // but testing to identify if there's a bug in MatchEngine
@@ -567,7 +561,7 @@ public class MatchEngineTests
         // Act & Assert - Lineup.Create should throw
         var ex = Assert.Throws<ArgumentException>(() =>
         {
-            var badLineup = Lineup.Create("Empty", "https://example.com/logo.png", players);
+            Lineup.Create("Empty", "https://example.com/logo.png", players);
         });
         
         Assert.Contains("11", ex.Message);

@@ -40,7 +40,7 @@ public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatc
         }
         
         List<MatchEvent> events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
-        // await _eventPublisher.PublishMatchEventsAsync(events);
+        
         return new MatchResultResponse(events);
         
     }

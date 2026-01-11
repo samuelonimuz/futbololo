@@ -60,13 +60,6 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
                     .IsRequired();
             });
         });
-        // Map Nationality as owned entity
-        // builder.OwnsOne(p => p.Nationality, country =>
-        // {
-        //     country.Property(c => c.IsoCode).HasColumnName("CountryCode");
-        //     country.Property(c => c.Name).HasColumnName("CountryName");
-        //     country.Property(c => c.FlagUrl).HasColumnName("FlagUrl");
-        // });
         
         builder.OwnsOne(p => p.Stats, stats =>
         {
@@ -114,27 +107,9 @@ public class PlayerDataConfiguration : IEntityTypeConfiguration<PlayerData>
                 v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
                 v => JsonSerializer.Deserialize<List<string>>(v, JsonSerializerOptions.Default) ?? new List<string>()
             );
-            
         
-        // Ignore DTO/navigation properties
-        // builder.Ignore(p => p.Stats);
-        // builder.Ignore(p => p.CurrentClub);
         builder.Ignore(p => p.Age);
-        // builder.Ignore(p => p.IsExpiringSoon);
         builder.Ignore(p => p.CanIncreaseTrainingLevel);
         
-        // RELATIE met ClubData
-        // builder.HasOne(p => p.CurrentClub)
-        //     .WithMany(c => c.Players)  // ← VERANDERD: WithMany(c => c.Players)
-        //     .HasForeignKey(p => p.CurrentClubId)
-        //     .OnDelete(DeleteBehavior.Restrict);
-        
-        // ONE-TO-ONE RELATIE met PlayerStatsData
-        // builder.HasOne(p => p.Stats)
-        //     .WithOne()  // PlayerStatsData heeft GEEN navigation property terug
-        //     .HasForeignKey<PlayerStatsData>(s => s.PlayerId)  // FK zit in PlayerStatsData
-        //     .HasPrincipalKey<PlayerData>(p => p.Id)  // PK in PlayerData
-        //     .OnDelete(DeleteBehavior.Cascade);
-            
     }
 }
