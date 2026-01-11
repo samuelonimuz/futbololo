@@ -1,5 +1,4 @@
-﻿// using Hattrick.Application.Contracts.Data;
-using Hattrick.Domain.Clubs;
+﻿using Hattrick.Domain.Clubs;
 using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
