@@ -2,6 +2,7 @@
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Players;
+using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.SquadDashboard;
 
@@ -22,11 +23,15 @@ public sealed record GetTransferListResult(
 
 
 public sealed class GetTransferList(
-    IGetTransferListQuery query
+    IGetTransferListQuery query,
+    ILogger<GetTransferList> logger
 ) : IUseCase<GetTransferListInput, Task<GetTransferListResult>>
 {
     public async Task<GetTransferListResult> Execute(GetTransferListInput input)
     {
+        logger.LogInformation("Fetching transfer list: Page={Page}, PageSize={PageSize}, Position={Position}, SortBy={SortBy}, Direction={Direction}",
+            input.Page, input.PageSize, input.Position, input.SortBy, input.Direction);
+        
         if (input.Page <= 0) throw new ArgumentException("Page must be >= 1");
         if (input.PageSize <= 0) throw new ArgumentException("PageSize must be >= 1");
 
