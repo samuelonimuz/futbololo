@@ -17,13 +17,9 @@ public sealed record BuyPlayerInput(
 );
 
 public sealed record BuyPlayerResult(
-    string PlayerId,
     string FromClubId,
-    string ToClubId,
-    decimal FeeAmount,
-    string FeeCurrency,
-    decimal BuyerTransferBudgetBefore,
-    decimal BuyerTransferBudgetAfter
+    string ToClubId
+
 );
 
 public sealed class BuyPlayer(
@@ -66,19 +62,12 @@ public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationTok
             ? player.MarketValue
             : new Money(player.MarketValue.Amount, input.Currency);
 
-        // ✅ shirt number check BEFORE doing money + transfer
         var isTaken = await playerRepository.IsShirtNumberTaken(buyerClub.Id, input.NewShirtNumber);
         if (isTaken)
             throw new InvalidOperationException($"Shirt number {input.NewShirtNumber} is already taken in club {buyerClub.Name}.");
 
-        // ✅ snapshot BEFORE
-        var buyerBefore = buyerClub.Finances.TransferBudget.Amount;
-
-        // ✅ spend
         buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.Information.FullName}", referenceId: player.Id.Value);
 
-        // ✅ snapshot AFTER
-        var buyerAfter = buyerClub.Finances.TransferBudget.Amount;
 
         var start = DateOnly.FromDateTime(DateTime.UtcNow);
         var end = start.AddMonths(input.ContractSeasons); // keep as-is for now
@@ -93,13 +82,8 @@ public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationTok
         await uow.Do();
 
         return new BuyPlayerResult(
-            PlayerId: player.Id.Value,
             FromClubId: fromClubId,
-            ToClubId: buyerClub.Id.Value,
-            FeeAmount: fee.Amount,
-            FeeCurrency: fee.Currency,
-            BuyerTransferBudgetBefore: buyerBefore,
-            BuyerTransferBudgetAfter: buyerAfter
+            ToClubId: buyerClub.Id.Value
         );
     }
 }
