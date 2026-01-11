@@ -6,7 +6,7 @@ public sealed record TransferPlayerResponse(
     string Id,
     string FullName,
     string FaceUrl,
-    string Position,
+    string NaturalPosition,
     int Age,
     int OverallRating,
     string CurrentClubId,

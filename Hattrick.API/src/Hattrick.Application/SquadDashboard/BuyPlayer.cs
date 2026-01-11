@@ -17,13 +17,9 @@ public sealed record BuyPlayerInput(
 );
 
 public sealed record BuyPlayerResult(
-    string PlayerId,
     string FromClubId,
-    string ToClubId,
-    decimal FeeAmount,
-    string FeeCurrency,
-    decimal BuyerTransferBudgetBefore,
-    decimal BuyerTransferBudgetAfter
+    string ToClubId
+
 );
 
 public sealed class BuyPlayer(
@@ -34,72 +30,63 @@ public sealed class BuyPlayer(
     ILogger<BuyPlayer> logger
 ) : IUseCaseCustom<BuyPlayerInput, Task<BuyPlayerResult>>
 {
-public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationToken ct = default)
-    {
-        if (string.IsNullOrWhiteSpace(input.BuyerManagerId)) throw new ArgumentException("BuyerManagerId is required.");
-        if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
-        if (input.ContractSeasons <= 0) throw new ArgumentOutOfRangeException(nameof(input.ContractSeasons));
-        if (input.NewShirtNumber is < 1 or > 99) throw new ArgumentOutOfRangeException(nameof(input.NewShirtNumber));
+    public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationToken ct = default)
+        {
+            
+            logger.LogInformation("Searching player with ID: {PlayerId} to buy", input.PlayerId);
 
-        var managerOpt = await managerRepository.ById(ManagerId.Create(input.BuyerManagerId));
-        if (!managerOpt.HasValue) throw new InvalidOperationException($"Manager not found: {input.BuyerManagerId}");
-        var manager = managerOpt.Value;
+            if (string.IsNullOrWhiteSpace(input.BuyerManagerId)) throw new ArgumentException("BuyerManagerId is required.");
+            if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
+            if (input.ContractSeasons <= 0) throw new ArgumentOutOfRangeException(nameof(input.ContractSeasons));
+            if (input.NewShirtNumber is < 1 or > 99) throw new ArgumentOutOfRangeException(nameof(input.NewShirtNumber));
 
-        manager.EnsureHired();
+            var managerOpt = await managerRepository.ById(ManagerId.Create(input.BuyerManagerId));
+            if (!managerOpt.HasValue) throw new InvalidOperationException($"Manager not found: {input.BuyerManagerId}");
+            var manager = managerOpt.Value;
 
-        var buyerClubOpt = await clubRepository.ById(manager.CurrentClubId!);
-        if (!buyerClubOpt.HasValue) throw new InvalidOperationException($"Buyer club not found: {manager.CurrentClubId!.Value}");
-        var buyerClub = buyerClubOpt.Value;
+            manager.EnsureHired();
 
-        var playerOpt = await playerRepository.ById(PlayerId.Create(input.PlayerId));
-        if (!playerOpt.HasValue) throw new InvalidOperationException($"Player not found: {input.PlayerId}");
-        var player = playerOpt.Value;
+            var buyerClubOpt = await clubRepository.ById(manager.CurrentClubId!);
+            if (!buyerClubOpt.HasValue) throw new InvalidOperationException($"Buyer club not found: {manager.CurrentClubId!.Value}");
+            var buyerClub = buyerClubOpt.Value;
 
-        if (!player.IsOnTransferList)
-            throw new InvalidOperationException("Player is not on transfer list.");
+            var playerOpt = await playerRepository.ById(PlayerId.Create(input.PlayerId));
+            if (!playerOpt.HasValue) throw new InvalidOperationException($"Player not found: {input.PlayerId}");
+            var player = playerOpt.Value;
 
-        var sellerClubId = player.CurrentClubId ?? throw new InvalidOperationException("Player has no current club.");
-        if (sellerClubId == buyerClub.Id)
-            throw new InvalidOperationException("Cannot buy player from your own club.");
+            if (!player.IsOnTransferList)
+                throw new InvalidOperationException("Player is not on transfer list.");
 
-        var fee = player.MarketValue.Currency == input.Currency
-            ? player.MarketValue
-            : new Money(player.MarketValue.Amount, input.Currency);
+            var sellerClubId = player.CurrentClubId ?? throw new InvalidOperationException("Player has no current club.");
+            if (sellerClubId == buyerClub.Id)
+                throw new InvalidOperationException("Cannot buy player from your own club.");
 
-        // ✅ shirt number check BEFORE doing money + transfer
-        var isTaken = await playerRepository.IsShirtNumberTaken(buyerClub.Id, input.NewShirtNumber);
-        if (isTaken)
-            throw new InvalidOperationException($"Shirt number {input.NewShirtNumber} is already taken in club {buyerClub.Name}.");
+            var fee = player.MarketValue.Currency == input.Currency
+                ? player.MarketValue
+                : new Money(player.MarketValue.Amount, input.Currency);
 
-        // ✅ snapshot BEFORE
-        var buyerBefore = buyerClub.Finances.TransferBudget.Amount;
+            var isTaken = await playerRepository.IsShirtNumberTaken(buyerClub.Id, input.NewShirtNumber);
+            if (isTaken)
+                throw new InvalidOperationException($"Shirt number {input.NewShirtNumber} is already taken in club {buyerClub.Name}.");
 
-        // ✅ spend
-        buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.Information.FullName}", referenceId: player.Id.Value);
+            buyerClub.SpendTransfer(DateTime.UtcNow, fee, $"Bought player {player.Information.FullName}", referenceId: player.Id.Value);
 
-        // ✅ snapshot AFTER
-        var buyerAfter = buyerClub.Finances.TransferBudget.Amount;
 
-        var start = DateOnly.FromDateTime(DateTime.UtcNow);
-        var end = start.AddMonths(input.ContractSeasons); // keep as-is for now
+            var start = DateOnly.FromDateTime(DateTime.UtcNow);
+            var end = start.AddMonths(input.ContractSeasons); // keep as-is for now
 
-        var fromClubId = sellerClubId.Value;
+            var fromClubId = sellerClubId.Value;
 
-        player.TransferTo(buyerClub.Id, start, end, input.NewShirtNumber);
+            player.TransferTo(buyerClub.Id, start, end, input.NewShirtNumber);
 
-        await playerRepository.Update(player);
-        await clubRepository.Update(buyerClub);
+            await playerRepository.Update(player);
+            await clubRepository.Update(buyerClub);
 
-        await uow.Do();
+            await uow.Do();
 
-        return new BuyPlayerResult(
-            PlayerId: player.Id.Value,
-            FromClubId: fromClubId,
-            ToClubId: buyerClub.Id.Value,
-            FeeAmount: fee.Amount,
-            FeeCurrency: fee.Currency,
-            BuyerTransferBudgetBefore: buyerBefore,
-            BuyerTransferBudgetAfter: buyerAfter
-        );
-    }
+            return new BuyPlayerResult(
+                FromClubId: fromClubId,
+                ToClubId: buyerClub.Id.Value
+            );
+        }
 }
