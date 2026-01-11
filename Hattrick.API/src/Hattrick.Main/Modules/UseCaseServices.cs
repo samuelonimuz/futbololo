@@ -213,7 +213,8 @@ public static class UseCaseServices
             .AddScoped<IUseCase<GetTransferListInput, Task<GetTransferListResult>>>(provider =>
             {
                 var query = provider.GetRequiredService<IGetTransferListQuery>();
-                return new GetTransferList(query);
+                var logger = provider.GetRequiredService<ILogger<GetTransferList>>();
+                return new GetTransferList(query, logger);
             });
     }
     

@@ -20,6 +20,9 @@ public sealed class SellPlayer(
 {
     public async Task Execute(SellPlayerInput input, CancellationToken ct = default)
     {
+        
+        logger.LogInformation("Searching player with ID: {PlayerId} to sell", input.PlayerId);
+
         if (string.IsNullOrWhiteSpace(input.ManagerId)) throw new ArgumentException("ManagerId is required.");
         if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
 
