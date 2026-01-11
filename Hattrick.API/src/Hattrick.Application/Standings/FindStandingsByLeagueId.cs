@@ -20,7 +20,7 @@ public class FindStandingsByLeagueId(
 
         return MapToFindStandingsByLeagueIdResult(standings!);
     }
-    private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
+    private static FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
     {
         return new FindStandingsByLeagueIdResult(
             Standings: standings
