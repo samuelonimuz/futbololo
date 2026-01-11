@@ -1,4 +1,5 @@
-﻿using Aornis;
+﻿using System.Text;
+using Aornis;
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
@@ -30,8 +31,12 @@ public class FindClubByManagerId(
         }
         catch (Exception e)
         {
-            logger.LogError(e, $"An error occurred during finding club by managerId {input.ManagerId}");
-            throw;
+            logger.LogError(e,
+                new StringBuilder().Append("An error occurred during finding club by managerId ")
+                    .Append(input.ManagerId)
+                    .ToString());
         }
+
+        return null;
     }
 }

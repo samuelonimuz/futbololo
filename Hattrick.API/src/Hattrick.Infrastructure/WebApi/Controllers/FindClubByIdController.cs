@@ -12,7 +12,7 @@ namespace Hattrick.Infrastructure.WebApi.Controllers;
 public record FindClubByIdParameter(
     [property: FromRoute(Name = "clubId"), Required] string ClubId
 );
-public class FindClubByIdController
+public abstract class FindClubByIdController
 {
     public static async Task<Results<Ok<ClubResponse>, BadRequest<string>>> Invoke(
         [AsParameters] FindClubByIdParameter parameter,

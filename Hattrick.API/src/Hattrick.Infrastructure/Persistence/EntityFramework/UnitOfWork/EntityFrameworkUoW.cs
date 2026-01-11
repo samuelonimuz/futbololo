@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
-using Domaincrafters.Application;
-using System;
+﻿using Domaincrafters.Application;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+
+namespace Hattrick.Infrastructure.Persistence.EntityFramework.UnitOfWork;
 
 public class EntityFrameworkUoW(
     DomainContextBase domainContext,
