@@ -83,17 +83,17 @@ public static class ClubsSeeder
                 ? namePool[i]
                 : namePool[i % namePool.Length];
 
-            if (clubName == "Howest FC")
+            if (clubName == howestCustomTeam)
             {
                 string shieldUrl = $"images/shields/{league.Country.Name}/{league.ShortName}100.png";
 
                 var club = Club.Create(
-                    name: "Howest FC",
+                    name: howestCustomTeam,
                     shieldUrl: shieldUrl,
                     leagueId: league.Id,
                     tier: Tier.SS,
                     tShirtColor: "#1f77b4",
-                    stadiumName: "Howest FC Stadium",
+                    stadiumName: $"{howestCustomTeam} Stadium",
                     isBackgroundClub: false,
                     setupPolicy: new DefaultClubSetupPolicy()
                 );
