@@ -921,7 +921,8 @@ public class MatchEngineTests
         Assert.Equal(1.3, (double)method.Invoke(engine, new object[] { 85 }));  // > 75
     }
 
-    [Fact]
+    
+     [Fact]
     public void PrivateMethod_CalculateScoringWeight_ShouldReturnValidWeights()
     {
         // Arrange
@@ -950,13 +951,11 @@ public class MatchEngineTests
         var config = CreateDefaultConfig();
         var engine = new MatchEngine(config);
         var lineup = CreateValidLineup();
-        
+        var rng = new Random();
         // Act - Use reflection to call private method
         var method = typeof(MatchEngine).GetMethod("SelectScorer", 
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        
-        var result = method?.Invoke(engine, new object[] { lineup });
-        
+        var result = method?.Invoke(engine, new object[] { lineup, rng });
         // Assert
         Assert.NotNull(result);
         var scorer = (LineupPlayer)result!;
@@ -975,7 +974,8 @@ public class MatchEngineTests
         var method = typeof(MatchEngine).GetMethod("DetermineGoalType", 
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         
-        var result = method?.Invoke(engine, null);
+        var rng = new Random();
+        var result = method?.Invoke(engine, new object[] { rng });
         
         // Assert
         Assert.NotNull(result);

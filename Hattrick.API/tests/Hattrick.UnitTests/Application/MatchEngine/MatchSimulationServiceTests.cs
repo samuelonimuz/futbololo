@@ -6,6 +6,7 @@ using Hattrick.Domain.Clubs;
 using Hattrick.Domain.MatchEngine;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Matches.MatchEvents;
+using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Moq;
 using Xunit;
@@ -16,6 +17,18 @@ public class MatchSimulationServiceTests
 {
     private static Club CreateClub(string name = "TestClub")
     {
+        // Create 11 players for a valid lineup
+        var players = new List<LineupPlayer>();
+        for (int i = 0; i < 11; i++)
+        {
+            players.Add(LineupPlayer.Create(
+                $"Player{i+1}",
+                (PlayerPosition)(i % 11),
+                i + 1,
+                PlayerStats.Create(50, 50, 50, 50, 50, 50, 50, 50)
+            ));
+        }
+        var lineup = Lineup.Create(name, "logo.png", players);
         return new Club(
             ClubId.Create(),
             name,
@@ -25,7 +38,7 @@ public class MatchSimulationServiceTests
             "Red",
             "Stadium",
             false,
-            null
+            lineup
         );
     }
 

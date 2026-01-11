@@ -37,7 +37,7 @@ public class Club : Entity<ClubId>
     public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
-    public Lineup? CurrentLineup { get; private set; } = null;
+    public Lineup? CurrentLineup { get; private set; }
     
     public ClubFinances Finances { get; private set; } = ClubFinances.Create(0m, 0m, 0m);
     public string SeasonGoal { get; private set; } = string.Empty;

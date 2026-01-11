@@ -1,4 +1,4 @@
-﻿namespace Hattrick.Infrastructure.WebApi.Controllers.Responses;
+﻿namespace Hattrick.Infrastructure.WebApi.Controllers.ResponseHelpers;
 
 public sealed record PagedResponse<T>(
     IReadOnlyList<T> Items,

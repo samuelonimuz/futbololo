@@ -10,6 +10,7 @@ using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Context
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;
+using Hattrick.Infrastructure.Persistence.EntityFramework.UnitOfWork;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hattrick.Main.Modules.Persistence;
