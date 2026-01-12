@@ -12,7 +12,7 @@ public record MatchEventDto(
 
 public class MatchResultResponse
 {
-    public List<MatchEventDto> Events { get; init; }
+    public List<MatchEventDto> Events { get; init; } = new();
     public int RoundNumber { get; set; }
 
     public MatchResultResponse()

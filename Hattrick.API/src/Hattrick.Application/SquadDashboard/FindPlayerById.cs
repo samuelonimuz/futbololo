@@ -15,6 +15,7 @@ public sealed class FindPlayerById(
 {
     public Task<PlayerData?> Execute(FindPlayerByIdInput input)
     {
+        logger.LogInformation("FindPlayerById Use Case Invoked");
         if (string.IsNullOrWhiteSpace(input.PlayerId))
             throw new ArgumentException("PlayerId is required.");
 

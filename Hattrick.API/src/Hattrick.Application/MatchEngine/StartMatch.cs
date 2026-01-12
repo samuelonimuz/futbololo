@@ -32,7 +32,7 @@ public sealed class StartMatch(
             MatchId matchIdLive = MatchId.Create(input.MatchId);
 
             MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
-            
+
             Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
             if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
             logger.LogInformation(new StringBuilder().Append(otherMatches.Value.Count)
@@ -41,7 +41,7 @@ public sealed class StartMatch(
             await SimulateOtherMatches(otherMatches.Value);
             await UpdateStandings(otherMatches, liveMatchResults);
             await uow.Do();
-            
+
             return liveMatchResults;
         }
         catch (Exception e)
@@ -49,11 +49,12 @@ public sealed class StartMatch(
             Console.WriteLine(e);
             throw;
         }
-        
+
     }
     
     // not allowed according to DDD rules, but making a domain event at the moment will take too long
     // not allow because there is more than one transaction in one usecase
+    // ideally we should build an in memory event bus to handle domain events across multiple aggregates within a single use case
     private async Task UpdateStandings(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
     {
         var matchesByLeague = GroupMatchesByLeague(playedMatches, ownMatchResult).Result;

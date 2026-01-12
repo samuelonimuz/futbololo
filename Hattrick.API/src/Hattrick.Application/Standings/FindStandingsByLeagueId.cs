@@ -16,6 +16,7 @@ public class FindStandingsByLeagueId(
 {
     public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default)
     {
+        logger.LogInformation("FindStandingsByLeagueId Use Case Invoked");
         var standings = await findStandingsByLeagueIdQuery.Fetch(input.LeagueId, input.Year);
 
         return MapToFindStandingsByLeagueIdResult(standings!);
