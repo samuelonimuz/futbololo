@@ -2,10 +2,10 @@
 
 ## Inhoud
   - [Hoe start je het project op](#hoe-start-je-het-project-op)
-  - [Wat doet de app / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
+  - [Wat kan je allemaal doen / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
   - [Research](#research)
-  - [Bugs](#bugs)
   - [Architectuurafwijkingen \& improvements](#architectuurafwijkingen--improvements)
+  - [Bugs](#bugs)
 
 ## Hoe start je het project op
 
@@ -35,7 +35,7 @@ Hier vind je hoe je de applicatie opstart.
    docker compose up -d
    ```
 
-## Wat je met de app kunt / Mogelijkheden
+## Wat kan je allemaal doen / Mogelijkheden
 
 Hieronder een korte beschrijving.
 
