@@ -1,114 +1,127 @@
-# group-12-hattrick-clone
+# Hattrick Clone (Futbololo) - group 12
+
+## Inhoud
+  - [Hoe start je het project op](#hoe-start-je-het-project-op)
+  - [Wat doet de app / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
+  - [Research](#research)
+  - [Bugs](#bugs)
+  - [Architectuurafwijkingen \& improvements](#architectuurafwijkingen--improvements)
+
+## Hoe start je het project op
+
+Hier vind je hoe je de applicatie opstart.
+
+
+### Prototype (beta versie)
+
+- Installeer docker en git op uw apparaat.
+- Pull de repository waar de beta versie is. Voer één van volgende commandos in de root repository (group-12-hattrick-clone). Als je ssh key wilt gebruiken voor je de tweede command uit, anders alleen de eerste.
+
+   ```powershell
+   git clone "https://github.com/howest-ti-sep/hattrick-test-enviroment.git" "../hattrick-test-enviroment"
+   ```
+   ```powershell
+   git clone "git@github.com:howest-ti-sep/hattrick-test-enviroment.git" "../hattrick-test-enviroment"
+   ```
+
+- Navigeer naar de root folder van de beta versie (hattrick-test-enviroment):
+   ```powershell
+   cd "../hattrick-test-enviroment"
+   ```
+
+- Start de stack :
+
+   ```powershell
+   docker compose up -d
+   ```
+
+## Wat je met de app kunt / Mogelijkheden
+
+Hieronder een korte beschrijving.
+
+De applicatie is een Hattrick-achtige voetbalmanager met kernfunctionaliteiten zoals:
+
+- Gebruikers-accounts en managers
+- Clubs en spelersbeheer (squad, transfers)
+- Wedstrijdberekening en simulatie (match engine)
+- Standings, competities en seizoenslogica
+- Real-time updates tijdens wedstrijden
+
+### Registratie
+Om te beginnen kan je bij het registreren van een account en een manager, kiezen in welke league en met welke club je wilt spelen. Na de registratie wordt je naar het dashboard doorverwezen waar je een klein overzicht krijgt van je werk.
+
+### Dashboard en live match
+Op het dashboard kan je het volgende zien: standings, de volgende match die je moet spelen, squad statistieken en het transfer center.
+
+Van uit het dashboard kan je onze hoofd feature starten, de live match. Na het klikken op de 'play match' knop krijg je eerst een overzicht van de spelers in jouw club. Daarna moet je een formation kiezen. Na je de formation hebt gekozen is het tijd om zorgvuldig alle posities van de gekozen formation in te vullen met jouw spelers. Denk hier goed over na want elke speler heeft een hoofd positie. Als je een spits in de goal zet bijvoorbeeld, zal de kans dat er gescoord word tegen jouw, groter zijn dan als je een goalkeeper in het net zet. Als je hier mee klaar bent, krijg je nog een vlug overzicht van al de gemaakte keuzes en statistieken en kan je de live match beginnen.
+
+Wanneer de match bezig is, word je per minuut geüpdate van events. In de beta versie zijn dit voorlopig alleen maar goal en gele kaart events. Wanneer de match gedaan is kan je kiezen om direct naar het dashboard terug te keren of om naar een match overzicht te gaan en de standen van de league.
+
+### Squad
+In de navigatiebalk boven op het scherm kan je navigeren naar 'squad'. Hier vind je een overzicht van al jouw spelers en je financiën. Van hier uit kan je jouw spelers verkopen of hun contract verlengen.
+
+### Transfer
+Als je navigeert naar de 'transfer' pagina, krijg je een overzicht van de transfer market. Hier kan je spelers kopen voor in jouw team. Je kan makkelijk zoeken naar spelers met de filters en zoekbalk die we hebben voorzien. Als je een speler ziet die je wilt, klik je er op en druk je op de 'buy player' knop. Je kiest vervolgens voor hoeveel seizoenen je deze speler wilt en welk shirtnummer hij krijgt. Dan druk je op 'sign contract' om het officieel te maken. Als dit allemaal is gelukt zou je de speler nu in jouw squad moeten zien staan.
+
+### Standings
+De pagina 'standings' biedt een compleet overzicht van je competitie. Hier bekijk je de ranglijst, de uitslagen en het speelschema. Wil je alleen je eigen wedstrijden zien? Gebruik dan de filter. Ook zie je direct welke posities recht geven op promotie of leiden naar degradatie.
+
 
 ## Research
 
-### Research — Technologiekeuzes  
-1. **Backend – Waarom .NET 8 Web API?**  
-Voor de backend kozen we voor .NET 8 Web API, voornamelijk vanwege de combinatie van performance, productiviteit en ecosystem-ondersteuning:
+Korte samenvatting van de belangrijkste technische keuzes:
 
-   * Hoge performance & schaalbaarheid  
-.NET staat in benchmarks (TechEmpower, 2024) steevast in de top qua request-handling en memory efficiëntie.
-Voor een project zoals een Hattrick-achtige voetbalmanager, waar veel simulatie-logica en achtergrondprocessing plaatsvindt, is dit een groot voordeel.
+- Backend: .NET 8 Web API — gekozen vanwege performance, type-safety en een rijk ecosysteem (EF Core, DI, goede tooling).
+- Database: PostgreSQL — ACID, sterke SQL-features en goede integratie via Npgsql/EF Core.
+- Frontend: Blazor Server — gekozen omdat het eenvoudig in containers te gebruiken is, één-command opstart mogelijk maakt en native SignalR ondersteunt.
 
-   * Robuust sterk getypeerd ecosysteem  
-Een voetbalmanagementgame bevat domeinlogica met vele entiteiten (Teams, Players, Matches, Trainings, Competitions,...).
-C# en .NET geven een sterk getypeerd, voorspelbaar model waardoor fouten snel op compile-time ontdekt worden.
+Meer detail:
 
-   * Moderne minimal API’s  
-.NET 8 biedt compacte, moderne API-ontwikkeling waardoor services snel opgezet kunnen worden.
-
-   * Uitstekende integratie met EF Core + PostgreSQL  
-EF Core (ORM) maakt migraties, seeding en schema-evolutie makkelijk, zonder veel boilerplate SQL.
-
-    **Conclusie:**
-    .NET is een volwassen, toekomstvaste en extreem efficiënte keuze voor een backend die zware logica verwerkt en toch eenvoudig onderhoudbaar moet blijven.  
-  
-
-2. **Database – Waarom PostgreSQL?**   
-We kiezen voor PostgreSQL om diverse redenen die passen bij het type applicatie dat we bouwen:  
-
-   * Gratis, open-source en industriegraad  
-PostgreSQL is wereldwijd één van de populairste databases voor professionele applicaties.
-Het ondersteunt complexe queries, constraints en transacties, allemaal essentieel voor een game met veel statuswijzigingen.
-
-   * Sterke dataconsistentie  
-Een voetbalmanager vereist consistente transacties: transfers, wedstrijden, trainingsupdates…
-PostgreSQL is ACID-compliant en zeer betrouwbaar voor data-integriteit.
-
-   * Relational model past perfect bij speldata  
-Entiteiten zoals Users, Teams, Players en Matches hebben duidelijke relaties.
-Een relationele database is dus logischer dan een NoSQL-alternatief.
-
-   * Uitstekende ondersteuning in Docker Compose  
-De database draait eenvoudig in een container en start automatisch mee, ideaal voor developmentteams.
-
-   * Directe integratie met EF Core  
-Microsoft ondersteunt PostgreSQL via de officiële Npgsql-provider.
-
-    **Conclusie:**
-    PostgreSQL biedt stabiliteit, relationele kracht en uitstekende tooling, waardoor het een natuurlijke keuze is voor een datarijke applicatie zoals een voetbalmanager.
-
-  
-3. **Frontend – Waarom Blazor Server?**
-We kozen uiteindelijk voor Blazor Server in plaats van Blazor WebAssembly (WASM).
-Deze beslissing is genomen omdat Blazor Server beter aansluit bij onze technische vereisten én bij de nood om het project eenvoudig en uniform te kunnen deployen.
-
-   **Waarom geen Blazor WebAssembly (WASM)?**  
-   Blazor WASM heeft voordelen, maar in ons project vormden deze punten problemen:
-
-   * WASM ondersteunt geen PublishContainer / container builds  
-   De officiële .NET container publishing pipeline werkt niet met browser-wasm als runtime.
-   Dit maakte het onmogelijk om de frontend eenvoudig in Docker te bouwen en te deployen.
-
-   * Complexere hosting  
-   WASM vereist statische hosting + afzonderlijke API-hosting.
-   Dit betekent meerdere processen, extra configuratie en moeilijkere samenwerking via één command.
-
-   * Slechte ontwikkelervaring in Docker  
-   Wij ervaarden dat Docker Builds soms de oude WASM bestanden cachede, waardoor de UI niet vernieuwde.
-   Dit vertraagde onze workflow aanzienlijk.
-
-   **Conclusie**
-
-   Blazor Server bleek de beste keuze voor dit project omdat het:
-
-   * één command start mogelijk maakt (vereiste)
-
-   * containers & publish wél ondersteunt
-
-   * native SignalR real-time biedt zonder extra configuratie
-
-   * ontwikkeling eenvoudiger en sneller maakt
-
-   * devops & deployment sterk vereenvoudigt
-
-   * Hoewel Blazor WebAssembly technisch indrukwekkend is, paste Blazor Server objectief beter bij de noden van dit project.
+- .NET 8 geeft hoge performance en eenvoudig onderhoud dankzij statische types en goede testmogelijkheden.
+- PostgreSQL is robuust voor relationele speldata en werkt goed in Docker Compose.
+- Blazor Server voorkomt de publish/container-problemen die we met Blazor WASM ervaarden en sluit aan op onze requirement om één command te kunnen gebruiken.
 
 
-### Waarom geen andere?
-❌ **1. Geen Node.js / Express (JavaScript backend)**  
-We kozen niet voor Node.js omdat .NET een veel sterkere type safety, betere security frameworks en een uniformere architectuur biedt. Voor ons team is een consistente C# codebase efficiënter.  
 
-❌ **2. Geen React / Angular frontend**  
-Blazor WASM maakt het mogelijk om de volledige applicatie in één taal (C#) te bouwen. Dit vermindert complexiteit en verhoogt productiviteit.  
+## Bugs
 
-❌ **3. Geen MySQL/MariaDB als database**  
-We kozen PostgreSQL omdat het de modernste, krachtigste en veiligste open-source database is. Het biedt features die MySQL nog steeds mist.  
-PostgreSQL biedt:
+Huidige bekende issues (kort overzicht). Als je iets ziet, voeg het toe aan de issue tracker:
 
-* Betere JSONB ondersteuning
+- Database seeds/migrations kunnen falen als de DB niet correct geconfigureerd is (controleer `init-db.sql` en `.env`).
+- Sommige edge-cases in de match-simulatie kunnen leiden tot onaangekondigde exceptions tijdens load testing.
+- (Voeg hier concrete bug-issues en links naar GitHub issues toe wanneer beschikbaar.)
 
-* Sterkere en completere SQL features
 
-* Geavanceerde index types
+## Architectuurafwijkingen & improvements
 
-* Volledige ACID betrouwbaarheid
+Titelvoorstel: "Known architectural deviations & improvements" of in het Nederlands: "Afwijkingen van de architectuur en verbeterpunten".
 
-* Betere concurrency
+Opmerking: vanwege tijdsdruk zijn we op enkele plaatsen afgeweken van de ideale architectuur. Belangrijke punten:
 
-* Richer datatypes (arrays, ranges, enums, hstore…)
+- Tijdelijke shortcuts: sommige services bevatten extra logging of directe repository-aanroepen die we later via interfaces willen abstraheren.
+- Single-responsibility: sommige klassen doen momenteel meerdere dingen (business logic + infrastructuur) — refactor naar duidelijke services is gepland.
+- Tests: unit- en integratietests zijn aanwezig, maar coverage kan verhoogd worden voor kritieke business flows.
 
-MySQL mist veel van deze features of implementeert ze minder robuust.
+Aanbevolen vervolgstappen:
 
-### Realtime wedstrijden met SignalR
-We gebruiken SignalR om live updates van goals, kaarten en score direct naar alle spelers te sturen. Zo ervaren gebruikers de wedstrijd real-time zonder verversen. Andere opties zoals polling of SSE waren minder efficiënt, minder betrouwbaar of beperkter in browserondersteuning.
+1. Refactor repository/service boundaries waar infrastructuurlogica in application-services is terechtgekomen.
+2. Centraliseer alle connection-string en environment-configuratie (via `.env`/Compose in dev, Azure KeyVault/secret manager in productie).
+3. Voeg extra unit-tests voor match-simulatie en critical business logic.
+
+
+---
+
+Als je wilt, kan ik het README nog verder uitbreiden met:
+
+- Concrete commands voor migration/apply-db
+- Stappen voor contribution/PR-workflow
+- Links naar belangrijke projectbestanden (Program.cs, Dockerfile, publish profile)
+
+Laat me weten welke extra details je in het README wilt opnemen (bijv. exacte commands voor migrations of CI-stappen) en ik werk het bij.
+
+
+DELETE later:
+- improvement, de lineup en formation in client
+- we hebben nog niks voor als een contract van een speler verloopt
+- meerdere seizoenen
+- lonen worden niet uitbetaald (scammer get scammed)
