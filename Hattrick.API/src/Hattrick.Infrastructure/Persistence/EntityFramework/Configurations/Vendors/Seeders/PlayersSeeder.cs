@@ -302,18 +302,16 @@ public static class PlayersSeeder
 
         foreach (var num in preferredNumbers)
         {
-            if (!usedNumbers.Contains(num))
+            if (usedNumbers.Add(num))
             {
-                usedNumbers.Add(num);
                 return num;
             }
         }
 
         for (int i = 1; i <= 99; i++)
         {
-            if (!usedNumbers.Contains(i))
+            if (usedNumbers.Add(i))
             {
-                usedNumbers.Add(i);
                 return i;
             }
         }

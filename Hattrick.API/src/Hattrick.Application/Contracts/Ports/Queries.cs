@@ -14,7 +14,7 @@ public interface IFindPlayersByClubIdQuery
 
 public interface IFindLeagueByManagerIdQuery
 {
-    Task<LeagueData?> Fetch(string leagueId);
+    Task<LeagueData?> Fetch(string managerId);
 }
 
 public interface IFindClubByIdQuery

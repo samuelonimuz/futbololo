@@ -82,7 +82,6 @@ public class SeasonTests
     {
         // Arrange
         var season = Season.Create(_leagueId, 2024, _fixtures);
-        var clubId = ClubId.Create();
         var clubIdA = ClubId.Create();
         var clubIdB = ClubId.Create();
         var clubIdC = ClubId.Create();

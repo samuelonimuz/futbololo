@@ -35,14 +35,5 @@ public sealed record PlayerData
         }
     }
     
-    // public bool IsExpiringSoon
-    // {
-    //     get
-    //     {
-    //         var threeMonthsFromNow = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(3));
-    //         return ContractEnd <= threeMonthsFromNow;
-    //     }
-    // }
-    
     public bool CanIncreaseTrainingLevel => TrainingLevel < Player.MaxTrainingLevel;
 }

@@ -37,8 +37,8 @@ public sealed class BuyPlayer(
 
             if (string.IsNullOrWhiteSpace(input.BuyerManagerId)) throw new ArgumentException("BuyerManagerId is required.");
             if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
-            if (input.ContractSeasons <= 0) throw new ArgumentOutOfRangeException(nameof(input.ContractSeasons));
-            if (input.NewShirtNumber is < 1 or > 99) throw new ArgumentOutOfRangeException(nameof(input.NewShirtNumber));
+            if (input.ContractSeasons <= 0) throw new ArgumentOutOfRangeException(input.ContractSeasons.ToString());
+            if (input.NewShirtNumber is < 1 or > 99) throw new ArgumentOutOfRangeException(input.NewShirtNumber.ToString());
 
             var managerOpt = await managerRepository.ById(ManagerId.Create(input.BuyerManagerId));
             if (!managerOpt.HasValue) throw new InvalidOperationException($"Manager not found: {input.BuyerManagerId}");

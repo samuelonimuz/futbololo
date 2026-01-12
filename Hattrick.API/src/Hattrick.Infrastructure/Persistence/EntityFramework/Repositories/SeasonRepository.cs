@@ -22,13 +22,13 @@ public class SeasonRepository(DomainContextBase context) : ISeasonRepository
         }
         context.Seasons.Add(entity);
     }
-    public async Task Update(Season entity)
+    public async Task Update(Season season)
     {
-        bool exists = await context.Seasons.AnyAsync(s => s.Id == entity.Id);
+        bool exists = await context.Seasons.AnyAsync(s => s.Id == season.Id);
         if(!exists)
         {
-            throw new InvalidOperationException($"Season with ID {entity.Id} does not exist.");
+            throw new InvalidOperationException($"Season with ID {season.Id} does not exist.");
         }
-        context.Seasons.Update(entity);
+        context.Seasons.Update(season);
     }
 }

@@ -64,7 +64,7 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
                         )
             .IsRequired();
     }
-    private class TableEntryRawDto
+    private sealed class TableEntryRawDto
     {
         // These must match the keys in your JSON exactly (case-insensitive by default)
         public ClubIdRawDto? ClubId { get; set; }
@@ -77,7 +77,7 @@ public class SeasonConfiguration : IEntityTypeConfiguration<Season>
         public int Points { get; set; }
     }
 
-    private class ClubIdRawDto
+    private sealed class ClubIdRawDto
     {
         public string Value { get; set; } = string.Empty;
     }

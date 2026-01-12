@@ -43,10 +43,8 @@ public class Lineup
 
 
     private readonly List<LineupPlayer> _startingLineup = new();
-    private readonly List<LineupPlayer> _substitutes = new();
 
     public IReadOnlyCollection<LineupPlayer> StartingLineup => _startingLineup.AsReadOnly();
-    // public IReadOnlyCollection<LineupPlayer> Substitutes   => _substitutes.AsReadOnly();
 
     [ExcludeFromCodeCoverage]
     private Lineup()
@@ -80,10 +78,9 @@ public class Lineup
     public void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Name is required.", nameof(Name));
+            throw new ArgumentException("Name is required.");
 
         if (_startingLineup.Count != 11)
-            throw new ArgumentException("Exactly 11 starters are required.", nameof(StartingLineup));
-        // TODO add more validations later
+            throw new ArgumentException("Exactly 11 starters are required.");
     }
 }

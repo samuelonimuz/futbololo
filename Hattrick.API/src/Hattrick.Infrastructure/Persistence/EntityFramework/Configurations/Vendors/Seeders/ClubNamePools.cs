@@ -1,6 +1,6 @@
 ﻿namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;
 
-public class ClubNamePools
+public abstract class ClubNamePools
 {
     public static readonly string[] ShirtColors =
     [

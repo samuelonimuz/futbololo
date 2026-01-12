@@ -9,7 +9,7 @@ namespace Hattrick.Domain.MatchEngine;
 
 public class MatchEngine
 {
-    private MatchSimulationConfig _config;
+    private readonly MatchSimulationConfig _config;
     
     public MatchEngine(MatchSimulationConfig config)
     {
@@ -40,7 +40,7 @@ public class MatchEngine
             events.Add(MinuteEvent.Create(matchId, minute));
             
             // Bepaal welke team een kans krijgt
-            var chanceTeam = DetermineTeamChance(homeTeamStats, awayTeamStats, minute);
+            var chanceTeam = DetermineTeamChance(homeTeamStats, awayTeamStats);
             bool isHomeChance = chanceTeam == TeamType.Home;
             
             _ = isHomeChance ? homePossession++ : awayPossession++;
@@ -61,7 +61,7 @@ public class MatchEngine
             // Kleine kans op andere events (corners, gele kaarten, etc.)
             if (randomChance < 0.03) // 3% kans per interval
             {
-                events.Add(GenerateRandomEvent(matchId, minute, clubHome, clubAway)); // TODO if more events are added add them
+                events.Add(GenerateRandomEvent(matchId, minute, clubHome, clubAway)); // if more events are added, add them
             }
         }
         
@@ -79,7 +79,6 @@ public class MatchEngine
             {
                 // Bepaal welke speler scoort
                 var scoringTeam = isHomeChance ? clubHome : clubAway;
-                var scoringTeamStats = isHomeChance ? homeTeamStats : awayTeamStats;
                 var scorer = SelectScorer(scoringTeam.CurrentLineup!);
                 
                 // Update score
@@ -344,19 +343,19 @@ public class MatchEngine
         return weight * (1.0 + statsMultiplier);
     }
     
-    private class TeamStats
+    private sealed class TeamStats
     {
         public double AttackRating { get; set; }
         public double DefenseRating { get; set; }
         public double MidfieldRating { get; set; }
         public double TeamChemistry { get; set; }
         public double MomentumBoost { get; set; }
-        public bool IsHomeTeam { get; set; }
+        public bool IsHomeTeam { get; set; } 
     }
 
     private enum TeamType { Home, Away }
 
-    private TeamType DetermineTeamChance(TeamStats home, TeamStats away, int minute)
+    private TeamType DetermineTeamChance(TeamStats home, TeamStats away)
     {
         // Bepaal wie de kans krijgt op basis van middenveld controle
         double homeControl = home.MidfieldRating * (home.IsHomeTeam ? 1.1 : 1.0);
@@ -370,9 +369,4 @@ public class MatchEngine
 
     private Random Random => new Random(Guid.NewGuid().GetHashCode());
 
-    private string DetermineGoalType()
-    {
-        var types = new[] { "Open Play", "Open Play", "Open Play", "Counter Attack", "Set Piece", "Penalty" };
-        return types[Random.Next(types.Length)];
-    }
 }
