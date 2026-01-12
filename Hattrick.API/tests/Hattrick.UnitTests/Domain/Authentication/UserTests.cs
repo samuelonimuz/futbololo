@@ -90,23 +90,6 @@ public class UserTests
 
         Assert.NotNull(ex);
     }
-
-    // [Fact]
-    // public void CreateManager_WhenManagerAlreadyExists_ShouldNotBeAllowed()
-    // {
-    //     // Arrange
-    //     User user = CreateValidUser();
-    //     user.CreateManager("Manager 1", new List<string>(), Status.Hired);
-    //
-    //     // Act
-    //     Exception ex = Assert.Throws<InvalidOperationException>(() => 
-    //             user.CreateManager("Manager 2", new List<string>(), Status.Hired)
-    //         );
-    //
-    //     // Assert
-    //     Assert.Equal("Manager 1", user.Manager!.DisplayName);
-    //     Assert.Contains("User already has a manager.", ex.Message);
-    // }
     
     [Fact]
     public void NewUser_AuthTokens_ShouldNeverBeNull()
