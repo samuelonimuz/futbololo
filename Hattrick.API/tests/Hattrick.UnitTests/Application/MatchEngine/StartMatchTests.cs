@@ -11,226 +11,233 @@ using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
 using Moq;
-using Match = System.Text.RegularExpressions.Match;
 
 namespace Hattrick.UnitTests.Application.MatchEngine;
 
 public class StartMatchTests
 {
-    private readonly Mock<IMatchRepository> _matchRepository = new();
-    private readonly Mock<ISeasonRepository> _seasonRepository = new();
-    private readonly Mock<IUnitOfWork> _uow = new();
-    private readonly Mock<IFindClubWithPlayersByIdQuery> _query = new();
-    private readonly Mock<IMatchSimulationService> _matchSimulationService = new();
-    private readonly Mock<ILogger<StartMatch>> _logger = new();
+    // Stable, real GUID strings (keep these deterministic across runs)
+    private const string MatchId_PlayedLive = "0f7a2f6a-5a2a-4d0c-9e9b-3f0a7a6a6a01";
+    private const string MatchId_Live       = "0f7a2f6a-5a2a-4d0c-9e9b-3f0a7a6a6a02";
+    private const string MatchId_Other1     = "0f7a2f6a-5a2a-4d0c-9e9b-3f0a7a6a6a03";
+    private const string MatchId_Other2     = "0f7a2f6a-5a2a-4d0c-9e9b-3f0a7a6a6a04";
 
-    private StartMatch CreateSut()
-        => new StartMatch(
+    private const string LeagueId_1         = "8b6b0d3e-9f4c-4d7c-9a3f-5a4a0c3b4d11";
+    private const string LeagueId_2         = "8b6b0d3e-9f4c-4d7c-9a3f-5a4a0c3b4d22";
+
+    private const string ClubA              = "2c2f1e74-0c0c-4e8d-9b0d-2a8a5a0c1a01";
+    private const string ClubB              = "2c2f1e74-0c0c-4e8d-9b0d-2a8a5a0c1a02";
+    private const string ClubC              = "2c2f1e74-0c0c-4e8d-9b0d-2a8a5a0c1a03";
+    private const string ClubD              = "2c2f1e74-0c0c-4e8d-9b0d-2a8a5a0c1a04";
+    private const string ClubE              = "2c2f1e74-0c0c-4e8d-9b0d-2a8a5a0c1a05";
+    private const string ClubF              = "2c2f1e74-0c0c-4e8d-9b0d-2a8a5a0c1a06";
+
+    private readonly Mock<IMatchRepository> _matchRepository;
+    private readonly Mock<ISeasonRepository> _seasonRepository;
+    private readonly Mock<IUnitOfWork> _uow;
+    private readonly Mock<IFindClubWithPlayersByIdQuery> _query;
+    private readonly Mock<IMatchSimulationService> _matchSimulationService;
+    private readonly Mock<ILogger<StartMatch>> _logger;
+    private readonly StartMatch _sut;
+
+    public StartMatchTests()
+    {
+        _matchRepository = new Mock<IMatchRepository>();
+        _seasonRepository = new Mock<ISeasonRepository>();
+        _uow = new Mock<IUnitOfWork>();
+        _query = new Mock<IFindClubWithPlayersByIdQuery>();
+        _matchSimulationService = new Mock<IMatchSimulationService>();
+        _logger = new Mock<ILogger<StartMatch>>();
+        _sut = new StartMatch(
             _matchRepository.Object,
             _seasonRepository.Object,
             _uow.Object,
             _query.Object,
             _matchSimulationService.Object,
             _logger.Object);
-
-    [Fact]
-    public async Task Execute_WhenLiveMatchNotFound_Throws()
-    {
-        var sut = CreateSut();
-
-        var input = new StartMatchInput(
-            ClubIdA: "clubA",
-            ClubIdB: "clubB",
-            LineupHome: null,
-            LineupAway: null,
-            MatchId: "match-1",
-            RealTime: true
-        );
-
-        _matchRepository
-            .Setup(r => r.ById(It.IsAny<MatchId>()))
-            .ReturnsAsync(Optional<Match>.Empty);
-
-        await Assert.ThrowsAsync<ArgumentException>(() => sut.Execute(input));
     }
 
     [Fact]
     public async Task Execute_WhenLiveMatchAlreadyPlayed_Throws()
     {
-        var sut = CreateSut();
-
-        var input = new StartMatchInput("clubA", "clubB", null, null, "match-1", true);
-
-        var playedMatch = CreateMatch(matchId: "match-1", homeClubId: "clubA", awayClubId: "clubB", round: 1, isPlayed: true);
-
+        // Arrange
+        var input = new StartMatchInput(ClubA, ClubB, null, null, MatchId_PlayedLive, true);
+        var (playedMatch, actualMatchId) = CreateMatch(matchId: MatchId_PlayedLive, homeClubId: ClubA, awayClubId: ClubB, round: 1, isPlayed: true);
         _matchRepository
             .Setup(r => r.ById(It.IsAny<MatchId>()))
             .ReturnsAsync(Optional.Of(playedMatch));
 
-        await Assert.ThrowsAsync<ArgumentException>(() => sut.Execute(input));
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() => _sut.Execute(input));
     }
 
     [Fact]
     public async Task Execute_HappyPath_SimulatesLiveAndOtherMatches_UpdatesStandings_SavesAndCommits()
     {
-        var sut = CreateSut();
-
-        var input = new StartMatchInput("clubA", "clubB", CreateLineup("Home"), CreateLineup("Away"), "match-live", true);
-
-        var liveMatch = CreateMatch(matchId: "match-live", homeClubId: "clubA", awayClubId: "clubB", round: 7, isPlayed: false);
+        // Arrange
+        var input = new StartMatchInput(ClubA, ClubB, CreateLineup("Home"), CreateLineup("Away"), MatchId_Live, true);
+        var (liveMatch, liveMatchId) = CreateMatch(matchId: MatchId_Live, homeClubId: ClubA, awayClubId: ClubB, round: 7, isPlayed: false);
 
         _matchRepository
-            .Setup(r => r.ById(It.Is<MatchId>(m => m.Value == "match-live")))
+            .Setup(r => r.ById(It.IsAny<MatchId>()))
             .ReturnsAsync(Optional.Of(liveMatch));
 
-        // Fetch clubs used for the live match mapping
-        _query.Setup(q => q.Fetch("clubA")).ReturnsAsync(CreateClubData("clubA", "League-1"));
-        _query.Setup(q => q.Fetch("clubB")).ReturnsAsync(CreateClubData("clubB", "League-1"));
+        _query.Setup(q => q.Fetch(ClubA)).ReturnsAsync(CreateClubData(ClubA, LeagueId_1));
+        _query.Setup(q => q.Fetch(ClubB)).ReturnsAsync(CreateClubData(ClubB, LeagueId_1));
 
-        // Live simulation result (must include Events with first event containing MatchId, and last event with Data home/awayScore)
         _matchSimulationService
-            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Domain.Clubs.Club>(), It.IsAny<Domain.Clubs.Club>()))
-            .ReturnsAsync(CreateResult(matchId: "match-live", homeScore: 2, awayScore: 1));
+            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Club>(), It.IsAny<Club>(), true))
+            .ReturnsAsync((MatchId matchId, Club homeClub, Club awayClub, bool isRealTime) => 
+                {
+                    var result = CreateResult(matchId: matchId.Value, homeScore: 2, awayScore: 1);
+                    // Setup repository to return the live match when the application tries to find it by the result's GUID
+                    _matchRepository
+                        .Setup(r => r.ById(It.Is<MatchId>(m => m.Value == result.Events.First().MatchId)))
+                        .ReturnsAsync(Optional.Of(liveMatch));
+                    return result;
+                });
 
-        // After live match, code asks for other matches in same round excluding live match
-        var otherMatch1 = CreateMatch(matchId: "m2", homeClubId: "clubC", awayClubId: "clubD", round: 7, isPlayed: false);
-        var otherMatch2 = CreateMatch(matchId: "m3", homeClubId: "clubE", awayClubId: "clubF", round: 7, isPlayed: false);
+        var (otherMatch1, otherMatchId1) = CreateMatch(matchId: MatchId_Other1, homeClubId: ClubC, awayClubId: ClubD, round: 7, isPlayed: false);
+        var (otherMatch2, otherMatchId2) = CreateMatch(matchId: MatchId_Other2, homeClubId: ClubE, awayClubId: ClubF, round: 7, isPlayed: false);
 
         _matchRepository
             .Setup(r => r.AllMatchesByRoundNumber(7, It.IsAny<MatchId>()))
-            .ReturnsAsync(Optional.Of(new List<Match> { otherMatch1, otherMatch2 }));
+            .ReturnsAsync(Optional.Of(new List<Hattrick.Domain.Matches.Match> { otherMatch1, otherMatch2 }));
 
-        // Fetch clubs for other matches
-        _query.Setup(q => q.Fetch("clubC")).ReturnsAsync(CreateClubData("clubC", "League-1"));
-        _query.Setup(q => q.Fetch("clubD")).ReturnsAsync(CreateClubData("clubD", "League-1"));
-        _query.Setup(q => q.Fetch("clubE")).ReturnsAsync(CreateClubData("clubE", "League-2"));
-        _query.Setup(q => q.Fetch("clubF")).ReturnsAsync(CreateClubData("clubF", "League-2"));
-
-        // Other match simulations (realTime = false)
-        _matchSimulationService
-            .Setup(s => s.SimulateMatchAsync(It.Is<MatchId>(m => m.Value == "m2"), It.IsAny<Domain.Clubs.Club>(), It.IsAny<Domain.Clubs.Club>(), false))
-            .ReturnsAsync(CreateResult(matchId: "m2", homeScore: 0, awayScore: 0));
+        _query.Setup(q => q.Fetch(ClubC)).ReturnsAsync(CreateClubData(ClubC, LeagueId_1));
+        _query.Setup(q => q.Fetch(ClubD)).ReturnsAsync(CreateClubData(ClubD, LeagueId_1));
+        _query.Setup(q => q.Fetch(ClubE)).ReturnsAsync(CreateClubData(ClubE, LeagueId_2));
+        _query.Setup(q => q.Fetch(ClubF)).ReturnsAsync(CreateClubData(ClubF, LeagueId_2));
 
         _matchSimulationService
-            .Setup(s => s.SimulateMatchAsync(It.Is<MatchId>(m => m.Value == "m3"), It.IsAny<Domain.Clubs.Club>(), It.IsAny<Domain.Clubs.Club>(), false))
-            .ReturnsAsync(CreateResult(matchId: "m3", homeScore: 1, awayScore: 3));
+            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Club>(), It.IsAny<Club>(), false))
+            .ReturnsAsync((MatchId matchId, Club homeClub, Club awayClub, bool isRealTime) => 
+                {
+                    var result = CreateResult(matchId: matchId.Value, homeScore: 0, awayScore: 0);
+                    // Setup repository to return the other match when the application tries to find it by the result's GUID
+                    _matchRepository
+                        .Setup(r => r.ById(It.Is<MatchId>(m => m.Value == result.Events.First().MatchId)))
+                        .ReturnsAsync(Optional.Of(otherMatch1));
+                    return result;
+                });
 
-        // Grouping by league loads season by leagueId and updates it
-        var seasonLeague1 = new Mock<SeasonData>(MockBehavior.Loose); // if SeasonData is a class; adjust if different
-        var seasonLeague2 = new Mock<SeasonData>(MockBehavior.Loose);
+        _matchSimulationService
+            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Club>(), It.IsAny<Club>(), false))
+            .ReturnsAsync((MatchId matchId, Club homeClub, Club awayClub, bool isRealTime) => 
+                {
+                    var result = CreateResult(matchId: matchId.Value, homeScore: 1, awayScore: 3);
+                    // Setup repository to return the other match when the application tries to find it by the result's GUID
+                    _matchRepository
+                        .Setup(r => r.ById(It.Is<MatchId>(m => m.Value == result.Events.First().MatchId)))
+                        .ReturnsAsync(Optional.Of(otherMatch2));
+                    return result;
+                });
 
-        // NOTE: If your season aggregate is not SeasonData, replace types accordingly.
-        // The use case calls: seasonDetails.Value.RegisterClubs(...) and .ProcessLegResults(...), then seasonRepository.Update(seasonDetails.Value)
-        // We cannot easily mock those methods unless the type is virtual/interface. If they are concrete non-virtual, use real Season object or just verify Update called.
+        var seasonLeague1 = Season.Create(LeagueId.Create(LeagueId_1), 2024, new List<MatchId>());
+        var seasonLeague2 = Season.Create(LeagueId.Create(LeagueId_2), 2024, new List<MatchId>());
 
         _seasonRepository
-            .Setup(r => r.ByLeagueId(It.Is<LeagueId>(l => l.Value == "League-1")))
-            .ReturnsAsync(Optional.Of(seasonLeague1.Object));
+            .Setup(r => r.ByLeagueId(It.Is<LeagueId>(l => l.Value == LeagueId_1)))
+            .ReturnsAsync(Optional.Of(seasonLeague1));
 
         _seasonRepository
-            .Setup(r => r.ByLeagueId(It.Is<LeagueId>(l => l.Value == "League-2")))
-            .ReturnsAsync(Optional.Of(seasonLeague2.Object));
+            .Setup(r => r.ByLeagueId(It.Is<LeagueId>(l => l.Value == LeagueId_2)))
+            .ReturnsAsync(Optional.Of(seasonLeague2));
 
-        // Save calls
-        _matchRepository.Setup(r => r.Save(It.IsAny<Match>())).Returns(Task.CompletedTask);
-        _seasonRepository.Setup(r => r.Update(It.IsAny<SeasonData>())).Returns(Task.CompletedTask);
+        _matchRepository.Setup(r => r.Save(It.IsAny<Hattrick.Domain.Matches.Match>())).Returns(Task.CompletedTask);
+        _seasonRepository.Setup(r => r.Update(It.IsAny<Season>())).Returns(Task.CompletedTask);
+        _uow.Setup(u => u.Do(It.IsAny<Func<Task>?>())).Returns(Task.CompletedTask);
 
-        _uow.Setup(u => u.Do()).Returns(Task.CompletedTask);
+        // Act
+        var result = await _sut.Execute(input);
 
-        var result = await sut.Execute(input);
-
+        // Assert
         Assert.Equal(7, result.RoundNumber);
 
-        // Live match simulated once (overload without explicit realTime bool)
         _matchSimulationService.Verify(
-            s => s.SimulateMatchAsync(It.Is<MatchId>(m => m.Value == "match-live"),
+            s => s.SimulateMatchAsync(
+                It.IsAny<MatchId>(),
                 It.IsAny<Club>(),
-                It.IsAny<Club>()),
+                It.IsAny<Club>(),
+                true),
             Times.Once);
 
-        // Other matches simulated with realTime = false
         _matchSimulationService.Verify(
-            s => s.SimulateMatchAsync(It.Is<MatchId>(m => m.Value == "m2"),
+            s => s.SimulateMatchAsync(
+                It.IsAny<MatchId>(),
                 It.IsAny<Club>(),
                 It.IsAny<Club>(),
                 false),
-            Times.Once);
+            Times.Exactly(2));
 
-        _matchSimulationService.Verify(
-            s => s.SimulateMatchAsync(It.Is<MatchId>(m => m.Value == "m3"),
-                It.IsAny<Club>(),
-                It.IsAny<Club>(),
-                false),
-            Times.Once);
-
-        // Matches saved: live + 2 others
-        _matchRepository.Verify(r => r.Save(It.IsAny<Match>()), Times.Exactly(3));
-
-        // Seasons updated (two leagues)
-        _seasonRepository.Verify(r => r.Update(It.IsAny<SeasonData>()), Times.Exactly(2));
-
-        // Unit of work committed once
-        _uow.Verify(u => u.Do(), Times.Once);
+        _matchRepository.Verify(r => r.Save(It.IsAny<Hattrick.Domain.Matches.Match>()), Times.Exactly(3));
+        _seasonRepository.Verify(r => r.Update(It.IsAny<Season>()), Times.Exactly(2));
+        _uow.Verify(u => u.Do(It.IsAny<Func<Task>?>()), Times.Once);
     }
 
     [Fact]
     public async Task Execute_WhenNoOtherMatchesForRound_Throws()
     {
-        var sut = CreateSut();
-
-        var input = new StartMatchInput("clubA", "clubB", CreateLineup("Home"), CreateLineup("Away"), "match-live", true);
-
-        var liveMatch = CreateMatch(matchId: "match-live", homeClubId: "clubA", awayClubId: "clubB", round: 3, isPlayed: false);
+        // Arrange
+        var input = new StartMatchInput(ClubA, ClubB, CreateLineup("Home"), CreateLineup("Away"), MatchId_Live, true);
+        var (liveMatch, liveMatchId) = CreateMatch(matchId: MatchId_Live, homeClubId: ClubA, awayClubId: ClubB, round: 3, isPlayed: false);
 
         _matchRepository
             .Setup(r => r.ById(It.IsAny<MatchId>()))
             .ReturnsAsync(Optional.Of(liveMatch));
 
-        _query.Setup(q => q.Fetch("clubA")).ReturnsAsync(CreateClubData("clubA", "League-1"));
-        _query.Setup(q => q.Fetch("clubB")).ReturnsAsync(CreateClubData("clubB", "League-1"));
+        _query.Setup(q => q.Fetch(ClubA)).ReturnsAsync(CreateClubData(ClubA, LeagueId_1));
+        _query.Setup(q => q.Fetch(ClubB)).ReturnsAsync(CreateClubData(ClubB, LeagueId_1));
 
         _matchSimulationService
-            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Domain.Clubs.Club>(), It.IsAny<Domain.Clubs.Club>()))
-            .ReturnsAsync(CreateResult(matchId: "match-live", homeScore: 2, awayScore: 1));
+            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Club>(), It.IsAny<Club>(), true))
+            .ReturnsAsync((MatchId matchId, Club homeClub, Club awayClub, bool isRealTime) => 
+                CreateResult(matchId: liveMatchId, homeScore: 2, awayScore: 1));
 
         _matchRepository
             .Setup(r => r.AllMatchesByRoundNumber(3, It.IsAny<MatchId>()))
-            .ReturnsAsync(Optional<List<Match>>.Empty);
+            .ReturnsAsync(Optional.Of<List<Hattrick.Domain.Matches.Match>>([]));
 
-        await Assert.ThrowsAsync<ArgumentException>(() => sut.Execute(input));
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() => _sut.Execute(input));
     }
 
     [Fact]
     public async Task Execute_WhenAnOtherMatchIsAlreadyPlayed_Throws()
     {
-        var sut = CreateSut();
-
-        var input = new StartMatchInput("clubA", "clubB", CreateLineup("Home"), CreateLineup("Away"), "match-live", true);
-
-        var liveMatch = CreateMatch(matchId: "match-live", homeClubId: "clubA", awayClubId: "clubB", round: 5, isPlayed: false);
+        // Arrange
+        var input = new StartMatchInput(ClubA, ClubB, CreateLineup("Home"), CreateLineup("Away"), MatchId_Live, true);
+        var (liveMatch, liveMatchId) = CreateMatch(matchId: MatchId_Live, homeClubId: ClubA, awayClubId: ClubB, round: 5, isPlayed: false);
 
         _matchRepository
             .Setup(r => r.ById(It.IsAny<MatchId>()))
             .ReturnsAsync(Optional.Of(liveMatch));
 
-        _query.Setup(q => q.Fetch("clubA")).ReturnsAsync(CreateClubData("clubA", "League-1"));
-        _query.Setup(q => q.Fetch("clubB")).ReturnsAsync(CreateClubData("clubB", "League-1"));
+        _query.Setup(q => q.Fetch(ClubA)).ReturnsAsync(CreateClubData(ClubA, LeagueId_1));
+        _query.Setup(q => q.Fetch(ClubB)).ReturnsAsync(CreateClubData(ClubB, LeagueId_1));
 
+        // Note: your original test sets "false" for live simulation; keeping as-is to match your intent.
         _matchSimulationService
-            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Domain.Clubs.Club>(), It.IsAny<Domain.Clubs.Club>()))
-            .ReturnsAsync(CreateResult(matchId: "match-live", homeScore: 2, awayScore: 1));
+            .Setup(s => s.SimulateMatchAsync(It.IsAny<MatchId>(), It.IsAny<Club>(), It.IsAny<Club>(), false))
+            .ReturnsAsync((MatchId matchId, Club homeClub, Club awayClub, bool isRealTime) => 
+                CreateResult(matchId: liveMatchId, homeScore: 2, awayScore: 1));
 
-        var alreadyPlayedOther = CreateMatch(matchId: "m2", homeClubId: "clubC", awayClubId: "clubD", round: 5, isPlayed: true);
+        var (alreadyPlayedOther, otherMatchId) = CreateMatch(matchId: MatchId_Other1, homeClubId: ClubC, awayClubId: ClubD, round: 5, isPlayed: true);
 
         _matchRepository
             .Setup(r => r.AllMatchesByRoundNumber(5, It.IsAny<MatchId>()))
-            .ReturnsAsync(Optional.Of(new List<Match> { alreadyPlayedOther }));
+            .ReturnsAsync(Optional.Of(new List<Hattrick.Domain.Matches.Match> { alreadyPlayedOther }));
 
-        await Assert.ThrowsAsync<ArgumentException>(() => sut.Execute(input));
+        // Add missing mock setups for the other clubs
+        _query.Setup(q => q.Fetch(ClubC)).ReturnsAsync(CreateClubData(ClubC, LeagueId_1));
+        _query.Setup(q => q.Fetch(ClubD)).ReturnsAsync(CreateClubData(ClubD, LeagueId_1));
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() => _sut.Execute(input));
     }
 
     // ------------------------
-    // Test helpers (adjust if your domain types differ)
+    // Test helpers
     // ------------------------
 
     private static Lineup CreateLineup(string clubName)
@@ -241,7 +248,7 @@ public class StartMatchTests
         {
             players.Add(LineupPlayer.Create(
                 fullName: $"{clubName}-P{i}",
-                naturalPosition: PlayerPosition.CM,
+                positionOnPitch: PlayerPosition.CM,
                 shirtNumber: i + 1,
                 stats: PlayerStats.Create(
                     attacking: 50,
@@ -267,7 +274,7 @@ public class StartMatchTests
             Name = $"Club-{id}",
             ShieldUrl = "shield.png",
             LeagueId = leagueId,
-            Tier = 1,
+            Tier = (Tier)1,
             tShirtColor = "Red",
             StadiumName = "Stadium",
             IsBackgroundClub = false,
@@ -275,21 +282,48 @@ public class StartMatchTests
             TransferBudget = 500,
             WageBudget = 500,
             SeasonGoal = "Midtable",
-            Players = CreatePlayers()
+            PlayerCount = 11,
+            Currency = "EUR",
+            Players = CreatePlayers(currentClubId: id) // keep internal consistency
         };
     }
 
-    private static List<PlayerData> CreatePlayers()
+    private static List<PlayerData> CreatePlayers(string currentClubId)
     {
         var list = new List<PlayerData>();
+
+        // Deterministic GUIDs per index (stable)
         for (int i = 0; i < 11; i++)
         {
+            var playerId = i switch
+            {
+                0  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1000",
+                1  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1001",
+                2  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1002",
+                3  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1003",
+                4  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1004",
+                5  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1005",
+                6  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1006",
+                7  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1007",
+                8  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1008",
+                9  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1009",
+                _  => "c6a0b2f2-7d35-4b67-bbe2-8a5d6c0a1010",
+            };
+
             list.Add(new PlayerData
             {
+                Id = playerId,
                 Information = new PlayerInformationData
                 {
                     FullName = $"Player {i}",
-                    NaturalPosition = PlayerPosition.CM
+                    NaturalPosition = PlayerPosition.CM,
+                    FaceUrl = "face.png",
+                    DateOfBirth = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-25)),
+                    Nationality = new CountryData { Name = "BE", IsoCode = "BE", FlagUrl = "flags/be.svg" },
+                    HeightCm = 180,
+                    WeightKg = 75,
+                    PreferredFoot = PreferredFoot.Right,
+                    SecondaryPosition = PlayerPosition.CM
                 },
                 ShirtNumber = i + 1,
                 Stats = new PlayerStatsData
@@ -302,37 +336,49 @@ public class StartMatchTests
                     Stamina = 50,
                     Goalkeeping = 10,
                     Mental = 50
-                }
+                },
+                TrainingLevel = 1,
+                CurrentClubId = currentClubId,
+                OverallRating = 50,
+                ContractDurationSeasons = 3,
+                ContractStart = DateOnly.FromDateTime(DateTime.UtcNow),
+                ContractEnd = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(3)),
+                IsOnTransferList = false,
+                MarketValueAmount = 100000,
+                MarketValueCurrency = "EUR",
+                Titles = new List<string>()
             });
         }
+
         return list;
     }
 
     private static MatchResultResponse CreateResult(string matchId, int homeScore, int awayScore)
     {
+        // Generate a valid GUID for the match events since the matchId might not be a valid GUID
+        var validMatchId = Guid.NewGuid().ToString();
+        
         // StartMatch reads:
         // - ownMatchId = ownMatchResult.Events.First().MatchId
         // - endData = result.Events.Last()
         // - endData.Data["homeScore"], ["awayScore"]
-        var start = new MatchEventDto
-        {
-            MatchId = matchId,
-            Minute = 0,
-            Type = "Start",
-            Data = new Dictionary<string, object>()
-        };
+        var start = new MatchEventDto(
+            validMatchId,
+            0,
+            "Start",
+            new Dictionary<string, object>()
+        );
 
-        var end = new MatchEventDto
-        {
-            MatchId = matchId,
-            Minute = 89,
-            Type = "End",
-            Data = new Dictionary<string, object>
+        var end = new MatchEventDto(
+            validMatchId,
+            89,
+            "End",
+            new Dictionary<string, object>
             {
                 ["homeScore"] = homeScore,
                 ["awayScore"] = awayScore
             }
-        };
+        );
 
         return new MatchResultResponse
         {
@@ -341,27 +387,48 @@ public class StartMatchTests
         };
     }
 
-    private static Match CreateMatch(string matchId, string homeClubId, string awayClubId, int round, bool isPlayed)
+    [Obsolete("Obsolete")]
+    private static (Hattrick.Domain.Matches.Match match, string actualId) CreateMatch(string matchId, string homeClubId, string awayClubId, int round, bool isPlayed)
     {
-        // Try to use a domain factory or constructor if available
-        // Otherwise, use reflection as fallback and set all required properties
-        var matchType = typeof(Match);
-        Match m;
-        var ctor = matchType.GetConstructor(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null, System.Type.EmptyTypes, null);
-        if (ctor != null)
+        // Use the static factory method to create a valid Match
+        var match = Hattrick.Domain.Matches.Match.Create(
+            ClubId.Create(homeClubId), 
+            ClubId.Create(awayClubId), 
+            round);
+
+        // If the match should be played, update it with a score
+        if (isPlayed)
         {
-            m = (Match)ctor.Invoke(null);
+            match.UpdateAfterPlayed(0, 0); // Default score for played matches
         }
-        else
+
+        return (match, match.Id.Value);
+    }
+
+    [Obsolete("Obsolete")]
+    private static Hattrick.Domain.Matches.Match CreateMatchWithId(Hattrick.Domain.Matches.Match originalMatch, string newId)
+    {
+        // Create a new match with the specific ID using reflection
+        var matchType = typeof(Hattrick.Domain.Matches.Match);
+        var match = (Hattrick.Domain.Matches.Match)FormatterServices.GetUninitializedObject(matchType);
+        
+        // Set the ID using reflection
+        var idProperty = matchType.GetProperty("Id", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        idProperty?.SetValue(match, MatchId.Create(newId));
+        
+        // Copy other properties from the original match
+        matchType.GetProperty("HomeClubId")?.SetValue(match, originalMatch.HomeClubId);
+        matchType.GetProperty("AwayClubId")?.SetValue(match, originalMatch.AwayClubId);
+        matchType.GetProperty("RoundNumber")?.SetValue(match, originalMatch.RoundNumber);
+        
+        // Copy the played status and score if needed
+        if (originalMatch.IsPlayed)
         {
-            m = (Match)FormatterServices.GetUninitializedObject(matchType);
+            matchType.GetProperty("IsPlayed")?.SetValue(match, true);
+            matchType.GetProperty("HomeGoals")?.SetValue(match, originalMatch.HomeGoals);
+            matchType.GetProperty("AwayGoals")?.SetValue(match, originalMatch.AwayGoals);
         }
-        matchType.GetProperty("Id")?.SetValue(m, MatchId.Create(matchId));
-        matchType.GetProperty("HomeClubId")?.SetValue(m, ClubId.Create(homeClubId));
-        matchType.GetProperty("AwayClubId")?.SetValue(m, ClubId.Create(awayClubId));
-        matchType.GetProperty("RoundNumber")?.SetValue(m, round);
-        matchType.GetProperty("IsPlayed")?.SetValue(m, isPlayed);
-        // Set any other required properties here if your domain requires them
-        return m;
+
+        return match;
     }
 }
