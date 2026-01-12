@@ -69,59 +69,124 @@ De pagina 'standings' biedt een compleet overzicht van je competitie. Hier bekij
 
 ## Research
 
-Korte samenvatting van de belangrijkste technische keuzes:
+### Technologiekeuzes  
+1. **Backend – Waarom .NET 8 Web API?**  
+Voor de backend kozen we voor .NET 8 Web API, voornamelijk vanwege de combinatie van performance, productiviteit en ecosystem-ondersteuning:
 
-- Backend: .NET 8 Web API — gekozen vanwege performance, type-safety en een rijk ecosysteem (EF Core, DI, goede tooling).
-- Database: PostgreSQL — ACID, sterke SQL-features en goede integratie via Npgsql/EF Core.
-- Frontend: Blazor Server — gekozen omdat het eenvoudig in containers te gebruiken is, één-command opstart mogelijk maakt en native SignalR ondersteunt.
+   * **Hoge performance & schaalbaarheid**  
+.NET staat in benchmarks (TechEmpower, 2024) steevast in de top qua request-handling en memory efficiëntie.
+Voor een project zoals een Hattrick-achtige voetbalmanager, waar veel simulatie-logica en achtergrondprocessing plaatsvindt, is dit een groot voordeel.
 
-Meer detail:
+   * **Robuust sterk getypeerd ecosysteem**  
+Een voetbalmanagementgame bevat domeinlogica met vele entiteiten (Teams, Players, Matches, Trainings, Leagues,...).
+C# en .NET geven een sterk getypeerd, voorspelbaar model waardoor fouten snel op compile-time ontdekt worden.
 
-- .NET 8 geeft hoge performance en eenvoudig onderhoud dankzij statische types en goede testmogelijkheden.
-- PostgreSQL is robuust voor relationele speldata en werkt goed in Docker Compose.
-- Blazor Server voorkomt de publish/container-problemen die we met Blazor WASM ervaarden en sluit aan op onze requirement om één command te kunnen gebruiken.
+   * **Moderne minimal API’s**  
+.NET 8 biedt compacte, moderne API-ontwikkeling waardoor services snel opgezet kunnen worden.
+
+   * **Uitstekende integratie met EF Core + PostgreSQL**  
+EF Core (ORM) maakt migraties, seeding en schema-evolutie makkelijk, zonder veel boilerplate SQL.
+
+    **Conclusie:**
+    .NET is een volwassen, toekomstvaste en extreem efficiënte keuze voor een backend die zware logica verwerkt en toch eenvoudig onderhoudbaar moet blijven.  
+  
+
+2. **Database – Waarom PostgreSQL?**   
+We kiezen voor PostgreSQL om diverse redenen die passen bij het type applicatie dat we bouwen:  
+
+   * **Gratis, open-source en industriegraad**  
+PostgreSQL is wereldwijd één van de populairste databases voor professionele applicaties.
+Het ondersteunt complexe queries, constraints en transacties, allemaal essentieel voor een game met veel statuswijzigingen.
+
+   * **Sterke dataconsistentie**  
+Een voetbalmanager vereist consistente transacties: transfers, wedstrijden, trainingsupdates…
+PostgreSQL is ACID-compliant en zeer betrouwbaar voor data-integriteit.
+
+   * **Relational model past perfect bij speldata**  
+Entiteiten zoals Users, Teams, Players en Matches hebben duidelijke relaties.
+Een relationele database is dus logischer dan een NoSQL-alternatief.
+
+   * **Uitstekende ondersteuning in Docker Compose**  
+De database draait eenvoudig in een container en start automatisch mee, ideaal voor developmentteams.
+
+   * **Directe integratie met EF Core**  
+Microsoft ondersteunt PostgreSQL via de officiële Npgsql-provider.
+
+    **Conclusie:**
+    PostgreSQL biedt stabiliteit, relationele kracht en uitstekende tooling, waardoor het een natuurlijke keuze is voor een datarijke applicatie zoals een voetbalmanager.
+
+  
+3. **Frontend – Waarom Blazor Server?**  
+We kozen uiteindelijk voor Blazor Server in plaats van Blazor WebAssembly (WASM).
+Deze beslissing is genomen omdat Blazor Server beter aansluit bij onze technische vereisten én bij de nood om het project eenvoudig en uniform te kunnen deployen.
+
+   **Waarom geen Blazor WebAssembly (WASM)?**  
+   Blazor WASM heeft voordelen, maar in ons project vormden deze punten problemen:
+
+   * **WASM ondersteunt geen PublishContainer / container** builds  
+   De officiële .NET container publishing pipeline werkt niet met browser-wasm als runtime.
+   Dit maakte het zeer moeilijk om de frontend eenvoudig in Docker te bouwen en te deployen.
+
+   * **Complexere hosting**  
+   WASM vereist statische hosting + afzonderlijke API-hosting.
+   Dit betekent meerdere processen, extra configuratie en moeilijkere samenwerking via één command.
+
+   * **Slechte ontwikkelervaring in Docker**  
+   Wij ervaarden dat Docker-builds soms de oude WASM bestanden cacheten, waardoor de UI niet vernieuwde.
+   Dit vertraagde onze workflow aanzienlijk.
+
+   **Conclusie**
+
+   Blazor Server bleek de beste keuze voor dit project omdat het:
+
+   * één command start mogelijk maakt (vereiste)
+
+   * containers & publish wél ondersteunt
+
+   * native SignalR real-time biedt zonder extra configuratie
+
+   * ontwikkeling eenvoudiger en sneller maakt
+
+   * devops & deployment sterk vereenvoudigt
+
+   * Hoewel Blazor WebAssembly technisch indrukwekkend is, paste Blazor Server objectief beter bij de noden van dit project.
 
 
+### Waarom geen andere?
+❌ **1. Geen Node.js / Express (JavaScript backend)**  
+We kozen niet voor Node.js omdat .NET een veel sterkere type safety, betere security frameworks en een uniformere architectuur biedt. Voor ons team is een consistente C# codebase efficiënter.  
 
-## Bugs
+❌ **2. Geen React / Angular frontend**  
+Blazor server maakt het mogelijk om de volledige applicatie in één taal (C#) te bouwen. Dit vermindert complexiteit en verhoogt productiviteit.  
 
-Huidige bekende issues (kort overzicht). Als je iets ziet, voeg het toe aan de issue tracker:
+❌ **3. Geen MySQL/MariaDB als database**  
+We kozen PostgreSQL omdat het een zeer moderne, krachtige en veilige open-source database is. Het biedt features die MySQL nog steeds mist.  
+PostgreSQL biedt:
 
-- Database seeds/migrations kunnen falen als de DB niet correct geconfigureerd is (controleer `init-db.sql` en `.env`).
-- Sommige edge-cases in de match-simulatie kunnen leiden tot onaangekondigde exceptions tijdens load testing.
-- (Voeg hier concrete bug-issues en links naar GitHub issues toe wanneer beschikbaar.)
+* Betere JSONB ondersteuning
+
+* Sterkere en completere SQL features
+
+* Geavanceerde index types
+
+* Volledige ACID betrouwbaarheid
+
+* Betere concurrency
+
+* Richer datatypes (arrays, ranges, enums, hstore…)
+
+MySQL mist veel van deze features of implementeert ze minder robuust.
 
 
 ## Architectuurafwijkingen & improvements
 
-Titelvoorstel: "Known architectural deviations & improvements" of in het Nederlands: "Afwijkingen van de architectuur en verbeterpunten".
-
 Opmerking: vanwege tijdsdruk zijn we op enkele plaatsen afgeweken van de ideale architectuur. Belangrijke punten:
 
-- Tijdelijke shortcuts: sommige services bevatten extra logging of directe repository-aanroepen die we later via interfaces willen abstraheren.
-- Single-responsibility: sommige klassen doen momenteel meerdere dingen (business logic + infrastructuur) — refactor naar duidelijke services is gepland.
 - Tests: unit- en integratietests zijn aanwezig, maar coverage kan verhoogd worden voor kritieke business flows.
+- Refactors kunnen zeker nog gebeuren
+- We hebben in sommige use cases meerdere aggregates aangepast wat in gaat tegen onze architectuur. Dit hebben we gedaan omdat we hier niet genoeg op voorhand hadden over nagedacht en geen alternatief meer konden maken. Het doel is om dit te vervangen door een in-memory eventbus service.
+- Voor de flow om een live match te starten zijn we van plan om de lineup automatsich te laten invullen met wat het algoritme denkt de beste spelers ervoor. Ook kunnen we een manager een standaard lineup laten configureren die hij kan kiezen of kan aanpassen bij het voorbereiden van een match.
+- Met het prototype kan je voorlopig maar één seizoen spelen. Uiteraard zal dit in de toekomst veranderen.
+- Het krijgen van geld is ook nog niet in het prototype maar dit zal gebeuren door onder andere winnen van matches of spelers te verkopen. In de verdere toekomst kunnen we dit nog uitbreiden door tickets te verkopen voor een match of events van de club te laten uitvoeren dat geld oplevert.
 
-Aanbevolen vervolgstappen:
-
-1. Refactor repository/service boundaries waar infrastructuurlogica in application-services is terechtgekomen.
-2. Centraliseer alle connection-string en environment-configuratie (via `.env`/Compose in dev, Azure KeyVault/secret manager in productie).
-3. Voeg extra unit-tests voor match-simulatie en critical business logic.
-
-
----
-
-Als je wilt, kan ik het README nog verder uitbreiden met:
-
-- Concrete commands voor migration/apply-db
-- Stappen voor contribution/PR-workflow
-- Links naar belangrijke projectbestanden (Program.cs, Dockerfile, publish profile)
-
-Laat me weten welke extra details je in het README wilt opnemen (bijv. exacte commands voor migrations of CI-stappen) en ik werk het bij.
-
-
-DELETE later:
-- improvement, de lineup en formation in client
-- we hebben nog niks voor als een contract van een speler verloopt
-- meerdere seizoenen
-- lonen worden niet uitbetaald (scammer get scammed)
+## Bugs
