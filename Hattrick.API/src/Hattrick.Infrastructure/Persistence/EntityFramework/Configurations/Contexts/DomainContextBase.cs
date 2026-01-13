@@ -40,7 +40,7 @@ public abstract class DomainContextBase: DbContext
     {
     }
 
-    public DomainContextBase()
+    protected DomainContextBase()
     {
     }
 }

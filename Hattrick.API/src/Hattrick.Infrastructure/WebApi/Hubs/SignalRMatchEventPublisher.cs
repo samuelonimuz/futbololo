@@ -6,14 +6,6 @@ namespace Hattrick.Infrastructure.WebApi.Hubs;
 
 public class SignalRMatchEventPublisher(IHubContext<MatchHub, IMatchHubClient> hubContext) : IMatchEventPublisher
 {
-        
-    // public async Task PublishMatchEventsAsync(IEnumerable<MatchEvent> matchEvents)
-    // {
-    //     foreach (var matchEvent in matchEvents)
-    //     {
-    //         await PublishMatchEventAsync(matchEvent);
-    //     }
-    // }
 
     public async Task PublishEventAsync(MatchEvent matchEvent)
     {

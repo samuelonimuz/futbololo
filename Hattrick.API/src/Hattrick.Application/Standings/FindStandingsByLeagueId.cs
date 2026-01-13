@@ -16,11 +16,12 @@ public class FindStandingsByLeagueId(
 {
     public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default)
     {
+        logger.LogInformation("FindStandingsByLeagueId Use Case Invoked");
         var standings = await findStandingsByLeagueIdQuery.Fetch(input.LeagueId, input.Year);
 
         return MapToFindStandingsByLeagueIdResult(standings!);
     }
-    private FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
+    private static FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
     {
         return new FindStandingsByLeagueIdResult(
             Standings: standings

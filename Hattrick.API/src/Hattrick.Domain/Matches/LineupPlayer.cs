@@ -11,7 +11,7 @@ public class LineupPlayer
     public PlayerPosition PositionOnPitch { get; private set; }
 
     public PlayerStats Stats { get; private set; }
-    // TODO add status later
+    
     public int ShirtNumber { get; private set; }
 
     private LineupPlayer(

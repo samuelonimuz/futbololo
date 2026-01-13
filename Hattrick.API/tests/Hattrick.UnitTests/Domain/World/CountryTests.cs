@@ -56,8 +56,8 @@ public class CountryTests
     public void Create_IsoCodeTooShort_Throws()
     {
         // Arrange
-        var name = "Testland";
-        var code = "TLLL";
+        var name = "short";
+        var code = "T";
 
         // Act + Assert
         Assert.Throws<ArgumentException>(() =>

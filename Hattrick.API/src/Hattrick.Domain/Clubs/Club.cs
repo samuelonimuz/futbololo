@@ -213,17 +213,17 @@ public class Club : Entity<ClubId>
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Club name cannot be empty or have white space.", nameof(Name));
+            throw new ArgumentException("Club name cannot be empty or have white space.", Name);
         if (string.IsNullOrWhiteSpace(ShieldUrl))
-            throw new ArgumentException("Shield URL cannot be empty or have white space.", nameof(ShieldUrl));
+            throw new ArgumentException("Shield URL cannot be empty or have white space.", ShieldUrl);
         if (string.IsNullOrWhiteSpace(StadiumName))
-            throw new ArgumentException("Stadium name cannot be empty or have white space.", nameof(StadiumName));
+            throw new ArgumentException("Stadium name cannot be empty or have white space.", StadiumName);
         if (string.IsNullOrWhiteSpace(tShirtColor))
-            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", nameof(tShirtColor));
+            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", tShirtColor);
         if (LeagueId == null)
-            throw new ArgumentNullException(nameof(LeagueId), "LeagueId cannot be null.");
+            throw new ArgumentNullException(LeagueId?.Value, "LeagueId cannot be null.");
         if (!Enum.IsDefined(typeof(Tier), Tier))
-            throw new ArgumentOutOfRangeException(nameof(Tier), "Invalid tier value."); ;
+            throw new ArgumentOutOfRangeException(Tier.ToString(), "Invalid tier value.");
         
     }
 }

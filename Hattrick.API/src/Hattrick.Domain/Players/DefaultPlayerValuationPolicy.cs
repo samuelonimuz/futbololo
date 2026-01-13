@@ -107,7 +107,14 @@ public sealed class DefaultPlayerValuationPolicy : IPlayerValuationPolicy
         return (int)Math.Round(rating);
     }
 
-    private static decimal Clamp(decimal v, decimal min, decimal max) => v < min ? min : (v > max ? max : v);
+    private static decimal Clamp(decimal v, decimal min, decimal max)
+    {
+        if (v < min) return min;
+        if (v > max) return max;
+
+        return v;
+    }
+
 
     private static decimal RoundToNearest(decimal value, decimal step)
         => Math.Round(value / step, MidpointRounding.AwayFromZero) * step;

@@ -98,7 +98,6 @@ public static class EntityFrameworkServices
         catch (Exception ex)
         {
             logger.LogError(ex, "An error occurred while applying database migrations.");
-            throw;
         }
         return app;
     }

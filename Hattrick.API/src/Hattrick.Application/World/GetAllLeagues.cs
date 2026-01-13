@@ -21,7 +21,7 @@ public sealed class GetAllLeagues(
     )
     {
         if (string.IsNullOrWhiteSpace(input.ManagerId))
-            throw new ArgumentException("ManagerId is required.", nameof(input.ManagerId));
+            throw new ArgumentException("ManagerId is required.", input.ManagerId);
 
         var managerId = ManagerId.Create(input.ManagerId);
 

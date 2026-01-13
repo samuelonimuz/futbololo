@@ -27,22 +27,20 @@ public static class BuyPlayerController
         CancellationToken ct
     )
     {
-        {
-            if (string.IsNullOrWhiteSpace(managerId))
-                return TypedResults.BadRequest("managerId is required.");
+        if (string.IsNullOrWhiteSpace(managerId))
+            return TypedResults.BadRequest("managerId is required.");
 
-            if (string.IsNullOrWhiteSpace(playerId))
-                return TypedResults.BadRequest("playerId is required.");
+        if (string.IsNullOrWhiteSpace(playerId))
+            return TypedResults.BadRequest("playerId is required.");
 
-            if (body is null)
-                return TypedResults.BadRequest("Request body is required.");
+        if (body is null)
+            return TypedResults.BadRequest("Request body is required.");
 
-            if (body.ContractDuration <= 0)
-                return TypedResults.BadRequest("contractDuration must be >= 1.");
+        if (body.ContractDuration <= 0)
+            return TypedResults.BadRequest("contractDuration must be >= 1.");
 
-            if (body.NewShirtNumber is < 1 or > 99)
-                return TypedResults.BadRequest("newShirtNumber must be between 1 and 99.");
-        }
+        if (body.NewShirtNumber is < 1 or > 99)
+            return TypedResults.BadRequest("newShirtNumber must be between 1 and 99.");
 
         try
         {

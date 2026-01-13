@@ -24,19 +24,19 @@ public sealed class CreateManager(
     public async Task<ManagerCreationResult> Execute(CreateManagerInput input)
     {
         if (string.IsNullOrWhiteSpace(input.UserId))
-            throw new ArgumentException("UserId is required.", nameof(input.UserId));
+            throw new ArgumentException("UserId is required.", input.UserId);
 
         if (!Guid.TryParse(input.UserId, out _))
             throw new ArgumentException("UserId must be a valid GUID.", nameof(input.UserId));
         
         if (string.IsNullOrWhiteSpace(input.DisplayName))
-            throw new ArgumentException("DisplayName is required.", nameof(input.DisplayName));
+            throw new ArgumentException("DisplayName is required.", input.DisplayName);
 
         if (string.IsNullOrWhiteSpace(input.CountryCode))
-            throw new ArgumentException("CountryCode is required.", nameof(input.CountryCode));
+            throw new ArgumentException("CountryCode is required.", input.CountryCode);
 
         if (string.IsNullOrWhiteSpace(input.CountryName))
-            throw new ArgumentException("CountryName is required.", nameof(input.CountryName));
+            throw new ArgumentException("CountryName is required.", input.CountryName);
 
         var userId = UserId.Create(input.UserId);
 

@@ -41,14 +41,14 @@ public class Player : Entity<PlayerId>
     public PlayerInformation Information { get; private set; } = default!;
     public int TrainingLevel { get; private set; }
     public ClubId CurrentClubId { get; private set; }
-    public int OverallRating { get; private set; } // TODO make calculated property from stats
+    public int OverallRating { get; private set; }
     public int? ContractDurationSeasons { get; private set; }
     public bool IsOnTransferList { get; private set; }
     public Money MarketValue { get; private set; } = Money.Zero();
     public int ShirtNumber { get; private set; }
     public DateOnly? ContractStart { get; private set; }
     public DateOnly? ContractEnd { get; private set; }
-    public List<string> Titles { get; private set; } // TODO: make value object maybe
+    public List<string> Titles { get; private set; }
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
 
@@ -216,7 +216,6 @@ public class Player : Entity<PlayerId>
     public void AssignStats(PlayerStats stats)
     {
         Stats = stats;
-        // PlayerStatsId = stats.Id;
     }
     
     

@@ -9,8 +9,8 @@ public class ClubData
     public required string ShieldUrl { get; init; }
     public required string LeagueId { get; init; }
     public required Tier Tier { get; init; }
-    public string tShirtColor { get; set; }
-    public string StadiumName { get; set; }
+    public string tShirtColor { get; set; } = string.Empty;
+    public string StadiumName { get; set; } = string.Empty;
     public required int PlayerCount { get; init; }
     public required bool IsBackgroundClub { get; init; }
     public List<PlayerData>? Players { get; init; }
@@ -19,5 +19,4 @@ public class ClubData
     public decimal WageBudget { get; init; }
     public required string Currency { get; init; } 
     public string SeasonGoal { get; init; } = string.Empty;
-    // TODO lineup???
 }

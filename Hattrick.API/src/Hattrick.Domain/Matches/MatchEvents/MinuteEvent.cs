@@ -6,7 +6,7 @@ public class MinuteEvent : MatchEvent
         MatchId matchId, 
         int minute) : base(matchId, minute, EventType.Minute)
     {
-        // ValidateState(); TODO: add later maybe
+        
     }
 
     public static MinuteEvent Create(
@@ -16,10 +16,5 @@ public class MinuteEvent : MatchEvent
         return new MinuteEvent(
             matchId,
             minute);
-    }
-
-    public void ValidateState()
-    {
-        throw new NotImplementedException();
     }
 }

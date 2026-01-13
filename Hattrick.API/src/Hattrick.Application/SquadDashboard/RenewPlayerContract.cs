@@ -17,7 +17,9 @@ public record RenewPlayerContractInput(
     int NewContractLengthInMonths
 );
 
-
+// not allowed according to DDD rules, but making a domain event at the moment will take too long
+// not allow because there is more than one transaction in one usecase
+// ideally we should build an in memory event bus to handle domain events across multiple aggregates within a single use case
 public class RenewPlayerContract(
     IPlayerRepository playerRepository,
     IManagerRepository managerRepository,
@@ -123,8 +125,8 @@ public class RenewPlayerContract(
         country.Name = player.Information.Nationality.Name;
         country.IsoCode = player.Information.Nationality.IsoCode;
         country.FlagUrl = player.Information.Nationality.FlagUrl;
-        
-    return new PlayerData
+
+        return new PlayerData
         {
             Id = player.Id.Value,
             Information = BuildPlayerInformation(player),
@@ -135,8 +137,8 @@ public class RenewPlayerContract(
             ContractStart = (DateOnly)player.ContractStart,
             ContractEnd = (DateOnly)player.ContractEnd,
             IsOnTransferList = player.IsOnTransferList,
-            MarketValueAmount =  player.MarketValue.Amount,
-            MarketValueCurrency = player.MarketValue.Currency,  
+            MarketValueAmount = player.MarketValue.Amount,
+            MarketValueCurrency = player.MarketValue.Currency,
             ShirtNumber = player.ShirtNumber,
             Titles = player.Titles,
             Stats = BuildPlayerStats(player)
