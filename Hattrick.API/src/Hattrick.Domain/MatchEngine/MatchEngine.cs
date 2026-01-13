@@ -131,7 +131,13 @@ public class MatchEngine
         // Voeg random factor toe (±20%)
         goalProbability *= (0.8 + (rng.NextDouble() * 0.4));
     }
-
+    /* TODO / REFACTORING:
+     * Long Parameter List
+     * Future Improvement:
+     * - Introduce a "Parameter Object" or "Context Object" (a class MatchContext)
+     * to encapsulate these shared dependencies and pass that object instead to reduce signature
+     * TryAddGoalEvent(MatchContext context, int minute, bool isHomeChance, double probability)
+     */
     private void TryAddGoalEvent(
         MatchId matchId,
         int minute,
@@ -149,7 +155,13 @@ public class MatchEngine
             AddGoal(matchId, minute, clubHome, clubAway, events, state, isHomeChance, rng);
         }
     }
-
+    /* TODO / REFACTORING:
+     * Long Parameter List
+     * Future Improvement:
+     * - Introduce a "Parameter Object" or "Context Object" (a class MatchContext)
+     * to encapsulate these shared dependencies and pass that object instead to reduce signature
+     * TryAddGoalEvent(MatchContext context, int minute, bool isHomeChance, double probability)
+     */
     private void AddGoal(
         MatchId matchId,
         int minute,
@@ -494,7 +506,7 @@ public class MatchEngine
     // Internal types
     // -----------------------
 
-    private class TeamStats
+    private sealed class TeamStats
     {
         public double AttackRating { get; set; }
         public double DefenseRating { get; set; }

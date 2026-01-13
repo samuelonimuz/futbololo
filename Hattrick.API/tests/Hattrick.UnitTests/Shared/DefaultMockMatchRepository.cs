@@ -9,7 +9,7 @@ public class DefaultMockMatchRepository : IMatchRepository
     public Exception? ThrowOnSave { get; set; }
     public Exception? ThrowOnFindById { get; set; }
 
-    private readonly Dictionary<string, Match> _matchStore = new();
+    public readonly Dictionary<string, Match> _matchStore = new();
 
     public Task<Optional<Match>> ById(MatchId matchId)
     {
@@ -47,6 +47,12 @@ public class DefaultMockMatchRepository : IMatchRepository
 
     public Task<Optional<List<Match>>> AllMatchesByRoundNumber(int roundNumber, MatchId excludeId)
     {
-        throw new NotImplementedException();
+        var matches = _matchStore.Values
+            .Where(m => m.RoundNumber == roundNumber && m.Id != excludeId)
+            .ToList();
+        
+        return Task.FromResult(
+            matches.Any() ? Optional.Of(matches) : Optional.Empty
+        );
     }
 }
