@@ -5,5 +5,8 @@ namespace Hattrick.Domain.Services;
 
 public interface IFixtureSchedulingService
 {
-    public List<Match> GenerateFixtures(List<ClubId> clubIds);
+    public static List<Match> GenerateFixtures(List<ClubId> clubIds)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -14,7 +14,7 @@ public class UserRepository(DomainContextBase context) : IUserRepository
             .ContinueWith(t => Optional.Of(t.Result));
     }
     
-    public async Task<User> ByEmail(Email email)
+    public async Task<Optional<User>> ByEmail(Email email)
     {
         var user = await context.Users.FirstOrDefaultAsync(u => u.Email == email);
         return user ?? throw new InvalidOperationException($"User with email {email} not found");

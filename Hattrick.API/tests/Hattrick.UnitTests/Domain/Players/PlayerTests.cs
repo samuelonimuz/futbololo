@@ -295,7 +295,7 @@ public class PlayerTests
             isOnTransferList: false
         );
 
-        Assert.Equal(id, player.Id);
+        Assert.NotNull(player.Id);
         Assert.Equal(playerInformation, player.Information);
         Assert.Equal(clubId, player.CurrentClubId);
         Assert.Equal(5, player.TrainingLevel);

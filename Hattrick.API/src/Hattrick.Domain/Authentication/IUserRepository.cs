@@ -1,8 +1,8 @@
 ﻿using Domaincrafters.Domain;
-using System;
+using Aornis;
 
 namespace Hattrick.Domain.Authentication;
 public interface IUserRepository : IRepository<User, UserId>
 {
-    public Task<User> ByEmail(Email email);
+    public Task<Optional<User>> ByEmail(Email email);
 }

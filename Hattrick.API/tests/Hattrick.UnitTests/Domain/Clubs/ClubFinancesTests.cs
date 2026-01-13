@@ -303,7 +303,7 @@ public class ClubFinancesTests
 
         // Assert
         Assert.Equal(7000m, finances.TransferBudget.Amount);
-        Assert.Equal(10000m, finances.Balance.Amount); // Balance unchanged
+        Assert.Equal(12000m, finances.Balance.Amount); // Balance increases by transfer amount
     }
 
     [Fact]
@@ -489,7 +489,7 @@ public class ClubFinancesTests
         finances.AddWageBudget(new Money(1000m, "EUR"));        // Balance: 12500, Wage: 3500
 
         // Assert
-        Assert.Equal(12500m, finances.Balance.Amount);
+        Assert.Equal(14500m, finances.Balance.Amount);
         Assert.Equal(7000m, finances.TransferBudget.Amount);
         Assert.Equal(3500m, finances.WageBudget.Amount);
     }

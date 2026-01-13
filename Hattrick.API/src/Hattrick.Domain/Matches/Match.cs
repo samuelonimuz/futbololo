@@ -12,9 +12,9 @@ public class Match : Entity<MatchId>
 {
     public ClubId HomeClubId { get; private set; }
     public ClubId AwayClubId { get; private set; }
-    public bool IsPlayed { get; private set; } = false;
-    public int HomeGoals { get; private set; } = 0;
-    public int AwayGoals { get; private set; } = 0;
+    public bool IsPlayed { get; private set; }
+    public int HomeGoals { get; private set; }
+    public int AwayGoals { get; private set; }
     public int RoundNumber { get; private set; }
     
     
