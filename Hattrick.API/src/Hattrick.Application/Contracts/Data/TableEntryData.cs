@@ -2,9 +2,9 @@
 
 public class TableEntryData
 {
-    public string ClubName { get; init; }
-    public string ClubId { get; init; }
-    
+    public string ClubName { get; init; } = string.Empty;
+    public string ClubId { get; init; } = string.Empty;
+
     public int Position { get; init; }
     public int Won { get; init; }
     public int Drawn { get; init; }

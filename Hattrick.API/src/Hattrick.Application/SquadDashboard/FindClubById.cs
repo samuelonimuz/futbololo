@@ -17,6 +17,7 @@ public class FindClubById(
 {
     public async Task<ClubData> Execute(FindClubByIdInput input, CancellationToken ct = default)
     {
+        logger.LogInformation("FindClubById Use Case Invoked");
         return await findClubByIdQuery.Fetch(input.ClubId) ?? throw new ArgumentException($"Club with id {input.ClubId} not found");
     }
 }
