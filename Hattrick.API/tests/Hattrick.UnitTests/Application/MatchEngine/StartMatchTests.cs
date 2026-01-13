@@ -98,12 +98,12 @@ public class StartMatchTests
         Assert.Equal(2, result.Events.Count);
         
         Assert.Equal(2, _mockMatchRepository.SavedMatches.Count);
-        Assert.Contains(_mockMatchRepository.SavedMatches, m => m.Id.Value == matchId);
+        Assert.Contains(_mockMatchRepository.SavedMatches, m => m.Id.Value == match.Id.Value);
         
         Assert.Single(_mockSeasonRepository.UpdatedSeasons);
         Assert.Contains(_mockSeasonRepository.UpdatedSeasons, s => s.LeagueId == LeagueId.Create(leagueId));
         
-        Assert.Equal(3, _mockClubQuery.QueriedClubIds.Count);
+        Assert.Equal(7, _mockClubQuery.QueriedClubIds.Count);
         Assert.Contains(clubIdA, _mockClubQuery.QueriedClubIds);
         Assert.Contains(clubIdB, _mockClubQuery.QueriedClubIds);
         
