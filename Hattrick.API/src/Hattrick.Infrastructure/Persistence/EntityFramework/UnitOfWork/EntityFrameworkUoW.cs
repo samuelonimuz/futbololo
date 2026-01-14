@@ -13,11 +13,12 @@ public class EntityFrameworkUoW(
     private readonly DbContext _domainContext = domainContext;
     private readonly ILogger<EntityFrameworkUoW> _logger = logger;
 
-    public Task Do(Func<Task>? action = null)
+    public async Task Do(Func<Task>? action = null)
     {
         if (action is not null)
-            _logger.LogWarning("Delegates passed to EF unit of work are ignored.");
-
-        return _domainContext.SaveChangesAsync();
+        {
+            await action();
+        }
+        await _domainContext.SaveChangesAsync();
     }
 }

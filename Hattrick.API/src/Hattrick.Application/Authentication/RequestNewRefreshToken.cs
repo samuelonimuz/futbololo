@@ -1,10 +1,13 @@
-﻿using System.Security.Authentication;
+﻿// RequestNewRefreshToken.cs
+using System;
+using System.Security.Authentication;
+using System.Threading;
+using System.Threading.Tasks;
 using Aornis;
 using Domaincrafters.Application;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Shared;
-using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Domain.Authentication;
 using Microsoft.Extensions.Logging;
 
@@ -18,34 +21,38 @@ public class RequestNewRefreshToken(
     IAuthService authService,
     IUnitOfWork unitOfWork,
     ILogger<RequestNewRefreshToken> logger
-): IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>
+) : IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>
 {
-
     public async Task<AuthenticationResult> Execute(RefreshTokenRequest input, CancellationToken ct = default)
     {
         var refreshToken = await refreshTokenRepository.GetByTokenAsync(input.RefreshToken, ct);
-        
+
         IsRefreshTokenStillValid(refreshToken);
+
         logger.LogInformation(refreshToken.Token);
+
         refreshToken.IsUsed = true;
         refreshToken.ExpiresAt = DateTime.UtcNow;
-        
+
         await refreshTokenRepository.Update(refreshToken);
+
         var userIdFromToken = refreshToken.UserId;
-        await unitOfWork.Do(); // update token even though no user is linked to it: Security best practice
-        
+
+        // Update token even though no user is linked to it: Security best practice
+        await unitOfWork.Do();
+
         var userOptional = await userRepository.ById(userIdFromToken);
-        if (!userOptional.HasValue) 
+        if (!userOptional.HasValue)
         {
             throw new AuthenticationException("User no longer exists");
         }
-        
+
         var authResult = await authService.GenerateAndSaveTokensAsync(userOptional.Value, ct);
         await unitOfWork.Do();
-        
+
         var userId = new UserId(authResult.UserId);
-        
-        logger.LogInformation($"Token successfully refreshed for user");
+
+        logger.LogInformation("Token successfully refreshed for user");
 
         return new AuthenticationResult(userId, authResult.AccessToken, authResult.RefreshToken);
     }
@@ -59,8 +66,8 @@ public class RequestNewRefreshToken(
         }
 
         if (refreshToken.IsActive) return;
+
         logger.LogWarning("Refresh failed: Token is not active");
         throw new AuthenticationException("Token already used");
     }
-
 }

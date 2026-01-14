@@ -24,9 +24,9 @@ public class LoginUser(
 	public async Task<AuthenticationResult> Execute(LoginUserInput input, CancellationToken ct = default)
 	{
 		try {
-			var user = await userRepository.ByEmail(input.Email);
+			var userResult = await userRepository.ByEmail(input.Email);
 
-			if (user is null)
+			if (!userResult.HasValue)
 			{
 				logger.LogWarning(new StringBuilder().Append("Login failed: User not found with given email")
 					.Append(input.Email)
@@ -34,6 +34,7 @@ public class LoginUser(
 				throw new AuthenticationException("Invalid Credentials");
 			}
 
+			var user = userResult.Value;
 			bool isPasswordValid = passwordHashingService.Verify(user.PasswordHash, input.Password);
 			if (!isPasswordValid)
 			{

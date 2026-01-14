@@ -29,8 +29,8 @@ public class Manager : Entity<ManagerId>
 
     public string? ProfilePictureUrl { get; private set; }
 
-    public LeagueId? CurrentLeagueId { get; private set; } = null;
-    public ClubId? CurrentClubId { get; private set; } = null;
+    public LeagueId? CurrentLeagueId { get; private set; }
+    public ClubId? CurrentClubId { get; private set; }
 
     private Manager() : base(default!) { } // EF
 
@@ -63,6 +63,9 @@ public class Manager : Entity<ManagerId>
         string? profilePictureUrl = null
     )
     {
+        if (userId is null)
+            throw new ArgumentNullException(nameof(userId));
+
         var manager = new Manager(
             ManagerId.Create(),
             userId,
