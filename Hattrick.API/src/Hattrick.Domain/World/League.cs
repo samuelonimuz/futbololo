@@ -90,33 +90,33 @@ public class League : Entity<LeagueId>
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("League name cannot be empty.");
+            throw new ArgumentException("League name cannot be empty.", nameof(Name));
 
         if (string.IsNullOrWhiteSpace(ShortName))
-            throw new ArgumentException("League short name cannot be empty.");
+            throw new ArgumentException("League short name cannot be empty.", nameof(ShortName));
 
         if (ShortName.Length > 10)
-            throw new ArgumentException("League short name cannot exceed 10 characters.");
+            throw new ArgumentException("League short name cannot exceed 10 characters.", nameof(ShortName));
 
         if (Country is null)
-            throw new ArgumentException("Country is required.");
+            throw new ArgumentException("Country is required.", nameof(Country));
 
         if (DifficultyLevel < DifficultyLevel.Easy || DifficultyLevel > DifficultyLevel.Hard)
-            throw new ArgumentException("Invalid DifficultyLevel value.");
-
-        if (PromotionSlots < 0)
-            throw new ArgumentException("PromotionSlots cannot be negative.");
-
-        if (RelegationSlots < 0)
-            throw new ArgumentException("RelegationSlots cannot be negative.");
-
-        if (PromotionSlots + RelegationSlots > MaxTeams)
-            throw new ArgumentException("Sum of promotion and relegation slots cannot exceed MaxTeams.");
-        
-        if (!Enum.IsDefined(typeof(LeagueType), Type))
-            throw new ArgumentException("Invalid LeagueType value.");
+            throw new ArgumentException("Invalid DifficultyLevel value.", nameof(DifficultyLevel));
 
         if (MaxTeams < 2) 
-            throw new ArgumentException("League must have at least 2 teams.");
+            throw new ArgumentException("League must have at least 2 teams.", nameof(MaxTeams));
+
+        if (PromotionSlots < 0)
+            throw new ArgumentException("PromotionSlots cannot be negative.", nameof(PromotionSlots));
+
+        if (RelegationSlots < 0)
+            throw new ArgumentException("RelegationSlots cannot be negative.", nameof(RelegationSlots));
+
+        if (PromotionSlots + RelegationSlots > MaxTeams)
+            throw new ArgumentException("Sum of promotion and relegation slots cannot exceed MaxTeams.", nameof(PromotionSlots));
+        
+        if (!Enum.IsDefined(typeof(LeagueType), Type))
+            throw new ArgumentException("Invalid LeagueType value.", nameof(Type));
     }
 }

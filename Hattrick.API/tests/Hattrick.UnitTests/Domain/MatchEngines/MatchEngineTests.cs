@@ -810,12 +810,26 @@ public class MatchEngineTests
         Assert.NotNull(momentumBoostProperty);
         Assert.NotNull(isHomeTeamProperty);
         
-        var attackRating = (double)attackRatingProperty.GetValue(result)!;
-        var defenseRating = (double)defenseRatingProperty.GetValue(result)!;
-        var midfieldRating = (double)midfieldRatingProperty.GetValue(result)!;
-        var teamChemistry = (double)teamChemistryProperty.GetValue(result)!;
-        var momentumBoost = (double)momentumBoostProperty.GetValue(result)!;
-        var isHomeTeam = (bool)isHomeTeamProperty.GetValue(result)!;
+        var attackObj = attackRatingProperty.GetValue(result);
+        var defenseObj = defenseRatingProperty.GetValue(result);
+        var midfieldObj = midfieldRatingProperty.GetValue(result);
+        var teamChemistryObj = teamChemistryProperty.GetValue(result);
+        var momentumBoostObj = momentumBoostProperty.GetValue(result);
+        var isHomeTeamObj = isHomeTeamProperty.GetValue(result);
+
+        Assert.NotNull(attackObj);
+        Assert.NotNull(defenseObj);
+        Assert.NotNull(midfieldObj);
+        Assert.NotNull(teamChemistryObj);
+        Assert.NotNull(momentumBoostObj);
+        Assert.NotNull(isHomeTeamObj);
+
+        var attackRating = Convert.ToDouble(attackObj);
+        var defenseRating = Convert.ToDouble(defenseObj);
+        var midfieldRating = Convert.ToDouble(midfieldObj);
+        var teamChemistry = Convert.ToDouble(teamChemistryObj);
+        var momentumBoost = Convert.ToDouble(momentumBoostObj);
+        var isHomeTeam = Convert.ToBoolean(isHomeTeamObj);
         
         Assert.True(attackRating > 0);
         Assert.True(defenseRating > 0);
@@ -837,15 +851,37 @@ public class MatchEngineTests
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         
         // Assert
-        Assert.True((bool)method!.Invoke(engine, new object[] { PlayerPosition.CB }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LB }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RB }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LWB }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RWB }));
-        
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.GK }));
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CM }));
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.ST }));
+        var res1 = method!.Invoke(engine, new object[] { PlayerPosition.CB });
+        Assert.NotNull(res1);
+        Assert.True(Convert.ToBoolean(res1));
+
+        var res2 = method.Invoke(engine, new object[] { PlayerPosition.LB });
+        Assert.NotNull(res2);
+        Assert.True(Convert.ToBoolean(res2));
+
+        var res3 = method.Invoke(engine, new object[] { PlayerPosition.RB });
+        Assert.NotNull(res3);
+        Assert.True(Convert.ToBoolean(res3));
+
+        var res4 = method.Invoke(engine, new object[] { PlayerPosition.LWB });
+        Assert.NotNull(res4);
+        Assert.True(Convert.ToBoolean(res4));
+
+        var res5 = method.Invoke(engine, new object[] { PlayerPosition.RWB });
+        Assert.NotNull(res5);
+        Assert.True(Convert.ToBoolean(res5));
+
+        var res6 = method.Invoke(engine, new object[] { PlayerPosition.GK });
+        Assert.NotNull(res6);
+        Assert.False(Convert.ToBoolean(res6));
+
+        var res7 = method.Invoke(engine, new object[] { PlayerPosition.CM });
+        Assert.NotNull(res7);
+        Assert.False(Convert.ToBoolean(res7));
+
+        var res8 = method.Invoke(engine, new object[] { PlayerPosition.ST });
+        Assert.NotNull(res8);
+        Assert.False(Convert.ToBoolean(res8));
     }
 
     [Fact]
@@ -860,15 +896,15 @@ public class MatchEngineTests
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         
         // Assert
-        Assert.True((bool)method!.Invoke(engine, new object[] { PlayerPosition.CDM }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.CM }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.CAM }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LM }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RM }));
-        
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.GK }));
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CB }));
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.ST }));
+        var r1 = method!.Invoke(engine, new object[] { PlayerPosition.CDM }); Assert.NotNull(r1); Assert.True(Convert.ToBoolean(r1));
+        var r2 = method.Invoke(engine, new object[] { PlayerPosition.CM }); Assert.NotNull(r2); Assert.True(Convert.ToBoolean(r2));
+        var r3 = method.Invoke(engine, new object[] { PlayerPosition.CAM }); Assert.NotNull(r3); Assert.True(Convert.ToBoolean(r3));
+        var r4 = method.Invoke(engine, new object[] { PlayerPosition.LM }); Assert.NotNull(r4); Assert.True(Convert.ToBoolean(r4));
+        var r5 = method.Invoke(engine, new object[] { PlayerPosition.RM }); Assert.NotNull(r5); Assert.True(Convert.ToBoolean(r5));
+
+        var r6 = method.Invoke(engine, new object[] { PlayerPosition.GK }); Assert.NotNull(r6); Assert.False(Convert.ToBoolean(r6));
+        var r7 = method.Invoke(engine, new object[] { PlayerPosition.CB }); Assert.NotNull(r7); Assert.False(Convert.ToBoolean(r7));
+        var r8 = method.Invoke(engine, new object[] { PlayerPosition.ST }); Assert.NotNull(r8); Assert.False(Convert.ToBoolean(r8));
     }
 
     [Fact]
@@ -883,16 +919,16 @@ public class MatchEngineTests
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         
         // Assert
-        Assert.True((bool)method!.Invoke(engine, new object[] { PlayerPosition.LW }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RW }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.CF }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.ST }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.LF }));
-        Assert.True((bool)method.Invoke(engine, new object[] { PlayerPosition.RF }));
-        
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.GK }));
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CB }));
-        Assert.False((bool)method.Invoke(engine, new object[] { PlayerPosition.CM }));
+        var a1 = method!.Invoke(engine, new object[] { PlayerPosition.LW }); Assert.NotNull(a1); Assert.True(Convert.ToBoolean(a1));
+        var a2 = method.Invoke(engine, new object[] { PlayerPosition.RW }); Assert.NotNull(a2); Assert.True(Convert.ToBoolean(a2));
+        var a3 = method.Invoke(engine, new object[] { PlayerPosition.CF }); Assert.NotNull(a3); Assert.True(Convert.ToBoolean(a3));
+        var a4 = method.Invoke(engine, new object[] { PlayerPosition.ST }); Assert.NotNull(a4); Assert.True(Convert.ToBoolean(a4));
+        var a5 = method.Invoke(engine, new object[] { PlayerPosition.LF }); Assert.NotNull(a5); Assert.True(Convert.ToBoolean(a5));
+        var a6 = method.Invoke(engine, new object[] { PlayerPosition.RF }); Assert.NotNull(a6); Assert.True(Convert.ToBoolean(a6));
+
+        var a7 = method.Invoke(engine, new object[] { PlayerPosition.GK }); Assert.NotNull(a7); Assert.False(Convert.ToBoolean(a7));
+        var a8 = method.Invoke(engine, new object[] { PlayerPosition.CB }); Assert.NotNull(a8); Assert.False(Convert.ToBoolean(a8));
+        var a9 = method.Invoke(engine, new object[] { PlayerPosition.CM }); Assert.NotNull(a9); Assert.False(Convert.ToBoolean(a9));
     }
 
     [Fact]
@@ -907,12 +943,12 @@ public class MatchEngineTests
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         
         // Assert
-        Assert.Equal(0.9, (double)method!.Invoke(engine, new object[] { 10 }));  // <= 15
-        Assert.Equal(1.0, (double)method.Invoke(engine, new object[] { 25 }));  // <= 30
-        Assert.Equal(1.1, (double)method.Invoke(engine, new object[] { 40 }));  // <= 45
-        Assert.Equal(0.95, (double)method.Invoke(engine, new object[] { 55 })); // <= 60
-        Assert.Equal(1.0, (double)method.Invoke(engine, new object[] { 70 }));  // <= 75
-        Assert.Equal(1.3, (double)method.Invoke(engine, new object[] { 85 }));  // > 75
+        var mf1 = method!.Invoke(engine, new object[] { 10 }); Assert.NotNull(mf1); Assert.Equal(0.9, Convert.ToDouble(mf1));  // <= 15
+        var mf2 = method.Invoke(engine, new object[] { 25 }); Assert.NotNull(mf2); Assert.Equal(1.0, Convert.ToDouble(mf2));  // <= 30
+        var mf3 = method.Invoke(engine, new object[] { 40 }); Assert.NotNull(mf3); Assert.Equal(1.1, Convert.ToDouble(mf3));  // <= 45
+        var mf4 = method.Invoke(engine, new object[] { 55 }); Assert.NotNull(mf4); Assert.Equal(0.95, Convert.ToDouble(mf4)); // <= 60
+        var mf5 = method.Invoke(engine, new object[] { 70 }); Assert.NotNull(mf5); Assert.Equal(1.0, Convert.ToDouble(mf5));  // <= 75
+        var mf6 = method.Invoke(engine, new object[] { 85 }); Assert.NotNull(mf6); Assert.Equal(1.3, Convert.ToDouble(mf6));  // > 75
     }
 
     
@@ -930,8 +966,10 @@ public class MatchEngineTests
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         
         // Assert
-        var strikerWeight = (double)method!.Invoke(engine, new object[] { striker });
-        var defenderWeight = (double)method.Invoke(engine, new object[] { defender });
+        var strikerW = method!.Invoke(engine, new object[] { striker }); Assert.NotNull(strikerW);
+        var defenderW = method.Invoke(engine, new object[] { defender }); Assert.NotNull(defenderW);
+        var strikerWeight = Convert.ToDouble(strikerW);
+        var defenderWeight = Convert.ToDouble(defenderW);
         
         Assert.True(strikerWeight > defenderWeight);
         Assert.True(strikerWeight > 2.0); // Base weight for ST is 2.0

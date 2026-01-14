@@ -26,8 +26,12 @@ public class PlayerStatusTests
     [InlineData(101)]
     public void ValidateState_InvalidFatigue_Throws(int fatigue)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => PlayerStatus.CreateFresh(
-            PlayerId.Create()));
+        // Create a fresh status then use reflection to inject an invalid fatigue level
+        var status = PlayerStatus.CreateFresh(PlayerId.Create(Guid.NewGuid().ToString()));
+        var fi = typeof(PlayerStatus).GetProperty("FatigueLevel", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+        if (fi is null) throw new InvalidOperationException("FatigueLevel property not found");
+        fi.SetValue(status, fatigue);
+        Assert.Throws<ArgumentOutOfRangeException>(() => status.ValidateState());
     }
 
     [Fact]

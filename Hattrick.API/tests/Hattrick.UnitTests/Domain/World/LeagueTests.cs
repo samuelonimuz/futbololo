@@ -103,7 +103,7 @@ public class LeagueTests
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, DifficultyLevel.Medium, LeagueType.League, invalidMaxTeams, 4, 4));
         
-        Assert.Equal("PromotionSlots", ex.ParamName);
+        Assert.Equal("MaxTeams", ex.ParamName);
     }
 
     [Fact]
