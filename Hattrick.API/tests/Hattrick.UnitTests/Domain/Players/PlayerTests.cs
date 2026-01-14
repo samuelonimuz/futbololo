@@ -93,30 +93,17 @@ public class PlayerTests
         var stats = PlayerStats.Create(50, 50, 50, 50, 50, 50, 50, 50);
         var nationality = Country.Create("Belgium", "BE");
 
-        var playerInformation = PlayerInformation.Create(
-            fullName: name,
-            faceUrl: "x",
-            dateOfBirth: new DateOnly(2000, 1, 1),
-            nationality: nationality,
-            heightCm: null,
-            weightKg: null,
-            preferredFoot: PreferredFoot.Right,
-            naturalPosition: PlayerPosition.CM,
-            secondaryPosition: null
-        );
-
         Assert.Throws<ArgumentException>(() =>
-            Player.CreateWithStats(
-                playerId: id,
-                information: playerInformation,
-                currentClubId: clubId,
-                overallRating: 50,
-                contractDurationSeasons: 1,
-                contractStart: new DateOnly(2025, 1, 1),
-                contractEnd: new DateOnly(2026, 1, 1),
-                marketValue: new Money(1000m, "EUR"),
-                shirtNumber: 10,
-                stats: stats
+            PlayerInformation.Create(
+                fullName: name,
+                faceUrl: "x",
+                dateOfBirth: new DateOnly(2000, 1, 1),
+                nationality: nationality,
+                heightCm: null,
+                weightKg: null,
+                preferredFoot: PreferredFoot.Right,
+                naturalPosition: PlayerPosition.CM,
+                secondaryPosition: null
             )
         );
     }

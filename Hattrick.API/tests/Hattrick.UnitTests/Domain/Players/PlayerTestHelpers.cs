@@ -8,8 +8,8 @@ namespace Hattrick.UnitTests.Domain.Players;
 public static class PlayerTestHelpers
 {
     public static PlayerInformation CreateValidPlayerInformation(
-        string fullName = "Test Player",
-        string faceUrl = "https://example.com/face.png",
+        string? fullName = "Test Player",
+        string? faceUrl = "https://example.com/face.png",
         DateOnly? dateOfBirth = null,
         Country? nationality = null,
         int? heightCm = 180,
@@ -20,10 +20,12 @@ public static class PlayerTestHelpers
     {
         var dob = dateOfBirth ?? new DateOnly(2002, 3, 10);
         var nat = nationality ?? Country.Create("Belgium", "BE");
+        var fn = fullName ?? "Test Player";
+        var fu = faceUrl ?? "https://example.com/face.png";
 
         return PlayerInformation.Create(
-            fullName: fullName,
-            faceUrl: faceUrl,
+            fullName: fn,
+            faceUrl: fu,
             dateOfBirth: dob,
             nationality: nat,
             heightCm: heightCm,

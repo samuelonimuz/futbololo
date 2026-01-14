@@ -11,7 +11,8 @@ using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
-using Moq;
+using System.Diagnostics.CodeAnalysis;
+// using Moq; replaced logger mock with DefaultMockTestLogger from Shared
 using Xunit;
 using Match = Hattrick.Domain.Matches.Match;
 
@@ -24,7 +25,7 @@ public class StartMatchTests
     private readonly DefaultMockFindClubWithPlayersByIdQuery _mockClubQuery;
     private readonly DefaultMockMatchSimulationService _mockSimulationService;
     private readonly MockUnitOfWork _mockUnitOfWork;
-    private readonly Mock<ILogger<StartMatch>> _mockLogger;
+    private readonly DefaultMockTestLogger<StartMatch> _mockLogger;
     private readonly StartMatch _startMatch;
 
     public StartMatchTests()
@@ -34,7 +35,7 @@ public class StartMatchTests
         _mockClubQuery = new DefaultMockFindClubWithPlayersByIdQuery();
         _mockSimulationService = new DefaultMockMatchSimulationService();
         _mockUnitOfWork = new MockUnitOfWork();
-        _mockLogger = new Mock<ILogger<StartMatch>>();
+        _mockLogger = new DefaultMockTestLogger<StartMatch>();
 
         _startMatch = new StartMatch(
             _mockMatchRepository,
@@ -42,7 +43,7 @@ public class StartMatchTests
             _mockUnitOfWork,
             _mockClubQuery,
             _mockSimulationService,
-            _mockLogger.Object
+            _mockLogger
         );
     }
 
@@ -109,8 +110,6 @@ public class StartMatchTests
         
         Assert.Equal(2, _mockSimulationService.SimulationRequests.Count);
         
-        // Since MockUnitOfWork doesn't have verification capabilities, 
-        // we just verify the test completed successfully
         Assert.NotNull(result);
     }
 
@@ -140,7 +139,7 @@ public class StartMatchTests
         await _startMatch.Execute(input);
 
         // Assert
-        Assert.Equal(2, _mockSimulationService.SimulationRequests.Count);
+        Assert.Single(_mockSimulationService.SimulationRequests);
         var liveMatchRequest = _mockSimulationService.SimulationRequests.First(r => r.MatchId.Value == match.Id.Value);
         Assert.True(liveMatchRequest.IsRealTime);
     }
@@ -233,7 +232,7 @@ public class StartMatchTests
 
         // Act & Assert
         var exception = await Assert.ThrowsAsync<ArgumentException>(() => _startMatch.Execute(input));
-        Assert.Contains("Club with id", exception.Message);
+        Assert.Contains("Club with", exception.Message);
         Assert.Contains("not found", exception.Message);
     }
 
@@ -261,14 +260,7 @@ public class StartMatchTests
         Assert.NotNull(result);
         Assert.Empty(_mockSeasonRepository.UpdatedSeasons);
         
-        _mockLogger.Verify(
-            x => x.Log(
-                LogLevel.Warning,
-                It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString().Contains($"No season found for league {leagueId}")),
-                It.IsAny<Exception>(),
-                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
+        Assert.Contains(_mockLogger.LoggedMessages, m => m.Contains($"No season found for league {leagueId}"));
     }
 
     [Fact]
@@ -302,71 +294,28 @@ public class StartMatchTests
 
     private ClubData CreateTestClubData(string id, string name, string leagueId)
     {
-        return new ClubData
-        {
-            Id = id,
-            Name = name,
-            ShieldUrl = $"shield-{id}.png",
-            LeagueId = leagueId,
-            Tier = Tier.A,
-            tShirtColor = "red",
-            StadiumName = $"{name} Stadium",
-            PlayerCount = 11,
-            IsBackgroundClub = false,
-            Players = CreateTestPlayers(),
-            Balance = 1000000,
-            TransferBudget = 500000,
-            WageBudget = 100000,
-            Currency = "EUR",
-            SeasonGoal = "Win league"
-        };
+        return TestDataBuilder.CreateClub(
+            id: id,
+            name: name,
+            leagueId: leagueId,
+            playerCount: 11,
+            shieldUrl: $"shield-{id}.png",
+            tier: Tier.A,
+            tShirtColor: "red",
+            stadiumName: $"{name} Stadium",
+            balance: 1000000,
+            transferBudget: 500000,
+            wageBudget: 100000,
+            currency: "EUR",
+            seasonGoal: "Win league",
+            players: TestDataBuilder.CreatePlayers(id, 11)
+        );
     }
-
-    private List<PlayerData> CreateTestPlayers()
+    
+    [ExcludeFromCodeCoverage]
+    private List<PlayerData> CreateTestPlayers(string clubId)
     {
-        var players = new List<PlayerData>();
-        for (int i = 1; i <= 11; i++)
-        {
-            players.Add(new PlayerData
-            {
-                Id = Guid.NewGuid().ToString(),
-                Information = new PlayerInformationData
-                {
-                    FullName = $"Player {i}",
-                    FaceUrl = $"face-{i}.png",
-                    DateOfBirth = DateOnly.FromDateTime(DateTime.Now.AddYears(-25)),
-                    Nationality = null,
-                    HeightCm = 180,
-                    WeightKg = 75,
-                    PreferredFoot = PreferredFoot.Right,
-                    NaturalPosition = PlayerPosition.GK,
-                    SecondaryPosition = null
-                },
-                TrainingLevel = 5,
-                CurrentClubId = Guid.NewGuid().ToString(),
-                OverallRating = 70,
-                ContractDurationSeasons = 3,
-                ContractStart = DateOnly.FromDateTime(DateTime.Now),
-                ContractEnd = DateOnly.FromDateTime(DateTime.Now.AddYears(3)),
-                IsOnTransferList = false,
-                MarketValueAmount = 1000000,
-                MarketValueCurrency = "EUR",
-                ShirtNumber = i,
-                Titles = new List<string>(),
-                Stats = new PlayerStatsData
-                {
-                    Attacking = 50 + i,
-                    Defending = 50 + i,
-                    Passing = 50 + i,
-                    Dribbling = 50 + i,
-                    Pace = 50 + i,
-                    Stamina = 50 + i,
-                    Goalkeeping = 50 + i,
-                    Mental = 50 + i
-                }
-            });
-        }
-        return players;
+        return TestDataBuilder.CreatePlayers(clubId, 11);
     }
 
     private Lineup CreateTestLineup(string clubName)

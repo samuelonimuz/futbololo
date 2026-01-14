@@ -51,8 +51,8 @@ public class DefaultMockMatchRepository : IMatchRepository
             .Where(m => m.RoundNumber == roundNumber && m.Id != excludeId)
             .ToList();
         
-        return Task.FromResult(
-            matches.Any() ? Optional.Of(matches) : Optional.Empty
-        );
+        // Return an Optional containing the list even if it's empty so callers can
+        // distinguish "no other matches" from an absence of data.
+        return Task.FromResult(Optional.Of(matches));
     }
 }
