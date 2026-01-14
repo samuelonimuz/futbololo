@@ -105,6 +105,8 @@ public class TransferTestData
             forcedId: forcedId,
             forcedStats: null
         );
+        
+        club.OnPlayerBought();
 
         if (onTransferList) p.PutOnTransferList();
         else p.RemoveFromTransferList();
