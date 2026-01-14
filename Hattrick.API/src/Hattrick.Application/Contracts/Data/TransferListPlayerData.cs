@@ -6,6 +6,7 @@ public sealed record TransferListPlayerData(
     string Id,
     string FullName,
     string FaceUrl,
+    CountryData Nationality,
     PlayerPosition NaturalPosition,
     DateOnly DateOfBirth,
     int OverallRating,
