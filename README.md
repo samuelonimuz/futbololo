@@ -15,7 +15,7 @@ Hier vind je hoe je de applicatie opstart.
 ### Prototype (beta versie)
 
 - Installeer docker en git op uw apparaat.
-- Pull de repository waar de beta versie is. Voer één van volgende commandos in de root repository (group-12-hattrick-clone). Als je ssh key wilt gebruiken voor je de tweede command uit, anders alleen de eerste.
+- Pull de repository waar de beta versie is. Voer één van volgende commandos in de root repository (group-12-hattrick-clone). Als je ssh key wilt gebruiken voer je de tweede command uit, anders alleen de eerste.
 
    ```powershell
    git clone "https://github.com/howest-ti-sep/hattrick-test-enviroment.git" "../hattrick-test-enviroment"
@@ -189,4 +189,71 @@ Opmerking: vanwege tijdsdruk zijn we op enkele plaatsen afgeweken van de ideale 
 - Met het prototype kan je voorlopig maar één seizoen spelen. Uiteraard zal dit in de toekomst veranderen.
 - Het krijgen van geld is ook nog niet in het prototype maar dit zal gebeuren door onder andere winnen van matches of spelers te verkopen. In de verdere toekomst kunnen we dit nog uitbreiden door tickets te verkopen voor een match of events van de club te laten uitvoeren dat geld oplevert.
 
+### Architectuurkeuze — Clean Architecture (Ports & Adapters)
+
+Voor Futbololo stond één doel centraal: de complexe match engine beschermen en testbaar houden, onafhankelijk van UI of opslag. Hieronder volgt een korte analyse van de geëvalueerde opties en de uiteindelijke motivatie voor Clean Architecture.
+
+3.2 Analyse van alternatieve architecturen
+
+3.2.1 Monolithisch MVC (Model-View-Controller)
+: een traditionele web-app waarbij modellen, views en controllers samen in één codebase zitten.
+
+Voordelen:
+- Ondersteunt Rapid Application Development (snelle prototyping en eenvoudige deployment).
+- Lage opstartkost en weinig infrastructuurcomplexiteit; één deployment-unit.
+- Weinig boilerplate; veel webframeworks bieden out-of-the-box scaffolding.
+
+Nadelen:
+- Sterke koppeling tussen presentatie, controllers en domeinlogica; businessregels lopen gemakkelijk door naar controllers en ORM-entities.
+- Moeilijker te unit-testen zonder zware mocking of integratietests.
+- Er kan niet selectief worden geschaald: extra rekenkracht voor de match-engine vereist het opschalen van de gehele applicatie.
+Reden van afwijzing: de match engine is de kernwaarde en vereist strikte isolatie en hoge testbaarheid; MVC verstrengelt vaak deze lagen en beperkt herbruikbaarheid.
+
+3.2.2 Microservices Architecture
+: applicatie opgesplitst in kleine, zelfstandige services (bv. Auth, Teams, Match Engine).
+
+Voordelen:
+- Helder afgebakende verantwoordelijkheden; iedere service kan onafhankelijk worden geschaald en ontwikkeld.
+- Geschikt om rekenintensieve componenten (zoals match-simulatie) apart te draaien en te optimaliseren.
+- Mogelijkheid voor heterogene technologiekeuzes per service.
+
+Nadelen:
+- Operationele complexiteit: deployment, monitoring, logging en service discovery vergen extra tooling en maturiteit.
+- Distributed transactions en data-consistentie worden complex (eventual consistency, sagas nodig voor domeintransacties).
+- Hogere overhead voor kleine teams: CI/CD, netwerk latency en debugging zijn lastiger.
+Reden van afwijzing: voor de huidige scope en teamgrootte zou microservices te veel operationele lasten en complexiteit toevoegen zonder duidelijke noodzaak.
+
+3.3 Keuze: Clean Architecture (Hexagonal / Ports & Adapters)
+
+Motivatie: Clean Architecture beschermt de domeinlogica door duidelijke grenzen te definiëren via ports (interfaces) en adapters (concrete implementaties). Dit sluit goed aan bij een simulatiegame waarbij regels en berekeningen centraal staan.
+
+Belangrijkste voordelen:
+- Bescherming van domeinlogica: de match engine blijft onafhankelijk van frameworks en databases.
+- Hoge testbaarheid: use-cases en domain-services kunnen getest worden met in-memory adapters.
+- Flexibiliteit en herbruikbaarheid: verschillende adapters (REST, CLI, background jobs) kunnen de kern aansturen zonder wijzigingen in businesslogica.
+- Technologische onafhankelijkheid: vervang infrastructuurdetails zonder de kern te veranderen.
+
+Beperkingen:
+- Initiële leercurve en meer boilerplate (interfaces, DTOs, mapping).
+- Vereist discipline bij het definiëren van grenzen en dependency-injection.
+
+3.3.1 Ports en Adapters
+
+Input-ports (use-cases): definiëren welke acties het systeem uitvoert (bv. SimulateMatchRound, TransferPlayer).
+
+Output-ports (gateways): definiëren wat de kern nodig heeft van buitenaf (bv. persistency, berichten, externe data).
+
+Adapters (REST-controllers, EF-implementaties) implementeren deze ports en draaien aan de rand van de applicatie.
+
+3.4 Implementatie van de lagen in deze oplossing
+- `Hattrick.Domain`: entiteiten, value objects en pure domeinregels (match engine).
+- `Hattrick.Application`: use-cases, poorten (interfaces) en orkestratie; hier worden scenario's als 'simuleer wedstrijd' gedefinieerd.
+- `Hattrick.Infrastructure`: concrete adapters (EF Core persistence, WebApi controllers, externe services).
+- `Hattrick.Main`: composition root — DI-configuratie en het samenvoegen van concrete adapters met de ports.
+
+Conclusie
+
+Clean Architecture biedt voor dit project de beste balans tussen isolatie van de complexe match engine, testbaarheid en toekomstige uitbreidbaarheid. Hoewel er extra structuur en discipline vereist is, wegen de voordelen (betere tests, eenvoudiger onderhoud en technologische onafhankelijkheid) ruimschoots op tegen de nadelen voor de aard van Futbololo.
+
 ## Bugs
+
