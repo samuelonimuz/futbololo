@@ -244,7 +244,7 @@ public class Player : Entity<PlayerId>
             throw new InvalidOperationException("Contract end date is not set.");
         ContractEnd = ContractEnd.Value.AddMonths(additionalMonths);
         ContractDurationSeasons = (ContractEnd.Value.Year - ContractStart!.Value.Year) + 
-                                  (ContractEnd.Value.Month > ContractStart.Value.Month ? 0 : -1);
+                      (ContractEnd.Value.Month >= ContractStart.Value.Month ? 0 : -1);
     }
     
     
