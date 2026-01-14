@@ -1,11 +1,7 @@
-﻿using Domaincrafters.Application;
-using Hattrick.Application.Contracts.Data;
-using Hattrick.Application.Contracts.Ports;
-using Hattrick.Application.SquadDashboard;
+﻿using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Players;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using TransferSortField = Hattrick.Application.Contracts.Ports.TransferSortField;
 
@@ -29,6 +25,7 @@ public static class GetTransferListController
             Id: p.Id,
             FullName: p.FullName,
             FaceUrl: p.FaceUrl,
+            Nationality: p.Nationality,
             NaturalPosition: p.NaturalPosition.ToString(),
             Age: CalculateAge(p.DateOfBirth),
             OverallRating: p.OverallRating,
