@@ -1,0 +1,6 @@
+﻿{
+  "exclude": [
+    "**/Exceptions/*",
+    "**/Contracts/Data/*"
+  ]
+}

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
@@ -7,6 +8,7 @@ namespace Hattrick.Domain.Players;
 
 public sealed class PlayerId(string? id = "") : UuidEntityId(id)
 {
+    [ExcludeFromCodeCoverage]
     private PlayerId() : this(default!)
     {
     }

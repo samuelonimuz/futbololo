@@ -26,7 +26,7 @@ public class Country
     public static Country Create(string name, string isoCode)
     {
         string normalizedIso = isoCode.ToUpperInvariant();
-        string flagPath = $"images/flags/{normalizedIso.ToLowerInvariant()}.svg";
+        string flagPath = $"flags/{normalizedIso.ToLowerInvariant()}.svg";
 
         var newCountry = new Country(name, normalizedIso, flagPath);
         newCountry.ValidateState();
@@ -41,7 +41,7 @@ public class Country
         if (string.IsNullOrWhiteSpace(IsoCode))
             throw new ArgumentException("Country IsoCode is required.", nameof(IsoCode));
 
-        if (IsoCode.Length > 3 || IsoCode.Length < 2)
+        if (IsoCode.Length is > 3 or < 2)
             throw new ArgumentException("Country IsoCode must be 2 characters long.", nameof(IsoCode));
     }
 }
