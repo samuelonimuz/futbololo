@@ -1,4 +1,4 @@
-using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
 using Aornis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
@@ -22,7 +22,8 @@ public class Season: Entity<SeasonId>
 
     private readonly List<TableEntry> _tableEntries = new();
     public IReadOnlyCollection<TableEntry> TableEntries => _tableEntries.AsReadOnly();
-
+    
+    [ExcludeFromCodeCoverage]
     private Season() : base(default!)
     {
     }
