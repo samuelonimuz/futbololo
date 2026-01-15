@@ -23,4 +23,8 @@
     <ProjectReference Include="..\..\src\Hattrick.Infrastructure\Hattrick.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Application\World\" />
+  </ItemGroup>
+
 </Project>

@@ -12,19 +12,8 @@ namespace Hattrick.UnitTests.Application.Standings;
 
 public class StandingsTest
 {
-	private class FakeStandingsQuery : IFindStandingsByLeagueIdQuery
-	{
-		private readonly List<TableEntryData> _data;
-		public FakeStandingsQuery(List<TableEntryData> data) => _data = data;
-		public Task<List<TableEntryData>?> Fetch(string leagueId, int year) => Task.FromResult<List<TableEntryData>?>(_data);
-	}
-
-	private class FakeMatchesQuery : IFindMatchesByLeagueIdQuery
-	{
-		private readonly List<MatchData> _data;
-		public FakeMatchesQuery(List<MatchData> data) => _data = data;
-		public Task<List<MatchData>?> Fetch(string leagueId) => Task.FromResult<List<MatchData>?>(_data);
-	}
+	
+	
 
 	[Fact]
 	public async Task FindStandingsByLeagueId_ReturnsMappedResult_AndLogs()
