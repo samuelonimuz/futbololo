@@ -1,11 +1,37 @@
 # Hattrick Clone (Futbololo) - group 12
 
 ## Inhoud
-  - [Hoe start je het project op](#hoe-start-je-het-project-op)
-  - [Wat kan je allemaal doen / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
-  - [Research](#research)
-  - [Architectuurafwijkingen \& improvements](#architectuurafwijkingen--improvements)
-  - [Bugs](#bugs)
+   - [Introductie](#introductie)
+   - [Hoe start je het project op](#hoe-start-je-het-project-op)
+   - [Wat kan je allemaal doen / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
+   - [Research](#research)
+   - [Architectuurafwijkingen \& improvements](#architectuurafwijkingen--improvements)
+   - [Bugs](#bugs)
+  
+## Introductie
+**Futbololo - Voetbalmanagersimulator**  
+Futbololo is een webgebaseerde voetbalmanagersimulator waarin je als clubmanager strategische beslissingen neemt over transfers, teamopstellingen en seizoensplanning. Het project is ontwikkeld als bachelorproef voor de opleiding Toegepaste Informatica – Software Engineering (Howest Brugge) en vormt een realistisch simulatieplatform waarin sportieve prestaties, financiën en langetermijnplanning samenkomen.  
+
+**Voor wie:**
+
+- Studenten en docenten die inzicht willen in domeinmodellering, simulatie-architectuur en clean code-principes.
+
+- Geïnteresseerden in voetbalmanagergames en de technische uitdagingen achter spelsimulaties.  
+
+**Waarom:**
+Het project onderzoekt hoe complexe voetbaldomeinlogica, zoals wedstrijdsimulaties, transfersystemen en competitiebeheer, gestructureerd kan worden volgens Domain-Driven Design (DDD) en Clean Architecture. Het dient als praktische case study voor het bouwen van onderhoudbare, testbare software met .NET 8, Blazor en PostgreSQL.  
+
+**Kernfunctionaliteiten:**
+
+- Match-engine met realistische wedstrijdsimulatie (momentum, teamchemie, tijdsafhankelijke intensiteit).
+
+- Financieel ecosysteem met gescheiden budgetten en dynamische spelerswaardering.
+
+- Leaguesysteem met automatische schedulering en seizoensbeheer.
+
+- Transfersysteem met contractbeheer en budgettaire constraints.
+
+Futbololo is zowel een speelbare simulator als een referentie-implementatie van software-engineeringprincipes binnen een herkenbaar, uitdagend domein.
 
 ## Hoe start je het project op
 
