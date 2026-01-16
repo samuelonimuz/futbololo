@@ -40,8 +40,8 @@ Hier vind je hoe je de applicatie opstart.
 
 ### Prototype (beta versie)
 
-- Installeer docker en git op uw apparaat.
-- Pull de repository waar de beta versie is. Voer één van volgende commandos in de root repository (group-12-hattrick-clone). Als je ssh key wilt gebruiken voer je de tweede command uit, anders alleen de eerste.
+- Installeer docker ([link voor docker download](https://www.docker.com/get-started/)) en git ([link voor git download](https://git-scm.com/install/)) op uw apparaat. Start docker op.
+- Pull de repository waar de beta versie is. Voer één van volgende commandos in de root repository (group-12-hattrick-clone) uit. Als je ssh key wilt gebruiken voer je de tweede command uit, anders en als dat niet werkt alleen de eerste.
 
    ```powershell
    git clone "https://github.com/howest-ti-sep/hattrick-test-enviroment.git" "../hattrick-test-enviroment"
@@ -60,6 +60,7 @@ Hier vind je hoe je de applicatie opstart.
    ```powershell
    docker compose up -d
    ```
+   Surf nu naar http://localhost:8080/
 
 ## Wat kan je allemaal doen / Mogelijkheden
 
