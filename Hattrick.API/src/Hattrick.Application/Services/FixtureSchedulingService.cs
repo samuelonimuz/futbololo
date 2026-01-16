@@ -18,11 +18,13 @@ public class FixtureSchedulingService : IFixtureSchedulingService
         // mutable copy of the list to handle rotation
         var rotatingClubs = new List<ClubId>(clubIds);
 
-        int roundsInSingleLeg = clubIds.Count - 1;
-        int matchesPerRound = clubIds.Count / 2;
+        int roundsInSingleLeg = clubIds.Count - 1; //3
+        int matchesPerRound = clubIds.Count / 2; //4
 
         for (int roundIndex = 0; roundIndex < roundsInSingleLeg; roundIndex++)
         {
+            // variable name is incorrect, createMatchesForRound creates matches for both legs
+            // name should be fixturesForPairs
             var matchesInRound = CreateMatchesForRound(roundIndex, matchesPerRound, rotatingClubs, roundsInSingleLeg);
             matches.AddRange(matchesInRound);
 
@@ -73,6 +75,7 @@ public class FixtureSchedulingService : IFixtureSchedulingService
 
     // logic to prevent teams from playing too many consecutive Home or Away games.
     // alternates between home and away for each team on each leg
+    // not the best way to do it, would be better to track previous matches for each team
     private static (ClubId Home, ClubId Away) DetermineHomeAndAway(ClubId teamA, ClubId teamB, int roundIndex, int matchIndex)
     {
         if (matchIndex == 0)

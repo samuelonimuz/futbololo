@@ -75,9 +75,7 @@ public sealed class StartMatch(
         
         if (!seasonDetails.HasValue)
         {
-            logger.LogWarning(new StringBuilder().Append("No season found for league ")
-                .Append(clubData.LeagueId)
-                .ToString());
+            logger.LogWarning("No season found for league {LeagueId}", clubData.LeagueId);
             return;
         }
         
