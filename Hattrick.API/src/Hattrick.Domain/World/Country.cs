@@ -36,12 +36,12 @@ public class Country
     public void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Country name is required.", Name);
+            throw new ArgumentException("Country name is required.", nameof(Name));
 
         if (string.IsNullOrWhiteSpace(IsoCode))
-            throw new ArgumentException("Country IsoCode is required.", IsoCode);
+            throw new ArgumentException("Country IsoCode is required.", nameof(IsoCode));
 
-        if (IsoCode.Length > 3 || IsoCode.Length < 2)
-            throw new ArgumentException("Country IsoCode must be 2 characters long.", IsoCode);
+        if (IsoCode.Length is > 3 or < 2)
+            throw new ArgumentException("Country IsoCode must be 2 characters long.", nameof(IsoCode));
     }
 }

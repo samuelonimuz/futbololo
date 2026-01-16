@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
@@ -7,6 +8,7 @@ namespace Hattrick.Domain.Players;
 
 public sealed class PlayerId(string? id = "") : UuidEntityId(id)
 {
+    [ExcludeFromCodeCoverage]
     private PlayerId() : this(default!)
     {
     }
@@ -244,7 +246,7 @@ public class Player : Entity<PlayerId>
             throw new InvalidOperationException("Contract end date is not set.");
         ContractEnd = ContractEnd.Value.AddMonths(additionalMonths);
         ContractDurationSeasons = (ContractEnd.Value.Year - ContractStart!.Value.Year) + 
-                                  (ContractEnd.Value.Month > ContractStart.Value.Month ? 0 : -1);
+                      (ContractEnd.Value.Month >= ContractStart.Value.Month ? 0 : -1);
     }
     
     

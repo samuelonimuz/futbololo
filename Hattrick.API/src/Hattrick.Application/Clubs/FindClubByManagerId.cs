@@ -35,8 +35,7 @@ public class FindClubByManagerId(
                 new StringBuilder().Append("An error occurred during finding club by managerId ")
                     .Append(input.ManagerId)
                     .ToString());
+            throw;
         }
-
-        return null;
     }
 }

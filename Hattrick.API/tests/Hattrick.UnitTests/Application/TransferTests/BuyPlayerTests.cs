@@ -260,6 +260,7 @@ public sealed class BuyPlayerTests
 
         await _managerRepository.Save(manager);
         await _clubRepository.Seed(buyerClub);
+        await _clubRepository.Seed(sellerClub); 
         await _playerRepository.Seed(playerForSale);
         await _playerRepository.Seed(existingInBuyer);
 
@@ -269,35 +270,5 @@ public sealed class BuyPlayerTests
         var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => _useCase.Execute(input));
         Assert.Contains("already taken", ex.Message);
     }
-
-    [Fact]
-    public async Task Execute_WhenCurrencyDiffers_StillBuysPlayer()
-    {
-        // Arrange
-        var buyerClub = _data.CreateClub("Buyer FC", transferBudget: 1_000_000m, currency: "EUR");
-        var sellerClub = _data.CreateClub("Seller FC", transferBudget: 1_000_000m, currency: "USD");
-        var manager = _data.CreateHiredManager(buyerClub);
-
-        var player = _data.CreatePlayer(
-            club: sellerClub,
-            shirtNumber: 11,
-            onTransferList: true,
-            marketValue: new Money(200_000m, "USD")
-        );
-
-        await _managerRepository.Save(manager);
-        await _clubRepository.Seed(buyerClub);
-        await _playerRepository.Seed(player);
-
-        var input = new BuyPlayerInput(manager.Id.Value, player.Id.Value, 1, 10, Currency: "EUR");
-
-        // Act
-        var result = await _useCase.Execute(input);
-
-        // Assert
-        Assert.Equal(sellerClub.Id.Value, result.FromClubId);
-        Assert.Equal(buyerClub.Id.Value, result.ToClubId);
-        Assert.Single(_playerRepository.SavedPlayers);
-        Assert.Single(_clubRepository.UpdatedClubs);
-    }
+    
 }

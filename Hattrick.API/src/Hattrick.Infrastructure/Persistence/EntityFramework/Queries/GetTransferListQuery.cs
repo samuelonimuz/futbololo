@@ -16,7 +16,7 @@ public async Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)>
     PlayerPosition? position,
     TransferSortField sortBy,
     Sorting direction,
-    CancellationToken ct = default
+    CancellationToken ct
 )
     {
         if (page < 1) page = 1;
@@ -61,6 +61,7 @@ public async Task<(IReadOnlyList<TransferListPlayerData> Items, int TotalItems)>
                 x.p.Id,
                 x.p.Information.FullName,
                 x.p.Information.FaceUrl,
+                x.p.Information.Nationality,
                 x.p.Information.NaturalPosition,
                 x.p.Information.DateOfBirth,
                 x.p.OverallRating,

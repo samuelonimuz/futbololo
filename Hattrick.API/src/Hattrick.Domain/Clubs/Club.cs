@@ -37,7 +37,7 @@ public class Club : Entity<ClubId>
     public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
     public bool IsBackgroundClub { get; private set; }
-    public Lineup? CurrentLineup { get; private set; }
+    public Lineup? CurrentLineup { get; private set; } = null;
     
     public ClubFinances Finances { get; private set; } = ClubFinances.Create(0m, 0m, 0m);
     public string SeasonGoal { get; private set; } = string.Empty;
@@ -208,22 +208,35 @@ public class Club : Entity<ClubId>
     {
         CurrentLineup =  lineup;
     }
+    
+    public void OnPlayerBought()
+    {
+        PlayerCount++;
+    }
+
+    public void OnPlayerSold()
+    {
+        if (PlayerCount <= 0)
+            throw new InvalidOperationException("PlayerCount cannot go below 0.");
+
+        PlayerCount--;
+    }
 
 
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Club name cannot be empty or have white space.", Name);
+            throw new ArgumentException("Club name cannot be empty or have white space.", nameof(Name));
         if (string.IsNullOrWhiteSpace(ShieldUrl))
-            throw new ArgumentException("Shield URL cannot be empty or have white space.", ShieldUrl);
+            throw new ArgumentException("Shield URL cannot be empty or have white space.", nameof(ShieldUrl));
         if (string.IsNullOrWhiteSpace(StadiumName))
-            throw new ArgumentException("Stadium name cannot be empty or have white space.", StadiumName);
+            throw new ArgumentException("Stadium name cannot be empty or have white space.", nameof(StadiumName));
         if (string.IsNullOrWhiteSpace(tShirtColor))
-            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", tShirtColor);
+            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", nameof(tShirtColor));
         if (LeagueId == null)
-            throw new ArgumentNullException(LeagueId?.Value, "LeagueId cannot be null.");
+            throw new ArgumentNullException(nameof(LeagueId), "LeagueId cannot be null.");
         if (!Enum.IsDefined(typeof(Tier), Tier))
-            throw new ArgumentOutOfRangeException(Tier.ToString(), "Invalid tier value.");
+            throw new ArgumentOutOfRangeException(nameof(Tier), "Invalid tier value."); ;
         
     }
 }

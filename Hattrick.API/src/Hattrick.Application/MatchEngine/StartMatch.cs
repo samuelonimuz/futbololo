@@ -165,7 +165,7 @@ public sealed class StartMatch(
             .ToString());
 
         MatchResultResponse result =
-            await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway);
+            await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
         result.RoundNumber = match.RoundNumber;
         
         MatchEventDto endData = result.Events.Last();
