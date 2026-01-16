@@ -26,7 +26,7 @@ public class Country
     public static Country Create(string name, string isoCode)
     {
         string normalizedIso = isoCode.ToUpperInvariant();
-        string flagPath = $"images/flags/{normalizedIso.ToLowerInvariant()}.svg";
+        string flagPath = $"flags/{normalizedIso.ToLowerInvariant()}.svg";
 
         var newCountry = new Country(name, normalizedIso, flagPath);
         newCountry.ValidateState();

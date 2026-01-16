@@ -11,6 +11,7 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Application.SquadManagement;
 using Hattrick.Application.World;
 using Hattrick.Domain.Clubs;
 using Hattrick.Application.Standings;
@@ -120,8 +121,8 @@ public static class UseCaseServices
                 var userRepo = provider.GetRequiredService<IUserRepository>();
                 var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
                 var authService = provider.GetRequiredService<IAuthService>();
-                var logger = provider.GetRequiredService<ILogger<RequestNewRefreshToken>>();
-                return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
+                var logger = provider.GetRequiredService<ILogger<RequestRefreshToken>>();
+                return new RequestRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
     }
     

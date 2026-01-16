@@ -1,9 +1,4 @@
-﻿// RequestNewRefreshToken.cs
-using System;
-using System.Security.Authentication;
-using System.Threading;
-using System.Threading.Tasks;
-using Aornis;
+﻿using System.Security.Authentication;
 using Domaincrafters.Application;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
@@ -15,12 +10,12 @@ namespace Hattrick.Application.Authentication;
 
 public record RefreshTokenRequest(string RefreshToken);
 
-public class RequestNewRefreshToken(
+public class RequestRefreshToken(
     IRefreshTokenRepository refreshTokenRepository,
     IUserRepository userRepository,
     IAuthService authService,
     IUnitOfWork unitOfWork,
-    ILogger<RequestNewRefreshToken> logger
+    ILogger<RequestRefreshToken> logger
 ) : IUseCaseCustom<RefreshTokenRequest, Task<AuthenticationResult>>
 {
     public async Task<AuthenticationResult> Execute(RefreshTokenRequest input, CancellationToken ct = default)

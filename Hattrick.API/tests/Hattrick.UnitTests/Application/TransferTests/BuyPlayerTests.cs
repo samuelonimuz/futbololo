@@ -1,4 +1,5 @@
 ﻿using Hattrick.Application.SquadDashboard;
+using Hattrick.Application.SquadManagement;
 using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;

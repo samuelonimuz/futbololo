@@ -23,20 +23,7 @@ public sealed class CreateManager(
 {
     public async Task<ManagerCreationResult> Execute(CreateManagerInput input)
     {
-        if (string.IsNullOrWhiteSpace(input.UserId))
-            throw new ArgumentException("UserId is required.", nameof(input.UserId));
-
-        if (!Guid.TryParse(input.UserId, out _))
-            throw new ArgumentException("UserId must be a valid GUID.", nameof(input.UserId));
-        
-        if (string.IsNullOrWhiteSpace(input.DisplayName))
-            throw new ArgumentException("DisplayName is required.", nameof(input.DisplayName));
-
-        if (string.IsNullOrWhiteSpace(input.CountryCode))
-            throw new ArgumentException("CountryCode is required.", nameof(input.CountryCode));
-
-        if (string.IsNullOrWhiteSpace(input.CountryName))
-            throw new ArgumentException("CountryName is required.", nameof(input.CountryName));
+        ValidateInput(input);
 
         var userId = UserId.Create(input.UserId);
 
@@ -52,15 +39,7 @@ public sealed class CreateManager(
             return new ManagerCreationResult(existing.Value.Id.Value);
         }
 
-        // FlagUrl is derived inside Country.Create
-        Country nationality = Country.Create(input.CountryName, input.CountryCode);
-
-        Manager manager = Manager.Create(
-            userId: userId,
-            displayName: input.DisplayName,
-            nationality: nationality,
-            profilePictureUrl: input.ProfilePictureUrl
-        );
+        var manager = CreateFromInput(input, userId);
 
         await managerRepository.Save(manager);
         await uow.Do();
@@ -72,5 +51,36 @@ public sealed class CreateManager(
         );
 
         return new ManagerCreationResult(manager.Id.Value);
+    }
+    // static because it does not depend on instance state and doesnt access internal fields
+    private static Manager CreateFromInput(CreateManagerInput input, UserId userId)
+    {
+        Country nationality = Country.Create(input.CountryName, input.CountryCode);
+
+        Manager manager = Manager.Create(
+            userId: userId,
+            displayName: input.DisplayName,
+            nationality: nationality,
+            profilePictureUrl: input.ProfilePictureUrl
+        );
+        return manager;
+    }
+
+    private static void ValidateInput(CreateManagerInput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.UserId))
+            throw new ArgumentException($"{nameof(input.UserId)} is required.", nameof(input.UserId));
+
+        if (!Guid.TryParse(input.UserId, out _))
+            throw new ArgumentException($"{nameof(input.UserId)} must be a valid GUID.", nameof(input.UserId));
+        
+        if (string.IsNullOrWhiteSpace(input.DisplayName))
+            throw new ArgumentException($"{nameof(input.DisplayName)} is required.", nameof(input.DisplayName));
+
+        if (string.IsNullOrWhiteSpace(input.CountryCode))
+            throw new ArgumentException($"{nameof(input.CountryCode)} is required.", nameof(input.CountryCode));
+
+        if (string.IsNullOrWhiteSpace(input.CountryName))
+            throw new ArgumentException($"{nameof(input.CountryName)} is required.", nameof(input.CountryName));
     }
 }

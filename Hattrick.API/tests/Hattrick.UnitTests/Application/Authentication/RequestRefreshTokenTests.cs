@@ -15,24 +15,24 @@ using Xunit;
 
 namespace Hattrick.UnitTests.Application.Authentication;
 
-public class RequestNewRefreshTokenTests
+public class RequestRefreshTokenTests
 {
     private readonly Mock<IRefreshTokenRepository> _refreshTokenRepositoryMock;
     private readonly Mock<IUserRepository> _userRepositoryMock;
     private readonly Mock<IAuthService> _authServiceMock;
     private readonly Mock<IUnitOfWork> _unitOfWorkMock;
-    private readonly Mock<ILogger<RequestNewRefreshToken>> _loggerMock;
-    private readonly RequestNewRefreshToken _sut;
+    private readonly Mock<ILogger<RequestRefreshToken>> _loggerMock;
+    private readonly RequestRefreshToken _sut;
 
-    public RequestNewRefreshTokenTests()
+    public RequestRefreshTokenTests()
     {
         _refreshTokenRepositoryMock = new Mock<IRefreshTokenRepository>();
         _userRepositoryMock = new Mock<IUserRepository>();
         _authServiceMock = new Mock<IAuthService>();
         _unitOfWorkMock = new Mock<IUnitOfWork>();
-        _loggerMock = new Mock<ILogger<RequestNewRefreshToken>>();
+        _loggerMock = new Mock<ILogger<RequestRefreshToken>>();
 
-        _sut = new RequestNewRefreshToken(
+        _sut = new RequestRefreshToken(
             _refreshTokenRepositoryMock.Object,
             _userRepositoryMock.Object,
             _authServiceMock.Object,
@@ -44,7 +44,7 @@ public class RequestNewRefreshTokenTests
     private static RefreshTokenRequest CreateValidRequest(string refreshToken = "valid-refresh-token-123")
         => new(refreshToken);
 
-    private static void VerifyLog(Mock<ILogger<RequestNewRefreshToken>> logger, LogLevel level, string containsMessage, Func<Times> times)
+    private static void VerifyLog(Mock<ILogger<RequestRefreshToken>> logger, LogLevel level, string containsMessage, Func<Times> times)
     {
         logger.Verify(
             x => x.Log(
