@@ -78,17 +78,29 @@ De applicatie is een Hattrick-achtige voetbalmanager met kernfunctionaliteiten z
 - Real-time updates tijdens wedstrijden
 
 ### Registratie
-Om te beginnen kan je bij het registreren van een account en een manager, kiezen in welke league en met welke club je wilt spelen. Na de registratie wordt je naar het dashboard doorverwezen waar je een klein overzicht krijgt van je werk.
+Om te beginnen kan je bij het registreren van een account en een manager, kiezen in welke league en met welke club je wilt spelen. Na de registratie wordt je naar het dashboard doorverwezen waar je een klein overzicht krijgt van je werk.  
+
+![Registreer pagina](./readme-images/register-page.png "Registreer pagina")
 
 ### Dashboard en live match
-Op het dashboard kan je het volgende zien: standings, de volgende match die je moet spelen, squad statistieken en het transfer center.
+Op het dashboard kan je het volgende zien: standings, de volgende match die je moet spelen, squad statistieken en het transfer center.  
+
+![Dashboard](./readme-images/dashboard-page.png "Dashboard pagina")
 
 Van uit het dashboard kan je onze hoofd feature starten, de live match. Na het klikken op de 'play match' knop krijg je eerst een overzicht van de spelers in jouw club. Daarna moet je een formation kiezen. Na je de formation hebt gekozen is het tijd om zorgvuldig alle posities van de gekozen formation in te vullen met jouw spelers. Denk hier goed over na want elke speler heeft een hoofd positie. Als je een spits in de goal zet bijvoorbeeld, zal de kans dat er gescoord word tegen jouw, groter zijn dan als je een goalkeeper in het net zet. Als je hier mee klaar bent, krijg je nog een vlug overzicht van al de gemaakte keuzes en statistieken en kan je de live match beginnen.
 
+![Pre](./readme-images/pre-match-page.png "Live match")
+
 Wanneer de match bezig is, word je per minuut geüpdate van events. In de beta versie zijn dit voorlopig alleen maar goal en gele kaart events. Wanneer de match gedaan is kan je kiezen om direct naar het dashboard terug te keren of om naar een match overzicht te gaan en de standen van de league.
 
+![Live match](./readme-images/live-match-page.png "Live match")  
+
+![Report match](./readme-images/match-report-page.png "Report match")
+
 ### Squad
-In de navigatiebalk boven op het scherm kan je navigeren naar 'squad'. Hier vind je een overzicht van al jouw spelers en je financiën. Van hier uit kan je jouw spelers verkopen of hun contract verlengen.
+In de navigatiebalk boven op het scherm kan je navigeren naar 'squad'. Hier vind je een overzicht van al jouw spelers en je financiën. Van hier uit kan je jouw spelers verkopen of hun contract verlengen.  
+
+![Squad page](./readme-images/squad-page.png "Squad page")
 
 ### Transfer
 Als je navigeert naar de 'transfer' pagina, krijg je een overzicht van de transfer market. Hier kan je spelers kopen voor in jouw team. Je kan makkelijk zoeken naar spelers met de filters en zoekbalk die we hebben voorzien. Als je een speler ziet die je wilt, klik je er op en druk je op de 'buy player' knop. Je kiest vervolgens voor hoeveel seizoenen je deze speler wilt en welk shirtnummer hij krijgt. Dan druk je op 'sign contract' om het officieel te maken. Als dit allemaal is gelukt zou je de speler nu in jouw squad moeten zien staan.
