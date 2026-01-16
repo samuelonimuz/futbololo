@@ -60,7 +60,10 @@ Hier vind je hoe je de applicatie opstart.
    ```powershell
    docker compose up -d
    ```
-   Surf nu naar http://localhost:8080/
+   Surf nu naar http://localhost:8080/  
+
+**Hoe komt het dat dit zo makkelijk werkt?**  
+We hebben van onze backend en frontend docker images gemaakt. Deze leven in een public docker repository van ons. Zo kan iedereen die wilt, de images downloaden en gebruiken met docker. Dit is gratis en makkelijk om te gebruiken.
 
 ## Wat kan je allemaal doen / Mogelijkheden
 
