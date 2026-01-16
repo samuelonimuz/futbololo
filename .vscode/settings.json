@@ -1,0 +1,5 @@
+{
+  // Disable automatic TOC updates from common Markdown extensions (Markdown All in One)
+  "markdown.extension.toc.updateOnSave": false,
+  "markdown.extension.toc.insertAutomatically": false
+}
