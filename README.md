@@ -33,7 +33,7 @@ Het project onderzoekt hoe complexe voetbaldomeinlogica, zoals wedstrijdsimulati
 
 Futbololo is zowel een speelbare simulator als een referentie-implementatie van software-engineeringprincipes binnen een herkenbaar, uitdagend domein.
 
-## Hoe start je het project op
+## Quick start
 
 Hier vind je hoe je de applicatie opstart.
 
@@ -65,7 +65,7 @@ Hier vind je hoe je de applicatie opstart.
 **Hoe komt het dat dit zo makkelijk werkt?**  
 We hebben van onze backend en frontend docker images gemaakt. Deze leven in een public docker repository van ons. Zo kan iedereen die wilt, de images downloaden en gebruiken met docker. Dit is gratis en makkelijk om te gebruiken.
 
-## Wat kan je allemaal doen / Mogelijkheden
+## Features
 
 Hieronder een korte beschrijving.
 
@@ -80,7 +80,11 @@ De applicatie is een Hattrick-achtige voetbalmanager met kernfunctionaliteiten z
 ### Registratie
 Om te beginnen kan je bij het registreren van een account en een manager, kiezen in welke league en met welke club je wilt spelen. Na de registratie wordt je naar het dashboard doorverwezen waar je een klein overzicht krijgt van je werk.  
 
-![Registreer pagina](./readme-images/register-page.png "Registreer pagina")
+![Registreer pagina](./readme-images/register-page.png "Registreer pagina")  
+![Manager pagina](./readme-images/manager-creation-page.png "Manager pagina")
+![League pagina](./readme-images/choose-league-page.png "League pagina")
+![Club pagina](./readme-images/choose-club-page.png "Club pagina")
+
 
 ### Dashboard en live match
 Op het dashboard kan je het volgende zien: standings, de volgende match die je moet spelen, squad statistieken en het transfer center.  
@@ -91,7 +95,7 @@ Van uit het dashboard kan je onze hoofd feature starten, de live match. Na het k
 
 ![Pre](./readme-images/pre-match-page.png "Live match")
 
-Wanneer de match bezig is, word je per minuut geüpdate van events. In de beta versie zijn dit voorlopig alleen maar goal en gele kaart events. Wanneer de match gedaan is kan je kiezen om direct naar het dashboard terug te keren of om naar een match overzicht te gaan en de standen van de league.
+Wanneer de match bezig is, word je per minuut geüpdate van events. In de beta versie zijn dit voorlopig alleen maar goal en gele kaart events. Wanneer de match gedaan is kan je kiezen om direct naar het dashboard terug te keren of om naar een matchoverzicht te gaan en de standen van de league.
 
 ![Live match](./readme-images/live-match-page.png "Live match")  
 
