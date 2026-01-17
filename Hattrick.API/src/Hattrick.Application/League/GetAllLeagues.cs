@@ -4,7 +4,7 @@ using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.World;
+namespace Hattrick.Application.League;
 
 public sealed record GetAllLeaguesInput(
     string ManagerId
@@ -25,7 +25,6 @@ public sealed class GetAllLeagues(
 
         var managerId = ManagerId.Create(input.ManagerId);
 
-        // 🔐 Validate manager exists
         var manager =  managerRepository.ById(managerId);
         if (manager is null)
             throw new InvalidOperationException("Manager not found.");
@@ -37,5 +36,4 @@ public sealed class GetAllLeagues(
 
         return query.Fetch();
     }
-    
 }

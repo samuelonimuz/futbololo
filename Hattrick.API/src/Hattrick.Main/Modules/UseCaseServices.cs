@@ -9,6 +9,7 @@ using Hattrick.Application.Clubs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Application.League;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Application.SquadManagement;
@@ -19,7 +20,7 @@ using Hattrick.Application.Standings.Contracts;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
 using Hattrick.Domain.World;
-using GetTransferListInput = Hattrick.Application.SquadDashboard.GetTransferListInput;
+using GetTransferListInput = Hattrick.Application.SquadManagement.GetTransferListInput;
 
 namespace Hattrick.Main.Modules;
 
@@ -92,8 +93,8 @@ public static class UseCaseServices
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
             var authService = provider.GetRequiredService<IAuthService>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
-            var logger = provider.GetRequiredService<ILogger<RegisterNewUser>>();
-            return new RegisterNewUser(userRepo, passwordHasher, authService, unitOfWork, logger);
+            var logger = provider.GetRequiredService<ILogger<RegisterUser>>();
+            return new RegisterUser(userRepo, passwordHasher, authService, unitOfWork, logger);
         });
     }
 

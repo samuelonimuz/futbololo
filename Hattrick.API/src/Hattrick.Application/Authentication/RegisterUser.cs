@@ -10,12 +10,12 @@ namespace Hattrick.Application.Authentication;
 
 public record RegisterNewUserInput(string Username, Email Email, string Password);
 
-public class RegisterNewUser(
+public class RegisterUser(
     IUserRepository userRepository,
     IPasswordHashingService passwordHashingService,
     IAuthService authService,
     IUnitOfWork unitOfWork,
-    ILogger<RegisterNewUser> logger
+    ILogger<RegisterUser> logger
 ) : IUseCaseCustom<RegisterNewUserInput, Task<AuthenticationResult>>
 {
     public async Task<AuthenticationResult> Execute(RegisterNewUserInput input, CancellationToken ct = default)

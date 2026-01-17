@@ -1,12 +1,9 @@
-﻿using Domaincrafters.Application;
-using Hattrick.Application.Contracts.Data;
+﻿using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Shared;
-using Hattrick.Domain.Clubs;
-using Howestprime.Movies.Domain.Shared.Exceptions;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.SquadDashboard;
+namespace Hattrick.Application.SquadManagement;
 
 public record FindClubByIdInput(string ClubId);
 

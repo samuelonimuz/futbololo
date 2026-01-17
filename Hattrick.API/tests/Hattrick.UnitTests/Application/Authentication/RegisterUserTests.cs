@@ -13,24 +13,24 @@ using Xunit;
 
 namespace Hattrick.UnitTests.Application.Authentication;
 
-public class RegisterNewUserTests
+public class RegisterUserTests
 {
     private readonly Mock<IUserRepository> _userRepositoryMock;
     private readonly Mock<IPasswordHashingService> _passwordHashingServiceMock;
     private readonly Mock<IAuthService> _authServiceMock;
     private readonly Mock<IUnitOfWork> _unitOfWorkMock;
-    private readonly Mock<ILogger<RegisterNewUser>> _loggerMock;
-    private readonly RegisterNewUser _sut;
+    private readonly Mock<ILogger<RegisterUser>> _loggerMock;
+    private readonly RegisterUser _sut;
 
-    public RegisterNewUserTests()
+    public RegisterUserTests()
     {
         _userRepositoryMock = new Mock<IUserRepository>();
         _passwordHashingServiceMock = new Mock<IPasswordHashingService>();
         _authServiceMock = new Mock<IAuthService>();
         _unitOfWorkMock = new Mock<IUnitOfWork>();
-        _loggerMock = new Mock<ILogger<RegisterNewUser>>();
+        _loggerMock = new Mock<ILogger<RegisterUser>>();
 
-        _sut = new RegisterNewUser(
+        _sut = new RegisterUser(
             _userRepositoryMock.Object,
             _passwordHashingServiceMock.Object,
             _authServiceMock.Object,

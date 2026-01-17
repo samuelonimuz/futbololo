@@ -1,11 +1,10 @@
 ﻿using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Shared;
-using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Application.Standings.Contracts;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.Standings;
+namespace Hattrick.Application.League;
 
 public record FindStandingsByLeagueIdInput(string LeagueId, int Year);
 

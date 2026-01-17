@@ -1,13 +1,10 @@
 ﻿using Domaincrafters.Application;
 using Hattrick.Application.Shared;
 using Hattrick.Domain.Authentication;
-using Hattrick.Domain.Clubs;
-using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.SquadDashboard;
-
+namespace Hattrick.Application.SquadManagement;
 
 public sealed record SellPlayerInput(string ManagerId, string PlayerId);
 
@@ -23,24 +20,15 @@ public sealed class SellPlayer(
         
         logger.LogInformation("Searching player with ID: {PlayerId} to sell", input.PlayerId);
 
-        if (string.IsNullOrWhiteSpace(input.ManagerId)) throw new ArgumentException("ManagerId is required.");
-        if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
+        ValidateInput(input);
 
-        var managerOpt = await managerRepository.ById(ManagerId.Create(input.ManagerId));
-        if (!managerOpt.HasValue) throw new InvalidOperationException($"Manager not found: {input.ManagerId}");
-        var manager = managerOpt.Value;
+        var manager = await RetrieveManager(input);
 
         manager.EnsureHired();
 
-        var playerOpt = await playerRepository.ById(PlayerId.Create(input.PlayerId));
-        if (!playerOpt.HasValue) throw new InvalidOperationException($"Player not found: {input.PlayerId}");
-        var player = playerOpt.Value;
+        var player = await RetrievePlayer(input);
 
-        if (player.CurrentClubId != manager.CurrentClubId)
-            throw new UnauthorizedAccessException("You can only sell/list players from your club.");
-
-        if (player.IsOnTransferList)
-            throw new InvalidOperationException("Player is already on transfer list.");
+        CheckPermissionToSell(player, manager);
 
         player.PutOnTransferList();
 
@@ -48,5 +36,35 @@ public sealed class SellPlayer(
         await uow.Do();
 
         logger.LogInformation("Player listed for sale. PlayerId={PlayerId}", player.Id.Value);
+    }
+
+    private static void CheckPermissionToSell(Player player, Manager manager)
+    {
+        if (player.CurrentClubId != manager.CurrentClubId)
+            throw new UnauthorizedAccessException("You can only sell/list players from your club.");
+    }
+
+    private async Task<Player> RetrievePlayer(SellPlayerInput input)
+    {
+        var playerOpt = await playerRepository.ById(PlayerId.Create(input.PlayerId));
+        if (!playerOpt.HasValue) throw new InvalidOperationException($"Player not found: {input.PlayerId}");
+        if (playerOpt.Value.IsOnTransferList)
+            throw new InvalidOperationException("Player is already on transfer list.");
+        
+        return playerOpt.Value;
+    }
+
+    private async Task<Manager> RetrieveManager(SellPlayerInput input)
+    {
+        var managerOpt = await managerRepository.ById(ManagerId.Create(input.ManagerId));
+        if (!managerOpt.HasValue) throw new InvalidOperationException($"Manager not found: {input.ManagerId}");
+        var manager = managerOpt.Value;
+        return manager;
+    }
+
+    private static void ValidateInput(SellPlayerInput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.ManagerId)) throw new ArgumentException("ManagerId is required.");
+        if (string.IsNullOrWhiteSpace(input.PlayerId)) throw new ArgumentException("PlayerId is required.");
     }
 }

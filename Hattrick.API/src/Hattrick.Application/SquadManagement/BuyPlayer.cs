@@ -33,7 +33,6 @@ public sealed class BuyPlayer(
 {
     public async Task<BuyPlayerResult> Execute(BuyPlayerInput input, CancellationToken ct = default)
     {
-        
         logger.LogInformation("Searching player with ID: {PlayerId} to buy", input.PlayerId);
 
         ValidateInput(input);

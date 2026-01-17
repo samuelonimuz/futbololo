@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Players;
 
@@ -24,7 +25,8 @@ public class PlayerStatus
     public int MoraleLevel { get; private set; }
 
     public int SuspensionMatchesLeft { get; private set; }
-
+    
+    [ExcludeFromCodeCoverage]
     private PlayerStatus()
     {
     }

@@ -53,7 +53,7 @@ public class Player : Entity<PlayerId>
     public List<string> Titles { get; private set; }
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
-
+    [ExcludeFromCodeCoverage]
     public Player() : base(new PlayerId("")) 
     {
     }

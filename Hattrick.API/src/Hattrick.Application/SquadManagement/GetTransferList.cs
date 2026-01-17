@@ -4,8 +4,7 @@ using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Players;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.SquadDashboard;
-
+namespace Hattrick.Application.SquadManagement;
 
 public sealed record GetTransferListInput(
     int Page = 1,

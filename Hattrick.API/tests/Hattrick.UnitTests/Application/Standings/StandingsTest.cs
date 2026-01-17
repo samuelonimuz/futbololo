@@ -6,6 +6,7 @@ using Hattrick.UnitTests.Shared;
 using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using Hattrick.Application.League;
 using Xunit;
 
 namespace Hattrick.UnitTests.Application.Standings;

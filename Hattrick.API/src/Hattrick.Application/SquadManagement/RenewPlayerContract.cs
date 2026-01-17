@@ -9,7 +9,7 @@ using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.SquadDashboard;
+namespace Hattrick.Application.SquadManagement;
 
 public record RenewPlayerContractInput(
     string ManagerId,
@@ -79,7 +79,7 @@ public class RenewPlayerContract(
         CheckManagerExists(managerResult);
         return managerResult.Value;
     }
-    private void CheckClubExists(Optional<Club> clubResult)
+    private static void CheckClubExists(Optional<Club> clubResult)
     {
         if (!clubResult.HasValue)
         {
@@ -87,7 +87,7 @@ public class RenewPlayerContract(
         }
     }
 
-    private void CheckBudget(Money wageBudget, Money renewalCost)
+    private static void CheckBudget(Money wageBudget, Money renewalCost)
     {
         if (renewalCost.Currency != wageBudget.Currency)
             throw new InvalidOperationException("Currency mismatch.");
@@ -96,14 +96,14 @@ public class RenewPlayerContract(
             throw new InvalidOperationException("Insufficient wage budget to renew the player's contract.");
     }
 
-    private void CheckManagerPermission(Manager manager, Player player)
+    private static void CheckManagerPermission(Manager manager, Player player)
     {
         if (manager.CurrentClubId != player.CurrentClubId)
         {
             throw new UnauthorizedAccessException("Manager does not have permission to renew the contract of a player who is not in their club.");
         }
     }
-    private void CheckManagerExists(Optional<Manager> managerResult)
+    private static void CheckManagerExists(Optional<Manager> managerResult)
     {
         if (!managerResult.HasValue)
         {
@@ -111,7 +111,7 @@ public class RenewPlayerContract(
         }
     }
 
-    private void CheckPlayerExists(Optional<Player> playerResult)
+    private static void CheckPlayerExists(Optional<Player> playerResult)
     {
         if (!playerResult.HasValue)
         {

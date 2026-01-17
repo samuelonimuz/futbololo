@@ -3,7 +3,7 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.SquadDashboard;
+namespace Hattrick.Application.SquadManagement;
 
 
 public sealed record FindPlayerByIdInput(string PlayerId);

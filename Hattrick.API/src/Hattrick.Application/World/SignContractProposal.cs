@@ -18,25 +18,13 @@ public sealed class SignContract(
 {
     public async Task Execute(SignContractProposalInput input)
     {
-        if (string.IsNullOrWhiteSpace(input.ManagerId))
-            throw new ArgumentException("ManagerId is required.", nameof(input.ManagerId));
-
-        if (string.IsNullOrWhiteSpace(input.ClubId))
-            throw new ArgumentException("ClubId is required.", nameof(input.ClubId));
+        ValidateInput(input);
 
         var managerId = ManagerId.Create(input.ManagerId);
         var clubId = ClubId.Create(input.ClubId);
 
-        var managerOpt = await managerRepository.ById(managerId);
-        if (!managerOpt.HasValue)
-            throw new InvalidOperationException($"Manager not found: {input.ManagerId}");
-
-        var clubOpt = await clubRepository.ById(clubId);
-        if (!clubOpt.HasValue)
-            throw new InvalidOperationException($"Club not found: {input.ClubId}");
-
-        var manager = managerOpt.Value;
-        var club = clubOpt.Value;
+        var manager = await RetrieveManager(input, managerId);
+        var club = await RetrieveClub(input, clubId);
 
         manager.SignContract(club.LeagueId, club.Id);
 
@@ -48,5 +36,32 @@ public sealed class SignContract(
             club.Id.Value,
             club.LeagueId.Value
         );
+    }
+
+    private async Task<Club> RetrieveClub(SignContractProposalInput input, ClubId clubId)
+    {
+        var clubOpt = await clubRepository.ById(clubId);
+        if (!clubOpt.HasValue)
+            throw new InvalidOperationException($"Club not found: {input.ClubId}");
+        
+        return clubOpt.Value;
+    }
+
+    private async Task<Manager> RetrieveManager(SignContractProposalInput input, ManagerId managerId)
+    {
+        var managerOpt = await managerRepository.ById(managerId);
+        if (!managerOpt.HasValue)
+            throw new InvalidOperationException($"Manager not found: {input.ManagerId}");
+        
+        return managerOpt.Value;
+    }
+
+    private static void ValidateInput(SignContractProposalInput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.ManagerId))
+            throw new ArgumentException(nameof(input.ManagerId));
+
+        if (string.IsNullOrWhiteSpace(input.ClubId))
+            throw new ArgumentException("ClubId is required.", nameof(input.ClubId));
     }
 }

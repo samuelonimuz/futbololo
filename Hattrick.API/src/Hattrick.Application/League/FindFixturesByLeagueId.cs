@@ -4,7 +4,7 @@ using Hattrick.Application.Shared;
 using Hattrick.Application.Standings.Contracts;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.Standings;
+namespace Hattrick.Application.League;
 
 public record FindMatchesByLeagueIdInput(string LeagueId);
 
