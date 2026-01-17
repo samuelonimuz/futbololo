@@ -172,3 +172,5 @@ Adapters (REST-controllers, EF-implementaties) implementeren deze ports en draai
 
 #### **Conclusie:**  
 Clean Architecture biedt voor dit project de beste balans tussen isolatie van de complexe match engine, testbaarheid en toekomstige uitbreidbaarheid. Hoewel er extra structuur en discipline vereist is, wegen de voordelen (betere tests, eenvoudiger onderhoud en technologische onafhankelijkheid) ruimschoots op tegen de nadelen voor de aard van Futbololo.
+
+[Back to readme](./README.md)
