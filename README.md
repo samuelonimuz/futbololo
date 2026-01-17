@@ -8,6 +8,7 @@
    - [Configuration](#configuration)
    - [Tests](#tests)
    - [Troubleshooting](#troubleshooting)
+   - [Research links](#research-links)
   
 ## Introductie
 **Futbololo - Voetbalmanagersimulator**  
@@ -196,6 +197,9 @@ dotnet run
 - Voor de flow om een live match te starten zijn we van plan om de lineup automatsich te laten invullen met wat het algoritme denkt de beste spelers hiervoor. Ook kunnen we een manager een standaard lineup laten configureren die hij kan kiezen of kan aanpassen bij het voorbereiden van een match.
 - Met het prototype kan je voorlopig maar één seizoen spelen. Meerde seizoenslogica implementeren is hier de oplossing.
 - Bij het selecteren van spelers op de locaties van een lineup, is het soms vervelend dat als je mis klikt en nog geen nieuwe positie hebt geselecteerd, je de speler direct veranderd ookal was er al een andere speler op die positie. Een oplossing kan misschien zijn op een kleine warning te geven.
+
+## Research links
+This is the link to the research file: [research.md](./RESEARCH.md)
 
 
 
