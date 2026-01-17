@@ -12,6 +12,8 @@ public class User : Entity<UserId>
 	public string Username { get; private set; }
 	public Email Email { get; private set; } 
 	public string PasswordHash { get; private set; }
+	
+	// not used yet, kept for later implementation
 	private readonly List<RefreshToken> _authTokens = new();
 	public IReadOnlyCollection<RefreshToken> AuthTokens => _authTokens.AsReadOnly();
 	
@@ -40,13 +42,22 @@ public class User : Entity<UserId>
     public override void ValidateState()
     {
 		EnsureValidUsername();
-		EnsureEmailNotNull();
+		EnsureValidEmail();
+		EnsureValidPasswordHash();
     }
 
-    private void EnsureEmailNotNull()
+    private void EnsureValidPasswordHash()
     {
-	    if (Email is null)
-		    throw new ArgumentNullException(nameof(Email));
+	    if (string.IsNullOrWhiteSpace(PasswordHash))
+	    {
+		    throw new ArgumentException("PasswordHash cannot be empty or have whitespace.");
+	    }
+    }
+
+    private void EnsureValidEmail()
+    {
+	    if (string.IsNullOrWhiteSpace(Email.Value))
+		    throw new ArgumentException("Email cannot be null.");
     }
 
     private void EnsureValidUsername()
