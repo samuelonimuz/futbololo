@@ -2,10 +2,10 @@
 
 ## Inhoud
    - [Introductie](#introductie)
-   - [Hoe start je het project op](#hoe-start-je-het-project-op)
-   - [Wat kan je allemaal doen / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
-   - [Research](#research)
-   - [Architectuurafwijkingen \& improvements](#architectuurafwijkingen--improvements)
+   - [Quick start](#quick-start)
+   - [Features](#features)
+   - [Usage](#usage)
+   - [Configuration](#configuration)
    - [Bugs](#bugs)
   
 ## Introductie
@@ -119,6 +119,67 @@ De pagina 'standings' biedt een compleet overzicht van je competitie. Hier bekij
 ![Standings page](./readme-images/standings-page.png "Standings page")
 ![Fixtures](./readme-images/fixtures.png "Fixtures")
 
+
+## Configurations
+
+### Database (PostgreSQL)
+| Variabele | Beschrijving | Voorbeeld Waarde |
+|-----------|--------------|------------------|
+| `POSTGRES_DB` | Databasenaam die bij opstart wordt aangemaakt | `hattrick-db-test` |
+| `POSTGRES_USER` | Gebruikersnaam voor database toegang | `hattrickTest` |
+| `POSTGRES_PASSWORD` | Wachtwoord voor database gebruiker | `hattrickpwTest` |
+
+**Doel:** PostgreSQL Docker container gebruikt deze om automatisch de database aan te maken.
+
+---
+
+### Client (Blazor Frontend)
+| Variabele | Beschrijving | Voorbeeld Waarde |
+|-----------|--------------|------------------|
+| `ASPNETCORE_ENVIRONMENT` | ASP.NET Core runtime omgeving | `Test` |
+| `Api__BaseUrl` | URL naar de backend API | `http://hattrick-api:8080/api` |
+| `MatchHub__Url` | URL naar SignalR hub voor live match updates | `http://hattrick-api:8080/matchhub` |
+
+**Notities:**
+- `hattrick-api` verwijst naar de **service naam** in Docker Compose
+- In Docker networking gebruik je service namen in plaats van localhost
+- `__` (dubbele underscore) wordt omgezet naar `:` in appsettings.json (bv. `Api:BaseUrl`)
+
+---
+
+### API (Backend)
+| Variabele | Beschrijving | Voorbeeld Waarde |
+|-----------|--------------|------------------|
+| `ASPNETCORE_ENVIRONMENT` | ASP.NET Core runtime omgeving | `Test` |
+| `JWTSETTINGS__SECRET` | Geheime sleutel voor JWT token signing/validatie | `jouw-geheime-sleutel-hier` |
+| `JWTSETTINGS__ISSUER` | Wie het token uitgeeft | `http://localhost:8080` |
+| `JWTSETTINGS__AUDIENCE` | Voor wie het token bestemd is | `http://localhost:8080` |
+
+---
+
+### Omgevingswaarden
+| Waarde | Doel | Configuratiebestanden Geladen |
+|--------|------|------------------------------|
+| `Development` | Lokale ontwikkeling | `appsettings.json` + `appsettings.Development.json` |
+| `Test` | Testomgeving | `appsettings.json` + `appsettings.Test.json` |
+| `Production` | Live productie | `appsettings.json` + `appsettings.Production.json` |
+
+---
+
+### Docker Networking Referentie
+| Context | URL Patroon | Notities |
+|---------|-------------|----------|
+| **Binnen Docker** | `http://service-naam:poort` | Containers communiceren via service namen |
+| **Lokale Ontwikkeling** | `http://localhost:poort` | Buiten Docker, gebruik localhost |
+| **Voorbeeld** | `http://hattrick-api:8080` | API container bereikbaar als `hattrick-api` |
+
+---
+
+### Beveiligingsnotities ⚠️
+- **NOOIT** `.env` bestanden committen naar version control. Voor deze beta versie maakt het nu niet uit voor de makkelijkheid van het testen.
+- Gebruik in productie secure secret management (Docker Secrets, Azure Key Vault, etc.)
+- Voor productie JWT secrets, gebruik lange, cryptografisch willekeurige strings
+- Roteer secrets regelmatig in productieomgevingen
 
 
 
