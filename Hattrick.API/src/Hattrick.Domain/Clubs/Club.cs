@@ -36,7 +36,11 @@ public class Club : Entity<ClubId>
     public string tShirtColor { get; private set; }
     public int PlayerCount { get; private set; }
     public string StadiumName { get; private set; }
+
+    // Not used yet, but reserved for future use (if club relagates to lower league, it can become a background club, unplayable)
     public bool IsBackgroundClub { get; private set; }
+    
+    // Used when club is involved in a match, clubs changes lineup for each match
     public Lineup? CurrentLineup { get; private set; } = null;
     
     public ClubFinances Finances { get; private set; } = ClubFinances.Create(0m, 0m, 0m);

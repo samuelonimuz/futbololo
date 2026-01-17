@@ -34,6 +34,10 @@
 	  <Folder Include="Migrations\" />
 	</ItemGroup>
 	
+	<ItemGroup>
+	  <Compile Remove="Migrations\20260117134728_UpdatedDomain.Designer.cs" />
+	</ItemGroup>
+	
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
