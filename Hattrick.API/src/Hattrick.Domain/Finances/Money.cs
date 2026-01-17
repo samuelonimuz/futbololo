@@ -3,7 +3,7 @@ namespace Hattrick.Domain.Finances;
 public record Money(decimal Amount, string Currency = "EUR")
 {
     public static Money Zero(string currency = "EUR") => new(0m, currency);
-
+    // Addition, Subtraction, Multiplication, and Division operators, syntax sugar
     public static Money operator +(Money a, Money b)
     {
         if (a.Currency != b.Currency) throw new InvalidOperationException("Currency mismatch.");

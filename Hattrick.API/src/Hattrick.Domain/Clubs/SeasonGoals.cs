@@ -1,6 +1,6 @@
 ﻿namespace Hattrick.Domain.Clubs;
 
-
+// could be an enum
 public static class SeasonGoals
 {
     public const string WinLeague = "Win the league";
