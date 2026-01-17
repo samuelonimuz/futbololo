@@ -1,11 +1,9 @@
 ﻿using Domaincrafters.Application;
-using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
 
-namespace Hattrick.Application.World;
+namespace Hattrick.Application.Managers;
 
 public sealed record SignContractProposalInput(string ManagerId, string ClubId);
 

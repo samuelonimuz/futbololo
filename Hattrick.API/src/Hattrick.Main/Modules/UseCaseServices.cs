@@ -10,6 +10,7 @@ using Hattrick.Application.Contracts;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.League;
+using Hattrick.Application.Managers;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
 using Hattrick.Application.SquadManagement;
