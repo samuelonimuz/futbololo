@@ -6,7 +6,8 @@
    - [Features](#features)
    - [Usage](#usage)
    - [Configuration](#configuration)
-   - [Bugs](#bugs)
+   - [Tests](#tests)
+   - [Troubleshooting](#troubleshooting)
   
 ## Introductie
 **Futbololo - Voetbalmanagersimulator**  
@@ -182,10 +183,19 @@ De pagina 'standings' biedt een compleet overzicht van je competitie. Hier bekij
 - Roteer secrets regelmatig in productieomgevingen
 
 
+## Tests
+Vanuit de root folder (group-12-hattrick-clone), voer volgende commands uit:
+```cmd
+cd .\Hattrick.API\
+```
+```cmd
+dotnet run
+```
 
-## Bugs
+## Troubleshooting
+- Voor de flow om een live match te starten zijn we van plan om de lineup automatsich te laten invullen met wat het algoritme denkt de beste spelers hiervoor. Ook kunnen we een manager een standaard lineup laten configureren die hij kan kiezen of kan aanpassen bij het voorbereiden van een match.
+- Met het prototype kan je voorlopig maar één seizoen spelen. Meerde seizoenslogica implementeren is hier de oplossing.
+- Bij het selecteren van spelers op de locaties van een lineup, is het soms vervelend dat als je mis klikt en nog geen nieuwe positie hebt geselecteerd, je de speler direct veranderd ookal was er al een andere speler op die positie. Een oplossing kan misschien zijn op een kleine warning te geven.
 
-- Refactors kunnen zeker nog gebeuren
-- Voor de flow om een live match te starten zijn we van plan om de lineup automatsich te laten invullen met wat het algoritme denkt de beste spelers ervoor. Ook kunnen we een manager een standaard lineup laten configureren die hij kan kiezen of kan aanpassen bij het voorbereiden van een match.
-- Met het prototype kan je voorlopig maar één seizoen spelen. Uiteraard zal dit in de toekomst veranderen.
-- Het krijgen van geld is ook nog niet in het prototype maar dit zal gebeuren door onder andere winnen van matches of spelers te verkopen. In de verdere toekomst kunnen we dit nog uitbreiden door tickets te verkopen voor een match of events van de club te laten uitvoeren dat geld oplevert.
+
+
