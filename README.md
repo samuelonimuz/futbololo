@@ -77,6 +77,8 @@ De applicatie is een Hattrick-achtige voetbalmanager met kernfunctionaliteiten z
 - Standings, competities en seizoenslogica
 - Real-time updates tijdens wedstrijden
 
+## Usage
+
 ### Registratie
 Om te beginnen kan je bij het registreren van een account en een manager, kiezen in welke league en met welke club je wilt spelen. Na de registratie wordt je naar het dashboard doorverwezen waar je een klein overzicht krijgt van je werk.  
 
@@ -109,13 +111,13 @@ In de navigatiebalk boven op het scherm kan je navigeren naar 'squad'. Hier vind
 ### Transfer
 Als je navigeert naar de 'transfer' pagina, krijg je een overzicht van de transfer market. Hier kan je spelers kopen voor in jouw team. Je kan makkelijk zoeken naar spelers met de filters en zoekbalk die we hebben voorzien. Als je een speler ziet die je wilt, klik je er op en druk je op de 'buy player' knop. Je kiest vervolgens voor hoeveel seizoenen je deze speler wilt en welk shirtnummer hij krijgt. Dan druk je op 'sign contract' om het officieel te maken. Als dit allemaal is gelukt zou je de speler nu in jouw squad moeten zien staan.
 
+![Transfer page](./readme-images/transfer-page.png "Transfer page")
+
 ### Standings
 De pagina 'standings' biedt een compleet overzicht van je competitie. Hier bekijk je de ranglijst, de uitslagen en het speelschema. Wil je alleen je eigen wedstrijden zien? Gebruik dan de filter. Ook zie je direct welke posities recht geven op promotie of leiden naar degradatie.
 
-
-
-## Architectuurafwijkingen & improvements
-
+![Standings page](./readme-images/standings-page.png "Standings page")
+![Fixtures](./readme-images/fixtures.png "Fixtures")
 
 
 
