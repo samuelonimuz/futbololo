@@ -1,6 +1,7 @@
 ﻿using Aornis;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 

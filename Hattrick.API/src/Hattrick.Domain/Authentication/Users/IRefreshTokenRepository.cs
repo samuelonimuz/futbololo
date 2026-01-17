@@ -1,8 +1,6 @@
 ﻿using Domaincrafters.Domain;
-using System;
 
-
-namespace Hattrick.Domain.Authentication;
+namespace Hattrick.Domain.Authentication.Users;
 public interface IRefreshTokenRepository : IRepository<RefreshToken, RefreshTokenId>
 {
     Task<RefreshToken?> GetByTokenAsync(string token, CancellationToken ct);

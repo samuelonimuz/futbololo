@@ -18,9 +18,11 @@ using Hattrick.Application.World;
 using Hattrick.Domain.Clubs;
 using Hattrick.Application.Standings;
 using Hattrick.Application.Standings.Contracts;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 using GetTransferListInput = Hattrick.Application.SquadManagement.GetTransferListInput;
 
 namespace Hattrick.Main.Modules;

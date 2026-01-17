@@ -1,8 +1,11 @@
 ﻿using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Shared;
 using Hattrick.UnitTests.Application.TransferTests.SetUp;
 
 namespace Hattrick.UnitTests.Application.TransferTests;

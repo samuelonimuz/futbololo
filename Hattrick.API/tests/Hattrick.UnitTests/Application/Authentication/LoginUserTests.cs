@@ -5,6 +5,7 @@ using Hattrick.Application.Authentication;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Users;
 using Microsoft.Extensions.Logging;
 using Moq;
 

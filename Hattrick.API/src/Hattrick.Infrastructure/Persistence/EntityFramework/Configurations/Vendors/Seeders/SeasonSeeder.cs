@@ -1,6 +1,7 @@
 ﻿using Hattrick.Application.Services;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Seasons;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 

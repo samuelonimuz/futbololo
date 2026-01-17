@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 using Hattrick.Domain.Finances;
 
 namespace Hattrick.UnitTests.Shared;

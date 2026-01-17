@@ -1,5 +1,5 @@
 ﻿using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 
 namespace Hattrick.UnitTests.Domain.World;
 

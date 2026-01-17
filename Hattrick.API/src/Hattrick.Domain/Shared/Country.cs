@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace Hattrick.Domain.World;
+namespace Hattrick.Domain.Shared;
 
 public class Country
 {

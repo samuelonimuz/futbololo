@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.World;
+﻿using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Shared;
 
 namespace Hattrick.UnitTests.Domain.World;
 public class LeagueTests

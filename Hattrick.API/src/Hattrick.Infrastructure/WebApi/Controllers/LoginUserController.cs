@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Users;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;
 

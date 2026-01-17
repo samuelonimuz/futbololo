@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.World;
+﻿using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Shared;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Microsoft.EntityFrameworkCore;
 

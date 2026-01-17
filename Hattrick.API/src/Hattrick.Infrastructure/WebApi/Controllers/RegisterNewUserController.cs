@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Shared;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Infrastructure.WebApi.Controllers.Responses;
 
 namespace Hattrick.Infrastructure.WebApi.Controllers;

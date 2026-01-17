@@ -1,7 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
+using Hattrick.Domain.Shared;
 
-namespace Hattrick.Domain.World;
+namespace Hattrick.Domain.Leagues;
 
 public sealed class LeagueId(string? id = "") : UuidEntityId(id)
 {

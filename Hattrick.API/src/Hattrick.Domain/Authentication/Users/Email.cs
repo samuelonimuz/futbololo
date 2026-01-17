@@ -1,4 +1,4 @@
-﻿namespace Hattrick.Domain.Authentication;
+﻿namespace Hattrick.Domain.Authentication.Users;
 
 public class Email
 {

@@ -1,9 +1,10 @@
 using Domaincrafters.Domain;
-using System;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Shared;
 
-namespace Hattrick.Domain.Authentication;
+namespace Hattrick.Domain.Authentication.Managers;
 
 public sealed class ManagerId(string? id = "") : UuidEntityId(id)
 {
@@ -23,17 +24,19 @@ public class Manager : Entity<ManagerId>
 
     // Country is a Value Object
     public Country Nationality { get; private set; } = default!;
-
+    
+    //for future implementation, e.g., "Premier League Winner 2023", "FA Cup Winner 2022"
     public List<string> Titles { get; private set; } = new();
     public Status Status { get; private set; }
-
     public string? ProfilePictureUrl { get; private set; }
-
+    
+    // Makes querying easier, though not strictly necessary
     public LeagueId? CurrentLeagueId { get; private set; }
     public ClubId? CurrentClubId { get; private set; }
-
+    
     private Manager() : base(default!) { } // EF
 
+    // No time to create a builder pattern for this (too many parameters)
     private Manager(
         ManagerId id,
         UserId userId,
@@ -63,9 +66,6 @@ public class Manager : Entity<ManagerId>
         string? profilePictureUrl = null
     )
     {
-        if (userId is null)
-            throw new ArgumentNullException(nameof(userId));
-
         var manager = new Manager(
             ManagerId.Create(),
             userId,
@@ -102,6 +102,8 @@ public class Manager : Entity<ManagerId>
 
     public override void ValidateState()
     {
+        if (string.IsNullOrWhiteSpace(UserId.ToString()))
+            throw new InvalidOperationException("UserId cannot be null.");
         if (string.IsNullOrWhiteSpace(DisplayName))
             throw new InvalidOperationException("Display name cannot be empty.");
 

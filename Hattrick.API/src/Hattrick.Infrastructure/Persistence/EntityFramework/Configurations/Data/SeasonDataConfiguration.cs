@@ -1,7 +1,6 @@
 using System.Text.Json;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Matches;
-using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

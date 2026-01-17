@@ -2,6 +2,7 @@
 using Hattrick.Domain.Authentication;
 using Microsoft.EntityFrameworkCore;
 using System;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Repositories;

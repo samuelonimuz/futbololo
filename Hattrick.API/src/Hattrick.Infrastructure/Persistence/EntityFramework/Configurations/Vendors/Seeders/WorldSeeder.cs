@@ -1,6 +1,7 @@
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Shared;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors.Seeders;

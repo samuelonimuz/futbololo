@@ -1,5 +1,6 @@
 ﻿using Domaincrafters.Application;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
 using Hattrick.Domain.Clubs;
 using Microsoft.Extensions.Logging;
 

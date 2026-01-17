@@ -2,9 +2,10 @@ using System.Diagnostics.CodeAnalysis;
 using Aornis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
 
-namespace Hattrick.Domain.World;
+namespace Hattrick.Domain.Seasons;
 
 public sealed class SeasonId(string? id = "") : UuidEntityId(id)
 {

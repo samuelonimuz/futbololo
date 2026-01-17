@@ -1,7 +1,6 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using Hattrick.Domain.Clubs;
+﻿using Hattrick.Domain.Clubs;
 
-namespace Hattrick.Domain.World;
+namespace Hattrick.Domain.Seasons;
 
 public sealed class TableEntry
 {

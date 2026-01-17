@@ -1,6 +1,9 @@
 ﻿using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Shared;
 using Xunit;
 
 namespace Hattrick.UnitTests.Domain.Authentication;

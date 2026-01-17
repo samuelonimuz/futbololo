@@ -5,6 +5,7 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Exceptions;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.Clubs;

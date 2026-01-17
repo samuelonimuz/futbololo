@@ -1,6 +1,7 @@
 ﻿using Aornis;
+using Hattrick.Domain.Leagues;
 
-namespace Hattrick.Domain.World;
+namespace Hattrick.Domain.Seasons;
 
 public interface ISeasonRepository
 {

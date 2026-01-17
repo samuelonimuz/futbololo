@@ -1,6 +1,5 @@
 ﻿using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 
 namespace Hattrick.Application.Contracts.Data;
 

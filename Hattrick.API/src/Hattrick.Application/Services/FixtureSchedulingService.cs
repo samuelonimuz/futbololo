@@ -1,7 +1,6 @@
 ﻿using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Services;
-using Hattrick.Domain.World;
 
 namespace Hattrick.Application.Services;
 

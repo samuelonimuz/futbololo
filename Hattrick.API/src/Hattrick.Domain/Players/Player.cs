@@ -2,7 +2,6 @@ using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
-using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Players;
 

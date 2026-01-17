@@ -4,6 +4,7 @@ using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Shared;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Users;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.Authentication;

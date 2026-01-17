@@ -1,6 +1,6 @@
 ﻿using Domaincrafters.Domain;
 
-namespace Hattrick.Domain.Authentication;
+namespace Hattrick.Domain.Authentication.Users;
 
 public sealed class RefreshTokenId(string? id = "") : UuidEntityId(id);
 

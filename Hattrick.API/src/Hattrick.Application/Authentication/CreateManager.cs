@@ -2,7 +2,9 @@
 using Domaincrafters.Application;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Domain.Authentication;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
+using Hattrick.Domain.Shared;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.Authentication;

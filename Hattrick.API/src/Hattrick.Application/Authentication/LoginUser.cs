@@ -6,6 +6,7 @@ using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Shared;
 using Domaincrafters.Application;
+using Hattrick.Domain.Authentication.Users;
 
 namespace Hattrick.Application.Authentication;
 

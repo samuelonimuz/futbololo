@@ -1,4 +1,4 @@
-using Hattrick.Domain.World;
+using Hattrick.Domain.Shared;
 
 namespace Hattrick.Domain.Players;
 

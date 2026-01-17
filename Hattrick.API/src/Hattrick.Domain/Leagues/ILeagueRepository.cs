@@ -1,4 +1,4 @@
-﻿namespace Hattrick.Domain.World;
+﻿namespace Hattrick.Domain.Leagues;
 
 public interface ILeagueRepository
 {

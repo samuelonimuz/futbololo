@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Hattrick.Application.Services;
 using Hattrick.Application.Contracts;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Users;
 using Moq;
 using Xunit;
 
