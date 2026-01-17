@@ -5,8 +5,6 @@ using Hattrick.Domain.Players;
 
 namespace Hattrick.Domain.MatchEngine;
 
-// step 1: calculate team strengths
-
 public class MatchEngine
 {
     private readonly MatchSimulationConfig _config;

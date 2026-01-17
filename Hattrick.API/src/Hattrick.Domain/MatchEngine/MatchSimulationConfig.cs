@@ -2,6 +2,7 @@
 
 public class MatchSimulationConfig
 {
+    // will be used to scale various probabilities in the future
     public int DurationMinutes { get; init; } = 90;
     public double AttackChancePerMinute { get; init; } = 0.08; 
 
