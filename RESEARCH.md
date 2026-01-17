@@ -112,7 +112,7 @@ MySQL mist veel van deze features of implementeert ze minder robuust.
 
 Voor Futbololo stond één doel centraal: de complexe match engine beschermen en testbaar houden, onafhankelijk van UI of opslag. Hieronder volgt een korte analyse van de geëvalueerde opties en de uiteindelijke motivatie voor Clean Architecture.
 
-### **1 Analyse van alternatieve architecturen**
+### 1 Analyse van alternatieve architecturen
 
 #### **1.1 Monolithisch MVC (Model-View-Controller): een traditionele web-app waarbij modellen, views en controllers samen in één codebase zitten.**
 
@@ -140,7 +140,7 @@ Reden van afwijzing: de match engine is de kernwaarde en vereist strikte isolati
 - Hogere overhead voor kleine teams: CI/CD, netwerk latency en debugging zijn lastiger.
 Reden van afwijzing: voor de huidige scope en teamgrootte zou microservices te veel operationele lasten en complexiteit toevoegen zonder duidelijke noodzaak.
 
-### **2 Keuze: Clean Architecture (Hexagonal / Ports & Adapters)**
+### 2 Keuze: Clean Architecture (Hexagonal / Ports & Adapters)
 **Opmerking:** vanwege tijdsdruk zijn we op enkele plaatsen afgeweken van de ideale architectuur. 
 We hebben in sommige use cases meerdere aggregates aangepast wat in gaat tegen onze architectuur. Dit hebben we gedaan omdat we hier niet genoeg op voorhand hadden over nagedacht en geen alternatief meer konden maken. Het doel is om dit te vervangen door een in-memory eventbus service.
 
@@ -164,7 +164,7 @@ Output-ports (gateways): definiëren wat de kern nodig heeft van buitenaf (bv. p
 
 Adapters (REST-controllers, EF-implementaties) implementeren deze ports en draaien aan de rand van de applicatie.
 
-### **3 Implementatie van de lagen in deze oplossing**
+### 3 Implementatie van de lagen in deze oplossing
 - `Hattrick.Domain`: entiteiten, value objects en pure domeinregels (match engine).
 - `Hattrick.Application`: use-cases, poorten (interfaces) en orkestratie; hier worden scenario's als 'simuleer wedstrijd' gedefinieerd.
 - `Hattrick.Infrastructure`: concrete adapters (EF Core persistence, WebApi controllers, externe services).
