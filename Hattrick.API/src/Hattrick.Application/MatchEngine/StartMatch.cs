@@ -16,6 +16,9 @@ namespace Hattrick.Application.MatchEngine;
 
 public sealed record StartMatchInput(string ClubIdA, string ClubIdB, Lineup? LineupHome, Lineup? LineupAway, string MatchId, bool RealTime);
 
+// not allowed according to DDD rules, but making a domain event at the moment will take too long
+// not allow because there is more than one transaction in one usecase
+// ideally we should build an in memory event bus to handle domain events across multiple aggregates within a single use case
 public sealed class StartMatch(
     IMatchRepository matchRepository,
     ISeasonRepository seasonRepository,
@@ -23,7 +26,7 @@ public sealed class StartMatch(
     IFindClubWithPlayersByIdQuery query,
     IMatchSimulationService matchSimulationService,
     ILogger<StartMatch> logger
-    ): IUseCase<StartMatchInput, Task<MatchResultResponse>>
+    ) : IUseCase<StartMatchInput, Task<MatchResultResponse>>
 {
     public async Task<MatchResultResponse> Execute(StartMatchInput input)
     {
@@ -52,10 +55,7 @@ public sealed class StartMatch(
         }
 
     }
-    
-    // not allowed according to DDD rules, but making a domain event at the moment will take too long
-    // not allow because there is more than one transaction in one usecase
-    // ideally we should build an in memory event bus to handle domain events across multiple aggregates within a single use case
+
     private async Task UpdateStandings(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
     {
         var matchesByLeague = GroupMatchesByLeague(playedMatches, ownMatchResult).Result;
@@ -63,7 +63,7 @@ public sealed class StartMatch(
         foreach (var leagueGroup in matchesByLeague)
         {
             var leagueMatches = leagueGroup.Value;
-            
+
             await ProcessLeagueStandings(leagueMatches);
         }
     }
@@ -73,39 +73,37 @@ public sealed class StartMatch(
         var firstMatchInLeague = leagueMatches.First();
         var clubData = await query.Fetch(firstMatchInLeague.HomeClubId.Value);
         var seasonDetails = await seasonRepository.ByLeagueId(LeagueId.Create(clubData.LeagueId));
-        
+
         if (!seasonDetails.HasValue)
         {
-            logger.LogWarning(new StringBuilder().Append("No season found for league ")
-                .Append(clubData.LeagueId)
-                .ToString());
+            logger.LogWarning("No season found for league {LeagueId}", clubData.LeagueId);
             return;
         }
-        
+
         var clubIdsFromMatches = leagueMatches
             .SelectMany(m => new ClubId[] { m.HomeClubId, m.AwayClubId })
             .Distinct();
-        
+
         seasonDetails.Value.RegisterClubs(clubIdsFromMatches);
         seasonDetails.Value.ProcessLegResults(leagueMatches);
-        
+
         await seasonRepository.Update(seasonDetails.Value);
     }
 
     private async Task<Dictionary<string, List<Match>>> GroupMatchesByLeague(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
     {
         var matchesByLeague = new Dictionary<string, List<Match>>();
-        
+
         var allMatches = new List<Match>(playedMatches.Value);
         var ownMatchId = ownMatchResult.Events.First().MatchId;
         var ownMatch = (await matchRepository.ById(MatchId.Create(ownMatchId))).Value;
         allMatches.Add(ownMatch);
-        
+
         foreach (var match in allMatches)
         {
             var homeClub = await query.Fetch(match.HomeClubId.Value);
             var leagueId = homeClub.LeagueId;
-            
+
             if (!matchesByLeague.ContainsKey(leagueId))
             {
                 matchesByLeague[leagueId] = new List<Match>();
@@ -120,13 +118,13 @@ public sealed class StartMatch(
         foreach (Match match in otherMatchesValue)
         {
             if (match == null || match.IsPlayed) throw new ArgumentException($"Match is already played!");
-            
+
             ClubData clubHomeData = await query.Fetch(match.HomeClubId.Value) ?? throw new ArgumentException($"Club with id {match.HomeClubId.Value} not found.");
             ClubData clubAwayData = await query.Fetch(match.AwayClubId.Value) ?? throw new ArgumentException($"Club with id {match.AwayClubId.Value} not found.");
-            
+
             Club clubHome = MapToClub(clubHomeData, null);
             Club clubAway = MapToClub(clubAwayData, null);
-            
+
             logger.LogInformation(new StringBuilder().Append("Match (")
                 .Append(match.Id.Value)
                 .Append(") starting: ")
@@ -134,14 +132,14 @@ public sealed class StartMatch(
                 .Append(" -vs- ")
                 .Append(clubAway.Name)
                 .ToString());
-            
+
             MatchResultResponse result =
                 await matchSimulationService.SimulateMatchAsync(match.Id, clubHome, clubAway, false);
             result.RoundNumber = match.RoundNumber;
             MatchEventDto endData = result.Events.Last();
-            
+
             match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
-        
+
             await matchRepository.Save(match);
         }
     }
@@ -150,13 +148,13 @@ public sealed class StartMatch(
     {
         Match? match = (await matchRepository.ById(matchId)).HasValue ? (await matchRepository.ById(matchId)).Value : null;
         if (match == null || match.IsPlayed) throw new ArgumentException($"Match not found ({matchId}) or match is already played!");
-            
+
         ClubData clubHomeData = await query.Fetch(input.ClubIdA) ?? throw new ArgumentException($"Club with id {input.ClubIdA} not found.");
         ClubData clubAwayData = await query.Fetch(input.ClubIdB) ?? throw new ArgumentException($"Club with id {input.ClubIdB} not found.");
-            
+
         Club clubHome = MapToClub(clubHomeData, input.LineupHome);
         Club clubAway = MapToClub(clubAwayData, input.LineupAway);
-            
+
         logger.LogInformation(new StringBuilder().Append("Match (")
             .Append(match.Id.Value)
             .Append(") starting: ")
@@ -168,15 +166,15 @@ public sealed class StartMatch(
         MatchResultResponse result =
             await matchSimulationService.SimulateMatchAsync(matchId, clubHome, clubAway, input.RealTime);
         result.RoundNumber = match.RoundNumber;
-        
+
         MatchEventDto endData = result.Events.Last();
         match.UpdateAfterPlayed((int)endData.Data["homeScore"], (int)endData.Data["awayScore"]);
-        
+
         await matchRepository.Save(match);
 
         return result;
     }
-    
+
 
     private Club MapToClub(ClubData clubData, Lineup? lineup)
     {
