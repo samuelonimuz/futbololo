@@ -99,7 +99,8 @@ public class Club : Entity<ClubId>
 
         club.Finances = finances;
         club.SeasonGoal = goal;
-
+        
+        // Record the initial balance transaction to keep financial history consistent
         club.RecordTransaction(new FinanceTransaction(
             DateTime.UtcNow,
             FinanceCategory.InitialBalance,
@@ -120,7 +121,7 @@ public class Club : Entity<ClubId>
         bool isBackgroundClub,
         Lineup? currentLineup,
         ClubId clubId,
-        ClubFinances finances,
+        ClubFinances finances,  // Needed for later to implement match rewards, add money for winning matches, etc.
         string seasonGoal
     )
     {
@@ -154,6 +155,7 @@ public class Club : Entity<ClubId>
         Finances = finances ?? throw new ArgumentNullException(nameof(finances));
     }
     
+    // Needed for adding money from match rewards, sponsorships in the future (not used yet)
     public void ReceiveIncome(DateTime occurredAtUtc, FinanceCategory category, Money amount, string description, string? referenceId = null)
     {
         if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
@@ -161,7 +163,8 @@ public class Club : Entity<ClubId>
         Finances.AddBalance(amount);
         RecordTransaction(new FinanceTransaction(occurredAtUtc, category, amount, description, referenceId));
     }
-
+    
+    // Needed for paying various club expenses in the future (not used yet)
     public FinanceTransaction SpendWage(DateTime occurredAtUtc, Money amount, string description, string? referenceId = null)
     {
         Finances.SpendWage(amount);
@@ -173,7 +176,7 @@ public class Club : Entity<ClubId>
             referenceId
         ));
     }
-
+    
     public FinanceTransaction SpendTransfer(DateTime occurredAtUtc, Money fee, string description, string? referenceId = null)
     {
         if (fee.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(fee));
@@ -202,6 +205,7 @@ public class Club : Entity<ClubId>
         ));
     }
 
+    // Record the initial balance transaction to keep financial history consistent
     private FinanceTransaction RecordTransaction(FinanceTransaction tx)
     {
         _transactions.Add(tx);
@@ -230,17 +234,17 @@ public class Club : Entity<ClubId>
     public override void ValidateState()
     {
         if (string.IsNullOrWhiteSpace(Name))
-            throw new ArgumentException("Club name cannot be empty or have white space.", nameof(Name));
+            throw new ArgumentException("Club name cannot be empty or have white space.");
         if (string.IsNullOrWhiteSpace(ShieldUrl))
-            throw new ArgumentException("Shield URL cannot be empty or have white space.", nameof(ShieldUrl));
+            throw new ArgumentException("Shield URL cannot be empty or have white space.");
         if (string.IsNullOrWhiteSpace(StadiumName))
-            throw new ArgumentException("Stadium name cannot be empty or have white space.", nameof(StadiumName));
+            throw new ArgumentException("Stadium name cannot be empty or have white space.");
         if (string.IsNullOrWhiteSpace(tShirtColor))
-            throw new ArgumentException("T-Shirt color cannot be empty or have white space.", nameof(tShirtColor));
+            throw new ArgumentException("T-Shirt color cannot be empty or have white space.");
         if (LeagueId == null)
-            throw new ArgumentNullException(nameof(LeagueId), "LeagueId cannot be null.");
+            throw new ArgumentNullException("LeagueId cannot be null.");
         if (!Enum.IsDefined(typeof(Tier), Tier))
-            throw new ArgumentOutOfRangeException(nameof(Tier), "Invalid tier value."); ;
+            throw new ArgumentOutOfRangeException("Invalid tier value.");
         
     }
 }
