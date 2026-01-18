@@ -21,36 +21,33 @@ public class RegisterUser(
 {
     public async Task<AuthenticationResult> Execute(RegisterNewUserInput input, CancellationToken ct = default)
     {
-        try
-        {
-            if (string.IsNullOrWhiteSpace(input.Username))
-                throw new ArgumentException("Username is required", nameof(input.Username));
+        ValidateInput(input);
 
-            if (input.Email is null)
-                throw new ArgumentException("Email is required", nameof(input.Email));
+        var passwordHash = passwordHashingService.Hash(input.Password);
 
-            if (string.IsNullOrWhiteSpace(input.Password))
-                throw new ArgumentException("Password is required", nameof(input.Password));
+        var user = User.Create(input.Username, input.Email, passwordHash);
 
-            var passwordHash = passwordHashingService.Hash(input.Password);
+        await userRepository.Save(user);
+        await unitOfWork.Do();
 
-            var user = User.Create(input.Username, input.Email, passwordHash);
+        var authResult = await authService.GenerateAndSaveTokensAsync(user, ct);
 
-            await userRepository.Save(user);
-            await unitOfWork.Do();
+        await unitOfWork.Do();
 
-            var authResult = await authService.GenerateAndSaveTokensAsync(user, ct);
+        logger.LogInformation("New user registered with ID: {UserId}", user.Id);
 
-            await unitOfWork.Do();
+        return new AuthenticationResult(user.Id, authResult.AccessToken, authResult.RefreshToken);
+    }
 
-            logger.LogInformation("New user registered with ID: {UserId}", user.Id);
+    private static void ValidateInput(RegisterNewUserInput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.Username))
+            throw new ArgumentException("Username is required", nameof(input.Username));
 
-            return new AuthenticationResult(user.Id, authResult.AccessToken, authResult.RefreshToken);
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Registration failed for email {Email}", input.Email);
-            throw;
-        }
+        if (input.Email is null)
+            throw new ArgumentException("Email is required", nameof(input.Email));
+
+        if (string.IsNullOrWhiteSpace(input.Password))
+            throw new ArgumentException("Password is required", nameof(input.Password));
     }
 }

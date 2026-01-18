@@ -12,7 +12,7 @@ namespace Hattrick.Application.Authentication;
 public record RefreshTokenRequest(string RefreshToken);
 
 public class RequestRefreshToken(
-    IRefreshTokenRepository refreshTokenRepository,
+    IRefreshTokenRepository refreshTokenRepository, // Moeten eigenlijk de tokens opslaan bij de users... geen tijd meer voor en was niet MVP. Dit gaat in tegen DDD van 1 aggregate aanpassen per opperatie
     IUserRepository userRepository,
     IAuthService authService,
     IUnitOfWork unitOfWork,

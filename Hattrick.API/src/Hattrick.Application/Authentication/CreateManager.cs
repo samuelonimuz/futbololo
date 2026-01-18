@@ -27,7 +27,7 @@ public sealed class CreateManager(
     {
         ValidateInput(input);
 
-        var userId = UserId.Create(input.UserId);
+        UserId userId = UserId.Create(input.UserId);
 
         Optional<Manager> existing = await managerRepository.GetByUserIdAsync(userId);
         if (existing.HasValue)
@@ -41,7 +41,7 @@ public sealed class CreateManager(
             return new ManagerCreationResult(existing.Value.Id.Value);
         }
 
-        var manager = CreateFromInput(input, userId);
+        Manager manager = CreateFromInput(input, userId);
 
         await managerRepository.Save(manager);
         await uow.Do();
@@ -54,6 +54,7 @@ public sealed class CreateManager(
 
         return new ManagerCreationResult(manager.Id.Value);
     }
+    
     // static because it does not depend on instance state and doesnt access internal fields
     private static Manager CreateFromInput(CreateManagerInput input, UserId userId)
     {

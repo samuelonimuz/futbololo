@@ -29,7 +29,9 @@ public class LoginUser(
         var user = userResult.Value;
         ValidatePassword(input, user);
 
-        var authResult = await authService.GenerateAndSaveTokensAsync(user, ct);
+        // CancellationToken = used to stop or interupt tasks (db queries, processes) when
+        //   cacellation is requested task stops if user closes tab, cancels request, network disconnets
+        var authResult = await authService.GenerateAndSaveTokensAsync(user, ct); 
         await unitOfWork.Do();
 
         logger.LogInformation("User logged in successfully with email {Email}", input.Email);
