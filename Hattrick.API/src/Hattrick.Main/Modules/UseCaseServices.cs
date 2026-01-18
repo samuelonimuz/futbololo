@@ -9,16 +9,21 @@ using Hattrick.Application.Clubs;
 using Hattrick.Application.Contracts;
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
+using Hattrick.Application.League;
+using Hattrick.Application.Managers;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.SquadDashboard.Contracts;
+using Hattrick.Application.SquadManagement;
 using Hattrick.Application.World;
 using Hattrick.Domain.Clubs;
 using Hattrick.Application.Standings;
 using Hattrick.Application.Standings.Contracts;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
-using GetTransferListInput = Hattrick.Application.SquadDashboard.GetTransferListInput;
+using Hattrick.Domain.Seasons;
+using GetTransferListInput = Hattrick.Application.SquadManagement.GetTransferListInput;
 
 namespace Hattrick.Main.Modules;
 
@@ -91,8 +96,8 @@ public static class UseCaseServices
             var passwordHasher = provider.GetRequiredService<IPasswordHashingService>();
             var authService = provider.GetRequiredService<IAuthService>();
             var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
-            var logger = provider.GetRequiredService<ILogger<RegisterNewUser>>();
-            return new RegisterNewUser(userRepo, passwordHasher, authService, unitOfWork, logger);
+            var logger = provider.GetRequiredService<ILogger<RegisterUser>>();
+            return new RegisterUser(userRepo, passwordHasher, authService, unitOfWork, logger);
         });
     }
 
@@ -120,8 +125,8 @@ public static class UseCaseServices
                 var userRepo = provider.GetRequiredService<IUserRepository>();
                 var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
                 var authService = provider.GetRequiredService<IAuthService>();
-                var logger = provider.GetRequiredService<ILogger<RequestNewRefreshToken>>();
-                return new RequestNewRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
+                var logger = provider.GetRequiredService<ILogger<RequestRefreshToken>>();
+                return new RequestRefreshToken(refreshTokenRepository, userRepo, authService, unitOfWork, logger);
             });
     }
     

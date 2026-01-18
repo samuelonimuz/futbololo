@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Hattrick.Application.Contracts.Data;
+using Hattrick.Application.League;
 using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard;
 using Hattrick.Application.Standings;

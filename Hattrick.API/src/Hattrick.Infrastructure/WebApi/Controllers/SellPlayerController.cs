@@ -1,5 +1,6 @@
 ﻿using Hattrick.Application.Shared;
 using Hattrick.Application.SquadDashboard;
+using Hattrick.Application.SquadManagement;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;

@@ -1,4 +1,5 @@
-﻿using Hattrick.Application.World;
+﻿using Hattrick.Application.Managers;
+using Hattrick.Application.World;
 using Hattrick.UnitTests.Shared;
 using Xunit;
 

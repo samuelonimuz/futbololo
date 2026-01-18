@@ -3,7 +3,9 @@ using Domaincrafters.Application;
 using Hattrick.Application.Authentication;
 using Hattrick.Application.Authentication.ResultDTOs;
 using Hattrick.Domain.Authentication;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
+using Hattrick.Domain.Shared;
 using Microsoft.Extensions.Logging;
 using Moq;
 
@@ -398,7 +400,7 @@ public class CreateManagerTests
         _managerRepositoryMock.Verify(x => x.Save(It.Is<Manager>(m => 
             m.Nationality.IsoCode == "BE" && // Should be normalized to uppercase
             m.Nationality.Name == "Belgium" &&
-            m.Nationality.FlagUrl == "flags/be.svg")), Times.Once);
+            m.Nationality.FlagUrl == "images/flags/be.svg")), Times.Once);
     }
 
     [Fact]
@@ -420,7 +422,7 @@ public class CreateManagerTests
         
         _managerRepositoryMock.Verify(x => x.Save(It.Is<Manager>(m => 
             m.Nationality.IsoCode == "US" && // Should be normalized to uppercase
-            m.Nationality.FlagUrl == "flags/us.svg")), Times.Once);
+            m.Nationality.FlagUrl == "images/flags/us.svg")), Times.Once);
     }
 
     // Edge Case Tests

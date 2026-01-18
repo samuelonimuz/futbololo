@@ -1,7 +1,8 @@
 ﻿using System.Text.Json;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

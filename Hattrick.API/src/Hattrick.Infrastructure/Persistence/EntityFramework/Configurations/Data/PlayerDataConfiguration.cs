@@ -2,7 +2,6 @@
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

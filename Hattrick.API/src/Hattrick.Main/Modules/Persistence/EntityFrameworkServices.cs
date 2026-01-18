@@ -2,10 +2,12 @@
 using Domaincrafters.Application;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Contexts;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Vendors;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Queries;

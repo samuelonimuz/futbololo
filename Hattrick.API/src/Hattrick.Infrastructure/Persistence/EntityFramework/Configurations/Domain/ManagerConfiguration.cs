@@ -1,7 +1,9 @@
 ﻿using System.Text.Json;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Leagues;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

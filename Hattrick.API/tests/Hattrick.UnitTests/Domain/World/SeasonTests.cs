@@ -1,7 +1,8 @@
 ﻿using System.Reflection;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 
 namespace Hattrick.UnitTests.Domain.World;
 

@@ -3,11 +3,11 @@ using System.Threading.Tasks;
 using Hattrick.Application.MatchEngine;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.MatchEngine;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Matches.MatchEvents;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 using Moq;
 using Xunit;
 

@@ -9,9 +9,10 @@ using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 using Microsoft.Extensions.Logging;
 using System.Diagnostics.CodeAnalysis;
+using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Seasons;
 // using Moq; replaced logger mock with DefaultMockTestLogger from Shared
 using Xunit;
 using Match = Hattrick.Domain.Matches.Match;

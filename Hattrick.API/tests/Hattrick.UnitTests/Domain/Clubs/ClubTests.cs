@@ -1,9 +1,9 @@
 ﻿using System.Collections;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 
 namespace Hattrick.UnitTests.Domain.Clubs;
 

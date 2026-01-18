@@ -1,5 +1,6 @@
 ﻿using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.SquadDashboard;
+using Hattrick.Application.SquadManagement;
 using Hattrick.Domain.Players;
 using Hattrick.UnitTests.Shared;
 

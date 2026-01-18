@@ -1,92 +1,106 @@
 ﻿using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Services;
-using Hattrick.Domain.World;
 
 namespace Hattrick.Application.Services;
 
-using Hattrick.Domain.Matches;
-using Hattrick.Domain.Clubs;
-
-public class FixtureSchedulingService : IFixtureSchedulingService
+public sealed class FixtureSchedulingService : IFixtureSchedulingService
 {
-    public static List<Match> GenerateFixtures(List<ClubId> clubIds)
+    public static List<Match> GenerateFixtures(List<ClubId> clubs)
     {
-        ValidateClubCount(clubIds);
+        EnsureEvenNumberOfClubs(clubs);
 
-        var matches = new List<Match>();
-        // mutable copy of the list to handle rotation
-        var rotatingClubs = new List<ClubId>(clubIds);
-
-        int roundsInSingleLeg = clubIds.Count - 1;
-        int matchesPerRound = clubIds.Count / 2;
-
-        for (int roundIndex = 0; roundIndex < roundsInSingleLeg; roundIndex++)
+        var fixtures = new List<Match>();
+        var rotation = new List<ClubId>(clubs);
+        
+        // lets say we have 8 clubs
+        // each club must face 7 other clubs
+        // how many matchdays are needed so everyone plays everyone once?  
+        int matchDaysInSingleRoundRobin = clubs.Count - 1; // - 1 because each team can't play itself
+        
+        // how many matches can be played at the same time, without reusing teams?
+        int matchesPerMatchDay = clubs.Count / 2;
+        // per matchday we can have 4 matches (8 clubs / 2) 
+        for (int round = 0; round < matchDaysInSingleRoundRobin; round++)
         {
-            var matchesInRound = CreateMatchesForRound(roundIndex, matchesPerRound, rotatingClubs, roundsInSingleLeg);
-            matches.AddRange(matchesInRound);
+            // we generate fixtures for both legs in one go
+            fixtures.AddRange(
+                CreateRoundFixtures(rotation, round, matchDaysInSingleRoundRobin, matchesPerMatchDay)
+            );
 
-            RotateClubs(rotatingClubs);
+            RotateTeams(rotation);
         }
 
-        return matches;
+        return fixtures;
     }
 
-    private static void ValidateClubCount(List<ClubId> clubs)
+    private static void EnsureEvenNumberOfClubs(List<ClubId> clubs)
     {
         if (clubs.Count % 2 != 0)
-            throw new ArgumentException("League generation requires an even number of clubs.");
+            throw new ArgumentException("Fixture generation requires an even number of clubs.");
     }
 
-    private static List<Match> CreateMatchesForRound(int roundIndex, int matchesPerRound, List<ClubId> currentOrder, int roundsInSingleLeg)
+    // Round generation
+    private static IEnumerable<Match> CreateRoundFixtures(
+        List<ClubId> rotation,
+        int round,
+        int matchDays,
+        int matchesPerMatchDay)
     {
-        var roundMatches = new List<Match>();
-
-        for (int matchIndex = 0; matchIndex < matchesPerRound; matchIndex++)
+        // Here we create both legs (home and away) for each match
+        for (int index = 0; index < matchesPerMatchDay; index++)
         {
-            // Identify the two teams playing each other
-            var (teamA, teamB) = GetPairing(matchIndex, currentOrder);
+            var (teamA, teamB) = PairTeams(rotation, index);
+            var (home, away) = DecideHomeAndAway(teamA, teamB, round, index);
 
-            // Decide who plays Home to ensure balance
-            var (home, away) = DetermineHomeAndAway(teamA, teamB, roundIndex, matchIndex);
+            // First leg
+            yield return Match.Create(
+                home,
+                away,
+                roundNumber: round + 1
+            );
 
-            // First Leg match
-            int matchDayFirstLeg = roundIndex + 1;
-            roundMatches.Add(Match.Create(home, away, matchDayFirstLeg));
-
-            // Second Leg match (Mirror the first leg)
-            int matchDaySecondLeg = matchDayFirstLeg + roundsInSingleLeg;
-            roundMatches.Add(Match.Create(away, home, matchDaySecondLeg));
+            // Return leg (mirrored)
+            yield return Match.Create(
+                away,
+                home,
+                roundNumber: round + 1 + matchDays
+            );
         }
-
-        return roundMatches;
     }
 
-    private static (ClubId TeamA, ClubId TeamB) GetPairing(int matchIndex, List<ClubId> currentOrder)
+    // Pairing logic
+    private static (ClubId TeamA, ClubId TeamB) PairTeams(
+        List<ClubId> teams,
+        int index)
     {
-        // Top of the list vs Bottom of the list
-        int indexA = matchIndex;
-        int indexB = currentOrder.Count - 1 - matchIndex;
-        
-        return (currentOrder[indexA], currentOrder[indexB]);
+        // Pair first with last, second with second last, etc.
+        return (teams[index], teams[teams.Count - 1 - index]);
     }
-
-    // logic to prevent teams from playing too many consecutive Home or Away games.
-    // alternates between home and away for each team on each leg
-    private static (ClubId Home, ClubId Away) DetermineHomeAndAway(ClubId teamA, ClubId teamB, int roundIndex, int matchIndex)
+    
+    // Home / Away balancing
+    private static (ClubId Home, ClubId Away) DecideHomeAndAway(
+        ClubId teamA,
+        ClubId teamB,
+        int round,
+        int matchIndex)
     {
+        // Anchor pairing alternates by round
         if (matchIndex == 0)
-        {
-            return roundIndex % 2 == 0 ? (teamA, teamB) : (teamB, teamA);
-        }
+            return round % 2 == 0 ? (teamA, teamB) : (teamB, teamA);
 
-        return (roundIndex + matchIndex) % 2 == 0 ? (teamA, teamB) : (teamB, teamA);
+        // Other pairings alternate by round + index
+        return (round + matchIndex) % 2 == 0
+            ? (teamA, teamB)
+            : (teamB, teamA);
     }
 
-    private static void RotateClubs(List<ClubId> clubs)
+    // Rotation (circle method)
+    private static void RotateTeams(List<ClubId> teams)
     {
-        var lastTeam = clubs[^1];
-        clubs.RemoveAt(clubs.Count - 1);
-        clubs.Insert(1, lastTeam);
+        // Keep first team fixed, rotate the rest
+        var last = teams[^1];
+        teams.RemoveAt(teams.Count - 1);
+        teams.Insert(1, last);
     }
 }

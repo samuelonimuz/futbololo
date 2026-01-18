@@ -1,4 +1,5 @@
 ﻿using Domaincrafters.Application;
+using Hattrick.Application.Managers;
 using Hattrick.Application.World;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;

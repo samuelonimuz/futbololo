@@ -5,18 +5,13 @@ using Hattrick.Domain.Players;
 
 namespace Hattrick.Domain.MatchEngine;
 
-// step 1: calculate team strengths
-
 public class MatchEngine
 {
-    private readonly MatchSimulationConfig _config;
 
-    public MatchEngine(MatchSimulationConfig config)
+    public MatchEngine()
     {
-        _config = config;
+        
     }
-
-    public MatchSimulationConfig GetConfig() => _config;
 
     public List<MatchEvent> SimulateMatch(MatchId matchId, Club clubHome, Club clubAway)
     {
@@ -60,17 +55,13 @@ public class MatchEngine
         var homeTeamStats = CalculateTeamStats(clubHome.CurrentLineup!);
         var awayTeamStats = CalculateTeamStats(clubAway.CurrentLineup!);
 
-        // Bepaal basiskans op goal per 'tijdseenheid'
-        double baseGoalChance = 0.025; // 2.5% kans per interval TODO: zet in config
-
         return new MatchState(
             homeScore,
             awayScore,
             homePossession,
             awayPossession,
             homeTeamStats,
-            awayTeamStats,
-            baseGoalChance
+            awayTeamStats
         );
     }
 
@@ -83,7 +74,7 @@ public class MatchEngine
         Random rng)
     {
         // Simuleer de wedstrijd in intervallen (bijv. 90 intervallen voor 90 minuten)
-        for (int minute = 1; minute <= _config.DurationMinutes; minute++)
+        for (int minute = 1; minute <= MatchSimulationConfig.DurationMinutes; minute++)
         {
             AddMinuteEvent(matchId, events, minute);
 
@@ -195,13 +186,13 @@ public class MatchEngine
         // Momentum effect: team dat scoort krijgt tijdelijk boost
         if (isHomeChance)
         {
-            homeTeamStats.MomentumBoost = Math.Min(homeTeamStats.MomentumBoost + 0.1, 0.3);
-            awayTeamStats.MomentumBoost = Math.Max(awayTeamStats.MomentumBoost - 0.05, -0.2);
+            homeTeamStats.MomentumBoost = Math.Min(homeTeamStats.MomentumBoost + MatchSimulationConfig.MinAdditionHomeMomentumBoost, MatchSimulationConfig.MaxAdditionHomeMomentumBoost);
+            awayTeamStats.MomentumBoost = Math.Max(awayTeamStats.MomentumBoost - MatchSimulationConfig.MinAdditionAwayMomentumBoost, MatchSimulationConfig.MaxAdditionAwayMomentumBoost);
         }
         else
         {
-            awayTeamStats.MomentumBoost = Math.Min(awayTeamStats.MomentumBoost + 0.1, 0.3);
-            homeTeamStats.MomentumBoost = Math.Max(homeTeamStats.MomentumBoost - 0.05, -0.2);
+            awayTeamStats.MomentumBoost = Math.Min(awayTeamStats.MomentumBoost + MatchSimulationConfig.MinAdditionHomeMomentumBoost, MatchSimulationConfig.MaxAdditionHomeMomentumBoost);
+            homeTeamStats.MomentumBoost = Math.Max(homeTeamStats.MomentumBoost - MatchSimulationConfig.MinAdditionAwayMomentumBoost, MatchSimulationConfig.MaxAdditionAwayMomentumBoost);
         }
     }
 
@@ -214,7 +205,7 @@ public class MatchEngine
         Random rng)
     {
         // Kleine kans op andere events (corners, gele kaarten, etc.)
-        if (rng.NextDouble() < 0.03) // 3% kans per interval
+        if (rng.NextDouble() < MatchSimulationConfig.RandomEventChance)
         {
             events.Add(GenerateRandomEvent(matchId, minute, clubHome, clubAway, rng)); // TODO if more events are added add them
         }
@@ -223,12 +214,12 @@ public class MatchEngine
     private void AddEndMatchEvent(MatchId matchId, List<MatchEvent> events, MatchState state)
     {
         // Einde wedstrijd
-        double homePossessionProcent = Math.Round((double)state.HomePossession / _config.DurationMinutes * 100, 2);
-        double awayPossessionProcent = Math.Round((double)state.AwayPossession / _config.DurationMinutes * 100, 2);
+        double homePossessionProcent = Math.Round((double)state.HomePossession / MatchSimulationConfig.DurationMinutes * 100, 2);
+        double awayPossessionProcent = Math.Round((double)state.AwayPossession / MatchSimulationConfig.DurationMinutes * 100, 2);
 
         events.Add(EndMatchEvent.Create(
             matchId,
-            _config.DurationMinutes - 1,
+            MatchSimulationConfig.DurationMinutes - 1,
             state.HomeScore,
             state.AwayScore,
             homePossessionProcent,
@@ -258,7 +249,6 @@ public class MatchEngine
     {
         var stats = new TeamStats();
 
-        // Bereken gemiddelde ratings per positiegroep
         var goalkeepers = lineup.StartingLineup.Where(p => p.PositionOnPitch == PlayerPosition.GK);
         var defenders = lineup.StartingLineup.Where(p => IsDefender(p.PositionOnPitch));
         var midfielders = lineup.StartingLineup.Where(p => IsMidfielder(p.PositionOnPitch));
@@ -266,23 +256,23 @@ public class MatchEngine
 
         // Aanvalskracht: focus op aanvallers en aanvallende middenvelders
         stats.AttackRating = CalculateWeightedAverage(
-            attackers.Select(p => (p.Stats.Attacking + p.Stats.Pace + p.Stats.Dribbling) / 3.0),
-            midfielders.Select(p => (p.Stats.Attacking + p.Stats.Passing) / 2.5),
-            weights: new[] { 1.5, 1.0 }
+            attackers.Select(p => (p.Stats.Attacking + p.Stats.Pace + p.Stats.Dribbling) / MatchSimulationConfig.AttackersStatDivisorForAttackRating),
+            midfielders.Select(p => (p.Stats.Attacking + p.Stats.Passing) / MatchSimulationConfig.MidfieldersAttackStatDivisor), // Dit geeft Passing meer gewicht dan Attacking voor middenvelders
+            weights: new[] { MatchSimulationConfig.AttackersWeightForAttackRating, MatchSimulationConfig.MidfieldersWeightForAttackRating } // Attackers are weighted 1.5x more than midfielders for attacking purposes.
         );
 
         // Verdedigingskracht: focus op verdedigers en keeper
         stats.DefenseRating = CalculateWeightedAverage(
-            defenders.Select(p => (p.Stats.Defending + p.Stats.Mental + p.Stats.Pace) / 3.0),
-            goalkeepers.Select(p => (p.Stats.Goalkeeping + p.Stats.Mental) / 2.0),
-            weights: new[] { 1.2, 1.5 }
+            defenders.Select(p => (p.Stats.Defending + p.Stats.Mental + p.Stats.Pace) / MatchSimulationConfig.DefendersStatDivisorForDefenseRating),
+            goalkeepers.Select(p => (p.Stats.Goalkeeping + p.Stats.Mental) / MatchSimulationConfig.GoalkeepersStatDivisorForDefenseRating), // Normaal gemiddelde
+            weights: new[] { MatchSimulationConfig.DefendersWeightForDefenseRating, MatchSimulationConfig.GoalkeepersWeightForDefenseRating } // Goalkeeper > Defenders > (excluding other positions)
         );
 
         // Middenveld controle
         stats.MidfieldRating = CalculateWeightedAverage(
-            midfielders.Select(p => (p.Stats.Passing + p.Stats.Dribbling + p.Stats.Mental) / 3.0),
-            defenders.Select(p => p.Stats.Passing * 0.7),
-            weights: new[] { 1.3, 0.7 }
+            midfielders.Select(p => (p.Stats.Passing + p.Stats.Dribbling + p.Stats.Mental) / MatchSimulationConfig.MidfieldersStatDivisorForMidfieldRating),
+            defenders.Select(p => p.Stats.Passing * MatchSimulationConfig.DefendersPassingContributionFactorForMidfield), // Verdedigers dragen wel bij aan build-up, maar minder dan echte middenvelders
+            weights: new[] { MatchSimulationConfig.MidfieldersWeightForMidfieldRating, MatchSimulationConfig.DefendersWeightForMidfieldRating } // Midfielders dictate the play, but defenders can also provide quality passes (build-up).
         );
 
         // Team chemistry (formatie bonus)
@@ -302,18 +292,18 @@ public class MatchEngine
         double bonus = 1.0;
 
         // Te weinig/middel spelers geeft penalty
-        if (goalkeeperCount != 1) bonus *= 0.8; // Geen of te veel keepers
-        if (defenderCount < 3) bonus *= 0.9;    // Te weinig verdedigers
-        if (defenderCount > 5) bonus *= 0.95;   // Te veel verdedigers
-        if (midfielderCount < 2) bonus *= 0.85; // Te weinig middenvelders
-        if (attackerCount < 1) bonus *= 0.8;    // Geen aanvallers
+        if (goalkeeperCount != MatchSimulationConfig.RequiredGoalkeepers) bonus *= MatchSimulationConfig.WrongGoalkeeperCountPenalty; // Geen of te veel keepers
+        if (defenderCount < MatchSimulationConfig.MinDefenders) bonus *= MatchSimulationConfig.TooFewDefendersPenalty;    // Te weinig verdedigers
+        if (defenderCount > MatchSimulationConfig.MaxDefenders) bonus *= MatchSimulationConfig.TooManyDefendersPenalty;   // Te veel verdedigers
+        if (midfielderCount < MatchSimulationConfig.MinMidfielders) bonus *= MatchSimulationConfig.TooFewMidfieldersPenalty; // Te weinig middenvelders
+        if (attackerCount < MatchSimulationConfig.MinAttackers) bonus *= MatchSimulationConfig.TooFewAttackersPenalty;    // Geen aanvallers
 
         // Goede balans geeft bonus
-        if (defenderCount >= 3 && defenderCount <= 5 &&
-            midfielderCount >= 3 && midfielderCount <= 5 &&
-            attackerCount >= 1 && attackerCount <= 3)
+        if (defenderCount >= MatchSimulationConfig.MinDefenders && defenderCount <= MatchSimulationConfig.MaxDefenders &&
+            midfielderCount >= MatchSimulationConfig.MinMidfielders && midfielderCount <= MatchSimulationConfig.MaxMidfielders &&
+            attackerCount >= MatchSimulationConfig.MinAttackers && attackerCount <= MatchSimulationConfig.MaxAttackers)
         {
-            bonus *= 1.1;
+            bonus *= MatchSimulationConfig.BalancedFormationBonus;
         }
 
         return bonus;
@@ -321,6 +311,11 @@ public class MatchEngine
 
     private double CalculateWeightedAverage(IEnumerable<double> primaryValues, IEnumerable<double> secondaryValues, double[] weights)
     {
+        // Voorbeeld met AttackRating:
+        // primaryValues = aanvallers ratings (gemiddelde van 3 stats)
+        // secondaryValues = middenvelders ratings (gemiddelde van 2 stats)
+        // weights = [1.5, 1.0]
+        
         var primaryList = primaryValues.ToList();
         var secondaryList = secondaryValues.ToList();
 
@@ -330,8 +325,12 @@ public class MatchEngine
         double primarySum = primaryList.Sum() * weights[0];
         double secondarySum = secondaryList.Sum() * weights[1];
 
+        // Totale gewicht: aantal spelers × hun individuele positiegewicht
+        // Dit zorgt dat een enkele aanvaller (gewicht 1.5) zwaarder telt dan een middenvelder (gewicht 1.0)
         double totalWeight = (primaryList.Count * weights[0]) + (secondaryList.Count * weights[1]);
 
+        // Gewogen gemiddelde: som van gewogen waarden gedeeld door totale gewicht
+        // NIET gedeeld door totaal aantal spelers, want posities hebben verschillende invloed
         return totalWeight > 0 ? (primarySum + secondarySum) / totalWeight : 0;
     }
 
@@ -363,15 +362,15 @@ public class MatchEngine
     private double CalculateGoalProbability(TeamStats attackingTeam, TeamStats defendingTeam, int minute)
     {
         // Basis kans
-        double probability = 0.025; // TODO fix config
+        double probability = MatchSimulationConfig.BaseProbability; // TODO fix config
 
         // Aanval vs Verdediging ratio
-        double attackDefenseRatio = attackingTeam.AttackRating / (defendingTeam.DefenseRating + 20);
+        double attackDefenseRatio = attackingTeam.AttackRating / (defendingTeam.DefenseRating + MatchSimulationConfig.DefenseRatingBuffer);
         probability *= attackDefenseRatio;
 
         // Middenveld voordeel
-        double midfieldAdvantage = attackingTeam.MidfieldRating / (defendingTeam.MidfieldRating + 10);
-        probability *= (0.8 + (midfieldAdvantage * 0.4));
+        double midfieldAdvantage = attackingTeam.MidfieldRating / (defendingTeam.MidfieldRating + MatchSimulationConfig.MidfieldRatingBuffer);
+        probability *= (MatchSimulationConfig.MidfieldBaseFactor + (midfieldAdvantage * MatchSimulationConfig.MidfieldMaxBonus));
 
         // Team chemistry bonus
         probability *= (1.0 + attackingTeam.TeamChemistry);
@@ -384,21 +383,21 @@ public class MatchEngine
 
         // Thuisspelersvoordeel (indien van toepassing)
         if (attackingTeam.IsHomeTeam)
-            probability *= 1.1;
+            probability *= MatchSimulationConfig.HomeTeamAdvantage;
 
         // Zorg dat kans realistisch blijft
-        return Math.Max(0.005, Math.Min(probability, 0.08));
+        return Math.Max(MatchSimulationConfig.MinProbability, Math.Min(probability, MatchSimulationConfig.MaxProbability));
     }
 
     private double GetMinuteFactor(int minute)
     {
         // Meer goals aan het begin en einde van de wedstrijd
-        if (minute <= 15) return 0.9;  // Begin: iets minder
-        if (minute <= 30) return 1.0;  // Normaal
-        if (minute <= 45) return 1.1;  // Voor rust: iets meer
-        if (minute <= 60) return 0.95; // Na rust: iets minder
-        if (minute <= 75) return 1.0;  // Normaal
-        return 1.3; // Laatste 15 min: meeste goals!
+        if (minute <= 15) return MatchSimulationConfig.MinuteFactors["First15"];  // Begin: iets minder
+        if (minute <= 30) return MatchSimulationConfig.MinuteFactors["15to30"];  // Normaal
+        if (minute <= 45) return MatchSimulationConfig.MinuteFactors["30to45"];  // Voor rust: iets meer
+        if (minute <= 60) return MatchSimulationConfig.MinuteFactors["45to60"]; // Na rust: iets minder
+        if (minute <= 75) return MatchSimulationConfig.MinuteFactors["60to75"];  // Normaal
+        return MatchSimulationConfig.MinuteFactors["Last15"]; // Laatste 15 min: meeste goals!
     }
 
     // -----------------------
@@ -440,36 +439,36 @@ public class MatchEngine
         {
             case PlayerPosition.ST:
             case PlayerPosition.CF:
-                weight = 2.0;
+                weight = MatchSimulationConfig.ST_CF_Weight;
                 break;
             case PlayerPosition.LW:
             case PlayerPosition.RW:
             case PlayerPosition.CAM:
-                weight = 1.5;
+                weight = MatchSimulationConfig.LW_RW_CAM_Weight;
                 break;
             case PlayerPosition.LF:
             case PlayerPosition.RF:
-                weight = 1.3;
+                weight = MatchSimulationConfig.LF_RF_Weight;
                 break;
             case PlayerPosition.CM:
             case PlayerPosition.LM:
             case PlayerPosition.RM:
-                weight = 0.8;
+                weight = MatchSimulationConfig.CM_LM_RM_Weight;
                 break;
             case PlayerPosition.CDM:
-                weight = 0.3;
+                weight = MatchSimulationConfig.CDM_Weight;
                 break;
             default: // Verdedigers
-                weight = 0.1;
+                weight = MatchSimulationConfig.DefendersWeight;
                 break;
         }
 
         // Stats multiplier
-        double statsMultiplier = (player.Stats.Attacking * 0.4) +
-                                (player.Stats.Pace * 0.25) +
-                                (player.Stats.Dribbling * 0.2) +
-                                (player.Stats.Mental * 0.15);
-        statsMultiplier /= 100; // Normalize
+        double statsMultiplier = (player.Stats.Attacking * MatchSimulationConfig.AttackingStatWeightForScoring) +
+                                (player.Stats.Pace * MatchSimulationConfig.PaceStatWeightForScoring) +
+                                (player.Stats.Dribbling * MatchSimulationConfig.DribblingStatWeightForScoring) +
+                                (player.Stats.Mental * MatchSimulationConfig.MentalStatWeightForScoring);
+        statsMultiplier /= 100; // Normalize 0-1
 
         return weight * (1.0 + statsMultiplier);
     }
@@ -483,7 +482,7 @@ public class MatchEngine
     private TeamType DetermineChanceTeam(TeamStats home, TeamStats away, int minute, Random rng)
     {
         // Bepaal wie de kans krijgt op basis van middenveld controle
-        double homeControl = home.MidfieldRating * (home.IsHomeTeam ? 1.1 : 1.0);
+        double homeControl = home.MidfieldRating * (home.IsHomeTeam ? MatchSimulationConfig.HomeTeamAdvantage : 1.0);
         double awayControl = away.MidfieldRating;
 
         double total = homeControl + awayControl;
@@ -524,8 +523,7 @@ public class MatchEngine
             int homePossession,
             int awayPossession,
             TeamStats homeTeamStats,
-            TeamStats awayTeamStats,
-            double baseGoalChance)
+            TeamStats awayTeamStats)
         {
             HomeScore = homeScore;
             AwayScore = awayScore;
@@ -533,7 +531,6 @@ public class MatchEngine
             AwayPossession = awayPossession;
             HomeTeamStats = homeTeamStats;
             AwayTeamStats = awayTeamStats;
-            BaseGoalChance = baseGoalChance;
         }
 
         public int HomeScore { get; set; }
@@ -544,7 +541,5 @@ public class MatchEngine
 
         public TeamStats HomeTeamStats { get; }
         public TeamStats AwayTeamStats { get; }
-
-        public double BaseGoalChance { get; }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Hattrick.Application.World;
+﻿using Hattrick.Application.League;
+using Hattrick.Application.World;
 using Hattrick.Domain.Authentication;
 using Hattrick.UnitTests.Shared;
 using Xunit;

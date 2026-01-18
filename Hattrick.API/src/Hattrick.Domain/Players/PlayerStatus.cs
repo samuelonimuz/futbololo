@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Players;
 
@@ -11,20 +12,21 @@ public class PlayerStatus
     public bool IsInjured { get; private set; }
     public DateOnly? InjuryUntil { get; private set; }
 
-    /// 0–100 (0 fresh, 100 exhausted) used by match engine :contentReference[oaicite:9]{index=9}
+    // 0–100 (0 fresh, 100 exhausted) will be used by match engine :contentReference[oaicite:9]{index=9}
     public int FatigueLevel { get; private set; }
 
-    /// What this player is currently focusing in training :contentReference[oaicite:10]{index=10}
+    // What this player is currently focusing in training :contentReference[oaicite:10]{index=10}
     public TrainingFocus TrainingFocus { get; private set; }
 
-    /// 0–100 progress bar for micro-stat training
+    // 0–100 progress bar for micro-stat training
     public int TrainingProgress { get; private set; }
 
-    /// 0–100 (used for morale bonuses in match engine) :contentReference[oaicite:11]{index=11}
+    // 0–100 (used for morale bonuses in match engine) :contentReference[oaicite:11]{index=11}
     public int MoraleLevel { get; private set; }
-
+    // not implemented yet
     public int SuspensionMatchesLeft { get; private set; }
-
+    
+    [ExcludeFromCodeCoverage]
     private PlayerStatus()
     {
     }

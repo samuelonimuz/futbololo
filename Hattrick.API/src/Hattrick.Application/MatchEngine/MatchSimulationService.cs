@@ -8,13 +8,13 @@ namespace Hattrick.Application.MatchEngine;
 
 public class MatchSimulationService(IMatchEventPublisher eventPublisher) : IMatchSimulationService
 {
-    private readonly Domain.MatchEngine.MatchEngine _matchEngine = new(new MatchSimulationConfig());
+    private readonly Domain.MatchEngine.MatchEngine _matchEngine = new();
 
     private async Task<MatchResultResponse> SimulateRealTimeMatchAsync(MatchId matchId, Club clubHome, Club clubAway)
     {
         var events = _matchEngine.SimulateMatch(matchId, clubHome, clubAway);
         
-        for (int i = 0; i < _matchEngine.GetConfig().DurationMinutes; i++)
+        for (int i = 0; i < MatchSimulationConfig.DurationMinutes; i++)
         {
             foreach (MatchEvent ev in events)
             {

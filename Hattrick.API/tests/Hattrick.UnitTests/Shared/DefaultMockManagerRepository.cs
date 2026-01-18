@@ -1,5 +1,7 @@
 ﻿using Aornis;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 
 namespace Hattrick.UnitTests.Shared;
 

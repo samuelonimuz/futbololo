@@ -2,7 +2,6 @@ using System.Diagnostics.CodeAnalysis;
 using Domaincrafters.Domain;
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
-using Hattrick.Domain.World;
 
 namespace Hattrick.Domain.Players;
 
@@ -23,6 +22,7 @@ public enum PreferredFoot
     Both
 }
 
+// Will be used in future implementations
 public enum TrainingFocus
 {
     None,
@@ -53,12 +53,12 @@ public class Player : Entity<PlayerId>
     public List<string> Titles { get; private set; }
     public PlayerStats Stats { get; private set; } = default!;
     public PlayerStatus Status { get; private set; } = default!;
-
+    [ExcludeFromCodeCoverage]
     public Player() : base(new PlayerId("")) 
     {
     }
     
-    public Player(PlayerId id,
+    private Player(PlayerId id,
                   PlayerInformation information,
                   int trainingLevel,
                   ClubId currentClubId,

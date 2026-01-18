@@ -1,5 +1,6 @@
 ﻿using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.SquadDashboard;
+using Hattrick.Application.SquadManagement;
 using Hattrick.UnitTests.Shared;
 
 namespace Hattrick.UnitTests.Application.SquadDashboard;

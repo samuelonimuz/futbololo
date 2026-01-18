@@ -1,5 +1,6 @@
 using Aornis;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Seasons;
 
 namespace Hattrick.UnitTests.Shared;
 

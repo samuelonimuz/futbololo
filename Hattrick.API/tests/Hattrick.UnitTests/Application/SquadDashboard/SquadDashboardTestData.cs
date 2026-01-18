@@ -1,6 +1,5 @@
 using Hattrick.Application.Contracts.Data;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 using Hattrick.UnitTests.Application.TransferTests;
 
 namespace Hattrick.UnitTests.Application.SquadDashboard;

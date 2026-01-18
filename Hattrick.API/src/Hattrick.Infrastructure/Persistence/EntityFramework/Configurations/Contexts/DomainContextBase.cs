@@ -1,8 +1,11 @@
 ﻿using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 using Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
 using Microsoft.EntityFrameworkCore;
 

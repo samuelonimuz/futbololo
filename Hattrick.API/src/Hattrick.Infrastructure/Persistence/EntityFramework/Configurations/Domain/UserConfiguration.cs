@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
+using Hattrick.Domain.Authentication.Users;
 
 namespace Hattrick.Infrastructure.Persistence.EntityFramework.Configurations.Domain;
 

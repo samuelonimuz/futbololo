@@ -1,4 +1,5 @@
-﻿using Hattrick.Domain.World;
+﻿using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Shared;
 
 namespace Hattrick.UnitTests.Domain.World;
 public class LeagueTests
@@ -54,8 +55,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create(invalidName, "EPL", _validCountry, DifficultyLevel.Medium, LeagueType.League, 20, 2, 2));
-        
-        Assert.Equal("Name", ex.ParamName);
+        Assert.Contains("name cannot be empty", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
@@ -66,8 +66,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", invalidShortName, _validCountry, DifficultyLevel.Medium, LeagueType.League, 20, 2, 2));
-        
-        Assert.Equal("ShortName", ex.ParamName);
+        Assert.Contains("short name cannot be empty", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -78,8 +77,7 @@ public class LeagueTests
 
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", longShortName, _validCountry, DifficultyLevel.Medium, LeagueType.League, 20, 2, 2));
-        
-        Assert.Equal("ShortName", ex.ParamName);
+        Assert.Contains("short name cannot exceed", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     // --- Reference Validations ---
@@ -89,8 +87,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", null!, DifficultyLevel.Medium, LeagueType.League, 20, 2, 2));
-        
-        Assert.Equal("Country", ex.ParamName);
+        Assert.Contains("country is required", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     // --- Numeric Validations ---
@@ -102,8 +99,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, DifficultyLevel.Medium, LeagueType.League, invalidMaxTeams, 4, 4));
-        
-        Assert.Equal("MaxTeams", ex.ParamName);
+        Assert.Contains("at least 2 teams", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -111,8 +107,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, DifficultyLevel.Medium, LeagueType.League, 20, -1, 0));
-        
-        Assert.Equal("PromotionSlots", ex.ParamName);
+        Assert.Contains("promotionSlots cannot be negative", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -120,8 +115,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, DifficultyLevel.Medium, LeagueType.League, 20, 0, -1));
-        
-        Assert.Equal("RelegationSlots", ex.ParamName);
+        Assert.Contains("relegationSlots cannot be negative", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     // --- Business Logic Validations ---
@@ -136,9 +130,7 @@ public class LeagueTests
 
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, DifficultyLevel.Medium, LeagueType.League, maxTeams, promo, rele));
-        
-        // Note: Your current code throws ParamName "PromotionSlots" for this sum check.
-        Assert.Equal("PromotionSlots", ex.ParamName); 
+        Assert.Contains("sum of promotion and relegation slots cannot exceed", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
 
@@ -149,8 +141,7 @@ public class LeagueTests
 
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, invalidDifficulty, LeagueType.League, 20, 2, 2));
-        
-        Assert.Equal("DifficultyLevel", ex.ParamName);
+        Assert.Contains("invalid difficultylevel value", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
 
@@ -161,8 +152,7 @@ public class LeagueTests
 
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Premier League", "EPL", _validCountry, DifficultyLevel.Medium, invalidType, 20, 2, 2));
-        
-        Assert.Equal("Type", ex.ParamName);
+        Assert.Contains("invalid leaguetype value", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -170,8 +160,7 @@ public class LeagueTests
     {
         var ex = Assert.Throws<ArgumentException>(() => 
             League.Create("Solo League", "SL", _validCountry, DifficultyLevel.Medium, LeagueType.League, 1, 0, 0));
-
-        Assert.Equal("MaxTeams", ex.ParamName);
+        Assert.Contains("at least 2 teams", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     // --- LeagueId Tests ---

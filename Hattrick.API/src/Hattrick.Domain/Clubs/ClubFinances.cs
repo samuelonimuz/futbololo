@@ -14,31 +14,32 @@ public sealed class ClubFinances
 
     private ClubFinances(Money balance, Money transferBudget, Money wageBudget)
     {
-        if (balance.Amount < 0) throw new ArgumentOutOfRangeException(nameof(balance));
-        if (transferBudget.Amount < 0) throw new ArgumentOutOfRangeException(nameof(transferBudget));
-        if (wageBudget.Amount < 0) throw new ArgumentOutOfRangeException(nameof(wageBudget));
-
-        if (balance.Currency != transferBudget.Currency || balance.Currency != wageBudget.Currency)
-            throw new InvalidOperationException("Currency mismatch.");
-
         Balance = balance;
         TransferBudget = transferBudget;
         WageBudget = wageBudget;
     }
 
-    
-    public static ClubFinances Create(decimal initialBalance, decimal transferBudget, decimal wageBudget, string currency = "EUR")
-        => new(
-            new Money(initialBalance, currency),
-            new Money(transferBudget, currency),
-            new Money(wageBudget, currency)
-        );
+    public static ClubFinances Create(decimal initialBalance, decimal transferBudget, decimal wageBudget,
+        string currency = "EUR")
+    {
+        var balance = new Money(initialBalance, currency);
+        var transfer = new Money(transferBudget, currency);
+        var wage = new Money(wageBudget, currency);
 
+        if (balance.Amount < 0) throw new ArgumentOutOfRangeException(nameof(balance));
+        if (transfer.Amount < 0) throw new ArgumentOutOfRangeException(nameof(transferBudget));
+        if (wage.Amount < 0) throw new ArgumentOutOfRangeException(nameof(wageBudget));
+
+        if (balance.Currency != transfer.Currency || balance.Currency != wage.Currency)
+            throw new InvalidOperationException("Currency mismatch.");
+
+        return new ClubFinances(balance, transfer, wage);
+    }
 
     public void AddBalance(Money amount)
     {
         if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-        Balance = Balance + amount;
+        Balance += amount;
     }
     
 
@@ -59,8 +60,8 @@ public sealed class ClubFinances
         if (WageBudget.Amount < amount.Amount) throw new InvalidOperationException("Not enough wage budget.");
         if (Balance.Amount < amount.Amount) throw new InvalidOperationException("Not enough balance.");
 
-        WageBudget = WageBudget - amount;
-        Balance = Balance - amount;
+        WageBudget -= amount;
+        Balance -= amount;
     }
     
     public void AddWageBudget(Money amount)
@@ -68,8 +69,8 @@ public sealed class ClubFinances
         if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
         if (amount.Currency != WageBudget.Currency) throw new InvalidOperationException("Currency mismatch.");
 
-        WageBudget = WageBudget + amount;
-        Balance = Balance + amount;
+        WageBudget += amount;
+        Balance += amount;
     }
 
     public void ReceiveTransfer(Money amount)
@@ -79,5 +80,10 @@ public sealed class ClubFinances
 
         TransferBudget = new Money(TransferBudget.Amount + amount.Amount, TransferBudget.Currency);
         Balance = new Money(Balance.Amount + amount.Amount, Balance.Currency);
+    }
+    
+    private static void ValidateState(Money balance, Money transferBudget, Money wageBudget)
+    {
+        // No longer used; validation is now in the Create method
     }
 }

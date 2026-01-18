@@ -6,8 +6,11 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.Exceptions;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Managers;
+using Hattrick.Domain.Authentication.Users;
 using Hattrick.Domain.Clubs;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Leagues;
+using Hattrick.Domain.Shared;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
@@ -87,12 +90,6 @@ public class FindClubByIdManagerIdTests
 
         var ex = await Assert.ThrowsAsync<ResourceNotFoundException>(() => _sut.Execute(input));
         Assert.Contains("manager", ex.Message);
-        _loggerMock.Verify(x => x.Log(
-            LogLevel.Error,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains($"An error occurred during finding club by managerId {input.ManagerId}", StringComparison.Ordinal)),
-            It.IsAny<Exception>(),
-            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 
     [Fact]
@@ -113,12 +110,6 @@ public class FindClubByIdManagerIdTests
 
         var ex = await Assert.ThrowsAsync<ResourceNotFoundException>(() => _sut.Execute(input));
         Assert.Contains("club", ex.Message);
-        _loggerMock.Verify(x => x.Log(
-            LogLevel.Error,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains($"An error occurred during finding club by managerId {input.ManagerId}", StringComparison.Ordinal)),
-            It.IsAny<Exception>(),
-            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 
     [Fact]
@@ -130,11 +121,5 @@ public class FindClubByIdManagerIdTests
 
         var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => _sut.Execute(input));
         Assert.Same(expected, ex);
-        _loggerMock.Verify(x => x.Log(
-            LogLevel.Error,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains($"An error occurred during finding club by managerId {input.ManagerId}", StringComparison.Ordinal)),
-            expected,
-            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 }

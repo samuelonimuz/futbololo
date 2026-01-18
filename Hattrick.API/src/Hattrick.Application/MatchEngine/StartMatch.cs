@@ -6,9 +6,10 @@ using Hattrick.Application.Contracts.Data;
 using Hattrick.Application.Contracts.Ports;
 using Hattrick.Application.MatchEngine.Contracts;
 using Hattrick.Domain.Clubs;
+using Hattrick.Domain.Leagues;
 using Hattrick.Domain.Matches;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
+using Hattrick.Domain.Seasons;
 using Microsoft.Extensions.Logging;
 
 namespace Hattrick.Application.MatchEngine;
@@ -30,29 +31,21 @@ public sealed class StartMatch(
     public async Task<MatchResultResponse> Execute(StartMatchInput input)
     {
         logger.LogInformation("StartMatch Use Case Invoked");
-        try
-        {
-            MatchId matchIdLive = MatchId.Create(input.MatchId);
 
-            MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
+        MatchId matchIdLive = MatchId.Create(input.MatchId);
 
-            Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
-            if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
-            logger.LogInformation(new StringBuilder().Append(otherMatches.Value.Count)
-                .Append(" have been played this leg")
-                .ToString());
-            await SimulateOtherMatches(otherMatches.Value);
-            await UpdateStandings(otherMatches, liveMatchResults);
-            await uow.Do();
+        MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
 
-            return liveMatchResults;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            throw;
-        }
+        Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
+        if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
+        logger.LogInformation(new StringBuilder().Append(otherMatches.Value.Count)
+            .Append(" have been played this league")
+            .ToString());
+        await SimulateOtherMatches(otherMatches.Value);
+        await UpdateStandings(otherMatches, liveMatchResults);
+        await uow.Do();
 
+        return liveMatchResults;
     }
 
     private async Task UpdateStandings(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
@@ -75,9 +68,7 @@ public sealed class StartMatch(
 
         if (!seasonDetails.HasValue)
         {
-            logger.LogWarning(new StringBuilder().Append("No season found for league ")
-                .Append(clubData.LeagueId)
-                .ToString());
+            logger.LogWarning("No season found for league {LeagueId}", clubData.LeagueId);
             return;
         }
 

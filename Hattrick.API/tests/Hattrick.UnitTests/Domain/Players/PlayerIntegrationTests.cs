@@ -1,7 +1,6 @@
 using Hattrick.Domain.Clubs;
 using Hattrick.Domain.Finances;
 using Hattrick.Domain.Players;
-using Hattrick.Domain.World;
 
 namespace Hattrick.UnitTests.Domain.Players;
 

@@ -6,6 +6,7 @@ using Hattrick.Application.Contracts;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using Hattrick.Domain.Authentication;
+using Hattrick.Domain.Authentication.Users;
 
 namespace Hattrick.Infrastructure.Security;
 
