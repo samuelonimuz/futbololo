@@ -38,10 +38,8 @@ public static class LineupNameExtensions
 public class Lineup
 {
     public string Name { get; private set; }
-
     public string FotoUrl { get; private set; }
-
-
+    
     private readonly List<LineupPlayer> _startingLineup = new();
 
     public IReadOnlyCollection<LineupPlayer> StartingLineup => _startingLineup.AsReadOnly();

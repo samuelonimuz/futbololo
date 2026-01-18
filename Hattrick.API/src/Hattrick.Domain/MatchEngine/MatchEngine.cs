@@ -481,7 +481,7 @@ public class MatchEngine
     private TeamType DetermineChanceTeam(TeamStats home, TeamStats away, int minute, Random rng)
     {
         // Bepaal wie de kans krijgt op basis van middenveld controle
-        double homeControl = home.MidfieldRating * (home.IsHomeTeam ? 1.1 : 1.0);
+        double homeControl = home.MidfieldRating * (home.IsHomeTeam ? 1.1 : 1.0); // Home advantage
         double awayControl = away.MidfieldRating;
 
         double total = homeControl + awayControl;
