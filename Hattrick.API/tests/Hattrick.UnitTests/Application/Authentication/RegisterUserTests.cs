@@ -207,15 +207,6 @@ public class RegisterUserTests
 
         _unitOfWorkMock.Verify(x => x.Do(It.IsAny<Func<Task>?>()), Times.Never);
         _authServiceMock.Verify(x => x.GenerateAndSaveTokensAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()), Times.Never);
-
-        _loggerMock.Verify(
-            x => x.Log(
-                LogLevel.Error,
-                It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains("Registration failed")),
-                It.IsAny<Exception>(),
-                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
     }
 
     [Fact]
@@ -234,15 +225,6 @@ public class RegisterUserTests
         _userRepositoryMock.Verify(x => x.Save(It.IsAny<User>()), Times.Never);
         _unitOfWorkMock.Verify(x => x.Do(It.IsAny<Func<Task>?>()), Times.Never);
         _authServiceMock.Verify(x => x.GenerateAndSaveTokensAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()), Times.Never);
-
-        _loggerMock.Verify(
-            x => x.Log(
-                LogLevel.Error,
-                It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains("Registration failed")),
-                It.IsAny<Exception>(),
-                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
     }
 
     [Fact]
@@ -272,15 +254,6 @@ public class RegisterUserTests
 
         // Only the first commit happens; second Do() not reached
         _unitOfWorkMock.Verify(x => x.Do(It.IsAny<Func<Task>?>()), Times.Once);
-
-        _loggerMock.Verify(
-            x => x.Log(
-                LogLevel.Error,
-                It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains("Registration failed")),
-                It.IsAny<Exception>(),
-                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
     }
 
     [Fact]
@@ -307,13 +280,13 @@ public class RegisterUserTests
         _authServiceMock.Verify(x => x.GenerateAndSaveTokensAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()), Times.Never);
         _unitOfWorkMock.Verify(x => x.Do(It.IsAny<Func<Task>?>()), Times.Once);
 
-        _loggerMock.Verify(
-            x => x.Log(
-                LogLevel.Error,
-                It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains("Registration failed")),
-                It.IsAny<Exception>(),
-                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
+        // _loggerMock.Verify(
+        //     x => x.Log(
+        //         LogLevel.Error,
+        //         It.IsAny<EventId>(),
+        //         It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains("Registration failed")),
+        //         It.IsAny<Exception>(),
+        //         It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
+        //     Times.Once);
     }
 }

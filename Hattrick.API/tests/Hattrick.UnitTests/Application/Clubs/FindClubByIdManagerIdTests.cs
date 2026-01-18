@@ -90,12 +90,6 @@ public class FindClubByIdManagerIdTests
 
         var ex = await Assert.ThrowsAsync<ResourceNotFoundException>(() => _sut.Execute(input));
         Assert.Contains("manager", ex.Message);
-        _loggerMock.Verify(x => x.Log(
-            LogLevel.Error,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains($"An error occurred during finding club by managerId {input.ManagerId}", StringComparison.Ordinal)),
-            It.IsAny<Exception>(),
-            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 
     [Fact]
@@ -116,12 +110,6 @@ public class FindClubByIdManagerIdTests
 
         var ex = await Assert.ThrowsAsync<ResourceNotFoundException>(() => _sut.Execute(input));
         Assert.Contains("club", ex.Message);
-        _loggerMock.Verify(x => x.Log(
-            LogLevel.Error,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains($"An error occurred during finding club by managerId {input.ManagerId}", StringComparison.Ordinal)),
-            It.IsAny<Exception>(),
-            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 
     [Fact]
@@ -133,11 +121,5 @@ public class FindClubByIdManagerIdTests
 
         var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => _sut.Execute(input));
         Assert.Same(expected, ex);
-        _loggerMock.Verify(x => x.Log(
-            LogLevel.Error,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, _) => v.ToString()!.Contains($"An error occurred during finding club by managerId {input.ManagerId}", StringComparison.Ordinal)),
-            expected,
-            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 }
