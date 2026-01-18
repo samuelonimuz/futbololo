@@ -24,6 +24,9 @@ public sealed record BuyPlayerResult(
 
 );
 
+// not allowed according to DDD rules, but making a domain event at the moment will take too long
+// not allow because there is more than one transaction in one usecase
+// ideally we should build an in memory event bus to handle domain events across multiple aggregates within a single use case
 public sealed class BuyPlayer(
     IManagerRepository managerRepository,
     IPlayerRepository playerRepository,
@@ -57,7 +60,7 @@ public sealed class BuyPlayer(
 
         FinishTransfer(input, player, buyerClub);
 
-        var fromClubId = sellerClubId.Value;
+        string fromClubId = sellerClubId.Value;
         
         await playerRepository.Update(player);
         await clubRepository.Update(buyerClub);

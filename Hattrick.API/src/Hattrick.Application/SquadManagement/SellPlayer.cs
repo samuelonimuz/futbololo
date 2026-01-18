@@ -9,6 +9,9 @@ namespace Hattrick.Application.SquadManagement;
 
 public sealed record SellPlayerInput(string ManagerId, string PlayerId);
 
+// not allowed according to DDD rules, but making a domain event at the moment will take too long
+// not allow because there is more than one transaction in one usecase
+// ideally we should build an in memory event bus to handle domain events across multiple aggregates within a single use case
 public sealed class SellPlayer(
     IManagerRepository managerRepository,
     IPlayerRepository playerRepository,

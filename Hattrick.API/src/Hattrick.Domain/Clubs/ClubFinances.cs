@@ -60,8 +60,8 @@ public sealed class ClubFinances
         if (WageBudget.Amount < amount.Amount) throw new InvalidOperationException("Not enough wage budget.");
         if (Balance.Amount < amount.Amount) throw new InvalidOperationException("Not enough balance.");
 
-        WageBudget = WageBudget - amount;
-        Balance = Balance - amount;
+        WageBudget -= amount;
+        Balance -= amount;
     }
     
     public void AddWageBudget(Money amount)
@@ -69,8 +69,8 @@ public sealed class ClubFinances
         if (amount.Amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
         if (amount.Currency != WageBudget.Currency) throw new InvalidOperationException("Currency mismatch.");
 
-        WageBudget = WageBudget + amount;
-        Balance = Balance + amount;
+        WageBudget += amount;
+        Balance += amount;
     }
 
     public void ReceiveTransfer(Money amount)
