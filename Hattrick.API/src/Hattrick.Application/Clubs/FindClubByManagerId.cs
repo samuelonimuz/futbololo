@@ -21,22 +21,12 @@ public class FindClubByManagerId(
     public async Task<ClubData?> Execute(FindClubByManagerIdInput input)
     {
         logger.LogInformation($"FindClubByManagerId Usecase Invoked");
-        try
-        {
-            Optional<Manager> manager = await managerRepo.ById(ManagerId.Create(input.ManagerId));
-            if (!manager.HasValue) throw new ResourceNotFoundException($"NOT FOUND: manager {input.ManagerId}");
-            
-            ClubData data = await query.Fetch(manager!.Value.CurrentClubId!.Value) ?? throw new ResourceNotFoundException($"NOT FOUND: club {manager.Value.CurrentClubId.Value}");
-            
-            return data;
-        }
-        catch (Exception e)
-        {
-            logger.LogError(e,
-                new StringBuilder().Append("An error occurred during finding club by managerId ")
-                    .Append(input.ManagerId)
-                    .ToString());
-            throw;
-        }
+
+        Optional<Manager> manager = await managerRepo.ById(ManagerId.Create(input.ManagerId));
+        if (!manager.HasValue) throw new ResourceNotFoundException($"NOT FOUND: manager {input.ManagerId}");
+        
+        ClubData data = await query.Fetch(manager!.Value.CurrentClubId!.Value) ?? throw new ResourceNotFoundException($"NOT FOUND: club {manager.Value.CurrentClubId.Value}");
+        
+        return data;
     }
 }

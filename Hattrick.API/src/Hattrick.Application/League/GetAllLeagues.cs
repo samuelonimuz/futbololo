@@ -17,6 +17,7 @@ public sealed class GetAllLeagues(
     ILogger<GetAllLeagues> logger
 ) : IUseCase<GetAllLeaguesInput, Task<IReadOnlyList<LeagueData>>>
 {
+    // TODO manager is redunant here, when time delete from this use case
     public Task<IReadOnlyList<LeagueData>> Execute(
         GetAllLeaguesInput input
     )

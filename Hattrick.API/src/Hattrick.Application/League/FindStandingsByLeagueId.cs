@@ -13,13 +13,14 @@ public class FindStandingsByLeagueId(
     ILogger<FindStandingsByLeagueId> logger
     ) : IUseCaseCustom<FindStandingsByLeagueIdInput, Task<FindStandingsByLeagueIdResult>>
 {
-    public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default)
+    public async Task<FindStandingsByLeagueIdResult> Execute(FindStandingsByLeagueIdInput input, CancellationToken ct = default) // we wilden dit implementeren "ct" maar geen tijd en niet MVP
     {
         logger.LogInformation("FindStandingsByLeagueId Use Case Invoked");
         var standings = await findStandingsByLeagueIdQuery.Fetch(input.LeagueId, input.Year);
 
         return MapToFindStandingsByLeagueIdResult(standings!);
     }
+    
     private static FindStandingsByLeagueIdResult MapToFindStandingsByLeagueIdResult(List<TableEntryData> standings)
     {
         return new FindStandingsByLeagueIdResult(
