@@ -67,8 +67,6 @@ public class GlobalExceptionHandler : IExceptionHandler
     {
         return exception switch
         {
-            ValidationException => (400, "Validation Error", exception.Message),
-            DomainException => (400, "Business Rule Violation", exception.Message),
             ResourceNotFoundException => (404, "Resource Not Found", exception.Message),
             ArgumentException => (400, "Invalid Argument", exception.Message),
             UnauthorizedAccessException => (401, "Unauthorized", exception.Message),
