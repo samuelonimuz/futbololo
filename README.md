@@ -2,11 +2,13 @@
 
 ## Inhoud
    - [Introductie](#introductie)
-   - [Hoe start je het project op](#hoe-start-je-het-project-op)
-   - [Wat kan je allemaal doen / Mogelijkheden](#wat-doet-de-app--mogelijkheden)
-   - [Research](#research)
-   - [Architectuurafwijkingen \& improvements](#architectuurafwijkingen--improvements)
-   - [Bugs](#bugs)
+   - [Quick start](#quick-start)
+   - [Features](#features)
+   - [Usage](#usage)
+   - [Configuration](#configuration)
+   - [Tests](#tests)
+   - [Troubleshooting](#troubleshooting)
+   - [Research links](#research-links)
   
 ## Introductie
 **Futbololo - Voetbalmanagersimulator**  
@@ -33,7 +35,7 @@ Het project onderzoekt hoe complexe voetbaldomeinlogica, zoals wedstrijdsimulati
 
 Futbololo is zowel een speelbare simulator als een referentie-implementatie van software-engineeringprincipes binnen een herkenbaar, uitdagend domein.
 
-## Hoe start je het project op
+## Quick start
 
 Hier vind je hoe je de applicatie opstart.
 
@@ -65,7 +67,7 @@ Hier vind je hoe je de applicatie opstart.
 **Hoe komt het dat dit zo makkelijk werkt?**  
 We hebben van onze backend en frontend docker images gemaakt. Deze leven in een public docker repository van ons. Zo kan iedereen die wilt, de images downloaden en gebruiken met docker. Dit is gratis en makkelijk om te gebruiken.
 
-## Wat kan je allemaal doen / Mogelijkheden
+## Features
 
 Hieronder een korte beschrijving.
 
@@ -77,10 +79,16 @@ De applicatie is een Hattrick-achtige voetbalmanager met kernfunctionaliteiten z
 - Standings, competities en seizoenslogica
 - Real-time updates tijdens wedstrijden
 
+## Usage
+
 ### Registratie
 Om te beginnen kan je bij het registreren van een account en een manager, kiezen in welke league en met welke club je wilt spelen. Na de registratie wordt je naar het dashboard doorverwezen waar je een klein overzicht krijgt van je werk.  
 
-![Registreer pagina](./readme-images/register-page.png "Registreer pagina")
+![Registreer pagina](./readme-images/register-page.png "Registreer pagina")  
+![Manager pagina](./readme-images/manager-creation-page.png "Manager pagina")
+![League pagina](./readme-images/choose-league-page.png "League pagina")
+![Club pagina](./readme-images/choose-club-page.png "Club pagina")
+
 
 ### Dashboard en live match
 Op het dashboard kan je het volgende zien: standings, de volgende match die je moet spelen, squad statistieken en het transfer center.  
@@ -91,7 +99,7 @@ Van uit het dashboard kan je onze hoofd feature starten, de live match. Na het k
 
 ![Pre](./readme-images/pre-match-page.png "Live match")
 
-Wanneer de match bezig is, word je per minuut geüpdate van events. In de beta versie zijn dit voorlopig alleen maar goal en gele kaart events. Wanneer de match gedaan is kan je kiezen om direct naar het dashboard terug te keren of om naar een match overzicht te gaan en de standen van de league.
+Wanneer de match bezig is, word je per minuut geüpdate van events. In de beta versie zijn dit voorlopig alleen maar goal en gele kaart events. Wanneer de match gedaan is kan je kiezen om direct naar het dashboard terug te keren of om naar een matchoverzicht te gaan en de standen van de league.
 
 ![Live match](./readme-images/live-match-page.png "Live match")  
 
@@ -105,20 +113,93 @@ In de navigatiebalk boven op het scherm kan je navigeren naar 'squad'. Hier vind
 ### Transfer
 Als je navigeert naar de 'transfer' pagina, krijg je een overzicht van de transfer market. Hier kan je spelers kopen voor in jouw team. Je kan makkelijk zoeken naar spelers met de filters en zoekbalk die we hebben voorzien. Als je een speler ziet die je wilt, klik je er op en druk je op de 'buy player' knop. Je kiest vervolgens voor hoeveel seizoenen je deze speler wilt en welk shirtnummer hij krijgt. Dan druk je op 'sign contract' om het officieel te maken. Als dit allemaal is gelukt zou je de speler nu in jouw squad moeten zien staan.
 
+![Transfer page](./readme-images/transfer-page.png "Transfer page")
+
 ### Standings
 De pagina 'standings' biedt een compleet overzicht van je competitie. Hier bekijk je de ranglijst, de uitslagen en het speelschema. Wil je alleen je eigen wedstrijden zien? Gebruik dan de filter. Ook zie je direct welke posities recht geven op promotie of leiden naar degradatie.
 
+![Standings page](./readme-images/standings-page.png "Standings page")
+![Fixtures](./readme-images/fixtures.png "Fixtures")
 
 
-## Architectuurafwijkingen & improvements
+## Configurations
+
+### Database (PostgreSQL)
+| Variabele | Beschrijving | Voorbeeld Waarde |
+|-----------|--------------|------------------|
+| `POSTGRES_DB` | Databasenaam die bij opstart wordt aangemaakt | `hattrick-db-test` |
+| `POSTGRES_USER` | Gebruikersnaam voor database toegang | `hattrickTest` |
+| `POSTGRES_PASSWORD` | Wachtwoord voor database gebruiker | `hattrickpwTest` |
+
+**Doel:** PostgreSQL Docker container gebruikt deze om automatisch de database aan te maken.
+
+---
+
+### Client (Blazor Frontend)
+| Variabele | Beschrijving | Voorbeeld Waarde |
+|-----------|--------------|------------------|
+| `ASPNETCORE_ENVIRONMENT` | ASP.NET Core runtime omgeving | `Test` |
+| `Api__BaseUrl` | URL naar de backend API | `http://hattrick-api:8080/api` |
+| `MatchHub__Url` | URL naar SignalR hub voor live match updates | `http://hattrick-api:8080/matchhub` |
+
+**Notities:**
+- `hattrick-api` verwijst naar de **service naam** in Docker Compose
+- In Docker networking gebruik je service namen in plaats van localhost
+- `__` (dubbele underscore) wordt omgezet naar `:` in appsettings.json (bv. `Api:BaseUrl`)
+
+---
+
+### API (Backend)
+| Variabele | Beschrijving | Voorbeeld Waarde |
+|-----------|--------------|------------------|
+| `ASPNETCORE_ENVIRONMENT` | ASP.NET Core runtime omgeving | `Test` |
+| `JWTSETTINGS__SECRET` | Geheime sleutel voor JWT token signing/validatie | `jouw-geheime-sleutel-hier` |
+| `JWTSETTINGS__ISSUER` | Wie het token uitgeeft | `http://localhost:8080` |
+| `JWTSETTINGS__AUDIENCE` | Voor wie het token bestemd is | `http://localhost:8080` |
+
+---
+
+### Omgevingswaarden
+| Waarde | Doel | Configuratiebestanden Geladen |
+|--------|------|------------------------------|
+| `Development` | Lokale ontwikkeling | `appsettings.json` + `appsettings.Development.json` |
+| `Test` | Testomgeving | `appsettings.json` + `appsettings.Test.json` |
+| `Production` | Live productie | `appsettings.json` + `appsettings.Production.json` |
+
+---
+
+### Docker Networking Referentie
+| Context | URL Patroon | Notities |
+|---------|-------------|----------|
+| **Binnen Docker** | `http://service-naam:poort` | Containers communiceren via service namen |
+| **Lokale Ontwikkeling** | `http://localhost:poort` | Buiten Docker, gebruik localhost |
+| **Voorbeeld** | `http://hattrick-api:8080` | API container bereikbaar als `hattrick-api` |
+
+---
+
+### Beveiligingsnotities ⚠️
+- **NOOIT** `.env` bestanden committen naar version control. Voor deze beta versie maakt het nu niet uit voor de makkelijkheid van het testen.
+- Gebruik in productie secure secret management (Docker Secrets, Azure Key Vault, etc.)
+- Voor productie JWT secrets, gebruik lange, cryptografisch willekeurige strings
+- Roteer secrets regelmatig in productieomgevingen
+
+
+## Tests
+Vanuit de root folder (group-12-hattrick-clone), voer volgende commands uit:
+```cmd
+cd .\Hattrick.API\
+```
+```cmd
+dotnet run
+```
+
+## Troubleshooting
+- Voor de flow om een live match te starten zijn we van plan om de lineup automatsich te laten invullen met wat het algoritme denkt de beste spelers hiervoor. Ook kunnen we een manager een standaard lineup laten configureren die hij kan kiezen of kan aanpassen bij het voorbereiden van een match.
+- Met het prototype kan je voorlopig maar één seizoen spelen. Meerde seizoenslogica implementeren is hier de oplossing.
+- Bij het selecteren van spelers op de locaties van een lineup, is het soms vervelend dat als je mis klikt en nog geen nieuwe positie hebt geselecteerd, je de speler direct veranderd ookal was er al een andere speler op die positie. Een oplossing kan misschien zijn op een kleine warning te geven.
+
+## Research links
+This is the link to the research file: [research.md](./RESEARCH.md)
 
 
 
-
-
-## Bugs
-
-- Refactors kunnen zeker nog gebeuren
-- Voor de flow om een live match te starten zijn we van plan om de lineup automatsich te laten invullen met wat het algoritme denkt de beste spelers ervoor. Ook kunnen we een manager een standaard lineup laten configureren die hij kan kiezen of kan aanpassen bij het voorbereiden van een match.
-- Met het prototype kan je voorlopig maar één seizoen spelen. Uiteraard zal dit in de toekomst veranderen.
-- Het krijgen van geld is ook nog niet in het prototype maar dit zal gebeuren door onder andere winnen van matches of spelers te verkopen. In de verdere toekomst kunnen we dit nog uitbreiden door tickets te verkopen voor een match of events van de club te laten uitvoeren dat geld oplevert.
