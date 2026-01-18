@@ -31,29 +31,21 @@ public sealed class StartMatch(
     public async Task<MatchResultResponse> Execute(StartMatchInput input)
     {
         logger.LogInformation("StartMatch Use Case Invoked");
-        try
-        {
-            MatchId matchIdLive = MatchId.Create(input.MatchId);
 
-            MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
+        MatchId matchIdLive = MatchId.Create(input.MatchId);
 
-            Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
-            if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
-            logger.LogInformation(new StringBuilder().Append(otherMatches.Value.Count)
-                .Append(" have been played this leg")
-                .ToString());
-            await SimulateOtherMatches(otherMatches.Value);
-            await UpdateStandings(otherMatches, liveMatchResults);
-            await uow.Do();
+        MatchResultResponse liveMatchResults = await SimulateLiveMatch(input, matchIdLive);
 
-            return liveMatchResults;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            throw;
-        }
+        Optional<List<Match>> otherMatches = await matchRepository.AllMatchesByRoundNumber(liveMatchResults.RoundNumber, matchIdLive);
+        if (!otherMatches.HasValue) throw new ArgumentException($"No matches found for round number {liveMatchResults.RoundNumber}.");
+        logger.LogInformation(new StringBuilder().Append(otherMatches.Value.Count)
+            .Append(" have been played this league")
+            .ToString());
+        await SimulateOtherMatches(otherMatches.Value);
+        await UpdateStandings(otherMatches, liveMatchResults);
+        await uow.Do();
 
+        return liveMatchResults;
     }
 
     private async Task UpdateStandings(Optional<List<Match>> playedMatches, MatchResultResponse ownMatchResult)
