@@ -22,13 +22,18 @@ public sealed class ClubFinances
     public static ClubFinances Create(decimal initialBalance, decimal transferBudget, decimal wageBudget,
         string currency = "EUR")
     {
-        ClubFinances finances = new ClubFinances(
-            new Money(initialBalance, currency),
-            new Money(transferBudget, currency),
-            new Money(wageBudget, currency)
-        );
-        ValidateState(finances.Balance, finances.TransferBudget, finances.WageBudget);
-        return finances;
+        var balance = new Money(initialBalance, currency);
+        var transfer = new Money(transferBudget, currency);
+        var wage = new Money(wageBudget, currency);
+
+        if (balance.Amount < 0) throw new ArgumentOutOfRangeException(nameof(balance));
+        if (transfer.Amount < 0) throw new ArgumentOutOfRangeException(nameof(transferBudget));
+        if (wage.Amount < 0) throw new ArgumentOutOfRangeException(nameof(wageBudget));
+
+        if (balance.Currency != transfer.Currency || balance.Currency != wage.Currency)
+            throw new InvalidOperationException("Currency mismatch.");
+
+        return new ClubFinances(balance, transfer, wage);
     }
 
     public void AddBalance(Money amount)
@@ -79,11 +84,6 @@ public sealed class ClubFinances
     
     private static void ValidateState(Money balance, Money transferBudget, Money wageBudget)
     {
-        if (balance.Amount < 0) throw new ArgumentOutOfRangeException(nameof(balance));
-        if (transferBudget.Amount < 0) throw new ArgumentOutOfRangeException(nameof(transferBudget));
-        if (wageBudget.Amount < 0) throw new ArgumentOutOfRangeException(nameof(wageBudget));
-
-        if (balance.Currency != transferBudget.Currency || balance.Currency != wageBudget.Currency)
-            throw new InvalidOperationException("Currency mismatch.");
+        // No longer used; validation is now in the Create method
     }
 }

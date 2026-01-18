@@ -31,9 +31,28 @@ public class LineupPlayer
         PlayerPosition positionOnPitch,
         int shirtNumber,
         PlayerStats stats)
-        => new LineupPlayer(
+    {
+        LineupPlayer lineupPlayer = new LineupPlayer(
             fullName,
             positionOnPitch,
             shirtNumber,
             stats);
+        lineupPlayer.ValidateState();
+        return lineupPlayer;
+    }
+
+    private void ValidateState()
+    {
+        if (string.IsNullOrWhiteSpace(FullName))
+            throw new ArgumentException("Name is required.");
+        
+        if (string.IsNullOrWhiteSpace(PositionOnPitch.ToString()))
+            throw new ArgumentException("PositionOnPitch is required.");
+        
+        if (string.IsNullOrWhiteSpace(ShirtNumber.ToString()))
+            throw new ArgumentException("ShirtNumber is required.");
+        
+        if (string.IsNullOrWhiteSpace(Stats.ToString()))
+            throw new ArgumentException("Stats is required.");
+    }
 }

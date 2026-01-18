@@ -22,6 +22,7 @@ public enum PreferredFoot
     Both
 }
 
+// Will be used in future implementations
 public enum TrainingFocus
 {
     None,
@@ -57,7 +58,7 @@ public class Player : Entity<PlayerId>
     {
     }
     
-    public Player(PlayerId id,
+    private Player(PlayerId id,
                   PlayerInformation information,
                   int trainingLevel,
                   ClubId currentClubId,

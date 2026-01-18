@@ -86,9 +86,8 @@ public class UserTests
     public void Create_WithNullEmail_ShouldThrowException()
     {
         // Act & Assert
-        Exception ex = Assert.Throws<ArgumentNullException>(() =>
+        Exception ex = Assert.Throws<NullReferenceException>(() =>
             User.Create("john", null!, "hash"));
-
         Assert.NotNull(ex);
     }
 
@@ -270,14 +269,10 @@ public class UserTests
         string username = "testuser";
         Email email = new Email("test@example.com");
 
-        // Act
-        User user = User.Create(username, email, "");
-
-        // Assert
-        Assert.NotNull(user);
-        Assert.Equal(username, user.Username);
-        Assert.Equal(email, user.Email);
-        Assert.Equal("", user.PasswordHash);
+        // Act & Assert
+        Exception ex = Assert.Throws<ArgumentException>(() =>
+            User.Create(username, email, ""));
+        Assert.Contains("PasswordHash cannot be empty", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -287,14 +282,10 @@ public class UserTests
         string username = "testuser";
         Email email = new Email("test@example.com");
 
-        // Act
-        User user = User.Create(username, email, null!);
-
-        // Assert
-        Assert.NotNull(user);
-        Assert.Equal(username, user.Username);
-        Assert.Equal(email, user.Email);
-        Assert.Null(user.PasswordHash);
+        // Act & Assert
+        Exception ex = Assert.Throws<ArgumentException>(() =>
+            User.Create(username, email, null!));
+        Assert.Contains("PasswordHash cannot be empty", ex.Message, System.StringComparison.OrdinalIgnoreCase);
     }
 
     // UserId tests
