@@ -7,10 +7,6 @@ using Hattrick.Domain.Players;
 
 namespace Hattrick.Application.Contracts.Ports;
 
-public interface IFindPlayersByClubIdQuery
-{
-    Task<IReadOnlyList<PlayerData>> Fetch(string clubId);
-}
 
 public interface IFindLeagueByManagerIdQuery
 {
@@ -67,9 +63,4 @@ public interface IGetTransferListQuery
         Sorting  direction,
         CancellationToken ct = default
     );
-}
-
-public interface IIsShirtNumberTakenQuery
-{
-    Task<bool> Fetch(string clubId, int shirtNumber, CancellationToken ct = default);
 }
