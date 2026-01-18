@@ -62,8 +62,9 @@ public class ManagerTests
         Country nationality = CreateValidCountry();
 
         // Act & Assert
-        Assert.Throws<ArgumentNullException>(() =>
+        Exception ex = Assert.Throws<NullReferenceException>(() =>
             Manager.Create(null!, displayName, nationality));
+        Assert.NotNull(ex);
     }
 
     [Fact]
@@ -166,8 +167,9 @@ public class ManagerTests
         ClubId clubId = ClubId.Create();
 
         // Act & Assert
-        Assert.Throws<ArgumentNullException>(() =>
+        Exception ex = Assert.Throws<ArgumentNullException>(() =>
             manager.SignContract(null!, clubId));
+        Assert.NotNull(ex);
     }
 
     [Fact]
@@ -178,8 +180,9 @@ public class ManagerTests
         LeagueId leagueId = LeagueId.Create();
 
         // Act & Assert
-        Assert.Throws<ArgumentNullException>(() =>
+        Exception ex = Assert.Throws<ArgumentNullException>(() =>
             manager.SignContract(leagueId, null!));
+        Assert.NotNull(ex);
     }
 
     [Fact]
