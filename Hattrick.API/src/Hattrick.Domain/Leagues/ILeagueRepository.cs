@@ -1,6 +1,8 @@
-﻿namespace Hattrick.Domain.Leagues;
+﻿using Domaincrafters.Domain;
 
-public interface ILeagueRepository
+namespace Hattrick.Domain.Leagues;
+
+public interface ILeagueRepository : IRepository<League, LeagueId>
 {
     
 }
