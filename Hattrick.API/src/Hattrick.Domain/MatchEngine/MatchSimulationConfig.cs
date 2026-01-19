@@ -8,14 +8,14 @@ public static class MatchSimulationConfig
     
     
     // Goal probability
-    public static double BaseProbability { get;  } = 0.025; // 2.5%
+    public static double BaseProbability { get;  } = 0.025;
     public static double DefenseRatingBuffer { get; } = 20.0;
     public static double MidfieldRatingBuffer { get;  } = 10.0;
     public static double MidfieldBaseFactor { get;  } = 0.8;
     public static double MidfieldMaxBonus { get;  } = 0.4;
-    public static double HomeTeamAdvantage { get;  } = 1.1; // 10%
-    public static double MinProbability { get;  } = 0.005; // 0.5%
-    public static double MaxProbability { get;  } = 0.08; // 8%
+    public static double HomeTeamAdvantage { get;  } = 1.1;
+    public static double MinProbability { get;  } = 0.005;
+    public static double MaxProbability { get;  } = 0.08;
     
     // Minuut factors voor verschillende wedstrijdfases
     public static Dictionary<string, double> MinuteFactors { get; } = new()
@@ -44,11 +44,11 @@ public static class MatchSimulationConfig
     public static int MaxAttackers { get; } = 3;
     
     // Formation penalty multipliers (0.0-1.0)
-    public static double WrongGoalkeeperCountPenalty { get; } = 0.8;    // 20% penalty
-    public static double TooFewDefendersPenalty { get; } = 0.9;         // 10% penalty
-    public static double TooManyDefendersPenalty { get; } = 0.95;       // 5% penalty
-    public static double TooFewMidfieldersPenalty { get; } = 0.85;      // 15% penalty
-    public static double TooFewAttackersPenalty { get; } = 0.8;         // 20% penalty
+    public static double WrongGoalkeeperCountPenalty { get; } = 0.8;
+    public static double TooFewDefendersPenalty { get; } = 0.9;
+    public static double TooManyDefendersPenalty { get; } = 0.95;
+    public static double TooFewMidfieldersPenalty { get; } = 0.85;
+    public static double TooFewAttackersPenalty { get; } = 0.8;
     
     // Formation bonus multiplier (for balanced formations)
     public static double BalancedFormationBonus { get; } = 1.1;
@@ -65,7 +65,7 @@ public static class MatchSimulationConfig
     
     // Midfield Rating weights
     public static double MidfieldersWeightForMidfieldRating { get; } = 1.3;
-    public static double DefendersWeightForMidfieldRating { get; } = 0.7;// 10% bonus
+    public static double DefendersWeightForMidfieldRating { get; } = 0.7;
     
     
     // STAT CALCULATION DIVISORS & FACTORS
@@ -91,9 +91,9 @@ public static class MatchSimulationConfig
     public static double DefendersWeight { get; } = 0.1;
     
     // Individual stat weights for scoring probability
-    public static double AttackingStatWeightForScoring { get; } = 0.4;   // 40% - most important for scoring
-    public static double PaceStatWeightForScoring { get; } = 0.25;       // 25% - second most important
-    public static double DribblingStatWeightForScoring { get; } = 0.2;   // 20% - third most important
-    public static double MentalStatWeightForScoring { get; } = 0.15;     // 15% - least important
+    public static double AttackingStatWeightForScoring { get; } = 0.4;
+    public static double PaceStatWeightForScoring { get; } = 0.25;
+    public static double DribblingStatWeightForScoring { get; } = 0.2;
+    public static double MentalStatWeightForScoring { get; } = 0.15;
     
 }
