@@ -174,3 +174,53 @@ Adapters (REST-controllers, EF-implementaties) implementeren deze ports en draai
 Clean Architecture biedt voor dit project de beste balans tussen isolatie van de complexe match engine, testbaarheid en toekomstige uitbreidbaarheid. Hoewel er extra structuur en discipline vereist is, wegen de voordelen (betere tests, eenvoudiger onderhoud en technologische onafhankelijkheid) ruimschoots op tegen de nadelen voor de aard van Futbololo.
 
 [Back to readme](./README.md)
+ 
+## Onderzoeksaanpak (Hoe onderzocht?)
+
+- Documentatie & benchmarks: we hebben de officiële docs en guides voor .NET 8, EF Core (Npgsql), SignalR en PostgreSQL doorgenomen, aangevuld met TechEmpower benchmarkresultaten om performancerisico’s te beperken.
+- Spikes/prototypes: kleine POCs voor real-time events (SignalR), fixture-generatie en de match engine-runner om ontwikkelcomplexiteit en API-ontwerp te valideren voordat we committen.
+- Meetbare experimenten: batchsimulaties van 100–1.000 wedstrijden om gemiddelde duur en memory-profiel te checken; query-profiling via EF Core logging voor hotspots.
+- Team fit & DX: we hebben tooling/IDE-ondersteuning (Rider/VS), debugging-ervaring en DI/ORM ergonomie geëvalueerd om iteratiesnelheid hoog te houden.
+- Container tests: lokale docker-compose runs om integratie (API+DB) en migraties te verifiëren en cold-start gedrag te observeren.
+
+## Trade-offs per Technologie (samengevat)
+
+- .NET 8 Web API
+   - Pro: topsnelheid, sterke types, volwassen ecosysteem en tooling; eenvoudige hosting.
+   - Con: iets langere compile times dan scripttalen; Windows/Linux build agents vereisen SDK-images.
+- EF Core (i.p.v. Dapper/raw SQL)
+   - Pro: hoge productiviteit, migraties, tracking en LINQ-projecties; minder boilerplate.
+   - Con: overhead t.o.v. Dapper; mitigatie: kritieke queries kunnen later geoptimaliseerd of ge-herwrite worden.
+- PostgreSQL (i.p.v. MySQL/SQLite)
+   - Pro: rijke SQL features, sterke concurrency, brede tooling; open source.
+   - Con: iets zwaarder dan SQLite; vereist init/config (maar afgevangen via docker-compose).
+- Blazor Server (i.p.v. WASM/SPA)
+   - Pro: eenvoudige deploy (1 proces), first-class SignalR, snelle iteratie; server-side SEO.
+   - Con: server resourcegebruik per sessie; afhankelijk van stabiele verbindingen.
+- SignalR (i.p.v. raw WebSockets)
+   - Pro: hoge productiviteit, reconnect/scale-out patterns, protocolabstractie.
+   - Con: minder laag-niveau controle; kleine overhead t.o.v. bare WebSockets.
+- Dockerized omgeving
+   - Pro: reproduceerbare builds/runs, eenvoudige onboarding, uniforme CI.
+   - Con: beperkte overhead vs. native; cold start iets trager.
+
+## Validatie van Keuzes (Hoe gevalideerd?)
+
+- Unit tests op domeinlogica: zie [Hattrick.API/tests/Hattrick.UnitTests](Hattrick.API/tests/Hattrick.UnitTests) voor regels rond `Season`, `TableEntry`, spelers en matchengine-onderdelen.
+- End-to-end pad voor live events: real-time publicatie via SignalR (zie [Hattrick.API/src/Hattrick.Infrastructure/WebApi](Hattrick.API/src/Hattrick.Infrastructure/WebApi)) gevalideerd met lokale clients en loginspectie.
+- Performancemetingen: batchsimulaties via `MatchSimulationService` met verschillende aantallen wedstrijden om doorvoer en GC-gedrag te observeren.
+- Static analysis/quality gate: JetBrains Qodana-config aanwezig ([Hattrick.API/qodana.yaml](Hattrick.API/qodana.yaml)) om codegeur en mogelijke defecten vroeg te detecteren.
+- Container-integratie: infrastructuur getest met [docker-compose.yml](docker-compose.yml) voor API+DB; bevestigt migrations en runtime-compatibiliteit.
+- Build & test pipeline-lokaal: `dotnet test` (VS Code taak “Run all tests”) om regressies snel te vangen tijdens iteraties.
+
+## Overwogen Alternatieven (kort overzicht)
+
+- Backend: Node.js/NestJS (snellere cold start, maar zwakkere type-zekerheid en mindere fit voor onze C#-domeinmodellen); Java/Spring (sterk, maar zwaardere footprint en minder teamervaring).
+- Data: MySQL/MariaDB (brede adoptie, maar minder rijke features dan PostgreSQL voor onze use-cases); SQLite (lichtgewicht, maar onvoldoende voor concurrerende writes en schaalbaarheid).
+- Frontend: React/Angular (krachtig voor SPA, maar introduceert een tweede taal/ecosysteem en complexere deploy); Blazor WASM (client offload, maar container-publishing en DX issues voor onze setup).
+
+## Samenvatting
+
+- Keuzes zijn genomen op een mix van performance, productiviteit, team fit en eenvoud in deploy/operationalisatie.
+- We hebben alternatieven expliciet vergeleken op DX, featureset, risico’s en validatie in spikes.
+- Validatie gebeurde via unit tests, lokale E2E, container runs, profiling en quality gates.
